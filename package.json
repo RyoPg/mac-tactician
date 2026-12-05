@@ -1,0 +1,39 @@
+{
+  "name": "mac-metatft",
+  "version": "1.0.0",
+  "description": "Continuous TFT Meta Comps Tracker & macOS Overlay App (Riot API + CommunityDragon)",
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev:server": "tsx watch src/server/standalone.ts",
+    "dev:vite": "vite --port 5173",
+    "dev": "concurrently -k -n API,WEB \"npm run dev:server\" \"npm run dev:vite\"",
+    "dev:mac": "concurrently -k -n API,WEB,MAC \"npm run dev:server\" \"npm run dev:vite\" \"wait-on http://127.0.0.1:5173 http://127.0.0.1:4577/api/health && npm run build:electron && electron .\"",
+    "sync": "tsx src/engine/cliSync.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "build:ui": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:ui && npm run build:electron",
+    "start:mac": "npm run build && NODE_ENV=production electron .",
+    "daemon:install": "bash scripts/install-launchd.sh",
+    "daemon:uninstall": "bash scripts/install-launchd.sh --uninstall"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^35.0.0",
+    "tailwindcss": "^4.0.9",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "wait-on": "^8.0.2"
+  }
+}

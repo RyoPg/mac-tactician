@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-electron/
+data/*.sqlite*
+data/cdragon_cache_*.json
+.env
+.DS_Store

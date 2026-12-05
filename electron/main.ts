@@ -1,0 +1,265 @@
+import {
+  app,
+  BrowserWindow,
+  globalShortcut,
+  ipcMain,
+  Menu,
+  nativeImage,
+  screen,
+  Tray,
+} from 'electron';
+import { ChildProcess, spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+
+let mainWindow: BrowserWindow | null = null;
+let overlayWindow: BrowserWindow | null = null;
+let tray: Tray | null = null;
+let serverProc: ChildProcess | null = null;
+let isClickThrough = false;
+let latestPinnedComp: unknown = null;
+let isQuitting = false;
+
+const API_PORT = Number(process.env.API_PORT || 4577);
+const IS_DEV = process.env.NODE_ENV !== 'production' && !app.isPackaged;
+
+function findSystemNodeBinary(): string {
+  const candidates = [
+    '/opt/homebrew/bin/node',
+    '/usr/local/bin/node',
+    process.env.NODE_BINARY || '',
+    'node',
+  ].filter(Boolean);
+  for (const bin of candidates) {
+    if (bin === 'node' || fs.existsSync(bin)) return bin;
+  }
+  return 'node';
+}
+
+async function isApiHealthy(): Promise<boolean> {
+  try {
+    const res = await fetch(`http://127.0.0.1:${API_PORT}/api/health`, {
+      signal: AbortSignal.timeout(1200),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function ensureBackendRunning(): Promise<void> {
+  if (await isApiHealthy()) return;
+
+  // __dirname is <projectRoot>/dist-electron/electron
+  const projectRoot = path.resolve(__dirname, '..', '..');
+  const standaloneJs = path.resolve(__dirname, '..', 'src', 'server', 'standalone.js');
+  const nodeBin = findSystemNodeBinary();
+
+  if (fs.existsSync(standaloneJs)) {
+    serverProc = spawn(nodeBin, [standaloneJs], {
+      cwd: projectRoot,
+      env: {
+        ...process.env,
+        API_PORT: String(API_PORT),
+        META_DATA_DIR: path.join(projectRoot, 'data'),
+      },
+      stdio: 'inherit',
+    });
+  }
+
+  for (let i = 0; i < 25; i++) {
+    if (await isApiHealthy()) return;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+}
+
+function getAppUrl(hash = ''): string {
+  const suffix = hash ? `#${hash}` : '';
+  if (IS_DEV) {
+    return `http://127.0.0.1:5173/${suffix}`;
+  }
+  return `http://127.0.0.1:${API_PORT}/${suffix}`;
+}
+
+function createMainWindow(): void {
+  mainWindow = new BrowserWindow({
+    width: 1320,
+    height: 860,
+    minWidth: 960,
+    minHeight: 620,
+    backgroundColor: '#0b0e14',
+    title: 'Mac MetaTFT — Đội hình Meta Cập nhật Liên tục',
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+    },
+  });
+
+  mainWindow.loadURL(getAppUrl());
+
+  mainWindow.on('close', (e) => {
+    if (!isQuitting && process.platform === 'darwin') {
+      e.preventDefault();
+      mainWindow?.hide();
+    }
+  });
+}
+
+function ensureOverlayWindow(): BrowserWindow {
+  if (overlayWindow && !overlayWindow.isDestroyed()) {
+    return overlayWindow;
+  }
+
+  const display = screen.getPrimaryDisplay();
+  const { width } = display.workAreaSize;
+
+  overlayWindow = new BrowserWindow({
+    width: 500,
+    height: 158,
+    x: Math.max(20, width - 520),
+    y: 36,
+    frame: false,
+    transparent: true,
+    resizable: true,
+    hasShadow: true,
+    skipTaskbar: true,
+    alwaysOnTop: true,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+    },
+  });
+
+  // Float above borderless / full-screen macOS spaces (e.g. League/TFT client)
+  overlayWindow.setAlwaysOnTop(true, 'screen-saver');
+  overlayWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+
+  overlayWindow.loadURL(getAppUrl('overlay'));
+
+  overlayWindow.webContents.on('did-finish-load', () => {
+    if (latestPinnedComp) {
+      overlayWindow?.webContents.send('overlay:pinned-comp-updated', latestPinnedComp);
+    }
+  });
+
+  return overlayWindow;
+}
+
+function toggleOverlayVisibility(): void {
+  const win = ensureOverlayWindow();
+  if (win.isVisible()) {
+    win.hide();
+  } else {
+    win.showInactive();
+  }
+}
+
+function setOverlayClickThrough(enabled: boolean): boolean {
+  isClickThrough = enabled;
+  if (overlayWindow && !overlayWindow.isDestroyed()) {
+    overlayWindow.setIgnoreMouseEvents(enabled, { forward: true });
+    overlayWindow.webContents.send('overlay:click-through-changed', enabled);
+  }
+  rebuildTrayMenu();
+  return isClickThrough;
+}
+
+function rebuildTrayMenu(): void {
+  if (!tray) return;
+  const menu = Menu.buildFromTemplate([
+    {
+      label: 'Mở bảng Meta Comps chính',
+      click: () => {
+        if (!mainWindow || mainWindow.isDestroyed()) createMainWindow();
+        mainWindow?.show();
+        mainWindow?.focus();
+      },
+    },
+    {
+      label: 'Hiện / Ẩn Mini Overlay (⌘⇧T)',
+      click: () => toggleOverlayVisibility(),
+    },
+    {
+      label: isClickThrough
+        ? '✓ Đang bật Xuyên chuột Overlay (⌘⇧L)'
+        : 'Bật Xuyên chuột Overlay (⌘⇧L)',
+      click: () => setOverlayClickThrough(!isClickThrough),
+    },
+    { type: 'separator' },
+    {
+      label: 'Cập nhật dữ liệu Meta ngay',
+      click: () => {
+        fetch(`http://127.0.0.1:${API_PORT}/api/sync`, { method: 'POST' }).catch(() => {});
+      },
+    },
+    { type: 'separator' },
+    {
+      label: 'Thoát hoàn toàn Mac MetaTFT',
+      click: () => {
+        isQuitting = true;
+        app.quit();
+      },
+    },
+  ]);
+  tray.setContextMenu(menu);
+}
+
+function createMacTray(): void {
+  // Minimal 16x16 template icon on macOS menu bar
+  const emptyImg = nativeImage.createEmpty();
+  tray = new Tray(emptyImg);
+  tray.setTitle('TFT');
+  tray.setToolTip('Mac MetaTFT — Theo dõi Đội hình Meta');
+  rebuildTrayMenu();
+}
+
+app.whenReady().then(async () => {
+  await ensureBackendRunning();
+  createMainWindow();
+  createMacTray();
+
+  globalShortcut.register('CommandOrControl+Shift+T', () => {
+    toggleOverlayVisibility();
+  });
+
+  globalShortcut.register('CommandOrControl+Shift+L', () => {
+    setOverlayClickThrough(!isClickThrough);
+  });
+
+  ipcMain.handle('overlay:pin-comp', (_ev, comp) => {
+    latestPinnedComp = comp;
+    const win = ensureOverlayWindow();
+    if (!win.isVisible()) win.showInactive();
+    win.webContents.send('overlay:pinned-comp-updated', comp);
+  });
+
+  ipcMain.handle('overlay:close', () => {
+    overlayWindow?.hide();
+  });
+
+  ipcMain.handle('overlay:toggle-click-through', () => {
+    return setOverlayClickThrough(!isClickThrough);
+  });
+
+  app.on('activate', () => {
+    if (!mainWindow || mainWindow.isDestroyed()) {
+      createMainWindow();
+    } else {
+      mainWindow.show();
+    }
+  });
+});
+
+app.on('before-quit', () => {
+  isQuitting = true;
+});
+
+app.on('will-quit', () => {
+  globalShortcut.unregisterAll();
+  if (serverProc && !serverProc.killed) {
+    serverProc.kill('SIGTERM');
+    serverProc = null;
+  }
+});

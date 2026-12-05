@@ -1,0 +1,347 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { resolveCDragonAssetUrl } from '../src/engine/cdragonService';
+import { CompClusterer } from '../src/engine/compClusterer';
+import { extractPatchVersion, MetaStorage } from '../src/engine/storage';
+import { CDragonDatabase, RiotMatchDto } from '../src/engine/types';
+
+function createMockCDragonDb(): CDragonDatabase {
+  const champions = {
+    TFT17_Jhin: {
+      apiName: 'TFT17_Jhin',
+      name: 'Jhin',
+      cost: 5,
+      traits: ['Hắc Tinh', 'Bắn Tỉa'],
+      iconUrl: 'https://example.com/jhin.png',
+      role: 'ADCarry',
+      teamPlannerCode: 101,
+    },
+    TFT17_Kaisa: {
+      apiName: 'TFT17_Kaisa',
+      name: "Kai'Sa",
+      cost: 4,
+      traits: ['Hắc Tinh'],
+      iconUrl: 'https://example.com/kaisa.png',
+      role: 'ADCarry',
+      teamPlannerCode: 102,
+    },
+    TFT17_Mordekaiser: {
+      apiName: 'TFT17_Mordekaiser',
+      name: 'Mordekaiser',
+      cost: 4,
+      traits: ['Hắc Tinh', 'Đấu Sĩ'],
+      iconUrl: 'https://example.com/morde.png',
+      role: 'APTank',
+      teamPlannerCode: 103,
+    },
+    TFT17_Jarvan: {
+      apiName: 'TFT17_Jarvan',
+      name: 'Jarvan IV',
+      cost: 2,
+      traits: ['Hắc Tinh'],
+      iconUrl: 'https://example.com/j4.png',
+      role: 'ADTank',
+      teamPlannerCode: 104,
+    },
+    TFT17_Karma: {
+      apiName: 'TFT17_Karma',
+      name: 'Karma',
+      cost: 3,
+      traits: ['Hắc Tinh'],
+      iconUrl: 'https://example.com/karma.png',
+      role: 'APCarry',
+      teamPlannerCode: 105,
+    },
+    TFT17_Shaco: {
+      apiName: 'TFT17_Shaco',
+      name: 'Shaco',
+      cost: 2,
+      traits: ['Hắc Tinh'],
+      iconUrl: 'https://example.com/shaco.png',
+      role: 'ADFighter',
+      teamPlannerCode: 106,
+    },
+    // Second archetype: Reroll 2-cost Akali
+    TFT17_Akali: {
+      apiName: 'TFT17_Akali',
+      name: 'Akali',
+      cost: 2,
+      traits: ['Vô Pháp'],
+      iconUrl: 'https://example.com/akali.png',
+      role: 'APFighter',
+      teamPlannerCode: 201,
+    },
+    TFT17_Briar: {
+      apiName: 'TFT17_Briar',
+      name: 'Briar',
+      cost: 1,
+      traits: ['Vô Pháp', 'Đấu Sĩ'],
+      iconUrl: 'https://example.com/briar.png',
+      role: 'ADFighter',
+      teamPlannerCode: 202,
+    },
+    TFT17_Shen: {
+      apiName: 'TFT17_Shen',
+      name: 'Shen',
+      cost: 3,
+      traits: ['Vô Pháp'],
+      iconUrl: 'https://example.com/shen.png',
+      role: 'APTank',
+      teamPlannerCode: 203,
+    },
+    TFT17_Zed: {
+      apiName: 'TFT17_Zed',
+      name: 'Zed',
+      cost: 4,
+      traits: ['Vô Pháp'],
+      iconUrl: 'https://example.com/zed.png',
+      role: 'ADFighter',
+      teamPlannerCode: 204,
+    },
+    TFT17_Kennen: {
+      apiName: 'TFT17_Kennen',
+      name: 'Kennen',
+      cost: 2,
+      traits: ['Vô Pháp'],
+      iconUrl: 'https://example.com/kennen.png',
+      role: 'APTank',
+      teamPlannerCode: 205,
+    },
+  };
+
+  const traits = {
+    TFT17_DarkStar: {
+      apiName: 'TFT17_DarkStar',
+      name: 'Hắc Tinh',
+      iconUrl: 'https://example.com/darkstar.png',
+      effects: [
+        { minUnits: 2, maxUnits: 3, style: 1 },
+        { minUnits: 4, maxUnits: 5, style: 3 },
+        { minUnits: 6, maxUnits: 9, style: 5 },
+      ],
+    },
+    TFT17_Rogue: {
+      apiName: 'TFT17_Rogue',
+      name: 'Vô Pháp',
+      iconUrl: 'https://example.com/rogue.png',
+      effects: [
+        { minUnits: 3, maxUnits: 4, style: 3 },
+        { minUnits: 5, maxUnits: 9, style: 5 },
+      ],
+    },
+  };
+
+  const traitsByName = {
+    'Hắc Tinh': traits.TFT17_DarkStar,
+    'Vô Pháp': traits.TFT17_Rogue,
+  };
+
+  const items = {
+    TFT_Item_InfinityEdge: {
+      apiName: 'TFT_Item_InfinityEdge',
+      name: 'Vô Cực Kiếm',
+      iconUrl: 'https://example.com/ie.png',
+      composition: ['BF', 'Glove'],
+      isCraftable: true,
+      isEmblem: false,
+      isRadiant: false,
+      isArtifact: false,
+    },
+    TFT_Item_LastWhisper: {
+      apiName: 'TFT_Item_LastWhisper',
+      name: 'Cung Xanh',
+      iconUrl: 'https://example.com/lw.png',
+      composition: ['Bow', 'Glove'],
+      isCraftable: true,
+      isEmblem: false,
+      isRadiant: false,
+      isArtifact: false,
+    },
+    TFT_Item_WarmogsArmor: {
+      apiName: 'TFT_Item_WarmogsArmor',
+      name: 'Giáp Máu Warmog',
+      iconUrl: 'https://example.com/warmog.png',
+      composition: ['Belt', 'Belt'],
+      isCraftable: true,
+      isEmblem: false,
+      isRadiant: false,
+      isArtifact: false,
+    },
+    TFT_Item_JeweledGauntlet: {
+      apiName: 'TFT_Item_JeweledGauntlet',
+      name: 'Găng Bảo Thạch',
+      iconUrl: 'https://example.com/jg.png',
+      composition: ['Rod', 'Glove'],
+      isCraftable: true,
+      isEmblem: false,
+      isRadiant: false,
+      isArtifact: false,
+    },
+  };
+
+  return {
+    activeSetNumber: 17,
+    activeSetName: 'Mùa 17',
+    activeMutator: 'TFTSet17',
+    fetchedAt: new Date().toISOString(),
+    champions,
+    traits,
+    traitsByName,
+    items,
+    allSetsChampions: { 17: champions },
+    allSetsTraits: { 17: traits },
+  };
+}
+
+test('resolveCDragonAssetUrl converts .tex/.dds to lowercase game CDN .png and ignores invalid hashes', () => {
+  assert.equal(
+    resolveCDragonAssetUrl('ASSETS/Maps/TFT/Icons/Items/Hexcore/TFT_Item_InfinityEdge.tex'),
+    'https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_infinityedge.png'
+  );
+  assert.equal(resolveCDragonAssetUrl('{f3b734c3102f71ed}'), '');
+  assert.equal(resolveCDragonAssetUrl('None'), '');
+});
+
+test('MetaStorage deduplicates match IDs and filters latest patch ranked matches', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'metatft-test-'));
+  const storage = new MetaStorage(tmpDir);
+
+  assert.equal(extractPatchVersion('Linux Version 17.4.651.8912 (Dec 2026)'), '17.4');
+
+  const sampleMatch = (id: string, version: string): RiotMatchDto => ({
+    metadata: { data_version: '6', match_id: id, participants: ['p1'] },
+    info: {
+      game_datetime: Date.now(),
+      game_length: 2000,
+      game_version: version,
+      queue_id: 1100,
+      tft_set_number: 17,
+      participants: [],
+    },
+  });
+
+  storage.saveMatch('vn2', sampleMatch('VN2_100', 'Version 17.3.100'));
+  storage.saveMatch('vn2', sampleMatch('VN2_101', 'Version 17.4.200'));
+
+  const missing = storage.filterMissingMatchIds(['VN2_100', 'VN2_101', 'VN2_102']);
+  assert.deepEqual(missing, ['VN2_102']);
+
+  const { matches, latestPatch } = storage.getRecentRankedMatches(['vn2'], 72);
+  assert.equal(latestPatch, '17.4');
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].metadata.match_id, 'VN2_101');
+
+  storage.close();
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+});
+
+test('CompClusterer separates Fast 9 High-Cost comp vs Slow Roll Lv6 2-Cost 3-star comp and computes BIS', () => {
+  const db = createMockCDragonDb();
+  const clusterer = new CompClusterer();
+
+  const matches: RiotMatchDto[] = [];
+  for (let i = 0; i < 20; i++) {
+    matches.push({
+      metadata: { data_version: '6', match_id: `M_${i}`, participants: [] },
+      info: {
+        game_datetime: Date.now(),
+        game_length: 2100,
+        game_version: 'Version 17.4.1',
+        queue_id: 1100,
+        tft_set_number: 17,
+        participants: [
+          // Archetype 1: 6 Dark Star Fast 9 Jhin carry winning (#1)
+          {
+            puuid: `p1_${i}`,
+            placement: 1,
+            level: 9,
+            last_round: 40,
+            gold_left: 10,
+            players_eliminated: 4,
+            traits: [{ name: 'TFT17_DarkStar', num_units: 6, style: 5, tier_current: 3, tier_total: 3 }],
+            units: [
+              {
+                character_id: 'TFT17_Jhin',
+                tier: 2,
+                rarity: 4,
+                itemNames: ['TFT_Item_InfinityEdge', 'TFT_Item_LastWhisper'],
+              },
+              {
+                character_id: 'TFT17_Kaisa',
+                tier: 2,
+                rarity: 3,
+                itemNames: ['TFT_Item_InfinityEdge'],
+              },
+              {
+                character_id: 'TFT17_Mordekaiser',
+                tier: 2,
+                rarity: 3,
+                itemNames: ['TFT_Item_WarmogsArmor'],
+              },
+              { character_id: 'TFT17_Jarvan', tier: 2, rarity: 1, itemNames: [] },
+              { character_id: 'TFT17_Karma', tier: 2, rarity: 2, itemNames: [] },
+              { character_id: 'TFT17_Shaco', tier: 2, rarity: 1, itemNames: [] },
+            ],
+          },
+          // Archetype 2: 5 Rogue Reroll Akali 3-star (#2 or #5 alternating)
+          {
+            puuid: `p2_${i}`,
+            placement: i % 2 === 0 ? 2 : 5,
+            level: 7,
+            last_round: 35,
+            gold_left: 4,
+            players_eliminated: 2,
+            traits: [{ name: 'TFT17_Rogue', num_units: 5, style: 5, tier_current: 2, tier_total: 2 }],
+            units: [
+              {
+                character_id: 'TFT17_Akali',
+                tier: 3,
+                rarity: 1,
+                itemNames: ['TFT_Item_JeweledGauntlet', 'TFT_Item_InfinityEdge'],
+              },
+              {
+                character_id: 'TFT17_Shen',
+                tier: 2,
+                rarity: 2,
+                itemNames: ['TFT_Item_WarmogsArmor'],
+              },
+              { character_id: 'TFT17_Briar', tier: 2, rarity: 0, itemNames: [] },
+              { character_id: 'TFT17_Zed', tier: 2, rarity: 3, itemNames: [] },
+              { character_id: 'TFT17_Kennen', tier: 2, rarity: 1, itemNames: [] },
+            ],
+          },
+        ],
+      },
+    });
+  }
+
+  const snapshot = clusterer.buildSnapshot({
+    matches,
+    cdragon: db,
+    patchVersion: '17.4',
+    regions: ['vn2', 'kr'],
+    dataSource: 'riot_live',
+  });
+
+  assert.equal(snapshot.comps.length, 2);
+
+  const darkStarComp = snapshot.comps.find((c) => c.carries.includes('TFT17_Jhin'));
+  const rogueComp = snapshot.comps.find((c) => c.carries.includes('TFT17_Akali'));
+
+  assert.ok(darkStarComp, 'Should detect Jhin Dark Star comp');
+  assert.ok(rogueComp, 'Should detect Akali Rogue reroll comp');
+
+  assert.equal(darkStarComp.tier, 'S');
+  assert.equal(darkStarComp.playstyle, 'Fast 9');
+  assert.equal(darkStarComp.avgPlacement, 1);
+
+  const jhinUnit = darkStarComp.units.find((u) => u.apiName === 'TFT17_Jhin');
+  assert.ok(jhinUnit && jhinUnit.bisItems.length >= 2);
+
+  assert.equal(rogueComp.playstyle, 'Slow Roll Lv6');
+  const akaliUnit = rogueComp.units.find((u) => u.apiName === 'TFT17_Akali');
+  assert.equal(akaliUnit?.prioritizeThreeStar, true);
+});

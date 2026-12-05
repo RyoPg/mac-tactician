@@ -1,0 +1,237 @@
+import React, { useState } from 'react';
+import { MetaComp } from '../../engine/types';
+import { Copy, Check, Pin, Sparkles, Shield, Swords } from 'lucide-react';
+
+interface Props {
+  comp: MetaComp;
+  onPinComp: (comp: MetaComp) => void;
+}
+
+const COST_TEXT_COLORS: Record<number, string> = {
+  1: 'text-slate-300',
+  2: 'text-emerald-400',
+  3: 'text-sky-400',
+  4: 'text-fuchsia-400',
+  5: 'text-amber-400',
+};
+
+export const CompDetail: React.FC<Props> = ({ comp, onPinComp }) => {
+  const [copiedSummary, setCopiedSummary] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const itemizedUnits = comp.units.filter(
+    (u) => (u.isCarry || u.isMainTank) && u.bisItems.length > 0
+  );
+
+  const maxDist = Math.max(1, ...comp.placementDistribution);
+
+  const copySummaryText = async () => {
+    const unitText = comp.units
+      .map((u) => `${u.name}${u.prioritizeThreeStar ? ' (3★)' : ''}`)
+      .join(', ');
+    const bisText = itemizedUnits
+      .map((u) => `${u.name}: ${u.bisItems.map((i) => i.name).join(' + ')}`)
+      .join(' | ');
+    const summary = `[Tier ${comp.tier}] ${comp.name} (${comp.playstyle})\nĐội hình: ${unitText}\nĐồ chuẩn: ${bisText}`;
+    await navigator.clipboard.writeText(summary);
+    setCopiedSummary(true);
+    setTimeout(() => setCopiedSummary(false), 1800);
+  };
+
+  const copyPlannerCode = async () => {
+    if (!comp.teamPlannerString) return;
+    await navigator.clipboard.writeText(comp.teamPlannerString);
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 1800);
+  };
+
+  return (
+    <div className="border-t border-slate-800/80 bg-[#0d111a] p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
+      {/* Left 7 cols: Best in Slot & Flex Items breakdown */}
+      <div className="lg:col-span-7 space-y-2.5">
+        <div className="flex items-center justify-between">
+          <h4 className="font-semibold text-slate-200 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            Trang bị chuẩn (BIS) & Đồ thay thế theo dữ liệu trận
+          </h4>
+          <div className="flex items-center gap-2">
+            {comp.teamPlannerString && (
+              <button
+                type="button"
+                onClick={copyPlannerCode}
+                className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 transition cursor-pointer"
+              >
+                {copiedCode ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedCode ? 'Đã chép mã!' : 'Mã Team Planner'}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={copySummaryText}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer"
+            >
+              {copiedSummary ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              {copiedSummary ? 'Đã sao chép!' : 'Chép tóm tắt bài'}
+            </button>
+            <button
+              type="button"
+              onClick={() => onPinComp(comp)}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-medium transition cursor-pointer"
+            >
+              <Pin className="w-3.5 h-3.5" />
+              Ghim lên góc màn hình
+            </button>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          {itemizedUnits.map((u) => (
+            <div
+              key={u.apiName}
+              className="flex flex-wrap items-center justify-between gap-3 bg-[#131926] border border-slate-800/70 rounded-lg p-2.5"
+            >
+              <div className="flex items-center gap-2.5 min-w-[150px]">
+                {u.iconUrl ? (
+                  <img
+                    src={u.iconUrl}
+                    alt={u.name}
+                    className="w-9 h-9 rounded-md object-cover border border-slate-700"
+                  />
+                ) : (
+                  <div className="w-9 h-9 rounded-md bg-slate-800" />
+                )}
+                <div>
+                  <div className={`font-semibold text-sm ${COST_TEXT_COLORS[u.cost] || 'text-slate-100'}`}>
+                    {u.name}
+                    {u.prioritizeThreeStar && (
+                      <span className="ml-1 text-[11px] text-amber-400">★★★</span>
+                    )}
+                  </div>
+                  <div className="text-[11px] text-slate-400 flex items-center gap-1">
+                    {u.isCarry ? (
+                      <>
+                        <Swords className="w-3 h-3 text-rose-400" /> Chủ lực sát thương
+                      </>
+                    ) : (
+                      <>
+                        <Shield className="w-3 h-3 text-sky-400" /> Chống chịu chính
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* BIS 3 items */}
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] text-amber-300/90 font-medium">3 Đồ chuẩn:</span>
+                <div className="flex items-center gap-1.5">
+                  {u.bisItems.map((it) => (
+                    <div
+                      key={it.apiName}
+                      title={`${it.name} — Hạng TB: #${it.avgPlacement} (${Math.round(it.frequency * 100)}% trận)`}
+                      className="flex items-center gap-1.5 bg-[#0b0e14] border border-amber-500/30 rounded-md px-2 py-1"
+                    >
+                      {it.iconUrl && (
+                        <img src={it.iconUrl} alt={it.name} className="w-5 h-5 rounded" />
+                      )}
+                      <div>
+                        <div className="text-slate-200 font-medium leading-tight">{it.name}</div>
+                        <div className="text-[10px] text-emerald-400">#{it.avgPlacement}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Alt items */}
+              {u.altItems.length > 0 && (
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] text-slate-400">Thay thế:</span>
+                  {u.altItems.slice(0, 3).map((it) => (
+                    <img
+                      key={it.apiName}
+                      src={it.iconUrl}
+                      alt={it.name}
+                      title={`${it.name} — Hạng TB: #${it.avgPlacement}`}
+                      className="w-6 h-6 rounded border border-slate-700 opacity-85 hover:opacity-100 transition"
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Right 5 cols: Placement Distribution #1..#8 & Unit Stats */}
+      <div className="lg:col-span-5 bg-[#131926] border border-slate-800/70 rounded-lg p-3 flex flex-col justify-between space-y-3">
+        <div>
+          <div className="flex items-center justify-between mb-2">
+            <span className="font-semibold text-slate-200 uppercase tracking-wider text-[11px]">
+              Phân bố thứ hạng (Top 1 → Top 8)
+            </span>
+            <span className="text-slate-400 text-[11px]">
+              Cấp TB kết trận: <strong className="text-slate-200">Lv.{comp.avgLevel}</strong> • Mẫu:{' '}
+              <strong className="text-slate-200">{comp.sampleCount} bàn</strong>
+            </span>
+          </div>
+
+          <div className="grid grid-cols-8 gap-1.5 items-end h-24 pt-2 px-1">
+            {comp.placementDistribution.map((cnt, idx) => {
+              const heightPct = Math.max(6, Math.round((cnt / maxDist) * 100));
+              const pct = comp.sampleCount > 0 ? Math.round((cnt / comp.sampleCount) * 100) : 0;
+              const isTop1 = idx === 0;
+              const isTop4 = idx < 4;
+              const barColor = isTop1
+                ? 'bg-amber-400'
+                : isTop4
+                  ? 'bg-emerald-500/80'
+                  : 'bg-slate-600/80';
+
+              return (
+                <div key={idx} className="flex flex-col items-center gap-1 h-full justify-end">
+                  <span className="text-[10px] text-slate-400">{pct}%</span>
+                  <div className="w-full bg-[#0b0e14] rounded-t h-16 flex items-end overflow-hidden">
+                    <div
+                      style={{ height: `${heightPct}%` }}
+                      className={`w-full rounded-t transition-all ${barColor}`}
+                    />
+                  </div>
+                  <span
+                    className={`text-[11px] font-medium ${
+                      isTop4 ? 'text-slate-200' : 'text-slate-500'
+                    }`}
+                  >
+                    #{idx + 1}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Unit 3-star & presence quick chips */}
+        <div className="border-t border-slate-800 pt-2.5">
+          <div className="text-[11px] text-slate-400 mb-1.5">
+            Tỷ lệ góp mặt & lên 3★ trong đội hình:
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {comp.units.map((u) => (
+              <span
+                key={u.apiName}
+                className="px-2 py-0.5 rounded bg-[#0b0e14] border border-slate-800 text-[11px] text-slate-300"
+              >
+                {u.name}: <strong className="text-slate-100">{Math.round(u.frequency * 100)}%</strong>
+                {u.threeStarRate >= 0.2 && (
+                  <span className="text-amber-400 ml-1">
+                    (3★: {Math.round(u.threeStarRate * 100)}%)
+                  </span>
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
