@@ -25,7 +25,7 @@ const DEFAULT_CONFIG: SyncConfig = {
   rollingHoursWindow: 72,
   remoteSnapshotUrl:
     process.env.REMOTE_SNAPSHOT_URL ||
-    'https://raw.githubusercontent.com/RyoPg/mac-metatft/main/data/comps.json',
+    'https://raw.githubusercontent.com/RyoPg/mac-tactician/main/data/comps.json',
 };
 
 export interface StoredPlayerEntry {

@@ -10,7 +10,7 @@ async function main() {
     port: Number(process.env.API_PORT || 4577),
   });
 
-  console.log(`[Mac MetaTFT Server] Đang chạy tại http://127.0.0.1:${api.port}`);
+  console.log(`[Mac Tactician Server] Đang chạy tại http://127.0.0.1:${api.port}`);
 
   const shutdown = async () => {
     await api.close();

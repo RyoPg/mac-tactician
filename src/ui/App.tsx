@@ -214,7 +214,7 @@ export const App: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="font-extrabold text-base tracking-tight text-white">
-                  Mac MetaTFT
+                  Mac Tactician
                 </h1>
                 {snapshot && (
                   <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
@@ -285,7 +285,7 @@ export const App: React.FC = () => {
         {window.macMetaTft?.isElectron && gameStatus?.screenPermission !== 'granted' && (
           <div className="bg-rose-950/50 border border-rose-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="text-rose-100">
-              <strong>Cần cấp quyền Ghi màn hình (Screen Recording) trên macOS</strong> để App tự nhận diện <strong>3 Lõi Công Nghệ</strong> & <strong>Tỉ lệ thắng %</strong> khi vào trận TFT. Sau khi bật cho <strong>Mac MetaTFT</strong>, hãy mở lại App.
+              <strong>Cần cấp quyền Ghi màn hình (Screen Recording) trên macOS</strong> để App tự nhận diện <strong>3 Lõi Công Nghệ</strong> & <strong>Tỉ lệ thắng %</strong> khi vào trận TFT. Sau khi bật cho <strong>Mac Tactician</strong>, hãy mở lại App.
             </div>
             <button
               type="button"

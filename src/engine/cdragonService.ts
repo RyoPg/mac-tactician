@@ -462,7 +462,7 @@ export class CDragonService {
     for (const url of urls) {
       try {
         const res = await fetch(url, {
-          headers: { 'User-Agent': 'MacMetaTFT/1.0' },
+          headers: { 'User-Agent': 'MacTactician/1.3' },
           signal: AbortSignal.timeout(20_000),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);

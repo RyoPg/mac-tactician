@@ -187,7 +187,7 @@ export class TftGameWatcher extends EventEmitter {
     this.status.isScanning = true;
     this.emitStatus();
 
-    const tmpImg = path.join(os.tmpdir(), `mac-metatft-scan-${Date.now()}.png`);
+    const tmpImg = path.join(os.tmpdir(), `mac-tactician-scan-${Date.now()}.png`);
     try {
       // Use Electron's native desktopCapturer so it directly uses Mac MetaTFT.app's Screen Recording TCC permission
       const primary = screen.getPrimaryDisplay();
@@ -279,7 +279,7 @@ export class TftGameWatcher extends EventEmitter {
         return {
           detected: [],
           permissionDenied: true,
-          error: 'Cần cấp quyền Ghi màn hình (Screen Recording) cho Mac MetaTFT.',
+          error: 'Cần cấp quyền Ghi màn hình (Screen Recording) cho Mac Tactician.',
         };
       }
       return { detected: [], error: msg };

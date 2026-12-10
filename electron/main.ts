@@ -61,6 +61,18 @@ function resolveWritableDataDir(projectRoot: string): string {
   const userDataDir = path.join(app.getPath('userData'), 'data');
   fs.mkdirSync(userDataDir, { recursive: true });
 
+  // Migrate data from legacy mac-metatft folder if upgrading to Mac Tactician
+  const legacyDir = path.join(path.dirname(app.getPath('userData')), 'mac-metatft', 'data');
+  for (const fname of ['metatft.sqlite', 'comps.json', 'cdragon_cache_parsed_v3.json']) {
+    const src = path.join(legacyDir, fname);
+    const dst = path.join(userDataDir, fname);
+    if (fs.existsSync(src) && !fs.existsSync(dst)) {
+      try {
+        fs.copyFileSync(src, dst);
+      } catch {}
+    }
+  }
+
   // Seed bundled live comps.json into userData if missing
   const bundledComps = path.join(process.resourcesPath, 'data', 'comps.json');
   const targetComps = path.join(userDataDir, 'comps.json');
@@ -130,7 +142,7 @@ function createMainWindow(): void {
     minWidth: 960,
     minHeight: 620,
     backgroundColor: '#0b0e14',
-    title: 'Mac MetaTFT — Đội hình Meta Cập nhật Liên tục',
+    title: 'Mac Tactician — Trợ lý Đấu Trường Chân Lý cho macOS',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -254,7 +266,7 @@ function rebuildTrayMenu(): void {
     },
     { type: 'separator' },
     {
-      label: 'Thoát hoàn toàn Mac MetaTFT',
+      label: 'Thoát hoàn toàn Mac Tactician',
       click: () => {
         isQuitting = true;
         app.quit();
@@ -269,7 +281,7 @@ function createMacTray(): void {
   const emptyImg = nativeImage.createEmpty();
   tray = new Tray(emptyImg);
   tray.setTitle('TFT');
-  tray.setToolTip('Mac MetaTFT — Theo dõi Đội hình Meta');
+  tray.setToolTip('Mac Tactician — Trợ lý Đấu Trường Chân Lý');
   rebuildTrayMenu();
 }
 
