@@ -161,6 +161,7 @@ function ensureOverlayWindow(): BrowserWindow {
     height,
     x: display.bounds.x,
     y: display.bounds.y,
+    type: process.platform === 'darwin' ? 'panel' : undefined,
     frame: false,
     transparent: true,
     resizable: false,
@@ -178,8 +179,11 @@ function ensureOverlayWindow(): BrowserWindow {
   });
 
   // Float above borderless / full-screen macOS spaces & pass all mouse clicks through to TFT
-  overlayWindow.setAlwaysOnTop(true, 'screen-saver');
-  overlayWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  overlayWindow.setAlwaysOnTop(true, 'screen-saver', 1);
+  overlayWindow.setVisibleOnAllWorkspaces(true, {
+    visibleOnFullScreen: true,
+    skipTransformProcessType: true,
+  });
   overlayWindow.setIgnoreMouseEvents(true, { forward: true });
 
   overlayWindow.loadURL(getAppUrl('overlay'));

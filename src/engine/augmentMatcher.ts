@@ -241,20 +241,25 @@ export function estimateBoardWinRateFromOcr(
 }
 
 /**
- * Detects whether the TFT screen is currently in an active combat round facing an enemy team.
- * In TFT combat, the top-center banner displays "<YourName> VS <EnemyName>" (y < 0.16, x in 0.25..0.75).
+ * Detects whether the TFT screen is currently in an active match / combat round (not in lobby).
+ * Supports both legacy "VS" header AND new Unreal Engine TFT client (Stage "X-Y" at top + active traits on left).
  */
-export function detectCombatPhaseFromOcr(boxes: OcrTextBox[]): boolean {
+export function detectCombatPhaseFromOcr(boxes: OcrTextBox[], hasMatchedTraits = false): boolean {
   if (!boxes.length) return false;
+  let hasStageHeader = false;
   for (const b of boxes) {
     if (b.y > 0.18) continue;
     const cx = b.x + b.width / 2;
-    if (cx < 0.22 || cx > 0.78) continue;
+    if (cx < 0.18 || cx > 0.82) continue;
     const raw = b.text.trim().toLowerCase();
-    // Exact "vs" token or "<name> vs <name>" in top-center combat header
+    // Explicit "vs" combat header
     if (raw === 'vs' || raw === 'v.s' || /\bvs\b/.test(raw)) {
       return true;
     }
+    // TFT Stage indicator at top (e.g., "2-1", "3-4", "4-2", "5-6")
+    if (/^[1-8]\s*-\s*[1-7]$/.test(raw)) {
+      hasStageHeader = true;
+    }
   }
-  return false;
+  return hasStageHeader && hasMatchedTraits;
 }

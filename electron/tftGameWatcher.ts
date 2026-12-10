@@ -1,4 +1,4 @@
-import { app, systemPreferences } from 'electron';
+import { app, desktopCapturer, screen, systemPreferences } from 'electron';
 import { execFile } from 'node:child_process';
 import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
@@ -137,6 +137,15 @@ export class TftGameWatcher extends EventEmitter {
     return null;
   }
 
+  private writeDebugLog(line: string): void {
+    try {
+      const logDir = path.join(app.getPath('userData'), 'data');
+      fs.mkdirSync(logDir, { recursive: true });
+      const logPath = path.join(logDir, 'hud-debug.log');
+      fs.appendFileSync(logPath, `[${new Date().toISOString()}] ${line}\n`, 'utf-8');
+    } catch {}
+  }
+
   public async scanScreenNow(manual = true): Promise<{
     detected: AugmentStat[];
     hits?: DetectedAugmentHit[];
@@ -150,17 +159,10 @@ export class TftGameWatcher extends EventEmitter {
     }
 
     this.refreshScreenPermission();
-    if (process.platform === 'darwin' && this.status.screenPermission === 'denied') {
-      this.emitStatus();
-      return {
-        detected: [],
-        permissionDenied: true,
-        error: 'Cần cấp quyền Ghi màn hình (Screen Recording) trong Cài đặt macOS để tự quét Lõi.',
-      };
-    }
 
     const ocrBin = this.resolveOcrBinaryPath();
     if (!ocrBin) {
+      this.writeDebugLog('ERROR: ocrBin missing');
       return { detected: [], error: 'Không tìm thấy công cụ OCR macOS (bin/tft-ocr).' };
     }
 
@@ -169,19 +171,29 @@ export class TftGameWatcher extends EventEmitter {
 
     const tmpImg = path.join(os.tmpdir(), `mac-metatft-scan-${Date.now()}.png`);
     try {
-      // Capture main display silently (-x = no shutter sound)
-      await execFileAsync('/usr/sbin/screencapture', ['-x', '-t', 'png', tmpImg], {
-        timeout: 4000,
+      // Use Electron's native desktopCapturer so it directly uses Mac MetaTFT.app's Screen Recording TCC permission
+      const primary = screen.getPrimaryDisplay();
+      const thumbW = Math.min(1920, Math.round(primary.size.width * Math.min(2, primary.scaleFactor || 1)));
+      const thumbH = Math.min(1080, Math.round(primary.size.height * Math.min(2, primary.scaleFactor || 1)));
+      const sources = await desktopCapturer.getSources({
+        types: ['screen'],
+        thumbnailSize: { width: thumbW, height: thumbH },
       });
 
-      if (!fs.existsSync(tmpImg)) {
+      const primarySource =
+        sources.find((s) => s.display_id === String(primary.id)) || sources[0];
+      if (!primarySource || primarySource.thumbnail.isEmpty()) {
         this.status.screenPermission = 'denied';
+        this.writeDebugLog(`ERROR: desktopCapturer empty thumbnail (perm=${this.status.screenPermission})`);
         return {
           detected: [],
           permissionDenied: true,
           error: 'Chưa có quyền Ghi màn hình (Screen Recording).',
         };
       }
+
+      fs.writeFileSync(tmpImg, primarySource.thumbnail.toPNG());
+      this.status.screenPermission = 'granted';
 
       const { stdout } = await execFileAsync(ocrBin, [tmpImg], {
         timeout: 6000,
@@ -197,9 +209,24 @@ export class TftGameWatcher extends EventEmitter {
       const catalog = snapshot.augments || [];
       const comps = snapshot.comps || [];
 
-      const inCombat = detectCombatPhaseFromOcr(boxes);
       const winRateEstimate = estimateBoardWinRateFromOcr(boxes, comps);
+      const inCombat = detectCombatPhaseFromOcr(
+        boxes,
+        Boolean(winRateEstimate && winRateEstimate.matchedTraits.length > 0)
+      );
       const combatWinRate = inCombat && winRateEstimate ? winRateEstimate.winRate : null;
+
+      const hits = matchAugmentsFromOcr(boxes, catalog);
+      const detected = hits.map((h) => h.augment);
+
+      const topSample = boxes
+        .filter((b) => b.y < 0.18)
+        .slice(0, 6)
+        .map((b) => b.text)
+        .join(' | ');
+      this.writeDebugLog(
+        `boxes=${boxes.length} inGame=${this.status.inGame} perm=${this.status.screenPermission} inCombat=${inCombat} winRate=${combatWinRate} traits=[${(winRateEstimate?.matchedTraits || []).join(',')}] augs=${hits.length} top=[${topSample}]`
+      );
 
       this.emit('combat-changed', {
         inCombat: Boolean(inCombat && combatWinRate !== null),
@@ -207,8 +234,6 @@ export class TftGameWatcher extends EventEmitter {
         matchedTraits: winRateEstimate?.matchedTraits || [],
       });
 
-      const hits = matchAugmentsFromOcr(boxes, catalog);
-      const detected = hits.map((h) => h.augment);
       this.status.lastScanAt = new Date().toISOString();
       this.status.lastDetectedCount = detected.length;
 
@@ -228,6 +253,7 @@ export class TftGameWatcher extends EventEmitter {
       return { detected, hits, inCombat, winRateEstimate };
     } catch (err: any) {
       const msg = err?.message ? String(err.message) : String(err);
+      this.writeDebugLog(`ERROR: ${msg}`);
       if (msg.includes('could not create image') || msg.includes('screencapture')) {
         this.status.screenPermission = 'denied';
         return {
