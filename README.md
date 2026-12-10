@@ -1,6 +1,6 @@
-# Mac MetaTFT — Đội hình Meta & Bậc Lõi Công Nghệ (S–F) cho macOS
+# Mac MetaTFT — Đội hình Meta & Bậc Lõi Công Nghệ cho macOS
 
-Ứng dụng thay thế MetaTFT dành riêng cho **macOS (Apple Silicon)**, tự động cập nhật dữ liệu trận đấu **Thách Đấu / Đại Cao Thủ / Cao Thủ** từ Riot API, hiển thị **Tỉ lệ thắng (Win%)**, **Top 4%**, **Hạng TB**, **Đồ chuẩn BIS**, **Bảng xếp hạng & So sánh 3 Lõi Công Nghệ (Bậc S / A / B / C / F)** cùng **Mini Overlay nổi đè lên màn hình game TFT**.
+Ứng dụng thay thế MetaTFT dành riêng cho **macOS (Apple Silicon)**, tự động cập nhật dữ liệu trận đấu **Thách Đấu / Đại Cao Thủ / Cao Thủ** từ Riot API, hiển thị **Tỉ lệ thắng (Win%)**, **Đồ chuẩn BIS**, **Bảng xếp hạng & So sánh 3 Lõi Công Nghệ (Bậc S / A / B / C / F)** cùng **Mini Overlay nổi đè lên màn hình game TFT**.
 
 ## Tính năng nổi bật
 
