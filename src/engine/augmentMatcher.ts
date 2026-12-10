@@ -239,3 +239,22 @@ export function estimateBoardWinRateFromOcr(
     source: 'ocr_traits',
   };
 }
+
+/**
+ * Detects whether the TFT screen is currently in an active combat round facing an enemy team.
+ * In TFT combat, the top-center banner displays "<YourName> VS <EnemyName>" (y < 0.16, x in 0.25..0.75).
+ */
+export function detectCombatPhaseFromOcr(boxes: OcrTextBox[]): boolean {
+  if (!boxes.length) return false;
+  for (const b of boxes) {
+    if (b.y > 0.18) continue;
+    const cx = b.x + b.width / 2;
+    if (cx < 0.22 || cx > 0.78) continue;
+    const raw = b.text.trim().toLowerCase();
+    // Exact "vs" token or "<name> vs <name>" in top-center combat header
+    if (raw === 'vs' || raw === 'v.s' || /\bvs\b/.test(raw)) {
+      return true;
+    }
+  }
+  return false;
+}

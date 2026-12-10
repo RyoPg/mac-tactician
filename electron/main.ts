@@ -21,9 +21,11 @@ let tray: Tray | null = null;
 let serverProc: ChildProcess | null = null;
 let embeddedServer: LocalApiServer | null = null;
 let gameWatcher: TftGameWatcher | null = null;
-let isClickThrough = false;
+let isClickThrough = true;
 let latestPinnedComp: unknown = null;
 let isQuitting = false;
+let hasActiveAugments = false;
+let hasActiveCombat = false;
 
 const API_PORT = Number(process.env.API_PORT || 4577);
 const IS_DEV = process.env.NODE_ENV !== 'production' && !app.isPackaged;
@@ -152,19 +154,22 @@ function ensureOverlayWindow(): BrowserWindow {
   }
 
   const display = screen.getPrimaryDisplay();
-  const { width } = display.workAreaSize;
+  const { width, height } = display.bounds;
 
   overlayWindow = new BrowserWindow({
-    width: 460,
-    height: 58,
-    x: Math.max(20, Math.round((width - 460) / 2)),
-    y: 16,
+    width,
+    height,
+    x: display.bounds.x,
+    y: display.bounds.y,
     frame: false,
     transparent: true,
     resizable: false,
+    movable: false,
+    focusable: false,
     hasShadow: false,
     skipTaskbar: true,
     alwaysOnTop: true,
+    show: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -172,9 +177,10 @@ function ensureOverlayWindow(): BrowserWindow {
     },
   });
 
-  // Float above borderless / full-screen macOS spaces (e.g. League/TFT client)
+  // Float above borderless / full-screen macOS spaces & pass all mouse clicks through to TFT
   overlayWindow.setAlwaysOnTop(true, 'screen-saver');
   overlayWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  overlayWindow.setIgnoreMouseEvents(true, { forward: true });
 
   overlayWindow.loadURL(getAppUrl('overlay'));
 
@@ -271,33 +277,45 @@ app.whenReady().then(async () => {
   createMainWindow();
   createMacTray();
 
-  // Auto-open floating Mini Overlay by default so user sees it immediately on launch & in-match
-  const initialOverlay = ensureOverlayWindow();
-  initialOverlay.showInactive();
+  // Prepare transparent click-through HUD window (stays HIDDEN outside of TFT combat / augment select!)
+  ensureOverlayWindow();
 
-  // Start automatic TFT in-match watcher + Vision OCR Augment scanner
+  const syncOverlayVisibility = () => {
+    const win = ensureOverlayWindow();
+    if (hasActiveAugments || hasActiveCombat) {
+      win.setAlwaysOnTop(true, 'screen-saver');
+      win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+      win.setIgnoreMouseEvents(true, { forward: true });
+      if (!win.isVisible()) win.showInactive();
+    } else if (win.isVisible()) {
+      win.hide();
+    }
+  };
+
+  // Start automatic TFT in-match watcher + Vision OCR scanner
   gameWatcher = new TftGameWatcher(API_PORT);
   gameWatcher.on('status-changed', (status) => {
     mainWindow?.webContents.send('game:status-changed', status);
     overlayWindow?.webContents.send('game:status-changed', status);
   });
-  gameWatcher.on('game-entered', () => {
-    const win = ensureOverlayWindow();
-    win.setAlwaysOnTop(true, 'screen-saver');
-    win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
-    if (!win.isVisible()) win.showInactive();
+  gameWatcher.on('game-exited', () => {
+    hasActiveAugments = false;
+    hasActiveCombat = false;
+    syncOverlayVisibility();
   });
-  gameWatcher.on('augments-detected', (augments) => {
+  gameWatcher.on('augments-detected', (hits: unknown[]) => {
+    hasActiveAugments = Array.isArray(hits) && hits.length > 0;
     const win = ensureOverlayWindow();
-    win.setAlwaysOnTop(true, 'screen-saver');
-    win.setSize(480, 152, true);
-    if (!win.isVisible()) win.showInactive();
-    win.webContents.send('game:augments-detected', augments);
-    mainWindow?.webContents.send('game:augments-detected', augments);
+    win.webContents.send('game:augments-detected', hits);
+    mainWindow?.webContents.send('game:augments-detected', hits);
+    syncOverlayVisibility();
   });
-  gameWatcher.on('winrate-updated', (estimate) => {
-    overlayWindow?.webContents.send('game:winrate-updated', estimate);
-    mainWindow?.webContents.send('game:winrate-updated', estimate);
+  gameWatcher.on('combat-changed', (combat: { inCombat: boolean; winRate: number | null; matchedTraits: string[] }) => {
+    hasActiveCombat = Boolean(combat?.inCombat && typeof combat?.winRate === 'number');
+    const win = ensureOverlayWindow();
+    win.webContents.send('game:combat-changed', combat);
+    mainWindow?.webContents.send('game:combat-changed', combat);
+    syncOverlayVisibility();
   });
   gameWatcher.start();
 

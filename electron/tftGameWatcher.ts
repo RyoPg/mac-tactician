@@ -6,6 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import {
+  detectCombatPhaseFromOcr,
+  DetectedAugmentHit,
   estimateBoardWinRateFromOcr,
   LiveBoardWinRateEstimate,
   matchAugmentsFromOcr,
@@ -66,7 +68,7 @@ export class TftGameWatcher extends EventEmitter {
       if (this.status.inGame && this.status.autoScanEnabled && !this.status.isScanning) {
         this.scanScreenNow(false).catch(() => {});
       }
-    }, 2800);
+    }, 2200);
   }
 
   public stop(): void {
@@ -113,6 +115,9 @@ export class TftGameWatcher extends EventEmitter {
         this.lastSignature = '';
         this.emit('game-entered');
       } else {
+        this.lastSignature = '';
+        this.emit('augments-detected', []);
+        this.emit('combat-changed', { inCombat: false, winRate: null, matchedTraits: [] });
         this.emit('game-exited');
       }
     }
@@ -132,6 +137,8 @@ export class TftGameWatcher extends EventEmitter {
 
   public async scanScreenNow(manual = true): Promise<{
     detected: AugmentStat[];
+    hits?: DetectedAugmentHit[];
+    inCombat?: boolean;
     winRateEstimate?: LiveBoardWinRateEstimate | null;
     permissionDenied?: boolean;
     error?: string;
@@ -183,10 +190,15 @@ export class TftGameWatcher extends EventEmitter {
       const catalog = snapshot.augments || [];
       const comps = snapshot.comps || [];
 
+      const inCombat = detectCombatPhaseFromOcr(boxes);
       const winRateEstimate = estimateBoardWinRateFromOcr(boxes, comps);
-      if (winRateEstimate) {
-        this.emit('winrate-updated', winRateEstimate);
-      }
+      const combatWinRate = inCombat && winRateEstimate ? winRateEstimate.winRate : null;
+
+      this.emit('combat-changed', {
+        inCombat: Boolean(inCombat && combatWinRate !== null),
+        winRate: combatWinRate,
+        matchedTraits: winRateEstimate?.matchedTraits || [],
+      });
 
       const hits = matchAugmentsFromOcr(boxes, catalog);
       const detected = hits.map((h) => h.augment);
@@ -194,15 +206,19 @@ export class TftGameWatcher extends EventEmitter {
       this.status.lastDetectedCount = detected.length;
 
       const minRequired = manual ? 1 : 2;
-      if (detected.length >= minRequired) {
-        const sig = detected.map((a) => a.apiName).join('|');
+      if (hits.length >= minRequired) {
+        const sig = hits.map((h) => `${h.augment.apiName}@${h.x.toFixed(2)}`).join('|');
         if (manual || sig !== this.lastSignature) {
           this.lastSignature = sig;
-          this.emit('augments-detected', detected);
+          this.emit('augments-detected', hits);
         }
+      } else if (this.lastSignature !== '') {
+        // Augments disappeared from screen (user finished picking) -> auto-hide badges!
+        this.lastSignature = '';
+        this.emit('augments-detected', []);
       }
 
-      return { detected, winRateEstimate };
+      return { detected, hits, inCombat, winRateEstimate };
     } catch (err: any) {
       return { detected: [], error: err?.message ? String(err.message) : String(err) };
     } finally {

@@ -50,12 +50,11 @@ declare global {
       onClickThroughChanged: (cb: (enabled: boolean) => void) => () => void;
       onGameStatusChanged?: (cb: (status: GameStatusInfo) => void) => () => void;
       onAugmentsDetected?: (cb: (augments: any[]) => void) => () => void;
-      onWinRateUpdated?: (
-        cb: (estimate: {
-          winRate: number;
-          matchedCompName: string | null;
+      onCombatChanged?: (
+        cb: (combat: {
+          inCombat: boolean;
+          winRate: number | null;
           matchedTraits: string[];
-          source: string;
         }) => void
       ) => () => void;
     };

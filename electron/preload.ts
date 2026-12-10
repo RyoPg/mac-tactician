@@ -30,9 +30,9 @@ contextBridge.exposeInMainWorld('macMetaTft', {
     ipcRenderer.on('game:augments-detected', listener);
     return () => ipcRenderer.removeListener('game:augments-detected', listener);
   },
-  onWinRateUpdated: (callback: (estimate: any) => void) => {
-    const listener = (_event: unknown, estimate: any) => callback(estimate);
-    ipcRenderer.on('game:winrate-updated', listener);
-    return () => ipcRenderer.removeListener('game:winrate-updated', listener);
+  onCombatChanged: (callback: (combat: any) => void) => {
+    const listener = (_event: unknown, combat: any) => callback(combat);
+    ipcRenderer.on('game:combat-changed', listener);
+    return () => ipcRenderer.removeListener('game:combat-changed', listener);
   },
 });

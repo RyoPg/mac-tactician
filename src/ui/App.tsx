@@ -160,10 +160,10 @@ export const App: React.FC = () => {
     return matchesFilter;
   }, [snapshot, filters]);
 
-  // Dedicated Compact Mac Overlay Window (#overlay)
+  // Dedicated Transparent Click-Through HUD Overlay (#overlay)
   if (isOverlayRoute) {
     return (
-      <div className="w-screen h-screen p-1 bg-transparent">
+      <div className="w-screen h-screen bg-transparent">
         <OverlayPinView
           pinnedComp={pinnedComp}
           allComps={snapshot?.comps || []}
