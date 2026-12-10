@@ -23,9 +23,9 @@ guard let nsImage = NSImage(contentsOfFile: imagePath),
 }
 
 let request = VNRecognizeTextRequest()
-request.recognitionLevel = .accurate
-request.usesLanguageCorrection = true
-request.recognitionLanguages = ["vi-VN", "en-US"]
+request.recognitionLevel = .fast
+request.usesLanguageCorrection = false
+request.recognitionLanguages = ["en-US"]
 
 let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
 do {
@@ -40,7 +40,6 @@ if let observations = request.results {
     for obs in observations {
         guard let top = obs.topCandidates(1).first else { continue }
         let bb = obs.boundingBox
-        // Convert Vision bottom-left origin to top-left normalized coordinates
         let topY = 1.0 - (bb.origin.y + bb.size.height)
         boxes.append(OcrBox(
             text: top.string,
@@ -52,8 +51,7 @@ if let observations = request.results {
     }
 }
 
-let encoder = JSONEncoder()
-if let data = try? encoder.encode(boxes), let json = String(data: data, encoding: .utf8) {
+if let data = try? JSONEncoder().encode(boxes), let json = String(data: data, encoding: .utf8) {
     print(json)
 } else {
     print("[]")
