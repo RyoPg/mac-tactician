@@ -1,6 +1,6 @@
 {
   "name": "mac-metatft",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Continuous TFT Meta Comps Tracker & macOS Overlay App (Riot API + CommunityDragon)",
   "main": "dist-electron/electron/main.js",
   "scripts": {
@@ -12,9 +12,10 @@
     "test": "tsx --test tests/*.test.ts",
     "build:ui": "vite build",
     "build:electron": "tsc -p tsconfig.electron.json",
+    "build:ocr": "mkdir -p bin && swiftc -O scripts/tft_ocr.swift -o bin/tft-ocr",
     "build": "npm run build:ui && npm run build:electron",
-    "build:app": "npm run build && electron-builder --mac --dir",
-    "build:dmg": "npm run build && electron-builder --mac dmg",
+    "build:app": "npm run build:ocr && npm run build && electron-builder --mac --dir",
+    "build:dmg": "npm run build:ocr && npm run build && electron-builder --mac dmg --publish never",
     "start:mac": "npm run build && NODE_ENV=production electron .",
     "daemon:install": "bash scripts/install-launchd.sh",
     "daemon:uninstall": "bash scripts/install-launchd.sh --uninstall"
@@ -34,6 +35,10 @@
       {
         "from": "data/comps.json",
         "to": "data/comps.json"
+      },
+      {
+        "from": "bin/tft-ocr",
+        "to": "bin/tft-ocr"
       }
     ],
     "mac": {

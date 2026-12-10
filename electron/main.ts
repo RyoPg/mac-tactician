@@ -6,18 +6,21 @@ import {
   Menu,
   nativeImage,
   screen,
+  shell,
   Tray,
 } from 'electron';
 import { ChildProcess, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { LocalApiServer, startLocalApiServer } from '../src/server/localApi';
+import { TftGameWatcher } from './tftGameWatcher';
 
 let mainWindow: BrowserWindow | null = null;
 let overlayWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
 let serverProc: ChildProcess | null = null;
 let embeddedServer: LocalApiServer | null = null;
+let gameWatcher: TftGameWatcher | null = null;
 let isClickThrough = false;
 let latestPinnedComp: unknown = null;
 let isQuitting = false;
@@ -152,9 +155,9 @@ function ensureOverlayWindow(): BrowserWindow {
   const { width } = display.workAreaSize;
 
   overlayWindow = new BrowserWindow({
-    width: 520,
-    height: 176,
-    x: Math.max(20, width - 540),
+    width: 540,
+    height: 192,
+    x: Math.max(20, width - 560),
     y: 36,
     frame: false,
     transparent: true,
@@ -178,6 +181,9 @@ function ensureOverlayWindow(): BrowserWindow {
   overlayWindow.webContents.on('did-finish-load', () => {
     if (latestPinnedComp) {
       overlayWindow?.webContents.send('overlay:pinned-comp-updated', latestPinnedComp);
+    }
+    if (gameWatcher) {
+      overlayWindow?.webContents.send('game:status-changed', gameWatcher.getStatus());
     }
   });
 
@@ -219,6 +225,14 @@ function rebuildTrayMenu(): void {
       click: () => toggleOverlayVisibility(),
     },
     {
+      label: 'Quét 3 Lõi trên màn hình ngay (⌘⇧A)',
+      click: () => {
+        const win = ensureOverlayWindow();
+        if (!win.isVisible()) win.showInactive();
+        gameWatcher?.scanScreenNow(true).catch(() => {});
+      },
+    },
+    {
       label: isClickThrough
         ? '✓ Đang bật Xuyên chuột Overlay (⌘⇧L)'
         : 'Bật Xuyên chuột Overlay (⌘⇧L)',
@@ -257,12 +271,63 @@ app.whenReady().then(async () => {
   createMainWindow();
   createMacTray();
 
+  // Auto-open floating Mini Overlay by default so user sees it immediately on launch & in-match
+  const initialOverlay = ensureOverlayWindow();
+  initialOverlay.showInactive();
+
+  // Start automatic TFT in-match watcher + Vision OCR Augment scanner
+  gameWatcher = new TftGameWatcher(API_PORT);
+  gameWatcher.on('status-changed', (status) => {
+    mainWindow?.webContents.send('game:status-changed', status);
+    overlayWindow?.webContents.send('game:status-changed', status);
+  });
+  gameWatcher.on('game-entered', () => {
+    const win = ensureOverlayWindow();
+    win.setAlwaysOnTop(true, 'screen-saver');
+    win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+    if (!win.isVisible()) win.showInactive();
+  });
+  gameWatcher.on('augments-detected', (augments) => {
+    const win = ensureOverlayWindow();
+    win.setAlwaysOnTop(true, 'screen-saver');
+    if (!win.isVisible()) win.showInactive();
+    win.webContents.send('game:augments-detected', augments);
+    mainWindow?.webContents.send('game:augments-detected', augments);
+  });
+  gameWatcher.start();
+
   globalShortcut.register('CommandOrControl+Shift+T', () => {
     toggleOverlayVisibility();
   });
 
   globalShortcut.register('CommandOrControl+Shift+L', () => {
     setOverlayClickThrough(!isClickThrough);
+  });
+
+  globalShortcut.register('CommandOrControl+Shift+A', () => {
+    const win = ensureOverlayWindow();
+    if (!win.isVisible()) win.showInactive();
+    gameWatcher?.scanScreenNow(true).catch(() => {});
+  });
+
+  ipcMain.handle('game:scan-augments', async () => {
+    return (await gameWatcher?.scanScreenNow(true)) || { detected: [] };
+  });
+
+  ipcMain.handle('game:get-status', () => {
+    return gameWatcher?.getStatus() || null;
+  });
+
+  ipcMain.handle('game:set-auto-scan', (_ev, enabled: boolean) => {
+    return gameWatcher?.setAutoScanEnabled(Boolean(enabled)) || null;
+  });
+
+  ipcMain.handle('game:open-screen-settings', async () => {
+    if (process.platform === 'darwin') {
+      await shell.openExternal(
+        'x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture'
+      );
+    }
   });
 
   ipcMain.handle('overlay:pin-comp', (_ev, comp) => {
@@ -295,6 +360,10 @@ app.on('before-quit', () => {
 
 app.on('will-quit', () => {
   globalShortcut.unregisterAll();
+  if (gameWatcher) {
+    gameWatcher.stop();
+    gameWatcher = null;
+  }
   if (embeddedServer) {
     embeddedServer.close().catch(() => {});
     embeddedServer = null;

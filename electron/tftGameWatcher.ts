@@ -1,0 +1,208 @@
+import { app, systemPreferences } from 'electron';
+import { execFile } from 'node:child_process';
+import { EventEmitter } from 'node:events';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { promisify } from 'node:util';
+import { matchAugmentsFromOcr, OcrTextBox } from '../src/engine/augmentMatcher';
+import { AugmentStat } from '../src/engine/types';
+
+const execFileAsync = promisify(execFile);
+
+export interface GameWatcherStatus {
+  inGame: boolean;
+  autoScanEnabled: boolean;
+  screenPermission: 'granted' | 'denied' | 'not-determined' | 'restricted' | 'unknown';
+  isScanning: boolean;
+  lastScanAt: string | null;
+  lastDetectedCount: number;
+}
+
+export class TftGameWatcher extends EventEmitter {
+  private apiPort: number;
+  private pollTimer: NodeJS.Timeout | null = null;
+  private scanTimer: NodeJS.Timeout | null = null;
+  private status: GameWatcherStatus = {
+    inGame: false,
+    autoScanEnabled: true,
+    screenPermission: 'unknown',
+    isScanning: false,
+    lastScanAt: null,
+    lastDetectedCount: 0,
+  };
+  private lastSignature = '';
+
+  constructor(apiPort: number) {
+    super();
+    this.apiPort = apiPort;
+  }
+
+  public getStatus(): GameWatcherStatus {
+    this.refreshScreenPermission();
+    return { ...this.status };
+  }
+
+  public setAutoScanEnabled(enabled: boolean): GameWatcherStatus {
+    this.status.autoScanEnabled = enabled;
+    this.emitStatus();
+    return this.getStatus();
+  }
+
+  public start(): void {
+    this.refreshScreenPermission();
+    this.checkGameProcess().catch(() => {});
+
+    this.pollTimer = setInterval(() => {
+      this.checkGameProcess().catch(() => {});
+    }, 3000);
+
+    this.scanTimer = setInterval(() => {
+      if (this.status.inGame && this.status.autoScanEnabled && !this.status.isScanning) {
+        this.scanScreenNow(false).catch(() => {});
+      }
+    }, 2800);
+  }
+
+  public stop(): void {
+    if (this.pollTimer) {
+      clearInterval(this.pollTimer);
+      this.pollTimer = null;
+    }
+    if (this.scanTimer) {
+      clearInterval(this.scanTimer);
+      this.scanTimer = null;
+    }
+  }
+
+  private refreshScreenPermission(): void {
+    if (process.platform === 'darwin') {
+      try {
+        const perm = systemPreferences.getMediaAccessStatus('screen');
+        this.status.screenPermission = perm as GameWatcherStatus['screenPermission'];
+      } catch {
+        this.status.screenPermission = 'unknown';
+      }
+    } else {
+      this.status.screenPermission = 'granted';
+    }
+  }
+
+  private async checkGameProcess(): Promise<void> {
+    let running = false;
+    if (process.platform === 'darwin') {
+      try {
+        // LeagueofLegends is the actual in-match TFT/LoL game process (separate from LeagueClientUx lobby)
+        await execFileAsync('/usr/bin/pgrep', ['-x', 'LeagueofLegends'], { timeout: 1500 });
+        running = true;
+      } catch {
+        running = false;
+      }
+    }
+
+    const prev = this.status.inGame;
+    if (running !== prev) {
+      this.status.inGame = running;
+      this.emitStatus();
+      if (running) {
+        this.lastSignature = '';
+        this.emit('game-entered');
+      } else {
+        this.emit('game-exited');
+      }
+    }
+  }
+
+  private resolveOcrBinaryPath(): string | null {
+    const candidates = [
+      path.join(process.resourcesPath || '', 'bin', 'tft-ocr'),
+      path.resolve(__dirname, '..', '..', 'bin', 'tft-ocr'),
+      path.resolve(process.cwd(), 'bin', 'tft-ocr'),
+    ];
+    for (const p of candidates) {
+      if (p && fs.existsSync(p)) return p;
+    }
+    return null;
+  }
+
+  public async scanScreenNow(manual = true): Promise<{
+    detected: AugmentStat[];
+    permissionDenied?: boolean;
+    error?: string;
+  }> {
+    if (this.status.isScanning) {
+      return { detected: [] };
+    }
+
+    this.refreshScreenPermission();
+    if (process.platform === 'darwin' && this.status.screenPermission === 'denied') {
+      this.emitStatus();
+      return {
+        detected: [],
+        permissionDenied: true,
+        error: 'Cần cấp quyền Ghi màn hình (Screen Recording) trong Cài đặt macOS để tự quét Lõi.',
+      };
+    }
+
+    const ocrBin = this.resolveOcrBinaryPath();
+    if (!ocrBin) {
+      return { detected: [], error: 'Không tìm thấy công cụ OCR macOS (bin/tft-ocr).' };
+    }
+
+    this.status.isScanning = true;
+    this.emitStatus();
+
+    const tmpImg = path.join(os.tmpdir(), `mac-metatft-scan-${Date.now()}.png`);
+    try {
+      // Capture main display silently (-x = no shutter sound)
+      await execFileAsync('/usr/sbin/screencapture', ['-x', '-t', 'png', tmpImg], {
+        timeout: 4000,
+      });
+
+      if (!fs.existsSync(tmpImg)) {
+        return { detected: [], error: 'Không chụp được màn hình.' };
+      }
+
+      const { stdout } = await execFileAsync(ocrBin, [tmpImg], {
+        timeout: 6000,
+        maxBuffer: 4 * 1024 * 1024,
+      });
+
+      const boxes = JSON.parse(stdout || '[]') as OcrTextBox[];
+      const res = await fetch(`http://127.0.0.1:${this.apiPort}/api/augments`, {
+        signal: AbortSignal.timeout(3000),
+      });
+      if (!res.ok) return { detected: [] };
+      const data = (await res.json()) as { augments?: AugmentStat[] };
+      const catalog = data.augments || [];
+
+      const hits = matchAugmentsFromOcr(boxes, catalog);
+      const detected = hits.map((h) => h.augment);
+      this.status.lastScanAt = new Date().toISOString();
+      this.status.lastDetectedCount = detected.length;
+
+      const minRequired = manual ? 1 : 2;
+      if (detected.length >= minRequired) {
+        const sig = detected.map((a) => a.apiName).join('|');
+        if (manual || sig !== this.lastSignature) {
+          this.lastSignature = sig;
+          this.emit('augments-detected', detected);
+        }
+      }
+
+      return { detected };
+    } catch (err: any) {
+      return { detected: [], error: err?.message ? String(err.message) : String(err) };
+    } finally {
+      this.status.isScanning = false;
+      try {
+        if (fs.existsSync(tmpImg)) fs.unlinkSync(tmpImg);
+      } catch {}
+      this.emitStatus();
+    }
+  }
+
+  private emitStatus(): void {
+    this.emit('status-changed', { ...this.status });
+  }
+}

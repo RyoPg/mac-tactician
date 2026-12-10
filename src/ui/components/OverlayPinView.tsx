@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AugmentStat, MetaComp, TierGrade } from '../../engine/types';
+import { GameStatusInfo } from '../apiClient';
 import {
   Lock,
   Unlock,
@@ -10,6 +11,8 @@ import {
   Sparkles,
   Search,
   Trophy,
+  ScanEye,
+  ShieldAlert,
 } from 'lucide-react';
 
 interface Props {
@@ -47,13 +50,51 @@ export const OverlayPinView: React.FC<Props> = ({
   const [mode, setMode] = useState<'comp' | 'augments'>('comp');
   const [augQuery, setAugQuery] = useState('');
   const [pickedAugIds, setPickedAugIds] = useState<string[]>([]);
+  const [gameStatus, setGameStatus] = useState<GameStatusInfo | null>(null);
+  const [scanMsg, setScanMsg] = useState<string>('');
 
   useEffect(() => {
-    const off = window.macMetaTft?.onClickThroughChanged?.((enabled) => {
+    window.macMetaTft?.getGameStatus?.().then((st) => {
+      if (st) setGameStatus(st);
+    });
+
+    const offClick = window.macMetaTft?.onClickThroughChanged?.((enabled) => {
       setClickThrough(enabled);
     });
-    return () => off?.();
+    const offStatus = window.macMetaTft?.onGameStatusChanged?.((st) => {
+      setGameStatus(st);
+    });
+    const offDetected = window.macMetaTft?.onAugmentsDetected?.((detected: AugmentStat[]) => {
+      if (Array.isArray(detected) && detected.length > 0) {
+        setPickedAugIds(detected.slice(0, 3).map((a) => a.apiName));
+        setMode('augments');
+        setScanMsg(`Đã nhận diện ${detected.length} Lõi từ màn hình!`);
+      }
+    });
+
+    return () => {
+      offClick?.();
+      offStatus?.();
+      offDetected?.();
+    };
   }, []);
+
+  const handleScanNow = async () => {
+    if (!window.macMetaTft?.scanAugmentsNow) return;
+    setScanMsg('Đang quét Lõi trên màn hình...');
+    setMode('augments');
+    const res = await window.macMetaTft.scanAugmentsNow();
+    if (res.permissionDenied) {
+      setScanMsg('Cần cấp quyền Ghi màn hình (Screen Recording) để tự quét Lõi.');
+    } else if (res.error) {
+      setScanMsg(res.error);
+    } else if (res.detected && res.detected.length > 0) {
+      setPickedAugIds(res.detected.slice(0, 3).map((a: AugmentStat) => a.apiName));
+      setScanMsg(`Đã nhận diện ${res.detected.length} Lõi!`);
+    } else {
+      setScanMsg('Chưa thấy khung chọn 3 Lõi TFT trên màn hình.');
+    }
+  };
 
   const active = pinnedComp || allComps[0] || null;
   const currentIndex = active ? allComps.findIndex((c) => c.id === active.id) : -1;
@@ -102,6 +143,7 @@ export const OverlayPinView: React.FC<Props> = ({
       return prev.length >= 3 ? [...prev.slice(1), apiName] : [...prev, apiName];
     });
     setAugQuery('');
+    setScanMsg('');
   };
 
   if (!active && mode === 'comp') {
@@ -113,7 +155,7 @@ export const OverlayPinView: React.FC<Props> = ({
   }
 
   return (
-    <div className="w-full h-full bg-[#0b0e14]/92 backdrop-blur-md border border-amber-500/40 rounded-xl overflow-hidden shadow-2xl flex flex-col justify-between select-none">
+    <div className="w-full h-full bg-[#0b0e14]/94 backdrop-blur-md border border-amber-500/45 rounded-xl overflow-hidden shadow-2xl flex flex-col justify-between select-none">
       {/* Draggable Titlebar */}
       <div className="app-drag flex items-center justify-between px-2.5 py-1.5 bg-[#131926]/95 border-b border-slate-800">
         <div className="flex items-center gap-1.5 min-w-0">
@@ -155,13 +197,27 @@ export const OverlayPinView: React.FC<Props> = ({
             </>
           )}
           {mode === 'augments' && (
-            <span className="text-[11px] font-semibold text-amber-300 truncate">
-              So sánh 3 Lõi (S / A / B / C / F)
+            <span className="text-[10px] font-semibold text-emerald-300 truncate">
+              {gameStatus?.inGame
+                ? '● Trong trận • Tự quét 3 Lõi'
+                : '○ Chờ trận TFT (hoặc bấm Quét)'}
             </span>
           )}
         </div>
 
         <div className="app-no-drag flex items-center gap-1 shrink-0 ml-2">
+          {window.macMetaTft?.isElectron && (
+            <button
+              type="button"
+              onClick={handleScanNow}
+              disabled={gameStatus?.isScanning}
+              title="Quét 3 Lõi trên màn hình ngay (Cmd+Shift+A)"
+              className="px-1.5 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+            >
+              <ScanEye className="w-3 h-3" />
+              {gameStatus?.isScanning ? 'Quét...' : 'Quét Lõi'}
+            </button>
+          )}
           {mode === 'comp' && (
             <>
               <button
@@ -197,7 +253,7 @@ export const OverlayPinView: React.FC<Props> = ({
           <button
             type="button"
             onClick={onCloseOverlay}
-            title="Đóng Overlay (Cmd+Shift+T)"
+            title="Ẩn Overlay (Cmd+Shift+T)"
             className="p-1 rounded hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
@@ -243,6 +299,15 @@ export const OverlayPinView: React.FC<Props> = ({
 
           <div className="px-2.5 py-1 bg-[#131926]/90 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-400">
             <div className="flex items-center gap-2">
+              <span
+                className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
+                  gameStatus?.inGame
+                    ? 'bg-emerald-500/20 text-emerald-300'
+                    : 'bg-slate-800 text-slate-400'
+                }`}
+              >
+                {gameStatus?.inGame ? '● TRONG TRẬN' : '○ CHỜ TFT'}
+              </span>
               <span>
                 Thắng: <strong className="text-amber-300">{active.winRate}%</strong>
               </span>
@@ -260,11 +325,28 @@ export const OverlayPinView: React.FC<Props> = ({
                   .join(' • ')}
               </span>
             </div>
-            <span className="text-[9px] text-slate-500">⌘⇧T ẩn/hiện</span>
+            <span className="text-[9px] text-slate-500">⌘⇧A quét Lõi • ⌘⇧T ẩn/hiện</span>
           </div>
         </>
       ) : (
         <div className="app-no-drag flex-1 px-2.5 py-1.5 flex flex-col justify-between gap-1.5">
+          {/* Permission warning if Screen Recording is denied */}
+          {gameStatus?.screenPermission === 'denied' && (
+            <div className="flex items-center justify-between gap-2 px-2 py-1 rounded bg-rose-500/15 border border-rose-500/40 text-[10px] text-rose-200">
+              <span className="flex items-center gap-1 truncate">
+                <ShieldAlert className="w-3 h-3 shrink-0" />
+                Bật quyền Ghi màn hình để tự quét 3 Lõi trong trận TFT
+              </span>
+              <button
+                type="button"
+                onClick={() => window.macMetaTft?.openScreenPermissionSettings?.()}
+                className="px-1.5 py-0.5 rounded bg-rose-500 text-white font-bold shrink-0 cursor-pointer"
+              >
+                Mở Cài đặt
+              </button>
+            </div>
+          )}
+
           {/* Quick search bar */}
           <div className="relative flex items-center gap-1.5">
             <div className="relative flex-1">
@@ -273,7 +355,7 @@ export const OverlayPinView: React.FC<Props> = ({
                 type="text"
                 value={augQuery}
                 onChange={(e) => setAugQuery(e.target.value)}
-                placeholder="Gõ tên Lõi trong game (vd: Vương Miện, Ép Bốn)..."
+                placeholder="Gõ tên Lõi hoặc bấm Quét Lõi (⌘⇧A) khi vào vòng chọn Lõi..."
                 className="w-full bg-[#090c12] border border-slate-700 focus:border-amber-400 rounded-md pl-6 pr-2 py-1 text-[11px] text-white outline-none"
               />
               {augMatches.length > 0 && (
@@ -300,7 +382,10 @@ export const OverlayPinView: React.FC<Props> = ({
             {pickedAugIds.length > 0 && (
               <button
                 type="button"
-                onClick={() => setPickedAugIds([])}
+                onClick={() => {
+                  setPickedAugIds([]);
+                  setScanMsg('');
+                }}
                 className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300 cursor-pointer"
               >
                 Xóa
@@ -355,6 +440,10 @@ export const OverlayPinView: React.FC<Props> = ({
               );
             })}
           </div>
+
+          {scanMsg && (
+            <div className="text-[10px] text-slate-400 truncate">{scanMsg}</div>
+          )}
         </div>
       )}
     </div>

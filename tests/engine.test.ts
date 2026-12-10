@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { AugmentAnalyzer } from '../src/engine/augmentAnalyzer';
+import { matchAugmentsFromOcr } from '../src/engine/augmentMatcher';
 import { resolveCDragonAssetUrl } from '../src/engine/cdragonService';
 import { CompClusterer } from '../src/engine/compClusterer';
 import { extractPatchVersion, MetaStorage } from '../src/engine/storage';
@@ -403,4 +404,16 @@ test('AugmentAnalyzer assigns S/A/B/C/F tiers and live trait win rates', () => {
   assert.equal(crown.dataBasis, 'live_trait_meta');
   assert.equal(crown.tier, 'S');
   assert.ok(crown.winRate > 20);
+
+  // Also test fuzzy Vietnamese OCR matching for 3 cards across screen
+  const hits = matchAugmentsFromOcr(
+    [
+      { text: 'Vuong Mien Hac Tinh', x: 0.20, y: 0.45, width: 0.14, height: 0.03 },
+      { text: 'Loi Ngau Nhien', x: 0.72, y: 0.45, width: 0.14, height: 0.03 },
+    ],
+    stats
+  );
+  assert.equal(hits.length, 2);
+  assert.equal(hits[0].augment.apiName, 'DA_19_DarkStarCrown');
+  assert.equal(hits[1].augment.apiName, 'DA_19_RandomWeak');
 });

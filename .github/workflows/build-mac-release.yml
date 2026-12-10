@@ -28,8 +28,8 @@ jobs:
       - name: Run tests
         run: npm test
 
-      - name: Build UI, Electron & macOS DMG/ZIP
-        run: npm run build && npx electron-builder --mac dmg zip --publish never
+      - name: Build UI, Electron, macOS OCR & DMG/ZIP
+        run: npm run build:ocr && npm run build && npx electron-builder --mac dmg zip --publish never
 
       - name: Create GitHub Release with macOS installers
         if: startsWith(github.ref, 'refs/tags/v')

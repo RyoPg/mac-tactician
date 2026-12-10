@@ -21,6 +21,15 @@ export interface ConfigResponse extends SyncConfig {
   maskedApiKey: string;
 }
 
+export interface GameStatusInfo {
+  inGame: boolean;
+  autoScanEnabled: boolean;
+  screenPermission: 'granted' | 'denied' | 'not-determined' | 'restricted' | 'unknown';
+  isScanning: boolean;
+  lastScanAt: string | null;
+  lastDetectedCount: number;
+}
+
 declare global {
   interface Window {
     macMetaTft?: {
@@ -28,8 +37,18 @@ declare global {
       pinCompToOverlay: (comp: MetaComp) => Promise<void>;
       closeOverlay: () => Promise<void>;
       toggleClickThrough: () => Promise<boolean>;
+      scanAugmentsNow?: () => Promise<{
+        detected: any[];
+        permissionDenied?: boolean;
+        error?: string;
+      }>;
+      getGameStatus?: () => Promise<GameStatusInfo>;
+      setAutoScan?: (enabled: boolean) => Promise<GameStatusInfo>;
+      openScreenPermissionSettings?: () => Promise<void>;
       onPinnedCompUpdated: (cb: (comp: MetaComp) => void) => () => void;
       onClickThroughChanged: (cb: (enabled: boolean) => void) => () => void;
+      onGameStatusChanged?: (cb: (status: GameStatusInfo) => void) => () => void;
+      onAugmentsDetected?: (cb: (augments: any[]) => void) => () => void;
     };
   }
 }
