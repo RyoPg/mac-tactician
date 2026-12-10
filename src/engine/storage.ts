@@ -23,7 +23,9 @@ const DEFAULT_CONFIG: SyncConfig = {
   syncIntervalMinutes: 30,
   matchesPerRegionCycle: 45,
   rollingHoursWindow: 72,
-  remoteSnapshotUrl: process.env.REMOTE_SNAPSHOT_URL || '',
+  remoteSnapshotUrl:
+    process.env.REMOTE_SNAPSHOT_URL ||
+    'https://raw.githubusercontent.com/RyoPg/mac-metatft/main/data/comps.json',
 };
 
 export interface StoredPlayerEntry {
