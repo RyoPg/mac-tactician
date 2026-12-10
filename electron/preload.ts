@@ -4,6 +4,7 @@ contextBridge.exposeInMainWorld('macMetaTft', {
   isElectron: true,
   pinCompToOverlay: (comp: unknown) => ipcRenderer.invoke('overlay:pin-comp', comp),
   closeOverlay: () => ipcRenderer.invoke('overlay:close'),
+  setOverlayExpanded: (expanded: boolean) => ipcRenderer.invoke('overlay:set-expanded', expanded),
   toggleClickThrough: () => ipcRenderer.invoke('overlay:toggle-click-through'),
   scanAugmentsNow: () => ipcRenderer.invoke('game:scan-augments'),
   getGameStatus: () => ipcRenderer.invoke('game:get-status'),
@@ -28,5 +29,10 @@ contextBridge.exposeInMainWorld('macMetaTft', {
     const listener = (_event: unknown, augments: any[]) => callback(augments);
     ipcRenderer.on('game:augments-detected', listener);
     return () => ipcRenderer.removeListener('game:augments-detected', listener);
+  },
+  onWinRateUpdated: (callback: (estimate: any) => void) => {
+    const listener = (_event: unknown, estimate: any) => callback(estimate);
+    ipcRenderer.on('game:winrate-updated', listener);
+    return () => ipcRenderer.removeListener('game:winrate-updated', listener);
   },
 });

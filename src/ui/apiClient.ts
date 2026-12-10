@@ -36,6 +36,7 @@ declare global {
       isElectron: boolean;
       pinCompToOverlay: (comp: MetaComp) => Promise<void>;
       closeOverlay: () => Promise<void>;
+      setOverlayExpanded?: (expanded: boolean) => Promise<void>;
       toggleClickThrough: () => Promise<boolean>;
       scanAugmentsNow?: () => Promise<{
         detected: any[];
@@ -49,6 +50,14 @@ declare global {
       onClickThroughChanged: (cb: (enabled: boolean) => void) => () => void;
       onGameStatusChanged?: (cb: (status: GameStatusInfo) => void) => () => void;
       onAugmentsDetected?: (cb: (augments: any[]) => void) => () => void;
+      onWinRateUpdated?: (
+        cb: (estimate: {
+          winRate: number;
+          matchedCompName: string | null;
+          matchedTraits: string[];
+          source: string;
+        }) => void
+      ) => () => void;
     };
   }
 }

@@ -1,4 +1,4 @@
-import { AugmentStat } from './types';
+import { AugmentStat, MetaComp } from './types';
 
 export interface OcrTextBox {
   text: string;
@@ -161,4 +161,81 @@ export function matchAugmentsFromOcr(
   }
 
   return [...bySlot.values()].sort((a, b) => a.x - b.x);
+}
+
+export interface LiveBoardWinRateEstimate {
+  winRate: number; // 0..100
+  matchedCompName: string | null;
+  matchedTraits: string[];
+  source: 'ocr_traits' | 'pinned_comp';
+}
+
+/**
+ * Reads active TFT traits from the left sidebar (x < 0.24) via OCR and matches
+ * them against live Riot API MetaComps to estimate the player's current Win Rate %.
+ */
+export function estimateBoardWinRateFromOcr(
+  boxes: OcrTextBox[],
+  comps: MetaComp[]
+): LiveBoardWinRateEstimate | null {
+  if (!boxes.length || !comps.length) return null;
+
+  // Collect all unique trait names from current live MetaComps
+  const traitMap = new Map<string, string>(); // normalized -> display name
+  for (const c of comps) {
+    for (const tr of c.traits) {
+      const norm = normalizeVietnamese(tr.name);
+      if (norm.length >= 3) {
+        traitMap.set(norm, tr.name);
+      }
+    }
+  }
+
+  // Left sidebar of TFT screen where active traits are always listed
+  const leftBoxes = boxes.filter((b) => b.x < 0.24 && b.y >= 0.10 && b.y <= 0.85);
+  const detectedTraits = new Set<string>();
+
+  for (const b of leftBoxes) {
+    const norm = normalizeVietnamese(b.text);
+    if (norm.length < 3) continue;
+    for (const [trNorm, trName] of traitMap.entries()) {
+      if (norm === trNorm || norm.includes(trNorm) || (trNorm.length >= 5 && bigramDice(norm, trNorm) >= 0.82)) {
+        detectedTraits.add(trName);
+      }
+    }
+  }
+
+  if (detectedTraits.size === 0) return null;
+
+  // Score each live MetaComp by trait overlap with the player's current board
+  let bestComp: MetaComp | null = null;
+  let bestScore = 0;
+
+  for (const comp of comps) {
+    let overlap = 0;
+    for (const tr of comp.traits) {
+      if (detectedTraits.has(tr.name)) {
+        overlap += tr.style >= 5 ? 2.2 : tr.style >= 3 ? 1.5 : 1.0;
+      }
+    }
+    if (overlap > bestScore) {
+      bestScore = overlap;
+      bestComp = comp;
+    }
+  }
+
+  if (!bestComp || bestScore <= 0) return null;
+
+  // Convert comp's Top 1% + Top 4% into a live combat/match win probability indicator
+  // Weighted blend reflecting how strong the board is in the current live meta
+  const liveWinChance = Number(
+    Math.max(12, Math.min(88, bestComp.top4Rate * 0.72 + bestComp.winRate * 0.85)).toFixed(1)
+  );
+
+  return {
+    winRate: liveWinChance,
+    matchedCompName: bestComp.name,
+    matchedTraits: [...detectedTraits].slice(0, 4),
+    source: 'ocr_traits',
+  };
 }

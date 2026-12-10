@@ -155,14 +155,14 @@ function ensureOverlayWindow(): BrowserWindow {
   const { width } = display.workAreaSize;
 
   overlayWindow = new BrowserWindow({
-    width: 540,
-    height: 192,
-    x: Math.max(20, width - 560),
-    y: 36,
+    width: 460,
+    height: 58,
+    x: Math.max(20, Math.round((width - 460) / 2)),
+    y: 16,
     frame: false,
     transparent: true,
-    resizable: true,
-    hasShadow: true,
+    resizable: false,
+    hasShadow: false,
     skipTaskbar: true,
     alwaysOnTop: true,
     webPreferences: {
@@ -290,9 +290,14 @@ app.whenReady().then(async () => {
   gameWatcher.on('augments-detected', (augments) => {
     const win = ensureOverlayWindow();
     win.setAlwaysOnTop(true, 'screen-saver');
+    win.setSize(480, 152, true);
     if (!win.isVisible()) win.showInactive();
     win.webContents.send('game:augments-detected', augments);
     mainWindow?.webContents.send('game:augments-detected', augments);
+  });
+  gameWatcher.on('winrate-updated', (estimate) => {
+    overlayWindow?.webContents.send('game:winrate-updated', estimate);
+    mainWindow?.webContents.send('game:winrate-updated', estimate);
   });
   gameWatcher.start();
 
@@ -339,6 +344,12 @@ app.whenReady().then(async () => {
 
   ipcMain.handle('overlay:close', () => {
     overlayWindow?.hide();
+  });
+
+  ipcMain.handle('overlay:set-expanded', (_ev, expanded: boolean) => {
+    if (overlayWindow && !overlayWindow.isDestroyed()) {
+      overlayWindow.setSize(expanded ? 480 : 460, expanded ? 152 : 58, true);
+    }
   });
 
   ipcMain.handle('overlay:toggle-click-through', () => {

@@ -5,8 +5,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import { matchAugmentsFromOcr, OcrTextBox } from '../src/engine/augmentMatcher';
-import { AugmentStat } from '../src/engine/types';
+import {
+  estimateBoardWinRateFromOcr,
+  LiveBoardWinRateEstimate,
+  matchAugmentsFromOcr,
+  OcrTextBox,
+} from '../src/engine/augmentMatcher';
+import { AugmentStat, MetaSnapshot } from '../src/engine/types';
 
 const execFileAsync = promisify(execFile);
 
@@ -127,6 +132,7 @@ export class TftGameWatcher extends EventEmitter {
 
   public async scanScreenNow(manual = true): Promise<{
     detected: AugmentStat[];
+    winRateEstimate?: LiveBoardWinRateEstimate | null;
     permissionDenied?: boolean;
     error?: string;
   }> {
@@ -169,12 +175,18 @@ export class TftGameWatcher extends EventEmitter {
       });
 
       const boxes = JSON.parse(stdout || '[]') as OcrTextBox[];
-      const res = await fetch(`http://127.0.0.1:${this.apiPort}/api/augments`, {
+      const res = await fetch(`http://127.0.0.1:${this.apiPort}/api/comps`, {
         signal: AbortSignal.timeout(3000),
       });
       if (!res.ok) return { detected: [] };
-      const data = (await res.json()) as { augments?: AugmentStat[] };
-      const catalog = data.augments || [];
+      const snapshot = (await res.json()) as MetaSnapshot;
+      const catalog = snapshot.augments || [];
+      const comps = snapshot.comps || [];
+
+      const winRateEstimate = estimateBoardWinRateFromOcr(boxes, comps);
+      if (winRateEstimate) {
+        this.emit('winrate-updated', winRateEstimate);
+      }
 
       const hits = matchAugmentsFromOcr(boxes, catalog);
       const detected = hits.map((h) => h.augment);
@@ -190,7 +202,7 @@ export class TftGameWatcher extends EventEmitter {
         }
       }
 
-      return { detected };
+      return { detected, winRateEstimate };
     } catch (err: any) {
       return { detected: [], error: err?.message ? String(err.message) : String(err) };
     } finally {
