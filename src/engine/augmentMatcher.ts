@@ -20,6 +20,10 @@ export function normalizeVietnamese(input: string): string {
     .trim();
 }
 
+function compactAlnum(norm: string): string {
+  return norm.replace(/\s+/g, '');
+}
+
 function bigramDice(a: string, b: string): number {
   if (!a || !b) return 0;
   if (a === b) return 1;
@@ -42,127 +46,210 @@ function bigramDice(a: string, b: string): number {
   return (2 * matches) / (a.length - 1 + (b.length - 1));
 }
 
+function isOwnOverlayText(norm: string): boolean {
+  return (
+    norm.startsWith('thang ') ||
+    norm.startsWith('hang tb') ||
+    norm.includes('ti le thang') ||
+    norm.includes('top 4 ') ||
+    norm.includes('top4 ')
+  );
+}
+
+/**
+ * Checks whether the bottom TFT Shop HUD is visible on screen
+ * ("Cấp X", "Mua XP", "Đổi lại", or shop roll odds "15% • 20%...").
+ * False in Lobby, Loading, Augment Select (shop is hidden during Augment Select!), and Post-Game.
+ */
+export function hasBottomShopHud(boxes: OcrTextBox[]): boolean {
+  let signals = 0;
+  for (const b of boxes) {
+    if (b.y < 0.78) continue;
+    const norm = normalizeVietnamese(b.text);
+    const raw = b.text;
+    if (
+      /^cap\s*[1-9]/.test(norm) ||
+      norm.includes('mua xp') ||
+      norm.includes('doi lai') ||
+      norm === 'oilal' ||
+      (raw.match(/%/g) || []).length >= 2
+    ) {
+      signals++;
+    }
+  }
+  return signals >= 1;
+}
+
+/**
+ * Checks whether the screen is currently showing the 3-Augment Selection modal ("Chọn Một").
+ */
+export function isAugmentSelectionScreen(boxes: OcrTextBox[]): boolean {
+  if (hasBottomShopHud(boxes)) {
+    // During Augment Selection in TFT, the bottom shop is always hidden
+    return false;
+  }
+
+  let hasChonMotHeader = false;
+  const occupiedCardCols = new Set<number>();
+
+  for (const b of boxes) {
+    const norm = normalizeVietnamese(b.text);
+    if (!norm || isOwnOverlayText(norm)) continue;
+
+    // Header "Chọn Một" sits around x=0.42..0.58, y=0.16..0.25 (fast OCR may read "ChDn-Mot")
+    if (b.y >= 0.14 && b.y <= 0.27 && b.x >= 0.35 && b.x <= 0.65) {
+      if (
+        norm.includes('chon mot') ||
+        norm.includes('chdn mot') ||
+        bigramDice(compactAlnum(norm), 'chonmot') >= 0.7
+      ) {
+        hasChonMotHeader = true;
+      }
+    }
+
+    // Augment card title + description band: y in 0.48..0.66 across 3 card columns
+    const cx = b.x + b.width / 2;
+    if (b.y >= 0.47 && b.y <= 0.66 && norm.length >= 5) {
+      if (cx >= 0.16 && cx < 0.39) occupiedCardCols.add(0);
+      else if (cx >= 0.39 && cx < 0.61) occupiedCardCols.add(1);
+      else if (cx >= 0.61 && cx <= 0.84) occupiedCardCols.add(2);
+    }
+  }
+
+  return (hasChonMotHeader && occupiedCardCols.size >= 1) || occupiedCardCols.size >= 3;
+}
+
 export interface DetectedAugmentHit {
   augment: AugmentStat;
   score: number;
   x: number;
   y: number;
-  slotIndex: number; // 0 = left, 1 = middle, 2 = right
+  slotIndex: number; // 0 = left (28%), 1 = middle (50%), 2 = right (72%)
 }
+
+const SLOT_CENTER_X = [0.28, 0.50, 0.72] as const;
 
 /**
  * Matches macOS Vision OCR text boxes against the live TFT Augment catalog.
- * Prioritizes the 3 augment card zones (Left / Center / Right) and returns up to 3 matches ordered left-to-right.
+ * Uses BOTH title matching (space-insensitive for fast OCR like "HopMu" -> "Hộp Mù")
+ * AND description matching (for short titles missed by fast OCR like "Mở Lối").
  */
 export function matchAugmentsFromOcr(
   boxes: OcrTextBox[],
-  augments: AugmentStat[]
+  augments: AugmentStat[],
+  options?: { skipScreenGate?: boolean }
 ): DetectedAugmentHit[] {
   if (!boxes.length || !augments.length) return [];
-
-  const normalizedCatalog = augments
-    .map((aug) => ({
-      aug,
-      norm: normalizeVietnamese(aug.name),
-    }))
-    .filter((item) => item.norm.length >= 3);
-
-  // Merge adjacent lines in the same card column (some augment names wrap to 2 lines)
-  const candidates: Array<{ text: string; norm: string; x: number; y: number }> = [];
-  for (const b of boxes) {
-    const norm = normalizeVietnamese(b.text);
-    if (norm.length < 3) continue;
-    // Ignore very top/bottom edge HUD chrome (LP/timer/chat) unless full screen
-    if (b.y < 0.08 || b.y > 0.90) continue;
-    candidates.push({ text: b.text, norm, x: b.x + b.width / 2, y: b.y });
+  if (!options?.skipScreenGate && !isAugmentSelectionScreen(boxes)) {
+    return [];
   }
 
-  // Also synthesize 2-line combinations for vertically close boxes in the same column
-  // IMPORTANT: freeze baseCount so pushed combinations don't loop infinitely!
-  const baseCount = candidates.length;
-  for (let i = 0; i < baseCount; i++) {
-    for (let j = i + 1; j < baseCount; j++) {
-      const a = candidates[i];
-      const b = candidates[j];
-      if (Math.abs(a.x - b.x) < 0.09 && Math.abs(a.y - b.y) < 0.045) {
-        const first = a.y <= b.y ? a : b;
-        const second = a.y <= b.y ? b : a;
-        candidates.push({
-          text: `${first.text} ${second.text}`,
-          norm: `${first.norm} ${second.norm}`,
-          x: (first.x + second.x) / 2,
-          y: first.y,
-        });
-      }
+  const catalog = augments
+    .map((aug) => {
+      const normName = normalizeVietnamese(aug.name);
+      const compactName = compactAlnum(normName);
+      const normDesc = normalizeVietnamese(aug.description || '');
+      const descTokens = normDesc.split(' ').filter((w) => w.length >= 3);
+      return { aug, normName, compactName, normDesc, descTokens };
+    })
+    .filter((item) => item.compactName.length >= 3);
+
+  // Bucket OCR lines inside the 3 Augment card columns (0: Left, 1: Center, 2: Right)
+  const colTitleLines: Array<string[]> = [[], [], []];
+  const colAllLines: Array<string[]> = [[], [], []];
+
+  for (const b of boxes) {
+    if (b.y < 0.38 || b.y > 0.70) continue;
+    const norm = normalizeVietnamese(b.text);
+    if (norm.length < 2 || isOwnOverlayText(norm)) continue;
+
+    const cx = b.x + b.width / 2;
+    let slot = -1;
+    if (cx >= 0.14 && cx < 0.39) slot = 0;
+    else if (cx >= 0.39 && cx < 0.61) slot = 1;
+    else if (cx >= 0.61 && cx <= 0.86) slot = 2;
+    if (slot < 0) continue;
+
+    colAllLines[slot].push(norm);
+    // Card titles sit around y = 0.45..0.54
+    if (b.y <= 0.545) {
+      colTitleLines[slot].push(norm);
     }
   }
 
-  const hits: DetectedAugmentHit[] = [];
+  const usedApi = new Set<string>();
+  const results: DetectedAugmentHit[] = [];
 
-  for (const cand of candidates) {
+  for (let slot = 0; slot < 3; slot++) {
+    const titles = colTitleLines[slot];
+    const allLines = colAllLines[slot];
+    if (titles.length === 0 && allLines.length === 0) continue;
+
+    // Candidate title strings (single line + joined 2-line title)
+    const titleCands = [...titles];
+    if (titles.length >= 2) {
+      titleCands.push(titles.slice(0, 2).join(' '));
+    }
+    const joinedColDesc = allLines.join(' ');
+    const compactColDesc = compactAlnum(joinedColDesc);
+
     let bestAug: AugmentStat | null = null;
     let bestScore = 0;
 
-    for (const entry of normalizedCatalog) {
-      let score = 0;
-      if (cand.norm === entry.norm) {
-        score = 1.0;
-      } else if (
-        cand.norm.length >= 6 &&
-        entry.norm.length >= 6 &&
-        (cand.norm.includes(entry.norm) || entry.norm.includes(cand.norm))
-      ) {
-        const ratio =
-          Math.min(cand.norm.length, entry.norm.length) /
-          Math.max(cand.norm.length, entry.norm.length);
-        score = ratio >= 0.72 ? 0.85 + ratio * 0.12 : 0;
-      } else {
-        const dice = bigramDice(cand.norm, entry.norm);
-        if (dice >= 0.78) {
-          score = dice;
+    for (const entry of catalog) {
+      if (usedApi.has(entry.aug.apiName)) continue;
+
+      let titleScore = 0;
+      for (const tc of titleCands) {
+        const tcCompact = compactAlnum(tc);
+        if (tcCompact === entry.compactName) {
+          titleScore = 1.0;
+          break;
         }
+        const dice = Math.max(
+          bigramDice(tc, entry.normName),
+          bigramDice(tcCompact, entry.compactName)
+        );
+        if (dice > titleScore) titleScore = dice;
       }
 
-      if (score > bestScore) {
-        bestScore = score;
+      // Description similarity (rescues short titles missed by fast OCR, e.g. "Mở Lối")
+      let descScore = 0;
+      if (joinedColDesc.length >= 15 && entry.descTokens.length >= 4) {
+        let matchedTokens = 0;
+        for (const tok of entry.descTokens) {
+          if (joinedColDesc.includes(tok) || (tok.length >= 4 && compactColDesc.includes(tok))) {
+            matchedTokens++;
+          }
+        }
+        const tokenRatio = matchedTokens / entry.descTokens.length;
+        const descDice = bigramDice(
+          compactColDesc.slice(0, 90),
+          compactAlnum(entry.normDesc).slice(0, 90)
+        );
+        descScore = Math.max(tokenRatio * 0.95, descDice);
+      }
+
+      const combined = Math.max(titleScore, descScore * 0.96, titleScore * 0.65 + descScore * 0.4);
+      if (combined > bestScore) {
+        bestScore = combined;
         bestAug = entry.aug;
       }
     }
 
-    if (bestAug && bestScore >= 0.78) {
-      const slotIndex = cand.x < 0.37 ? 0 : cand.x < 0.63 ? 1 : 2;
-      hits.push({
+    if (bestAug && bestScore >= 0.56) {
+      usedApi.add(bestAug.apiName);
+      results.push({
         augment: bestAug,
-        score: bestScore,
-        x: cand.x,
-        y: cand.y,
-        slotIndex,
+        score: Number(bestScore.toFixed(3)),
+        x: SLOT_CENTER_X[slot],
+        y: 0.855,
+        slotIndex: slot,
       });
     }
   }
 
-  // Deduplicate by apiName keeping highest score, then pick best per slot (left/middle/right)
-  hits.sort((a, b) => b.score - a.score);
-  const usedApi = new Set<string>();
-  const bySlot = new Map<number, DetectedAugmentHit>();
-
-  for (const hit of hits) {
-    if (usedApi.has(hit.augment.apiName)) continue;
-    if (!bySlot.has(hit.slotIndex)) {
-      bySlot.set(hit.slotIndex, hit);
-      usedApi.add(hit.augment.apiName);
-    } else if (bySlot.size < 3) {
-      // If two distinct augments fell in same horizontal bucket, still keep up to 3
-      const freeSlot = [0, 1, 2].find((s) => !bySlot.has(s));
-      if (freeSlot !== undefined) {
-        bySlot.set(freeSlot, { ...hit, slotIndex: freeSlot });
-        usedApi.add(hit.augment.apiName);
-      }
-    }
-    if (bySlot.size >= 3) break;
-  }
-
-  return [...bySlot.values()].sort((a, b) => a.x - b.x);
+  return results;
 }
 
 export interface LiveBoardWinRateEstimate {
@@ -173,7 +260,7 @@ export interface LiveBoardWinRateEstimate {
 }
 
 /**
- * Reads active TFT traits from the left sidebar (x < 0.24) via OCR and matches
+ * Reads active TFT traits from the left sidebar (x < 0.18) via OCR and matches
  * them against live Riot API MetaComps to estimate the player's current Win Rate %.
  */
 export function estimateBoardWinRateFromOcr(
@@ -182,7 +269,6 @@ export function estimateBoardWinRateFromOcr(
 ): LiveBoardWinRateEstimate | null {
   if (!boxes.length || !comps.length) return null;
 
-  // Collect all unique trait names from current live MetaComps
   const traitMap = new Map<string, string>(); // normalized -> display name
   for (const c of comps) {
     for (const tr of c.traits) {
@@ -193,15 +279,19 @@ export function estimateBoardWinRateFromOcr(
     }
   }
 
-  // Left sidebar of TFT screen where active traits are always listed
-  const leftBoxes = boxes.filter((b) => b.x < 0.24 && b.y >= 0.10 && b.y <= 0.85);
+  const leftBoxes = boxes.filter((b) => b.x < 0.18 && b.y >= 0.18 && b.y <= 0.76);
   const detectedTraits = new Set<string>();
 
   for (const b of leftBoxes) {
     const norm = normalizeVietnamese(b.text);
-    if (norm.length < 3) continue;
+    if (norm.length < 3 || isOwnOverlayText(norm)) continue;
+    const cleaned = norm.replace(/^\d+\s+/, '');
     for (const [trNorm, trName] of traitMap.entries()) {
-      if (norm === trNorm || norm.includes(trNorm) || (trNorm.length >= 5 && bigramDice(norm, trNorm) >= 0.82)) {
+      if (
+        cleaned === trNorm ||
+        cleaned.includes(trNorm) ||
+        (trNorm.length >= 4 && bigramDice(compactAlnum(cleaned), compactAlnum(trNorm)) >= 0.72)
+      ) {
         detectedTraits.add(trName);
       }
     }
@@ -209,7 +299,6 @@ export function estimateBoardWinRateFromOcr(
 
   if (detectedTraits.size === 0) return null;
 
-  // Score each live MetaComp by trait overlap with the player's current board
   let bestComp: MetaComp | null = null;
   let bestScore = 0;
 
@@ -228,8 +317,6 @@ export function estimateBoardWinRateFromOcr(
 
   if (!bestComp || bestScore <= 0) return null;
 
-  // Convert comp's Top 1% + Top 4% into a live combat/match win probability indicator
-  // Weighted blend reflecting how strong the board is in the current live meta
   const liveWinChance = Number(
     Math.max(12, Math.min(88, bestComp.top4Rate * 0.72 + bestComp.winRate * 0.85)).toFixed(1)
   );
@@ -243,25 +330,48 @@ export function estimateBoardWinRateFromOcr(
 }
 
 /**
- * Detects whether the TFT screen is currently in an active match / combat round (not in lobby).
- * Supports both legacy "VS" header AND new Unreal Engine TFT client (Stage "X-Y" at top + active traits on left).
+ * Detects whether the TFT screen is currently in an active combat round (NOT Lobby, NOT Planning, NOT Augment Select, NOT Post-Game).
+ * - Requires bottom Shop HUD to be visible (proves we are on the live board, not Lobby/Carousel/Augment/Post-Game).
+ * - Requires hasPlanningBar === false (cyan planning countdown bar disappears the instant combat starts!)
+ *   OR explicit "Giao Tranh" / "VS" banner on screen.
  */
-export function detectCombatPhaseFromOcr(boxes: OcrTextBox[], hasMatchedTraits = false): boolean {
+export function detectCombatPhaseFromOcr(
+  boxes: OcrTextBox[],
+  options?: { hasMatchedTraits?: boolean; enemyHpStripes?: number }
+): boolean {
   if (!boxes.length) return false;
-  let hasStageHeader = false;
+
+  // Post-game summary check ("ID Trận Đấu" at top)
   for (const b of boxes) {
-    if (b.y > 0.18) continue;
-    const cx = b.x + b.width / 2;
-    if (cx < 0.18 || cx > 0.82) continue;
-    const raw = b.text.trim().toLowerCase();
-    // Explicit "vs" combat header
-    if (raw === 'vs' || raw === 'v.s' || /\bvs\b/.test(raw)) {
-      return true;
-    }
-    // TFT Stage indicator at top (e.g., "2-1", "3-4", "4-2", "5-6")
-    if (/^[1-8]\s*-\s*[1-7]$/.test(raw)) {
-      hasStageHeader = true;
+    if (b.y < 0.12 && normalizeVietnamese(b.text).includes('id tran')) {
+      return false;
     }
   }
-  return hasStageHeader && hasMatchedTraits;
+
+  const onActiveBoard = hasBottomShopHud(boxes) && Boolean(options?.hasMatchedTraits);
+  if (!onActiveBoard) return false;
+
+  // Explicit "Giao Tranh" / "VS" banner while on an active PvP board
+  for (const b of boxes) {
+    if (b.y > 0.23) continue;
+    const cx = b.x + b.width / 2;
+    if (cx < 0.25 || cx > 0.75) continue;
+    const norm = normalizeVietnamese(b.text);
+    const compact = compactAlnum(norm);
+    if (
+      norm === 'vs' ||
+      /\bvs\b/.test(norm) ||
+      norm.includes('giao tranh') ||
+      bigramDice(compact, 'giaotranh') >= 0.68
+    ) {
+      return (options?.enemyHpStripes ?? 10) >= 8;
+    }
+  }
+
+  // Active PvP combat has enemy team units on the arena (>= 9 crimson/red HP bar stripes)
+  if (typeof options?.enemyHpStripes === 'number') {
+    return options.enemyHpStripes >= 9;
+  }
+
+  return false;
 }

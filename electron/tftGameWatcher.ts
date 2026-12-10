@@ -39,6 +39,8 @@ export class TftGameWatcher extends EventEmitter {
     lastDetectedCount: 0,
   };
   private lastSignature = '';
+  private cachedSnapshot: MetaSnapshot | null = null;
+  private cachedSnapshotAt = 0;
 
   constructor(apiPort: number) {
     super();
@@ -146,6 +148,22 @@ export class TftGameWatcher extends EventEmitter {
     } catch {}
   }
 
+  private async getSnapshot(): Promise<MetaSnapshot | null> {
+    if (this.cachedSnapshot && Date.now() - this.cachedSnapshotAt < 120_000) {
+      return this.cachedSnapshot;
+    }
+    try {
+      const res = await fetch(`http://127.0.0.1:${this.apiPort}/api/comps`, {
+        signal: AbortSignal.timeout(4000),
+      });
+      if (res.ok) {
+        this.cachedSnapshot = (await res.json()) as MetaSnapshot;
+        this.cachedSnapshotAt = Date.now();
+      }
+    } catch {}
+    return this.cachedSnapshot;
+  }
+
   public async scanScreenNow(manual = true): Promise<{
     detected: AugmentStat[];
     hits?: DetectedAugmentHit[];
@@ -196,36 +214,38 @@ export class TftGameWatcher extends EventEmitter {
       this.status.screenPermission = 'granted';
 
       const { stdout } = await execFileAsync(ocrBin, [tmpImg], {
-        timeout: 6000,
-        maxBuffer: 4 * 1024 * 1024,
+        timeout: 8000,
+        maxBuffer: 8 * 1024 * 1024,
       });
 
-      const boxes = JSON.parse(stdout || '[]') as OcrTextBox[];
-      const res = await fetch(`http://127.0.0.1:${this.apiPort}/api/comps`, {
-        signal: AbortSignal.timeout(3000),
-      });
-      if (!res.ok) return { detected: [] };
-      const snapshot = (await res.json()) as MetaSnapshot;
+      const parsedOut = JSON.parse(stdout || '{}');
+      const boxes: OcrTextBox[] = Array.isArray(parsedOut)
+        ? parsedOut
+        : Array.isArray(parsedOut.boxes)
+          ? parsedOut.boxes
+          : [];
+      const enemyHpStripes: number | undefined =
+        typeof parsedOut?.enemyHpStripes === 'number' ? parsedOut.enemyHpStripes : undefined;
+
+      const snapshot = await this.getSnapshot();
+      if (!snapshot) return { detected: [] };
       const catalog = snapshot.augments || [];
       const comps = snapshot.comps || [];
-
-      const winRateEstimate = estimateBoardWinRateFromOcr(boxes, comps);
-      const inCombat = detectCombatPhaseFromOcr(
-        boxes,
-        Boolean(winRateEstimate && winRateEstimate.matchedTraits.length > 0)
-      );
-      const combatWinRate = inCombat && winRateEstimate ? winRateEstimate.winRate : null;
 
       const hits = matchAugmentsFromOcr(boxes, catalog);
       const detected = hits.map((h) => h.augment);
 
-      const topSample = boxes
-        .filter((b) => b.y < 0.18)
-        .slice(0, 6)
-        .map((b) => b.text)
-        .join(' | ');
+      const winRateEstimate = estimateBoardWinRateFromOcr(boxes, comps);
+      const inCombat =
+        hits.length === 0 &&
+        detectCombatPhaseFromOcr(boxes, {
+          hasMatchedTraits: Boolean(winRateEstimate && winRateEstimate.matchedTraits.length > 0),
+          enemyHpStripes,
+        });
+      const combatWinRate = inCombat && winRateEstimate ? winRateEstimate.winRate : null;
+
       this.writeDebugLog(
-        `boxes=${boxes.length} inGame=${this.status.inGame} perm=${this.status.screenPermission} inCombat=${inCombat} winRate=${combatWinRate} traits=[${(winRateEstimate?.matchedTraits || []).join(',')}] augs=${hits.length} top=[${topSample}]`
+        `boxes=${boxes.length} enemyBars=${enemyHpStripes} inCombat=${inCombat} winRate=${combatWinRate} traits=[${(winRateEstimate?.matchedTraits || []).join(',')}] augs=[${detected.map((d) => d.name).join(' | ')}]`
       );
 
       this.emit('combat-changed', {

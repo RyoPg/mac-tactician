@@ -405,12 +405,13 @@ test('AugmentAnalyzer assigns S/A/B/C/F tiers and live trait win rates', () => {
   assert.equal(crown.tier, 'S');
   assert.ok(crown.winRate > 20);
 
-  // Also test fuzzy Vietnamese OCR matching + 2-line merge (regression test for OOM loop)
+  // Also test fuzzy Vietnamese OCR matching + 2-line merge on "Chọn Một" screen
   const hits = matchAugmentsFromOcr(
     [
-      { text: 'Vuong Mien', x: 0.20, y: 0.45, width: 0.14, height: 0.02 },
-      { text: 'Hac Tinh', x: 0.20, y: 0.475, width: 0.14, height: 0.02 },
-      { text: 'Loi Ngau Nhien', x: 0.72, y: 0.45, width: 0.14, height: 0.03 },
+      { text: 'Chon Mot', x: 0.46, y: 0.20, width: 0.10, height: 0.03 },
+      { text: 'Vuong Mien', x: 0.25, y: 0.50, width: 0.14, height: 0.02 },
+      { text: 'Hac Tinh', x: 0.25, y: 0.525, width: 0.14, height: 0.02 },
+      { text: 'Loi Ngau Nhien', x: 0.70, y: 0.50, width: 0.14, height: 0.03 },
     ],
     stats
   );

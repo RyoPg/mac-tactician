@@ -163,6 +163,7 @@ function ensureOverlayWindow(): BrowserWindow {
     y: display.bounds.y,
     frame: false,
     transparent: true,
+    backgroundColor: '#00000000',
     resizable: false,
     movable: false,
     focusable: false,

@@ -81,11 +81,9 @@ export const OverlayPinView: React.FC<Props> = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none select-none bg-transparent overflow-hidden">
-      {/* 1. Win Rate % Pill — ONLY visible during active combat facing an enemy! */}
-      {combat.inCombat && combat.winRate !== null && (
-        <div
-          className="fixed left-1/2 -translate-x-1/2 top-[76px] flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0b0e14]/88 backdrop-blur-md border border-slate-700/80 shadow-xl"
-        >
+      {/* 1. Win Rate % Pill — ONLY visible during active combat round (never in lobby or planning!) */}
+      {combat.inCombat && combat.winRate !== null && augmentHits.length === 0 && (
+        <div className="fixed left-1/2 -translate-x-1/2 top-[76px] flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0b0e14]/88 backdrop-blur-md border border-slate-700/80 shadow-xl">
           <span className="text-xs font-semibold text-slate-300 uppercase tracking-wide">
             Tỉ lệ thắng
           </span>
@@ -95,41 +93,45 @@ export const OverlayPinView: React.FC<Props> = () => {
         </div>
       )}
 
-      {/* 2. 3 Augment Badges — Positioned RIGHT UNDERNEATH each Augment card on screen! */}
+      {/* 2. 3 Augment Badges — Positioned directly below each Augment card & Reroll button */}
       {augmentHits.map((hit) => {
         const a = hit.augment;
         const isBest = bestAugApi === a.apiName;
-        // Clamp left/top percentages cleanly so badges sit directly below each card
-        const leftPct = Math.max(12, Math.min(88, hit.x * 100));
-        const topPct = Math.max(52, Math.min(84, (hit.y + 0.25) * 100));
+        const leftPct = Math.max(14, Math.min(86, hit.x * 100));
+        const topPct = Math.max(60, Math.min(90, hit.y * 100));
 
         return (
           <div
-            key={a.apiName}
+            key={`${hit.slotIndex}_${a.apiName}`}
             style={{
               left: `${leftPct}%`,
               top: `${topPct}%`,
             }}
-            className={`fixed -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-xl backdrop-blur-md border shadow-2xl ${
+            className={`fixed -translate-x-1/2 flex items-center gap-2.5 px-3.5 py-2 rounded-xl backdrop-blur-md border shadow-2xl ${
               isBest
                 ? 'bg-emerald-950/92 border-emerald-400/90 ring-1 ring-emerald-400/40'
                 : 'bg-[#0b0e14]/92 border-slate-700/90'
             }`}
           >
             <span
-              className={`w-7 h-7 rounded-lg flex items-center justify-center text-sm font-black shrink-0 ${TIER_BADGE[a.tier]}`}
+              className={`w-8 h-8 rounded-lg flex items-center justify-center text-base font-black shrink-0 ${TIER_BADGE[a.tier]}`}
             >
               {a.tier}
             </span>
             <div className="leading-tight">
-              <div className="flex items-center gap-1">
-                <span className="text-xs font-extrabold text-amber-300">
-                  Thắng {a.winRate.toFixed(1)}%
+              <div className="flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-white max-w-[140px] truncate">
+                  {a.name}
                 </span>
                 {isBest && <Trophy className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
               </div>
-              <div className="text-[10px] text-slate-300 font-semibold">
-                Hạng TB #{a.avgPlacement.toFixed(2)} • Top 4 {a.top4Rate.toFixed(0)}%
+              <div className="flex items-center gap-2 mt-0.5">
+                <span className="text-xs font-extrabold text-amber-300">
+                  Thắng {a.winRate.toFixed(1)}%
+                </span>
+                <span className="text-[10px] text-slate-300 font-semibold">
+                  #{a.avgPlacement.toFixed(2)}
+                </span>
               </div>
             </div>
           </div>
