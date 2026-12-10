@@ -1,6 +1,6 @@
 {
   "name": "mac-metatft",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "description": "Continuous TFT Meta Comps Tracker & macOS Overlay App (Riot API + CommunityDragon)",
   "main": "dist-electron/electron/main.js",
   "scripts": {
