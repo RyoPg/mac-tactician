@@ -99,8 +99,10 @@ export class TftGameWatcher extends EventEmitter {
     let running = false;
     if (process.platform === 'darwin') {
       try {
-        // LeagueofLegends is the actual in-match TFT/LoL game process (separate from LeagueClientUx lobby)
-        await execFileAsync('/usr/bin/pgrep', ['-x', 'LeagueofLegends'], { timeout: 1500 });
+        // Standalone macOS TFT Unreal client (TFTClient-Mac-Shipping) or legacy LeagueofLegends
+        await execFileAsync('/usr/bin/pgrep', ['-f', 'TFTClient-Mac-Shipping|LeagueofLegends'], {
+          timeout: 1500,
+        });
         running = true;
       } catch {
         running = false;
@@ -173,7 +175,12 @@ export class TftGameWatcher extends EventEmitter {
       });
 
       if (!fs.existsSync(tmpImg)) {
-        return { detected: [], error: 'Không chụp được màn hình.' };
+        this.status.screenPermission = 'denied';
+        return {
+          detected: [],
+          permissionDenied: true,
+          error: 'Chưa có quyền Ghi màn hình (Screen Recording).',
+        };
       }
 
       const { stdout } = await execFileAsync(ocrBin, [tmpImg], {
@@ -220,7 +227,16 @@ export class TftGameWatcher extends EventEmitter {
 
       return { detected, hits, inCombat, winRateEstimate };
     } catch (err: any) {
-      return { detected: [], error: err?.message ? String(err.message) : String(err) };
+      const msg = err?.message ? String(err.message) : String(err);
+      if (msg.includes('could not create image') || msg.includes('screencapture')) {
+        this.status.screenPermission = 'denied';
+        return {
+          detected: [],
+          permissionDenied: true,
+          error: 'Cần cấp quyền Ghi màn hình (Screen Recording) cho Mac MetaTFT.',
+        };
+      }
+      return { detected: [], error: msg };
     } finally {
       this.status.isScanning = false;
       try {

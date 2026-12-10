@@ -6,6 +6,7 @@ import {
   fetchCatalog,
   fetchMetaSnapshot,
   fetchSyncConfig,
+  GameStatusInfo,
   subscribeLiveEvents,
   triggerSyncNow,
 } from './apiClient';
@@ -47,6 +48,7 @@ export const App: React.FC = () => {
   const [webFloatingPreview, setWebFloatingPreview] = useState(false);
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'comps' | 'augments'>('comps');
+  const [gameStatus, setGameStatus] = useState<GameStatusInfo | null>(null);
 
   const [filters, setFilters] = useState<FilterState>({
     search: '',
@@ -88,10 +90,17 @@ export const App: React.FC = () => {
     const unsubElectronPin = window.macMetaTft?.onPinnedCompUpdated?.((comp) => {
       setPinnedComp(comp);
     });
+    window.macMetaTft?.getGameStatus?.().then((st) => {
+      if (st) setGameStatus(st);
+    });
+    const unsubGameStatus = window.macMetaTft?.onGameStatusChanged?.((st) => {
+      setGameStatus(st);
+    });
 
     return () => {
       unsubEvents();
       unsubElectronPin?.();
+      unsubGameStatus?.();
     };
   }, []);
 
@@ -272,6 +281,22 @@ export const App: React.FC = () => {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 pt-5 space-y-4">
+        {/* macOS Screen Recording Permission Callout */}
+        {window.macMetaTft?.isElectron && gameStatus?.screenPermission !== 'granted' && (
+          <div className="bg-rose-950/50 border border-rose-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="text-rose-100">
+              <strong>Cần cấp quyền Ghi màn hình (Screen Recording) trên macOS</strong> để App tự nhận diện <strong>3 Lõi Công Nghệ</strong> & <strong>Tỉ lệ thắng %</strong> khi vào trận TFT. Sau khi bật cho <strong>Mac MetaTFT</strong>, hãy mở lại App.
+            </div>
+            <button
+              type="button"
+              onClick={() => window.macMetaTft?.openScreenPermissionSettings?.()}
+              className="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-bold shrink-0 cursor-pointer"
+            >
+              Mở Cài đặt Ghi màn hình →
+            </button>
+          </div>
+        )}
+
         {/* Main Navigation Tabs: Comps vs Augments (S-F) */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center bg-[#121722] p-1 rounded-xl border border-slate-800/90 shadow">
