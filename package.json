@@ -13,9 +13,36 @@
     "build:ui": "vite build",
     "build:electron": "tsc -p tsconfig.electron.json",
     "build": "npm run build:ui && npm run build:electron",
+    "build:app": "npm run build && electron-builder --mac --dir",
+    "build:dmg": "npm run build && electron-builder --mac dmg",
     "start:mac": "npm run build && NODE_ENV=production electron .",
     "daemon:install": "bash scripts/install-launchd.sh",
     "daemon:uninstall": "bash scripts/install-launchd.sh --uninstall"
+  },
+  "build": {
+    "appId": "com.ryopg.mac-metatft",
+    "productName": "Mac MetaTFT",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "data/comps.json",
+        "to": "data/comps.json"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.games",
+      "target": [
+        "dir"
+      ],
+      "identity": null
+    }
   },
   "dependencies": {
     "lucide-react": "^0.475.0",
@@ -30,6 +57,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.2",
     "electron": "^35.0.0",
+    "electron-builder": "^26.18.0",
     "tailwindcss": "^4.0.9",
     "tsx": "^4.19.3",
     "typescript": "^5.7.3",

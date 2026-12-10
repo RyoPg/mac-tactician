@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  AugmentCategory,
+  AugmentMeta,
+  AugmentRarity,
   CDragonDatabase,
   ChampionMeta,
   ItemMeta,
@@ -72,7 +75,7 @@ export class CDragonService {
   }
 
   private getCacheFilePath(): string {
-    return path.join(this.dataDir, 'cdragon_cache_parsed_v2.json');
+    return path.join(this.dataDir, 'cdragon_cache_parsed_v3.json');
   }
 
   public async getDatabase(
@@ -136,11 +139,12 @@ export class CDragonService {
     const allSetsChampions: Record<number, Record<string, ChampionMeta>> = {};
     const allSetsTraits: Record<number, Record<string, TraitMeta>> = {};
     const items: Record<string, ItemMeta> = {};
+    const augments: Record<string, AugmentMeta> = {};
 
     // 1. Load CommunityDragon first (provides rich historical sets + trait breakpoints)
     try {
       const rawCDragon = await this.fetchRawCDragonJson();
-      this.mergeCDragonData(rawCDragon, allSetsChampions, allSetsTraits, items);
+      this.mergeCDragonData(rawCDragon, allSetsChampions, allSetsTraits, items, augments);
     } catch {
       // Continue with Riot Data Dragon even if CDragon is slow/unavailable
     }
@@ -151,7 +155,8 @@ export class CDragonService {
       ddragonSetNumber = await this.mergeDDragonLiveSet(
         allSetsChampions,
         allSetsTraits,
-        items
+        items,
+        augments
       );
     } catch {
       // Fallback to CDragon sets if DDragon unreachable
@@ -183,15 +188,132 @@ export class CDragonService {
       traits: activeTraits,
       traitsByName,
       items,
+      augments,
       allSetsChampions,
       allSetsTraits,
     };
   }
 
+  private detectAugmentRarity(apiName: string, name: string, desc: string): AugmentRarity {
+    const id = apiName.toLowerCase();
+    const nm = name.toLowerCase();
+    const ds = desc.toLowerCase();
+    if (
+      id.includes('crown') ||
+      id.includes('prismatic') ||
+      id.includes('soul') ||
+      id.includes('radiant') ||
+      id.includes('iii') ||
+      id.endsWith('3') ||
+      nm.includes('vương miện') ||
+      nm.includes('kim cương') ||
+      nm.includes('linh hồn') ||
+      nm.includes('ánh sáng') ||
+      ds.includes('kim cương') ||
+      ds.includes('vương miện chiến thuật') ||
+      ds.includes('trang bị ánh sáng')
+    ) {
+      return 'prismatic';
+    }
+    if (
+      id.includes('heart') ||
+      id.includes('silver') ||
+      id.includes('minor') ||
+      id.endsWith('_1') ||
+      id.endsWith('i') && !id.endsWith('ii') && !id.endsWith('iii') && id.includes('_') ||
+      nm.includes('trái tim') ||
+      nm.includes('cỡ nhỏ') ||
+      nm.includes('nhỏ')
+    ) {
+      return 'silver';
+    }
+    return 'gold';
+  }
+
+  private detectAugmentCategory(
+    apiName: string,
+    name: string,
+    desc: string,
+    activeTraits: Record<string, TraitMeta>
+  ): {
+    category: AugmentCategory;
+    associatedTraitApi: string | null;
+    associatedTraitName: string | null;
+  } {
+    const idLower = apiName.toLowerCase();
+    const nmLower = name.toLowerCase();
+    const dsLower = desc.toLowerCase();
+
+    // Try matching active set traits first
+    for (const tr of Object.values(activeTraits)) {
+      const trToken = tr.apiName
+        .replace(/^TFT\d+_/i, '')
+        .replace(/^DA_\d+_/i, '')
+        .replace(/^DA_/i, '')
+        .toLowerCase();
+      const trNameLower = tr.name.toLowerCase();
+      if (
+        (trToken.length >= 4 && idLower.includes(trToken)) ||
+        (trNameLower.length >= 3 && (nmLower.includes(trNameLower) || dsLower.includes(`ấn ${trNameLower}`)))
+      ) {
+        return {
+          category: 'trait',
+          associatedTraitApi: tr.apiName,
+          associatedTraitName: tr.name,
+        };
+      }
+    }
+
+    if (
+      idLower.includes('circlet') ||
+      idLower.includes('crown') ||
+      idLower.includes('crest') ||
+      idLower.includes('emblem') ||
+      nmLower.includes('vòng tròn') ||
+      nmLower.includes('vương miện') ||
+      nmLower.includes('huy hiệu')
+    ) {
+      return { category: 'trait', associatedTraitApi: null, associatedTraitName: null };
+    }
+
+    if (
+      dsLower.includes('đổi lại') ||
+      dsLower.includes('reroll') ||
+      dsLower.includes('3 sao') ||
+      dsLower.includes('cửa hàng') ||
+      dsLower.includes('bản sao')
+    ) {
+      return { category: 'reroll', associatedTraitApi: null, associatedTraitName: null };
+    }
+
+    if (
+      dsLower.includes('kinh nghiệm') ||
+      dsLower.includes('lợi tức') ||
+      dsLower.includes('vàng mỗi') ||
+      dsLower.includes('nhận ngay') && dsLower.includes('vàng') ||
+      dsLower.includes('lên cấp')
+    ) {
+      return { category: 'econ', associatedTraitApi: null, associatedTraitName: null };
+    }
+
+    if (
+      dsLower.includes('trang bị') ||
+      dsLower.includes('gói trang bị') ||
+      dsLower.includes('tạo tác') ||
+      dsLower.includes('ánh sáng') ||
+      dsLower.includes('rèn')
+    ) {
+      return { category: 'item', associatedTraitApi: null, associatedTraitName: null };
+    }
+
+    return { category: 'combat', associatedTraitApi: null, associatedTraitName: null };
+  }
+
   private async mergeDDragonLiveSet(
     allSetsChampions: Record<number, Record<string, ChampionMeta>>,
     allSetsTraits: Record<number, Record<string, TraitMeta>>,
-    items: Record<string, ItemMeta>
+    items: Record<string, ItemMeta>,
+    augments: Record<string, AugmentMeta>
   ): Promise<number> {
     const vRes = await fetch(DDRAGON_VERSIONS_URL, { signal: AbortSignal.timeout(12_000) });
     if (!vRes.ok) throw new Error(`DDragon versions HTTP ${vRes.status}`);
@@ -200,10 +322,13 @@ export class CDragonService {
     if (!latestVersion) return 0;
 
     const base = `https://ddragon.leagueoflegends.com/cdn/${latestVersion}`;
-    const [champRes, traitRes, itemRes] = await Promise.all([
+    const [champRes, traitRes, itemRes, augRes] = await Promise.all([
       fetch(`${base}/data/vi_VN/tft-champion.json`, { signal: AbortSignal.timeout(15_000) }),
       fetch(`${base}/data/vi_VN/tft-trait.json`, { signal: AbortSignal.timeout(15_000) }),
       fetch(`${base}/data/vi_VN/tft-item.json`, { signal: AbortSignal.timeout(15_000) }),
+      fetch(`${base}/data/vi_VN/tft-augments.json`, { signal: AbortSignal.timeout(15_000) }).catch(
+        () => null
+      ),
     ]);
 
     if (!champRes.ok || !traitRes.ok || !itemRes.ok) {
@@ -296,6 +421,38 @@ export class CDragonService {
       };
     }
 
+    // Augments from DDragon (live active pool in Vietnamese!)
+    if (augRes && augRes.ok) {
+      try {
+        const augJson = (await augRes.json()) as { data: Record<string, any> };
+        const activeTraits = allSetsTraits[setNum] || {};
+        for (const [key, ra] of Object.entries(augJson.data || {})) {
+          const apiName = String(ra?.id || key);
+          const name = String(ra?.name || '').trim();
+          if (!apiName || !name) continue;
+          const desc = String(ra?.description || '')
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          const imgFile = ra?.image?.full || `${apiName}.png`;
+          const existing = augments[apiName];
+          const detected = this.detectAugmentCategory(apiName, name, desc, activeTraits);
+          augments[apiName] = {
+            apiName,
+            name,
+            description: desc || existing?.description || '',
+            iconUrl: `${base}/img/tft-augment/${imgFile}`,
+            rarity: existing?.rarity || this.detectAugmentRarity(apiName, name, desc),
+            category: detected.category,
+            associatedTraitApi: detected.associatedTraitApi,
+            associatedTraitName: detected.associatedTraitName,
+          };
+        }
+      } catch {
+        // Non-fatal
+      }
+    }
+
     return setNum;
   }
 
@@ -321,7 +478,8 @@ export class CDragonService {
     raw: any,
     allSetsChampions: Record<number, Record<string, ChampionMeta>>,
     allSetsTraits: Record<number, Record<string, TraitMeta>>,
-    items: Record<string, ItemMeta>
+    items: Record<string, ItemMeta>,
+    augments: Record<string, AugmentMeta>
   ): void {
     const setDataList: any[] = Array.isArray(raw?.setData) ? raw.setData : [];
     const sortedSets = [...setDataList].sort((a, b) => {
@@ -373,7 +531,31 @@ export class CDragonService {
 
     for (const ri of Array.isArray(raw?.items) ? raw.items : []) {
       const apiName = String(ri?.apiName || '');
-      if (!apiName || !ri?.name || ri?.isAugment) continue;
+      if (!apiName || !ri?.name) continue;
+      if (ri?.isAugment || apiName.toLowerCase().includes('augment')) {
+        const iconUrl = resolveCDragonAssetUrl(ri.icon);
+        const iconLower = String(ri.icon || '').toLowerCase();
+        let rarity: AugmentRarity = 'gold';
+        if (iconLower.includes('_iii') || iconLower.includes('3.tex') || iconLower.includes('prismatic')) {
+          rarity = 'prismatic';
+        } else if (iconLower.includes('_i.') || iconLower.includes('1.tex') || iconLower.includes('silver')) {
+          rarity = 'silver';
+        }
+        augments[apiName] = {
+          apiName,
+          name: String(ri.name),
+          description: String(ri.desc || '')
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim(),
+          iconUrl,
+          rarity,
+          category: 'combat',
+          associatedTraitApi: null,
+          associatedTraitName: null,
+        };
+        continue;
+      }
       const iconUrl = resolveCDragonAssetUrl(ri.icon);
       if (!iconUrl) continue;
       const composition: string[] = Array.isArray(ri.composition)

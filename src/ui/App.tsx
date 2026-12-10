@@ -11,6 +11,7 @@ import {
 } from './apiClient';
 import { FilterBar, FilterState } from './components/FilterBar';
 import { CompCard } from './components/CompCard';
+import { AugmentTierView } from './components/AugmentTierView';
 import { OverlayPinView } from './components/OverlayPinView';
 import { SyncStatusModal } from './components/SyncStatusModal';
 import {
@@ -21,6 +22,7 @@ import {
   Sparkles,
   Radio,
   MonitorSmartphone,
+  LayoutGrid,
 } from 'lucide-react';
 
 export const App: React.FC = () => {
@@ -44,6 +46,7 @@ export const App: React.FC = () => {
   const [pinnedComp, setPinnedComp] = useState<MetaComp | null>(null);
   const [webFloatingPreview, setWebFloatingPreview] = useState(false);
   const [syncModalOpen, setSyncModalOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<'comps' | 'augments'>('comps');
 
   const [filters, setFilters] = useState<FilterState>({
     search: '',
@@ -164,6 +167,7 @@ export const App: React.FC = () => {
         <OverlayPinView
           pinnedComp={pinnedComp}
           allComps={snapshot?.comps || []}
+          augments={snapshot?.augments || []}
           onSelectComp={setPinnedComp}
           onCloseOverlay={() => {
             if (window.macMetaTft?.closeOverlay) {
@@ -268,6 +272,36 @@ export const App: React.FC = () => {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 pt-5 space-y-4">
+        {/* Main Navigation Tabs: Comps vs Augments (S-F) */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex items-center bg-[#121722] p-1 rounded-xl border border-slate-800/90 shadow">
+            <button
+              type="button"
+              onClick={() => setActiveTab('comps')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                activeTab === 'comps'
+                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow'
+                  : 'text-slate-400 hover:text-slate-100'
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              Đội hình Meta ({snapshot?.comps.length ?? 0})
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('augments')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                activeTab === 'augments'
+                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow'
+                  : 'text-slate-400 hover:text-slate-100'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              Lõi Công Nghệ • Bậc S–F ({snapshot?.augments?.length ?? 0})
+            </button>
+          </div>
+        </div>
+
         {/* Callout banner when Riot API Key hasn't been configured yet */}
         {snapshot?.dataSource === 'bootstrap_demo' && (
           <div className="bg-gradient-to-r from-indigo-950/70 via-[#131926] to-amber-950/40 border border-indigo-500/30 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -288,37 +322,43 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* Filter Bar */}
-        <FilterBar
-          filters={filters}
-          onChange={setFilters}
-          catalog={catalog}
-          totalShown={filteredComps.length}
-          totalComps={snapshot?.comps.length ?? 0}
-        />
-
-        {/* Comps List */}
-        {filteredComps.length === 0 ? (
-          <div className="bg-[#121722] border border-slate-800 rounded-xl p-10 text-center space-y-2">
-            <Database className="w-7 h-7 text-slate-500 mx-auto" />
-            <div className="text-sm font-semibold text-slate-300">
-              Không tìm thấy đội hình phù hợp với bộ lọc hiện tại
-            </div>
-            <div className="text-xs text-slate-500">
-              Hãy thử xóa bớt điều kiện lọc tướng/trang bị hoặc đợi đồng bộ xong dữ liệu.
-            </div>
-          </div>
+        {activeTab === 'augments' ? (
+          <AugmentTierView augments={snapshot?.augments || []} />
         ) : (
-          <div className="space-y-3">
-            {filteredComps.map((comp) => (
-              <CompCard
-                key={comp.id}
-                comp={comp}
-                onPinComp={handlePinComp}
-                isPinned={pinnedComp?.id === comp.id}
-              />
-            ))}
-          </div>
+          <>
+            {/* Filter Bar */}
+            <FilterBar
+              filters={filters}
+              onChange={setFilters}
+              catalog={catalog}
+              totalShown={filteredComps.length}
+              totalComps={snapshot?.comps.length ?? 0}
+            />
+
+            {/* Comps List */}
+            {filteredComps.length === 0 ? (
+              <div className="bg-[#121722] border border-slate-800 rounded-xl p-10 text-center space-y-2">
+                <Database className="w-7 h-7 text-slate-500 mx-auto" />
+                <div className="text-sm font-semibold text-slate-300">
+                  Không tìm thấy đội hình phù hợp với bộ lọc hiện tại
+                </div>
+                <div className="text-xs text-slate-500">
+                  Hãy thử xóa bớt điều kiện lọc tướng/trang bị hoặc đợi đồng bộ xong dữ liệu.
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {filteredComps.map((comp) => (
+                  <CompCard
+                    key={comp.id}
+                    comp={comp}
+                    onPinComp={handlePinComp}
+                    isPinned={pinnedComp?.id === comp.id}
+                  />
+                ))}
+              </div>
+            )}
+          </>
         )}
       </main>
 
@@ -334,6 +374,7 @@ export const App: React.FC = () => {
           <OverlayPinView
             pinnedComp={pinnedComp}
             allComps={snapshot?.comps || []}
+            augments={snapshot?.augments || []}
             onSelectComp={setPinnedComp}
             onCloseOverlay={() => setWebFloatingPreview(false)}
           />

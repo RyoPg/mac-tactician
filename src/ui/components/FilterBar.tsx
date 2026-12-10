@@ -23,7 +23,7 @@ interface Props {
   totalComps: number;
 }
 
-const TIERS: Array<TierGrade | 'ALL'> = ['ALL', 'S', 'A', 'B', 'C'];
+const TIERS: Array<TierGrade | 'ALL'> = ['ALL', 'S', 'A', 'B', 'C', 'F'];
 const PLAYSTYLES: Array<{ value: PlaystyleTag | 'ALL'; label: string }> = [
   { value: 'ALL', label: 'Mọi lối chơi' },
   { value: 'Fast 9', label: 'Fast 9' },
@@ -40,6 +40,7 @@ const TIER_BTN_STYLE: Record<string, string> = {
   A: 'data-[active=true]:bg-violet-500/90 data-[active=true]:text-white font-bold',
   B: 'data-[active=true]:bg-sky-500/90 data-[active=true]:text-slate-950 font-bold',
   C: 'data-[active=true]:bg-slate-600 data-[active=true]:text-white font-bold',
+  F: 'data-[active=true]:bg-red-900/90 data-[active=true]:text-red-200 font-bold',
 };
 
 export const FilterBar: React.FC<Props> = ({

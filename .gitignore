@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-electron/
+release/
 data/*.sqlite*
 data/cdragon_cache_*.json
 .env

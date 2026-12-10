@@ -1,4 +1,37 @@
-export type TierGrade = 'S' | 'A' | 'B' | 'C';
+export type TierGrade = 'S' | 'A' | 'B' | 'C' | 'F';
+
+export type AugmentRarity = 'silver' | 'gold' | 'prismatic';
+export type AugmentCategory = 'trait' | 'econ' | 'combat' | 'item' | 'reroll';
+
+export interface AugmentMeta {
+  apiName: string;
+  name: string;
+  description: string;
+  iconUrl: string;
+  rarity: AugmentRarity;
+  category: AugmentCategory;
+  associatedTraitApi?: string | null;
+  associatedTraitName?: string | null;
+}
+
+export interface AugmentStat {
+  apiName: string;
+  name: string;
+  description: string;
+  iconUrl: string;
+  rarity: AugmentRarity;
+  category: AugmentCategory;
+  tier: TierGrade;
+  avgPlacement: number;
+  top4Rate: number; // 0..100
+  winRate: number; // 0..100 (Top 1%)
+  pickRate: number; // %
+  sampleCount: number;
+  dataBasis: 'live_trait_meta' | 'meta_model';
+  associatedTraitName?: string | null;
+  bestCompIds: string[];
+  bestCompNames: string[];
+}
 
 export type PlaystyleTag =
   | 'Slow Roll Lv5'
@@ -54,6 +87,7 @@ export interface CDragonDatabase {
   traits: Record<string, TraitMeta>;
   traitsByName: Record<string, TraitMeta>;
   items: Record<string, ItemMeta>;
+  augments?: Record<string, AugmentMeta>;
   // Multi-set dictionaries so matches from any set resolve cleanly
   allSetsChampions: Record<number, Record<string, ChampionMeta>>;
   allSetsTraits: Record<number, Record<string, TraitMeta>>;
@@ -171,6 +205,7 @@ export interface MetaSnapshot {
   totalBoardsAnalyzed: number;
   regions: ServerRegion[];
   comps: MetaComp[];
+  augments?: AugmentStat[];
 }
 
 export interface SyncConfig {

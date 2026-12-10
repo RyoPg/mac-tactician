@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { AugmentAnalyzer } from '../src/engine/augmentAnalyzer';
 import { resolveCDragonAssetUrl } from '../src/engine/cdragonService';
 import { CompClusterer } from '../src/engine/compClusterer';
 import { extractPatchVersion, MetaStorage } from '../src/engine/storage';
@@ -344,4 +345,62 @@ test('CompClusterer separates Fast 9 High-Cost comp vs Slow Roll Lv6 2-Cost 3-st
   assert.equal(rogueComp.playstyle, 'Slow Roll Lv6');
   const akaliUnit = rogueComp.units.find((u) => u.apiName === 'TFT17_Akali');
   assert.equal(akaliUnit?.prioritizeThreeStar, true);
+});
+
+test('AugmentAnalyzer assigns S/A/B/C/F tiers and live trait win rates', () => {
+  const db = createMockCDragonDb();
+  db.augments = {
+    DA_19_DarkStarCrown: {
+      apiName: 'DA_19_DarkStarCrown',
+      name: 'Vương Miện Hắc Tinh',
+      description: 'Nhận 1 Ấn Hắc Tinh và 1 trang bị ánh sáng.',
+      iconUrl: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/crown.png',
+      rarity: 'prismatic',
+      category: 'trait',
+      associatedTraitApi: 'TFT17_DarkStar',
+      associatedTraitName: 'Hắc Tinh',
+    },
+    DA_19_RandomWeak: {
+      apiName: 'DA_19_RandomWeak',
+      name: 'Lõi Ngẫu Nhiên',
+      description: 'Nhận 1 tướng ngẫu nhiên.',
+      iconUrl: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/weak.png',
+      rarity: 'silver',
+      category: 'combat',
+      associatedTraitApi: null,
+      associatedTraitName: null,
+    },
+  };
+
+  const analyzer = new AugmentAnalyzer();
+  const matches: RiotMatchDto[] = Array.from({ length: 10 }, (_, i) => ({
+    metadata: { data_version: '6', match_id: `A_${i}`, participants: [] },
+    info: {
+      game_datetime: Date.now(),
+      game_length: 2000,
+      game_version: '17.4',
+      queue_id: 1100,
+      tft_set_number: 17,
+      participants: [
+        {
+          puuid: `p_${i}`,
+          placement: 1,
+          level: 9,
+          last_round: 38,
+          gold_left: 5,
+          players_eliminated: 3,
+          traits: [{ name: 'TFT17_DarkStar', num_units: 6, style: 5, tier_current: 3, tier_total: 3 }],
+          units: [],
+        },
+      ],
+    },
+  }));
+
+  const stats = analyzer.buildAugmentStats({ cdragon: db, comps: [], matches });
+  assert.equal(stats.length, 2);
+  const crown = stats.find((a) => a.apiName === 'DA_19_DarkStarCrown');
+  assert.ok(crown);
+  assert.equal(crown.dataBasis, 'live_trait_meta');
+  assert.equal(crown.tier, 'S');
+  assert.ok(crown.winRate > 20);
 });

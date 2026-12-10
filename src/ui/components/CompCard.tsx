@@ -14,6 +14,7 @@ const TIER_BADGE_STYLES: Record<string, string> = {
   A: 'bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-md shadow-violet-500/20',
   B: 'bg-gradient-to-br from-sky-400 to-blue-600 text-slate-950',
   C: 'bg-slate-700 text-slate-200',
+  F: 'bg-red-950/90 text-red-400 border border-red-700/70',
 };
 
 const COST_BORDER_STYLES: Record<number, string> = {

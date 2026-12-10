@@ -29,7 +29,7 @@ jobs:
         env:
           RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
           META_REGIONS: 'vn2,kr'
-          MATCHES_PER_REGION: '60'
+          MATCHES_PER_REGION: '40'
         run: npm run sync
 
       - name: Commit updated comps.json snapshot

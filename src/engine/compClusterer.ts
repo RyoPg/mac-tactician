@@ -1,3 +1,4 @@
+import { AugmentAnalyzer } from './augmentAnalyzer';
 import {
   CDragonDatabase,
   ChampionMeta,
@@ -79,6 +80,8 @@ function encodeTeamPlannerCode(units: CompUnit[], db: CDragonDatabase): string |
 }
 
 export class CompClusterer {
+  private augmentAnalyzer = new AugmentAnalyzer();
+
   public buildSnapshot(params: {
     matches: RiotMatchDto[];
     cdragon: CDragonDatabase;
@@ -234,9 +237,16 @@ export class CompClusterer {
       this.summarizeCluster(cluster, totalMatches, cdragon, prevById)
     );
 
-    // Assign Tier S / A / B / C based on Bayesian MetaScore distribution
+    // Assign Tier S / A / B / C / F based on Bayesian MetaScore distribution
     rawComps.sort((a, b) => a.bayesianScore - b.bayesianScore);
     this.assignTiers(rawComps);
+
+    const finalComps = rawComps.slice(0, 28);
+    const augments = this.augmentAnalyzer.buildAugmentStats({
+      cdragon,
+      comps: finalComps,
+      matches,
+    });
 
     return {
       generatedAt: new Date().toISOString(),
@@ -247,7 +257,8 @@ export class CompClusterer {
       totalMatchesAnalyzed: totalMatches,
       totalBoardsAnalyzed: totalBoards,
       regions,
-      comps: rawComps.slice(0, 28),
+      comps: finalComps,
+      augments,
     };
   }
 
@@ -627,14 +638,16 @@ export class CompClusterer {
       const c = sortedComps[i];
       const pct = i / total;
       let tier: TierGrade;
-      if (c.sampleCount >= 8 && (c.bayesianScore <= 3.95 || pct < 0.24)) {
+      if (c.sampleCount >= 8 && (c.bayesianScore <= 3.95 || pct < 0.22)) {
         tier = 'S';
-      } else if (c.bayesianScore <= 4.32 || pct < 0.55) {
+      } else if (c.bayesianScore <= 4.30 || pct < 0.50) {
         tier = 'A';
-      } else if (c.bayesianScore <= 4.55 || pct < 0.82) {
+      } else if (c.bayesianScore <= 4.55 || pct < 0.75) {
         tier = 'B';
-      } else {
+      } else if (c.bayesianScore <= 4.82 || pct < 0.90 || total < 6) {
         tier = 'C';
+      } else {
+        tier = 'F';
       }
       c.tier = tier;
     }

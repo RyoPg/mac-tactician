@@ -101,6 +101,18 @@ export async function startLocalApiServer(options: {
         return;
       }
 
+      if (pathname === '/api/augments' && req.method === 'GET') {
+        const snapshot = await orchestrator.ensureInitialSnapshot();
+        sendJson(res, 200, {
+          setNumber: snapshot.setNumber,
+          setName: snapshot.setName,
+          patchVersion: snapshot.patchVersion,
+          generatedAt: snapshot.generatedAt,
+          augments: snapshot.augments || [],
+        });
+        return;
+      }
+
       if (pathname === '/api/catalog' && req.method === 'GET') {
         const snap = orchestrator.getStorage().getLatestSnapshot();
         const db = await orchestrator.getCDragon().getDatabase(false, snap?.setNumber);

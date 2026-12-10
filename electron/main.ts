@@ -11,11 +11,13 @@ import {
 import { ChildProcess, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { LocalApiServer, startLocalApiServer } from '../src/server/localApi';
 
 let mainWindow: BrowserWindow | null = null;
 let overlayWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
 let serverProc: ChildProcess | null = null;
+let embeddedServer: LocalApiServer | null = null;
 let isClickThrough = false;
 let latestPinnedComp: unknown = null;
 let isQuitting = false;
@@ -47,11 +49,46 @@ async function isApiHealthy(): Promise<boolean> {
   }
 }
 
+function resolveWritableDataDir(projectRoot: string): string {
+  if (!app.isPackaged) {
+    return path.join(projectRoot, 'data');
+  }
+  const userDataDir = path.join(app.getPath('userData'), 'data');
+  fs.mkdirSync(userDataDir, { recursive: true });
+
+  // Seed bundled live comps.json into userData if missing
+  const bundledComps = path.join(process.resourcesPath, 'data', 'comps.json');
+  const targetComps = path.join(userDataDir, 'comps.json');
+  if (fs.existsSync(bundledComps) && !fs.existsSync(targetComps)) {
+    try {
+      fs.copyFileSync(bundledComps, targetComps);
+    } catch {
+      // Non-fatal
+    }
+  }
+  return userDataDir;
+}
+
 async function ensureBackendRunning(): Promise<void> {
   if (await isApiHealthy()) return;
 
   // __dirname is <projectRoot>/dist-electron/electron
   const projectRoot = path.resolve(__dirname, '..', '..');
+  const dataDir = resolveWritableDataDir(projectRoot);
+  const staticDistDir = path.join(projectRoot, 'dist');
+
+  // Prefer running the local API server directly in Electron's Node 22+ main process
+  try {
+    embeddedServer = await startLocalApiServer({
+      dataDir,
+      staticDistDir: fs.existsSync(staticDistDir) ? staticDistDir : undefined,
+      port: API_PORT,
+    });
+    return;
+  } catch (err) {
+    console.warn('[Electron] In-process API server failed, falling back to child node process:', err);
+  }
+
   const standaloneJs = path.resolve(__dirname, '..', 'src', 'server', 'standalone.js');
   const nodeBin = findSystemNodeBinary();
 
@@ -61,7 +98,7 @@ async function ensureBackendRunning(): Promise<void> {
       env: {
         ...process.env,
         API_PORT: String(API_PORT),
-        META_DATA_DIR: path.join(projectRoot, 'data'),
+        META_DATA_DIR: dataDir,
       },
       stdio: 'inherit',
     });
@@ -115,9 +152,9 @@ function ensureOverlayWindow(): BrowserWindow {
   const { width } = display.workAreaSize;
 
   overlayWindow = new BrowserWindow({
-    width: 500,
-    height: 158,
-    x: Math.max(20, width - 520),
+    width: 520,
+    height: 176,
+    x: Math.max(20, width - 540),
     y: 36,
     frame: false,
     transparent: true,
@@ -258,6 +295,10 @@ app.on('before-quit', () => {
 
 app.on('will-quit', () => {
   globalShortcut.unregisterAll();
+  if (embeddedServer) {
+    embeddedServer.close().catch(() => {});
+    embeddedServer = null;
+  }
   if (serverProc && !serverProc.killed) {
     serverProc.kill('SIGTERM');
     serverProc = null;
