@@ -78,8 +78,10 @@ export function matchAugmentsFromOcr(
   }
 
   // Also synthesize 2-line combinations for vertically close boxes in the same column
-  for (let i = 0; i < candidates.length; i++) {
-    for (let j = i + 1; j < candidates.length; j++) {
+  // IMPORTANT: freeze baseCount so pushed combinations don't loop infinitely!
+  const baseCount = candidates.length;
+  for (let i = 0; i < baseCount; i++) {
+    for (let j = i + 1; j < baseCount; j++) {
       const a = candidates[i];
       const b = candidates[j];
       if (Math.abs(a.x - b.x) < 0.09 && Math.abs(a.y - b.y) < 0.045) {

@@ -82,22 +82,11 @@ async function ensureBackendRunning(): Promise<void> {
   const dataDir = resolveWritableDataDir(projectRoot);
   const staticDistDir = path.join(projectRoot, 'dist');
 
-  // Prefer running the local API server directly in Electron's Node 22+ main process
-  try {
-    embeddedServer = await startLocalApiServer({
-      dataDir,
-      staticDistDir: fs.existsSync(staticDistDir) ? staticDistDir : undefined,
-      port: API_PORT,
-    });
-    return;
-  } catch (err) {
-    console.warn('[Electron] In-process API server failed, falling back to child node process:', err);
-  }
-
+  // Prefer isolated Node 24+ child process for SQLite (avoids Electron 35 experimental node:sqlite crash)
   const standaloneJs = path.resolve(__dirname, '..', 'src', 'server', 'standalone.js');
   const nodeBin = findSystemNodeBinary();
 
-  if (fs.existsSync(standaloneJs)) {
+  if (fs.existsSync(standaloneJs) && !standaloneJs.includes('.asar')) {
     serverProc = spawn(nodeBin, [standaloneJs], {
       cwd: projectRoot,
       env: {
@@ -105,13 +94,24 @@ async function ensureBackendRunning(): Promise<void> {
         API_PORT: String(API_PORT),
         META_DATA_DIR: dataDir,
       },
-      stdio: 'inherit',
+      stdio: 'ignore',
     });
+
+    for (let i = 0; i < 20; i++) {
+      if (await isApiHealthy()) return;
+      await new Promise((r) => setTimeout(r, 250));
+    }
   }
 
-  for (let i = 0; i < 25; i++) {
-    if (await isApiHealthy()) return;
-    await new Promise((r) => setTimeout(r, 250));
+  // Fallback to in-process API server if external node is unavailable
+  try {
+    embeddedServer = await startLocalApiServer({
+      dataDir,
+      staticDistDir: fs.existsSync(staticDistDir) ? staticDistDir : undefined,
+      port: API_PORT,
+    });
+  } catch (err) {
+    console.error('[Electron] Embedded API server failed:', err);
   }
 }
 
@@ -161,7 +161,6 @@ function ensureOverlayWindow(): BrowserWindow {
     height,
     x: display.bounds.x,
     y: display.bounds.y,
-    type: process.platform === 'darwin' ? 'panel' : undefined,
     frame: false,
     transparent: true,
     resizable: false,
@@ -179,11 +178,8 @@ function ensureOverlayWindow(): BrowserWindow {
   });
 
   // Float above borderless / full-screen macOS spaces & pass all mouse clicks through to TFT
-  overlayWindow.setAlwaysOnTop(true, 'screen-saver', 1);
-  overlayWindow.setVisibleOnAllWorkspaces(true, {
-    visibleOnFullScreen: true,
-    skipTransformProcessType: true,
-  });
+  overlayWindow.setAlwaysOnTop(true, 'screen-saver');
+  overlayWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
   overlayWindow.setIgnoreMouseEvents(true, { forward: true });
 
   overlayWindow.loadURL(getAppUrl('overlay'));
