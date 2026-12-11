@@ -2,7 +2,9 @@
 
 **Mac Tactician** là ứng dụng trợ lý **Đấu Trường Chân Lý (Teamfight Tactics)** mã nguồn mở dành riêng cho **macOS (Apple Silicon M1/M2/M3/M4)** — tự động cập nhật đội hình mạnh nhất từ dữ liệu trận đấu Thách Đấu / Cao Thủ thực tế, tra cứu & chấm bậc **`S / A / B / C / F`** cho hơn **345+ Lõi Công Nghệ**, kèm **HUD trong suốt tự động hiển thị ngay trong trận đấu**.
 
-> **Tải về bản cài đặt mới nhất tại đây:** **[GitHub Releases — Mac Tactician (.dmg)](https://github.com/RyoPg/mac-tactician/releases/latest)**
+> **Dùng ngay bản Web trực tuyến (PC / Mac / Điện thoại / iPad):** **[https://ryopg.github.io/mac-tactician/](https://ryopg.github.io/mac-tactician/)**
+>
+> **Tải về bản App cài đặt macOS (có HUD tự đọc Lõi trong trận):** **[GitHub Releases — Mac Tactician (.dmg)](https://github.com/RyoPg/mac-tactician/releases/latest)**
 
 ---
 

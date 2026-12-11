@@ -116,9 +116,15 @@ export async function startLocalApiServer(options: {
       if (pathname === '/api/catalog' && req.method === 'GET') {
         const snap = orchestrator.getStorage().getLatestSnapshot();
         const db = await orchestrator.getCDragon().getDatabase(false, snap?.setNumber);
-        const craftableItems = Object.values(db.items).filter(
+        const allItems = Object.values(db.items);
+        const craftableItems = allItems.filter(
           (it) => it.isCraftable && !it.isRadiant && !it.isArtifact
         );
+        const componentIds = new Set<string>();
+        for (const it of craftableItems) {
+          for (const cid of it.composition || []) componentIds.add(cid);
+        }
+        const components = allItems.filter((it) => componentIds.has(it.apiName));
         const playableChamps = Object.values(db.champions).filter(
           (c) => c.cost >= 1 && c.cost <= 7 && !c.apiName.toLowerCase().includes('dummy')
         );
@@ -128,6 +134,7 @@ export async function startLocalApiServer(options: {
           champions: playableChamps.sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name)),
           traits: Object.values(db.traits).sort((a, b) => a.name.localeCompare(b.name)),
           items: craftableItems.sort((a, b) => a.name.localeCompare(b.name)),
+          components,
         });
         return;
       }

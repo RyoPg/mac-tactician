@@ -6,7 +6,9 @@ import { ChevronDown, ChevronUp, Pin, TrendingUp, TrendingDown } from 'lucide-re
 interface Props {
   comp: MetaComp;
   onPinComp: (comp: MetaComp) => void;
+  onOpenInBuilder?: (comp: MetaComp) => void;
   isPinned?: boolean;
+  defaultExpanded?: boolean;
 }
 
 const TIER_BADGE_STYLES: Record<string, string> = {
@@ -40,8 +42,14 @@ function placeTextColor(avgPlace: number): string {
   return 'text-rose-400';
 }
 
-export const CompCard: React.FC<Props> = ({ comp, onPinComp, isPinned }) => {
-  const [expanded, setExpanded] = useState(false);
+export const CompCard: React.FC<Props> = ({
+  comp,
+  onPinComp,
+  onOpenInBuilder,
+  isPinned,
+  defaultExpanded = false,
+}) => {
+  const [expanded, setExpanded] = useState(defaultExpanded);
 
   return (
     <div
@@ -235,7 +243,9 @@ export const CompCard: React.FC<Props> = ({ comp, onPinComp, isPinned }) => {
       </div>
 
       {/* Expanded Details */}
-      {expanded && <CompDetail comp={comp} onPinComp={onPinComp} />}
+      {expanded && (
+        <CompDetail comp={comp} onPinComp={onPinComp} onOpenInBuilder={onOpenInBuilder} />
+      )}
     </div>
   );
 };

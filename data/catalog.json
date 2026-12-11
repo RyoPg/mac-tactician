@@ -1,0 +1,5104 @@
+{
+  "setNumber": 19,
+  "setName": "Mùa 19",
+  "champions": [
+    {
+      "apiName": "DA_Elise19",
+      "name": "Elise",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Elise19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Gnar19",
+      "name": "Gnar",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Gnar19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Katarina19",
+      "name": "Katarina",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Katarina19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Kayn19",
+      "name": "Kayn",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kayn19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Kennen19",
+      "name": "Kennen",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kennen19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Kobuko19",
+      "name": "Kobuko",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kobuko19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Lillia19",
+      "name": "Lillia",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lillia19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Neeko19",
+      "name": "Neeko",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Neeko19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Olaf19",
+      "name": "Olaf",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Olaf19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Sett19",
+      "name": "Sett",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sett19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Taric19",
+      "name": "Taric",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Taric19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Varus19",
+      "name": "Varus",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Varus19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Yunara19",
+      "name": "Yunara",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yunara19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Ziggs19",
+      "name": "Ziggs",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ziggs19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Zoe19",
+      "name": "Zoe",
+      "cost": 1,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Annie19",
+      "name": "Annie",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Annie19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Ashe19",
+      "name": "Ashe",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ashe19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Camille19",
+      "name": "Camille",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Camille19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Ezreal19",
+      "name": "Ezreal",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ezreal19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Gragas19",
+      "name": "Gragas",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Gragas19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Illaoi19",
+      "name": "Illaoi",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Illaoi19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Jax19",
+      "name": "Jax",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Jax19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Karthus19",
+      "name": "Karthus",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Lucian19",
+      "name": "Lucian",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lucian19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Lulu19",
+      "name": "Lulu",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lulu19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Lux19",
+      "name": "Lux",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lux19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Nasus19",
+      "name": "Nasus",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Nasus19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Qiyana19",
+      "name": "Qiyana",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Qiyana19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_RenataGlasc19",
+      "name": "Renata Glasc",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_RenataGlasc19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Renekton19",
+      "name": "Renekton",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Renekton19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Samira19",
+      "name": "Samira",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Samira19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Seraphine19_Indie",
+      "name": "Seraphine",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Seraphine19_Indie.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Tristana19",
+      "name": "Tristana",
+      "cost": 2,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Tristana19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Amumu19",
+      "name": "Amumu",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Amumu19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Bard19",
+      "name": "Bard",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Bard19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Braum19",
+      "name": "Braum",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Braum19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Briar19",
+      "name": "Briar",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Briar19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Draven19",
+      "name": "Draven",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Draven19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Ekko19",
+      "name": "Ekko",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ekko19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Evelynn19",
+      "name": "Evelynn",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Evelynn19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Galio19",
+      "name": "Galio",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Galio19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_KSante19",
+      "name": "K'Sante",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_KSante19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Kaisa19",
+      "name": "Kai'Sa",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kaisa19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Malzahar19",
+      "name": "Malzahar",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Malzahar19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Senna19",
+      "name": "Senna",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Senna19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Swain19",
+      "name": "Swain",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Swain19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Syndra19",
+      "name": "Syndra",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Syndra19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Tibbers19",
+      "name": "Tibbers",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Tibbers19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Viego19",
+      "name": "Viego",
+      "cost": 3,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Viego19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_19_Ahri",
+      "name": "Ahri",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_19_Ahri.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Alistar19",
+      "name": "Alistar",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Alistar19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Alune19",
+      "name": "Alune",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Alune19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Aurora19",
+      "name": "Aurora",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Aurora19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Garen19",
+      "name": "Garen",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Garen19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Graves19",
+      "name": "Graves",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Graves19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Jhin19",
+      "name": "Jhin",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Jhin19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Jinx19",
+      "name": "Jinx",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Jinx19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Kayle19",
+      "name": "Kayle",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kayle19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Leona19",
+      "name": "Leona",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Leona19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Locke19",
+      "name": "Locke",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Locke19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Mel19",
+      "name": "Mel",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mel19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Wukong19",
+      "name": "Ngộ Không",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Wukong19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Shyvana19",
+      "name": "Shyvana",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Shyvana19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Thresh19",
+      "name": "Thresh",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Thresh19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Vayne19",
+      "name": "Vayne",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Vayne19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Xayah19",
+      "name": "Xayah",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Xayah19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Yasuo19",
+      "name": "Yasuo",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yasuo19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Yone19",
+      "name": "Yone",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yone19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Yorick19",
+      "name": "Yorick",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yorick19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Yuumi19",
+      "name": "Yuumi",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yuumi19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Zac19",
+      "name": "Zac",
+      "cost": 4,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zac19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Akali_TrueDamage19",
+      "name": "Akali",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Akali_TrueDamage19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_AkaliKDA19",
+      "name": "Akali",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_AkaliKDA19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Aphelios19",
+      "name": "Aphelios",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Aphelios19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_DrMundo19",
+      "name": "Dr. Mundo",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_DrMundo19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Gwen19",
+      "name": "Gwen",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Gwen19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Janna19",
+      "name": "Janna",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Janna19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_LeeSin19",
+      "name": "Lee Sin",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_LeeSin19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_MissFortune19",
+      "name": "Miss Fortune",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_MissFortune19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Mordekaiser19",
+      "name": "Mordekaiser",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mordekaiser19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Nidalee19",
+      "name": "Nidalee",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Nidalee19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Nunu19",
+      "name": "Nunu & Willump",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Nunu19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Pyke19",
+      "name": "Pyke",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Pyke19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Rell19",
+      "name": "Rell",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Rell19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Taliyah19",
+      "name": "Taliyah",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Taliyah19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Teemo19",
+      "name": "Teemo",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Teemo19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_TwistedFate19",
+      "name": "Twisted Fate",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_TwistedFate19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Vi19",
+      "name": "Vi",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Vi19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Vladimir19",
+      "name": "Vladimir",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Vladimir19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Zeri19",
+      "name": "Zeri",
+      "cost": 5,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zeri19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_BaronNashor19",
+      "name": "Baron Nashor",
+      "cost": 7,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_BaronNashor19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Rakan19",
+      "name": "Rakan",
+      "cost": 7,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Rakan19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Smeech19",
+      "name": "Smeech",
+      "cost": 7,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Smeech19.png",
+      "role": null,
+      "teamPlannerCode": null
+    },
+    {
+      "apiName": "DA_Sona19",
+      "name": "Sona",
+      "cost": 7,
+      "traits": [],
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
+      "role": null,
+      "teamPlannerCode": null
+    }
+  ],
+  "traits": [
+    {
+      "apiName": "DA_MissFortune19_UniqueTrait",
+      "name": "8-Bit",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_MissFortune19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Janna19_UniqueTrait",
+      "name": "Ân Phong",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Janna19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_OceanSong19",
+      "name": "Beach Pop",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_OceanSong19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Choreographer19",
+      "name": "Biên Đạo",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Choreographer19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Rakan19_UniqueTrait",
+      "name": "Boy Band",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Rakan19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Virtuosos19",
+      "name": "Cổ Điển",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Virtuosos19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Heavenscale19",
+      "name": "Cổ Phong",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Heavenscale19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Collab19",
+      "name": "Collab",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Collab19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Nunu19_UniqueTrait",
+      "name": "Disco",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Nunu19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Mosher19",
+      "name": "Đồ Tể",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Mosher19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Alistar19_UniqueTrait",
+      "name": "Đồng Quê",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Alistar19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Gwen19_UniqueTrait",
+      "name": "Du Dương",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Gwen19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Juggernaut19",
+      "name": "Dũng Sĩ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Juggernaut19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_EDM19",
+      "name": "EDM",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_EDM19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Amumu19_UniqueTrait",
+      "name": "Emo",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Amumu19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Encore19",
+      "name": "Encore",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Encore19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Akali_TrueDamage19_UniqueTrait",
+      "name": "Freestyle",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Akali_TrueDamage19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Zeri19_UniqueTrait",
+      "name": "Goth",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Zeri19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_DrMundo19_UniqueTrait",
+      "name": "Hãng Đĩa",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_DrMundo19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Frontman19",
+      "name": "Hát Chính",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Frontman19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Heartsteel19",
+      "name": "Heartsteel",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Heartsteel19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Hitmaker19",
+      "name": "Hitmaker",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Hitmaker19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_GlitterBomb19",
+      "name": "Hyperpop",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_GlitterBomb19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Illbeats19",
+      "name": "Illbeats",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Illbeats19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Seraphine19_IndieTrait",
+      "name": "Indie",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_IndieTrait.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_IonicSpark19",
+      "name": "Ionic Spark",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_IonicSpark19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Jazz19",
+      "name": "Jazz",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Jazz19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_KDA19",
+      "name": "K/DA",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_KDA19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Teemo19_UniqueTrait",
+      "name": "Khuấy Động",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Teemo19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Nidalee19_UniqueTrait",
+      "name": "Mariachi",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Nidalee19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Renegade19",
+      "name": "Ngoại Đạo",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Renegade19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Sona19_UniqueTrait",
+      "name": "Nhà Sản Xuất",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Sona19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_MysticInstrument19",
+      "name": "Nhạc Cụ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_MysticInstrument19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Malzahar19_UniqueTrait",
+      "name": "Nhạc Sĩ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Malzahar19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Pentakill19",
+      "name": "Pentakill",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Pentakill19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Arcanist19",
+      "name": "Pháp Sư",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Arcanist19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Prodigy19",
+      "name": "Phi Thường",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Prodigy19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Rell19_UniqueTrait",
+      "name": "Phối Nhịp",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Rell19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_BaronNashor19_UniqueTrait",
+      "name": "Quái Vật Solo",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_BaronNashor19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Manager19",
+      "name": "Quản Lý",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Manager19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_RnB19",
+      "name": "R&B",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_RnB19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_DemonVision19",
+      "name": "Rock",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_DemonVision19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Seraphine19_SuperstarTrait",
+      "name": "Siêu Sao",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_SuperstarTrait.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Garen19_UniqueTrait",
+      "name": "Synthwave",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Garen19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Seraphine19_RisingStarTrait",
+      "name": "Tân Binh",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_RisingStarTrait.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_TwistedFate19_UniqueTrait",
+      "name": "Tango",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_TwistedFate19_UniqueTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 4
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Swiftstriker19",
+      "name": "Tốc Kích",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Swiftstriker19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_TrueDamage19",
+      "name": "True Damage",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_TrueDamage19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Bodyguard19",
+      "name": "Vệ Sĩ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Bodyguard19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Trickshot19",
+      "name": "Xạ Thuật Sư",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Trickshot19.png",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 9,
+          "style": 5
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "apiName": "TFT7_Item_WhispersEmblemItem",
+      "name": "Ấn Ám Long",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/whispers_craftable.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_HoverboardEmblemItem",
+      "name": "Ấn Ánh Lửa",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_firelight.png",
+      "composition": [
+        "TFT_Item_SparringGloves",
+        "TFT_Item_Spatula"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_MobEmblemItem",
+      "name": "Ấn Băng Đảng",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_syndicate.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_GuildEmblemItem",
+      "name": "Ấn Bang Hội",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/guild_craftable.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_DarkflightEmblemItem",
+      "name": "Ấn Bạo Long",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/darkflight_craftable.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Oceansong19_Emblem",
+      "name": "Ấn Beach Pop",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Oceansong19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Choreographer19_Emblem",
+      "name": "Ấn Biên Đạo",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Choreographer19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_BilgewaterEmblemItem",
+      "name": "Ấn Bilgewater",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_bilgewater.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_EmpyreanEmblemItem",
+      "name": "Ấn Bóng Ma",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_empyrean.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_BastionEmblemItem",
+      "name": "Ấn Can Trường",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_bastion.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_ArmorcladEmblemItem",
+      "name": "Ấn Can Trường",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_bastion.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_ResistTankEmblemItem",
+      "name": "Ấn Can Trường",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_bastion.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_SquadEmblemItem",
+      "name": "Ấn Cảnh Binh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_enforcer.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_StargazerEmblemItem",
+      "name": "Ấn Chiêm Tinh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_stargazer.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_WarriorEmblemItem",
+      "name": "Ấn Chiến Binh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/warrior_craftable.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_DragonmancerEmblemItem",
+      "name": "Ấn Chiến Binh Rồng",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/dragonmancer.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_VanquisherEmblemItem",
+      "name": "Ấn Chinh Phạt",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_vanquisher.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_WarbandEmblemItem",
+      "name": "Ấn Chinh Phục",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_conqueror.png",
+      "composition": [
+        "TFT_Item_BFSword",
+        "TFT_Item_Spatula"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_TechieEmblemItem",
+      "name": "Ấn Chuyên Viên",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_techie.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Virtuosos19_Emblem",
+      "name": "Ấn Cổ Điển",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Virtuosos19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_ThirstyEmblemItem",
+      "name": "Ấn Cơ Điện",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_dynamo.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT3_Item_BattlecastEmblem",
+      "name": "Ấn Cỗ Máy Chiến Đấu",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set3/battlecast.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_AutomataEmblemItem",
+      "name": "Ấn Cỗ Máy Tự Động",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_automata.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_EdgeRunnerEmblemItem",
+      "name": "Ấn Công Nghệ Cao",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_exotech.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_RapidfireEmblemItem",
+      "name": "Ấn Cực Tốc",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_quickstriker.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_ChallengerEmblemItem",
+      "name": "Ấn Cực Tốc",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_quickstriker.png",
+      "composition": [
+        "TFT_Item_RecurveBow",
+        "TFT_Item_FryingPan"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_DestroyerEmblemItem",
+      "name": "Ấn Đao Phủ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_executioner.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_CutterEmblemItem",
+      "name": "Ấn Đao Phủ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_executioner.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemExecutioner",
+      "name": "Ấn Đao Phủ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_executioner.png",
+      "composition": [
+        "DA_Component_FryingPan",
+        "DA_Component_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_BruiserEmblemItem",
+      "name": "Ấn Đấu Sĩ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_bruiser.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_BruiserEmblemItem",
+      "name": "Ấn Đấu Sĩ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/bruiser_craftable.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_BrawlerEmblemItem",
+      "name": "Ấn Đấu Sĩ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_bruiser.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_BruiserEmblemItem",
+      "name": "Ấn Đấu Sĩ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_bruiser.png",
+      "composition": [
+        "TFT_Item_GiantsBelt",
+        "TFT_Item_FryingPan"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_HPTankEmblemItem",
+      "name": "Ấn Đấu Sĩ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_brawler.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemBrawler",
+      "name": "Ấn Đấu Sĩ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_brawler.png",
+      "composition": [
+        "DA_Component_FryingPan",
+        "DA_Component_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_DemaciaEmblemItem",
+      "name": "Ấn Demacia",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_demacia.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_StrongEmblemItem",
+      "name": "Ấn Đồ Tể",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_slayer.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_SlayerEmblemItem",
+      "name": "Ấn Đồ Tể",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_slayer.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Mosher19_Emblem",
+      "name": "Ấn Đồ Tể",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Mosher19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_RingKingsEmblemItem",
+      "name": "Ấn Đô Vật",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_luchador.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_SummonTraitEmblemItem",
+      "name": "Ấn Du Mục",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_sheperd.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_JuggernautEmblemItem",
+      "name": "Ấn Dũng Sĩ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_juggernaut.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_JuggernautEmblemItem",
+      "name": "Ấn Dũng Sĩ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_juggernaut.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Juggernaut19_Emblem",
+      "name": "Ấn Dũng Sĩ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Juggernaut19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_FreljordEmblemItem",
+      "name": "Ấn Freljord",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_freljord.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemBlackthorn",
+      "name": "Ấn Gai Đen",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_blackthorn.png",
+      "composition": [
+        "DA_Component_Spatula",
+        "DA_Component_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_FamilyEmblemItem",
+      "name": "Ấn Gia Đình",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_family.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_DarkStarEmblemItem",
+      "name": "Ấn Hắc Tinh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_darkstar.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT3_Item_DarkStarEmblem",
+      "name": "Ấn Hắc Tinh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set3/darkstar.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_HeavyweightEmblemItem",
+      "name": "Ấn Hạng Nặng",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_heavyweight.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_SpaceGrooveEmblemItem",
+      "name": "Ấn Hành Tinh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_spacegroove.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Frontman19_Emblem",
+      "name": "Ấn Hát Chính",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Frontman19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Heartsteel19_Emblem",
+      "name": "Ấn Heartsteel",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Heartsteel19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Hitmaker19_Emblem",
+      "name": "Ấn Hitmaker",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Hitmaker19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_GuardianEmblemItem",
+      "name": "Ấn Hộ Pháp",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/guardian.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT3_Item_ProtectorEmblem",
+      "name": "Ấn Hộ Vệ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set3/protector.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_CabalEmblemItem",
+      "name": "Ấn Hoa Hồng Đen",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_cabal.png",
+      "composition": [
+        "TFT_Item_NeedlesslyLargeRod",
+        "TFT_Item_Spatula"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemBlossom",
+      "name": "Ấn Hoa Linh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_blossom.png",
+      "composition": [
+        "DA_Component_Spatula",
+        "DA_Component_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemInferno",
+      "name": "Ấn Hỏa Ngục",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_inferno.png",
+      "composition": [
+        "DA_Component_Spatula",
+        "DA_Component_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_BattleAcademiaEmblemItem",
+      "name": "Ấn Học Viện",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_battleacademia.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_SupremeCellsEmblemItem",
+      "name": "Ấn Hội Tối Thượng",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_supremecells.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_VoidEmblemItem",
+      "name": "Ấn Hư Không",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_void.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_MirageEmblemItem",
+      "name": "Ấn Huyễn Long",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/mirage.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_IllBeats19_Emblem",
+      "name": "Ấn IllBeats",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_IllBeats19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_IoniaEmblemItem",
+      "name": "Ấn Ionia",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_ionia.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_IonicSpark19_Emblem",
+      "name": "Ấn Ionic Spark",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_IonicSpark19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Jazz19_Emblem",
+      "name": "Ấn Jazz",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Jazz19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_KDA19_Emblem",
+      "name": "Ấn K/DA",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_KDA19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT3_Item_BlademasterEmblem",
+      "name": "Ấn Kiếm Khách",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set3/blademaster.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_ShimmerscaleEmblemItem",
+      "name": "Ấn Kim Long",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/shimmerscale.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_ImmortalEmblemItem",
+      "name": "Ấn Kim Ngưu",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_goldenox.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_CavalierEmblemItem",
+      "name": "Ấn Kỵ Sĩ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/cavalier.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_SwiftEmblemItem",
+      "name": "Ấn Liên Kích",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_rapidfire.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemRapidfire",
+      "name": "Ấn Liên Kích",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_rapidfire.png",
+      "composition": [
+        "DA_Component_FryingPan",
+        "DA_Component_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_TempestEmblemItem",
+      "name": "Ấn Lôi Long",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/tempest_craftable.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT3_Item_InfiltratorEmblem",
+      "name": "Ấn Mật Thám",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set3/infiltrator.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemLunar",
+      "name": "Ấn Mặt Trăng",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_lunar.png",
+      "composition": [
+        "DA_Component_Spatula",
+        "DA_Component_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_DRXEmblemItem",
+      "name": "Ấn N.O.V.A.",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_nova.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Renegade19_Emblem",
+      "name": "Ấn Ngoại Đạo",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Renegade19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_JadeEmblemItem",
+      "name": "Ấn Ngọc Long",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/jade_craftable.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemPrimal",
+      "name": "Ấn Nguyên Sinh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_primal.png",
+      "composition": [
+        "DA_Component_Spatula",
+        "DA_Component_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_RebelEmblemItem",
+      "name": "Ấn Nổi Loạn",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_rebel.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT3_Item_RebelEmblem",
+      "name": "Ấn Nổi Loạn",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set3/rebel.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_NoxusEmblemItem",
+      "name": "Ấn Noxus",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_noxus.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Pentakill19_Emblem",
+      "name": "Ấn Pentakill",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Pentakill19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_CrystalRoseEmblemItem",
+      "name": "Ấn Pha Lê",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_crystalgambit.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_DemolitionistEmblemItem",
+      "name": "Ấn Pháo Binh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_artillerist.png",
+      "composition": [
+        "TFT_Item_BFSword",
+        "TFT_Item_FryingPan"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_CannoneerEmblemItem",
+      "name": "Ấn Pháo Thủ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/cannoneer_craftable.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_MageEmblemItem",
+      "name": "Ấn Pháp Sư",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/mage.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_SorcererEmblemItem",
+      "name": "Ấn Pháp Sư",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_arcanist.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Arcanist19_Emblem",
+      "name": "Ấn Pháp Sư",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Arcanist19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_ProdigyEmblemItem",
+      "name": "Ấn Phi Thường",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_prodigy.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_SpellslingerEmblemItem",
+      "name": "Ấn Phù Thủy",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_sorceror.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_SorcererEmblemItem",
+      "name": "Ấn Phù Thủy",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_sorcerer.png",
+      "composition": [
+        "TFT_Item_NeedlesslyLargeRod",
+        "TFT_Item_FryingPan"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_AmbusherEmblemItem",
+      "name": "Ấn Phục Kích",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_ambusher.png",
+      "composition": [
+        "TFT_Item_SparringGloves",
+        "TFT_Item_FryingPan"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Manager19_Emblem",
+      "name": "Ấn Quản Lý",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Manager19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_ShotcallerEmblemItem",
+      "name": "Ấn Quân Sư",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_strategist.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_ControllerEmblemItem",
+      "name": "Ấn Quân Sư",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_strategist.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_StreetDemonEmblemItem",
+      "name": "Ấn Quỷ Đường Phố",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_streetdemon.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_BallistekEmblemItem",
+      "name": "Ấn Robot Bộc Phá",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_boombots.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_DemonVision19_Emblem",
+      "name": "Ấn Rock",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_DemonVision19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_DarkWebEmblemItem",
+      "name": "Ấn Siêu Thú",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_animasquad.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_ChallengerEmblemItem",
+      "name": "Ấn Song Đấu",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_duelist.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemSlayer",
+      "name": "Ấn Tàn Phá",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_ravager.png",
+      "composition": [
+        "DA_Component_FryingPan",
+        "DA_Component_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_ASTraitEmblemItem",
+      "name": "Ấn Thách Đấu",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_challenger.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_FavoredEmblemItem",
+      "name": "Ấn Thần Phán",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_arbiter.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_DivinicorpEmblemItem",
+      "name": "Ấn Thần Pháp",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_divinicorp.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemElderwood",
+      "name": "Ấn Thần Rừng",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_elderwood.png",
+      "composition": [
+        "DA_Component_Spatula",
+        "DA_Component_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_EdgelordEmblemItem",
+      "name": "Ấn Thánh Ra Vẻ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_edgelord.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_ExperimentEmblemItem",
+      "name": "Ấn Thí Nghiệm",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_experiment.png",
+      "composition": [
+        "TFT_Item_GiantsBelt",
+        "TFT_Item_Spatula"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemHunter",
+      "name": "Ấn Thợ Săn",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_hunter.png",
+      "composition": [
+        "DA_Component_FryingPan",
+        "DA_Component_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_PulsefireEmblemItem",
+      "name": "Ấn Thời Không",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_timebreaker.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_InvokerEmblemItem",
+      "name": "Ấn Thuật Sĩ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_invoker.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemInvoker",
+      "name": "Ấn Thuật Sĩ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_invoker.png",
+      "composition": [
+        "DA_Component_FryingPan",
+        "DA_Component_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemSpellweaver",
+      "name": "Ấn Thuật Sư",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_spellweaver.png",
+      "composition": [
+        "DA_Component_FryingPan",
+        "DA_Component_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_LagoonEmblemItem",
+      "name": "Ấn Thủy Long",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/lagoon.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemFae",
+      "name": "Ấn Tiên Linh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_fae.png",
+      "composition": [
+        "DA_Component_Spatula",
+        "DA_Component_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_ShieldTankEmblemItem",
+      "name": "Ấn Tiên Phong",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_vanguard.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemVanguard",
+      "name": "Ấn Tiên Phong",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_vanguard.png",
+      "composition": [
+        "DA_Component_FryingPan",
+        "DA_Component_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_InvokerEmblemItem",
+      "name": "Ấn Tiên Tri",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_visionary.png",
+      "composition": [
+        "TFT_Item_TearOfTheGoddess",
+        "TFT_Item_FryingPan"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_AstronautEmblemItem",
+      "name": "Ấn Tinh Linh Chuông",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_meeple.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_18_EmblemSprykin",
+      "name": "Ấn Tinh Nghịch",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_sprykin.png",
+      "composition": [
+        "DA_Component_Spatula",
+        "DA_Component_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_SoulFighterEmblemItem",
+      "name": "Ấn Tinh Võ Sư",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_soulfighter.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_MeleeTraitEmblemItem",
+      "name": "Ấn Toán Cướp",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_marauder.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Swiftstriker19_Emblem",
+      "name": "Ấn Tốc Kích",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Swiftstriker19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_PrimordianEmblemItem",
+      "name": "Ấn Tộc Thượng Cổ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_primordian.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_TrueDamage19_Emblem",
+      "name": "Ấn True Damage",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_TrueDamage19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_TitanEmblemItem",
+      "name": "Ấn Vệ Binh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_sentinel.png",
+      "composition": [
+        "TFT_Item_ChainVest",
+        "TFT_Item_FryingPan"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT15_Item_StarGuardianEmblemItem",
+      "name": "Ấn Vệ Binh Tinh Tú",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_starguardian.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT3_Item_StarGuardianEmblem",
+      "name": "Ấn Vệ Binh Tinh Tú",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set3/starguardian.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_DefenderEmblemItem",
+      "name": "Ấn Vệ Quân",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_defender.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Bodyguard19_Emblem",
+      "name": "Ấn Vệ Sĩ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Bodyguard19_Emblem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_FlexTraitEmblemItem",
+      "name": "Ấn Viễn Chinh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_voyager.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT17_Item_AssassinTraitEmblemItem",
+      "name": "Ấn Vô Pháp",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_rogue.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT13_Item_PitFighterEmblemItem",
+      "name": "Ấn Võ Sĩ Lồng Sắt",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set13/tft_set13_emblem_pitfighter.png",
+      "composition": [
+        "TFT_Item_NegatronCloak",
+        "TFT_Item_FryingPan"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT3_Item_CelestialEmblem",
+      "name": "Ấn Vũ Trụ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set3/celestial.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT14_Item_MarksmanEmblemItem",
+      "name": "Ấn Xạ Thủ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_marksman.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT7_Item_SwiftshotEmblemItem",
+      "name": "Ấn Xạ Tiễn",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set7/swiftshot_craftable.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_YordleEmblemItem",
+      "name": "Ấn Yordle",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_yordle.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT16_Item_ZaunEmblemItem",
+      "name": "Ấn Zaun",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set16/tft16_emblem_zaun.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": true,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_GuardianAngel",
+      "name": "Áo Choàng Bóng Tối",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_guardianangel.png",
+      "composition": [
+        "TFT_Item_BFSword",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_EdgeOfNight",
+      "name": "Áo Choàng Bóng Tối",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_EdgeOfNight.png",
+      "composition": [
+        "DA_Component_BFSword",
+        "DA_Component_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_TacticiansRing",
+      "name": "Áo Choàng Chiến Thuật",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_tacticiansring.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_FryingPan"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_TacticiansCape",
+      "name": "Áo Choàng Chiến Thuật",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_TacticiansCape.png",
+      "composition": [
+        "DA_Component_Spatula",
+        "DA_Component_FryingPan"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_BrambleVest",
+      "name": "Áo Choàng Gai",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bramblevest.png",
+      "composition": [
+        "TFT_Item_ChainVest",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_BrambleVest",
+      "name": "Áo Choàng Gai",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_BrambleVest.png",
+      "composition": [
+        "DA_Component_ChainVest",
+        "DA_Component_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_RedBuff",
+      "name": "Áo Choàng Lửa",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_redbuff.png",
+      "composition": [
+        "TFT_Item_ChainVest",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_SunfireCape",
+      "name": "Áo Choàng Lửa",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SunfireCape.png",
+      "composition": [
+        "DA_Component_ChainVest",
+        "DA_Component_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_Quicksilver",
+      "name": "Áo Choàng Thủy Ngân",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_quicksilver.png",
+      "composition": [
+        "TFT_Item_SparringGloves",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Quicksilver",
+      "name": "Áo Choàng Thủy Ngân",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Quicksilver.png",
+      "composition": [
+        "DA_Component_NegatronCloak",
+        "DA_Component_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_UnstableConcoction",
+      "name": "Bàn Tay Công Lý",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_unstableconcoction.png",
+      "composition": [
+        "TFT_Item_TearOfTheGoddess",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_HandOfJustice",
+      "name": "Bàn Tay Công Lý",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_HandOfJustice.png",
+      "composition": [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_CorruptedHandOfJustice",
+      "name": "Bàn Tay Công Lý",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_unstableconcoction.png",
+      "composition": [
+        "TFT_Item_TearOfTheGoddess",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_RapidFireCannon",
+      "name": "Bùa Đỏ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_rapidfirecannon.png",
+      "composition": [
+        "TFT_Item_RecurveBow",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_RedBuff",
+      "name": "Bùa Đỏ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_RedBuff.png",
+      "composition": [
+        "DA_Component_RecurveBow",
+        "DA_Component_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Reforger",
+      "name": "Búa Rèn",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Reforger.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_BlueBuff",
+      "name": "Bùa Xanh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bluebuff.png",
+      "composition": [
+        "TFT_Item_TearOfTheGoddess",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_BlueBuff",
+      "name": "Bùa Xanh",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_BlueBuff.png",
+      "composition": [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_PowerGauntlet",
+      "name": "Chùy Đoản Côn",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_powergauntlet.png",
+      "composition": [
+        "TFT_Item_GiantsBelt",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_StrikersFlail",
+      "name": "Chùy Đoản Côn",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_StrikersFlail.png",
+      "composition": [
+        "DA_Component_GiantsBelt",
+        "DA_Component_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_ChaliceOfPower",
+      "name": "Cốc Sức Mạnh",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_ChaliceOfPower.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_LastWhisper",
+      "name": "Cung Xanh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_lastwhisper.png",
+      "composition": [
+        "TFT_Item_RecurveBow",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_LastWhisper",
+      "name": "Cung Xanh",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_LastWhisper.png",
+      "composition": [
+        "DA_Component_RecurveBow",
+        "DA_Component_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Heavenscale19_DangerousItem",
+      "name": "Cuộn Quái Thú",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Heavenscale19_DangerousItem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Heavenscale19_HeavenlyPrayer",
+      "name": "Cuộn Thỉnh Nguyện Thiên Giới",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Heavenscale19_HeavenlyPrayer.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_GuinsoosRageblade",
+      "name": "Cuồng Đao Guinsoo",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_guinsoosrageblade.png",
+      "composition": [
+        "TFT_Item_RecurveBow",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_GuinsoosRageblade",
+      "name": "Cuồng Đao Guinsoo",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_GuinsoosRageblade.png",
+      "composition": [
+        "DA_Component_RecurveBow",
+        "DA_Component_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_CorruptedGuinsoosRageblade",
+      "name": "Cuồng Đao Guinsoo",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_guinsoosrageblade.png",
+      "composition": [
+        "TFT_Item_RecurveBow",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_MadredsBloodrazor",
+      "name": "Diệt Khổng Lồ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_madredsbloodrazor.png",
+      "composition": [
+        "TFT_Item_BFSword",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_GiantSlayer",
+      "name": "Diệt Khổng Lồ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_GiantSlayer.png",
+      "composition": [
+        "DA_Component_RecurveBow",
+        "DA_Component_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_IonicSpark19_GreaterEncore",
+      "name": "Encore",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_IonicSpark19_GreaterEncore.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_IonicSpark19_LesserEncore",
+      "name": "Encore Nhỏ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_IonicSpark19_LesserEncore.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_JeweledGauntlet",
+      "name": "Găng Bảo Thạch",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_jeweledgauntlet.png",
+      "composition": [
+        "TFT_Item_NeedlesslyLargeRod",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_JeweledGauntlet",
+      "name": "Găng Bảo Thạch",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_JeweledGauntlet.png",
+      "composition": [
+        "DA_Component_SparringGloves",
+        "DA_Component_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_CorruptedJeweledGauntlet",
+      "name": "Găng Bảo Thạch",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_jeweledgauntlet.png",
+      "composition": [
+        "TFT_Item_NeedlesslyLargeRod",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_ThiefsGloves",
+      "name": "Găng Đạo Tặc",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_thiefsgloves.png",
+      "composition": [
+        "TFT_Item_SparringGloves",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_ThiefsGloves",
+      "name": "Găng Đạo Tặc",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_ThiefsGloves.png",
+      "composition": [
+        "DA_Component_SparringGloves",
+        "DA_Component_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_WarmogsArmor",
+      "name": "Giáp Máu Warmog",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_warmogsarmor.png",
+      "composition": [
+        "TFT_Item_GiantsBelt",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_WarmogsArmor",
+      "name": "Giáp Máu Warmog",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_WarmogsArmor.png",
+      "composition": [
+        "DA_Component_GiantsBelt",
+        "DA_Component_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_CorruptedWarmogsArmor",
+      "name": "Giáp Máu Warmog",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_warmogsarmor.png",
+      "composition": [
+        "TFT_Item_GiantsBelt",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_Redemption",
+      "name": "Giáp Tâm Linh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spiritvisagerr.png",
+      "composition": [
+        "TFT_Item_TearOfTheGoddess",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_SpiritVisage",
+      "name": "Giáp Tâm Linh",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SpiritVisage.png",
+      "composition": [
+        "DA_Component_GiantsBelt",
+        "DA_Component_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_CorruptedRedemption",
+      "name": "Giáp Tâm Linh",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spiritvisagerr.png",
+      "composition": [
+        "TFT_Item_TearOfTheGoddess",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_SpectralGauntlet",
+      "name": "Giáp Vai Nguyệt Thần",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spectralgauntlet.png",
+      "composition": [
+        "TFT_Item_NegatronCloak",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Evenshroud",
+      "name": "Giáp Vai Nguyệt Thần",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Evenshroud.png",
+      "composition": [
+        "DA_Component_NegatronCloak",
+        "DA_Component_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_Bloodthirster",
+      "name": "Huyết Kiếm",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bloodthirster.png",
+      "composition": [
+        "TFT_Item_BFSword",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Bloodthirster",
+      "name": "Huyết Kiếm",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Bloodthirster.png",
+      "composition": [
+        "DA_Component_BFSword",
+        "DA_Component_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_RanduinsOmen",
+      "name": "Khiên Băng Randuin",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_RanduinsOmen.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_HextechGunblade",
+      "name": "Kiếm Súng Hextech",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_hextechgunblade.png",
+      "composition": [
+        "TFT_Item_BFSword",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_HextechGunblade",
+      "name": "Kiếm Súng Hextech",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_HextechGunblade.png",
+      "composition": [
+        "DA_Component_BFSword",
+        "DA_Component_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_Deathblade",
+      "name": "Kiếm Tử Thần",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_deathblade.png",
+      "composition": [
+        "TFT_Item_BFSword",
+        "TFT_Item_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Deathblade",
+      "name": "Kiếm Tử Thần",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Deathblade.png",
+      "composition": [
+        "DA_Component_BFSword",
+        "DA_Component_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_CorruptedDeathblade",
+      "name": "Kiếm Tử Thần",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_deathblade.png",
+      "composition": [
+        "TFT_Item_BFSword",
+        "TFT_Item_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_TacticiansScepter",
+      "name": "Lá Chắn Chiến Thuật",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_tacticiansscepter.png",
+      "composition": [
+        "TFT_Item_FryingPan",
+        "TFT_Item_FryingPan"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_TacticiansShield",
+      "name": "Lá Chắn Chiến Thuật",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_TacticiansShield.png",
+      "composition": [
+        "DA_Component_FryingPan",
+        "DA_Component_FryingPan"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_FrozenHeart",
+      "name": "Lời Thề Hộ Vệ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_frozenheart.png",
+      "composition": [
+        "TFT_Item_TearOfTheGoddess",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_ProtectorsVow",
+      "name": "Lời Thề Hộ Vệ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_ProtectorsVow.png",
+      "composition": [
+        "DA_Component_ChainVest",
+        "DA_Component_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_ScissorSalvager",
+      "name": "Máy Tái Chế",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_ScissorSalvager.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_SteraksGage",
+      "name": "Móng Vuốt Sterak",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_steraksgage.png",
+      "composition": [
+        "TFT_Item_BFSword",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_SteraksGage",
+      "name": "Móng Vuốt Sterak",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SteraksGage.png",
+      "composition": [
+        "DA_Component_BFSword",
+        "DA_Component_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_RabadonsDeathcap",
+      "name": "Mũ Phù Thủy Rabadon",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_rabadonsdeathcap.png",
+      "composition": [
+        "TFT_Item_NeedlesslyLargeRod",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_RabadonsDeathcap",
+      "name": "Mũ Phù Thủy Rabadon",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_RabadonsDeathcap.png",
+      "composition": [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_CorruptedRabadonsDeathcap",
+      "name": "Mũ Phù Thủy Rabadon",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_rabadonsdeathcap.png",
+      "composition": [
+        "TFT_Item_NeedlesslyLargeRod",
+        "TFT_Item_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_AdaptiveHelm",
+      "name": "Mũ Thích Nghi",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_adaptivehelm.png",
+      "composition": [
+        "TFT_Item_NegatronCloak",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_AdaptiveHelm",
+      "name": "Mũ Thích Nghi",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_AdaptiveHelm.png",
+      "composition": [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_MasterworkUpgrade",
+      "name": "Nâng Cấp Tuyệt Phẩm",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_MasterworkUpgrade.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_Leviathan",
+      "name": "Nanh Nashor",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_leviathan.png",
+      "composition": [
+        "TFT_Item_RecurveBow",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_NashorsTooth",
+      "name": "Nanh Nashor",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_NashorsTooth.png",
+      "composition": [
+        "DA_Component_RecurveBow",
+        "DA_Component_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_SpearOfShojin",
+      "name": "Ngọn Giáo Shojin",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spearofshojin.png",
+      "composition": [
+        "TFT_Item_BFSword",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_SpearOfShojin",
+      "name": "Ngọn Giáo Shojin",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SpearOfShojin.png",
+      "composition": [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_BFSword"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_CorruptedSpearOfShojin",
+      "name": "Ngọn Giáo Shojin",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spearofshojin.png",
+      "composition": [
+        "TFT_Item_BFSword",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Heartsteel19_PrismaticQuestItem",
+      "name": "Nhiệm Vụ Kim Cương Heartsteel",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Heartsteel19_PrismaticQuestItem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_IonicSpark19_PrismaticQuestItem",
+      "name": "Nhiệm Vụ Kim Cương Ionic Spark",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_IonicSpark19_PrismaticQuestItem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_KDA19_PrismaticQuestItem",
+      "name": "Nhiệm Vụ Kim Cương KDA",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_KDA19_PrismaticQuestItem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Pentakill19_PrismaticQuestItem",
+      "name": "Nhiệm Vụ Kim Cương Pentakill",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Pentakill19_PrismaticQuestItem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_TrueDamage19_PrismaticQuestItem",
+      "name": "Nhiệm Vụ Kim Cương True Damage",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_TrueDamage19_PrismaticQuestItem.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_IonicSpark",
+      "name": "Nỏ Sét",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_ionicspark.png",
+      "composition": [
+        "TFT_Item_NeedlesslyLargeRod",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_IonicSpark",
+      "name": "Nỏ Sét",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_IonicSpark.png",
+      "composition": [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_Morellonomicon",
+      "name": "Quỷ Thư Morello",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_morellonomicon.png",
+      "composition": [
+        "TFT_Item_NeedlesslyLargeRod",
+        "TFT_Item_GiantsBelt"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Morellonomicon",
+      "name": "Quỷ Thư Morello",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Morellonomicon.png",
+      "composition": [
+        "DA_Component_GiantsBelt",
+        "DA_Component_NeedlesslyLargeRod"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_TitansResolve",
+      "name": "Quyền Năng Khổng Lồ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_titansresolve.png",
+      "composition": [
+        "TFT_Item_ChainVest",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_TitansResolve",
+      "name": "Quyền Năng Khổng Lồ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_TitansResolve.png",
+      "composition": [
+        "DA_Component_RecurveBow",
+        "DA_Component_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_ArchangelsStaff",
+      "name": "Quyền Trượng Thiên Thần",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_ArchangelsStaff.png",
+      "composition": [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_ArchangelsStaff",
+      "name": "Quyền Trượng Thiên Thần ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_archangelsstaff.png",
+      "composition": [
+        "TFT_Item_NeedlesslyLargeRod",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_LuckyItemChest",
+      "name": "Rương Trang Bị May Mắn",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_LuckyItemChest.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_CursedBlade",
+      "name": "tft_item_name_CursedBlade",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/tft_item_cursedblade.png",
+      "composition": [
+        "TFT_Item_CursedBlade",
+        "TFT_Item_CursedBlade"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_HextechChestguard",
+      "name": "tft_item_name_HextechChestguard",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/tft_item_hextechchestguard.png",
+      "composition": [
+        "TFT_Item_HextechChestguard",
+        "TFT_Item_HextechChestguard"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_RunaansHurricane",
+      "name": "Thịnh Nộ Thủy Quái",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_krakenslayer.png",
+      "composition": [
+        "TFT_Item_NegatronCloak",
+        "TFT_Item_RecurveBow"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_KrakensFury",
+      "name": "Thịnh Nộ Thủy Quái",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_KrakensFury.png",
+      "composition": [
+        "DA_Component_RecurveBow",
+        "DA_Component_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_ZZRotPortal",
+      "name": "Thông Đạo Zz'rot",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_ZZRotPortal.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_GargoyleStoneplate",
+      "name": "Thú Tượng Thạch Giáp",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_gargoylestoneplate.png",
+      "composition": [
+        "TFT_Item_ChainVest",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_GargoyleStoneplate",
+      "name": "Thú Tượng Thạch Giáp",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_GargoyleStoneplate.png",
+      "composition": [
+        "DA_Component_ChainVest",
+        "DA_Component_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_CorruptedGargoyleStoneplate",
+      "name": "Thú Tượng Thạch Giáp",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_gargoylestoneplate.png",
+      "composition": [
+        "TFT_Item_ChainVest",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_NightHarvester",
+      "name": "Trái Tim Kiên Định",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_nightharvester.png",
+      "composition": [
+        "TFT_Item_ChainVest",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_SteadfastHeart",
+      "name": "Trái Tim Kiên Định",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SteadfastHeart.png",
+      "composition": [
+        "DA_Component_ChainVest",
+        "DA_Component_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_StatikkShiv",
+      "name": "Trượng Hư Vô",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_voidstaff.png",
+      "composition": [
+        "TFT_Item_RecurveBow",
+        "TFT_Item_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_VoidStaff",
+      "name": "Trượng Hư Vô",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_VoidStaff.png",
+      "composition": [
+        "DA_Component_RecurveBow",
+        "DA_Component_TearOfTheGoddess"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_ZekesHerald",
+      "name": "Tụ Bão Zeke",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_ZekesHerald.png",
+      "composition": [],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_InfinityEdge",
+      "name": "Vô Cực Kiếm",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_infinityedge.png",
+      "composition": [
+        "TFT_Item_BFSword",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_InfinityEdge",
+      "name": "Vô Cực Kiếm",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_InfinityEdge.png",
+      "composition": [
+        "DA_Component_BFSword",
+        "DA_Component_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_CorruptedInfinityEdge",
+      "name": "Vô Cực Kiếm",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_infinityedge.png",
+      "composition": [
+        "TFT_Item_BFSword",
+        "TFT_Item_SparringGloves"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_TacticiansCrown",
+      "name": "Vương Miện Chiến Thuật",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_TacticiansCrown.png",
+      "composition": [
+        "DA_Component_Spatula",
+        "DA_Component_Spatula"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_ForceOfNature",
+      "name": "Vương Miện Chiến Thuật ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_forceofnature.png",
+      "composition": [
+        "TFT_Item_Spatula",
+        "TFT_Item_Spatula"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_Crownguard",
+      "name": "Vương Miện Hoàng Gia",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_crownguard.png",
+      "composition": [
+        "TFT_Item_NeedlesslyLargeRod",
+        "TFT_Item_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Crownguard",
+      "name": "Vương Miện Hoàng Gia",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Crownguard.png",
+      "composition": [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_ChainVest"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_DragonsClaw",
+      "name": "Vuốt Rồng",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_dragonsclaw.png",
+      "composition": [
+        "TFT_Item_NegatronCloak",
+        "TFT_Item_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_DragonsClaw",
+      "name": "Vuốt Rồng",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_DragonsClaw.png",
+      "composition": [
+        "DA_Component_NegatronCloak",
+        "DA_Component_NegatronCloak"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    }
+  ],
+  "components": [
+    {
+      "apiName": "TFT_Item_ChainVest",
+      "name": "Giáp Lưới",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_chainvest.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_RecurveBow",
+      "name": "Cung Gỗ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_recurvebow.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_CursedBlade",
+      "name": "tft_item_name_CursedBlade",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/tft_item_cursedblade.png",
+      "composition": [
+        "TFT_Item_CursedBlade",
+        "TFT_Item_CursedBlade"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_TearOfTheGoddess",
+      "name": "Nước Mắt Nữ Thần",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_tearofthegoddess.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_NegatronCloak",
+      "name": "Áo Choàng Bạc",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_negatroncloak.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_SparringGloves",
+      "name": "Găng Đấu Tập",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_sparringgloves.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_HextechChestguard",
+      "name": "tft_item_name_HextechChestguard",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/tft_item_hextechchestguard.png",
+      "composition": [
+        "TFT_Item_HextechChestguard",
+        "TFT_Item_HextechChestguard"
+      ],
+      "isCraftable": true,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_Spatula",
+      "name": "Siêu Xẻng",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spatula.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_BFSword",
+      "name": "Kiếm B.F.",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bfsword.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_GiantsBelt",
+      "name": "Đai Khổng Lồ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_giantsbelt.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_NeedlesslyLargeRod",
+      "name": "Gậy Quá Khổ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_needlesslylargerod.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "TFT_Item_FryingPan",
+      "name": "Chảo Vàng",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_fryingpan.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_NegatronCloak",
+      "name": "Áo Choàng Bạc",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_negatroncloak.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_TearOfTheGoddess",
+      "name": "Nước Mắt Nữ Thần",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_tearofthegoddess.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_BFSword",
+      "name": "Kiếm B.F.",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bfsword.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_RecurveBow",
+      "name": "Cung Gỗ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_recurvebow.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_GiantsBelt",
+      "name": "Đai Khổng Lồ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_giantsbelt.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_SparringGloves",
+      "name": "Găng Đấu Tập",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_sparringgloves.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_NeedlesslyLargeRod",
+      "name": "Gậy Quá Khổ",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_needlesslylargerod.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_Spatula",
+      "name": "Xẻng Vàng",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spatula.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_ChainVest",
+      "name": "Giáp Lưới",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_chainvest.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_FryingPan",
+      "name": "Chảo Vàng",
+      "iconUrl": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_fryingpan.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    }
+  ]
+}

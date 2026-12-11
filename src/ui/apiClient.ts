@@ -14,6 +14,7 @@ export interface CatalogResponse {
   champions: ChampionMeta[];
   traits: TraitMeta[];
   items: ItemMeta[];
+  components?: ItemMeta[];
 }
 
 export interface ConfigResponse extends SyncConfig {
@@ -61,27 +62,130 @@ declare global {
   }
 }
 
+const CLOUD_RAW_BASE = 'https://raw.githubusercontent.com/RyoPg/mac-tactician/main/data';
+
+export function isLocalBackendEnvironment(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (window.macMetaTft?.isElectron) return true;
+  const h = window.location.hostname;
+  return h === 'localhost' || h === '127.0.0.1' || window.location.protocol === 'file:';
+}
+
 const API_BASE =
   typeof window !== 'undefined' && window.location.protocol === 'file:'
     ? 'http://127.0.0.1:4577'
     : '';
 
+async function fetchWithCloudFallback<T>(
+  localApiPath: string,
+  cloudFileName: string
+): Promise<T> {
+  // 1. In Electron or localhost dev, prefer the local Node/SQLite backend first
+  if (isLocalBackendEnvironment()) {
+    try {
+      const res = await fetch(`${API_BASE}${localApiPath}`);
+      if (res.ok) return (await res.json()) as T;
+    } catch {
+      // Fallback to cloud/static below if local server isn't running
+    }
+  }
+
+  // 2. On Public Web (GitHub Pages / Vercel), fetch latest live data from GitHub main branch (cache-busted per 5 min)
+  const cacheBucket = Math.floor(Date.now() / (5 * 60 * 1000));
+  try {
+    const cloudRes = await fetch(`${CLOUD_RAW_BASE}/${cloudFileName}?v=${cacheBucket}`, {
+      signal: AbortSignal.timeout(8000),
+    });
+    if (cloudRes.ok) return (await cloudRes.json()) as T;
+  } catch {
+    // Fallback to bundled static asset in ./data/
+  }
+
+  // 3. Bundled static fallback in public/data/
+  const bundledRes = await fetch(`./data/${cloudFileName}`);
+  if (!bundledRes.ok) throw new Error(`HTTP ${bundledRes.status}`);
+  return (await bundledRes.json()) as T;
+}
+
+/** Synthesize catalog from snapshot if catalog.json isn't available yet */
+function synthesizeCatalogFromSnapshot(snap: MetaSnapshot): CatalogResponse {
+  const champMap = new Map<string, ChampionMeta>();
+  const traitMap = new Map<string, TraitMeta>();
+  const itemMap = new Map<string, ItemMeta>();
+
+  for (const c of snap.comps || []) {
+    for (const t of c.traits) {
+      if (!traitMap.has(t.apiName)) {
+        traitMap.set(t.apiName, {
+          apiName: t.apiName,
+          name: t.name,
+          iconUrl: t.iconUrl,
+          effects: [{ minUnits: Math.max(1, t.numUnits), maxUnits: 99, style: t.style || 3 }],
+        });
+      }
+    }
+    for (const u of c.units) {
+      if (!champMap.has(u.apiName)) {
+        champMap.set(u.apiName, {
+          apiName: u.apiName,
+          name: u.name,
+          cost: u.cost,
+          traits: u.traits,
+          iconUrl: u.iconUrl,
+          role: u.isMainTank ? 'Tank' : u.isCarry ? 'Carry' : null,
+          teamPlannerCode: null,
+        });
+      }
+      for (const it of [...u.bisItems, ...u.altItems]) {
+        if (!itemMap.has(it.apiName)) {
+          itemMap.set(it.apiName, {
+            apiName: it.apiName,
+            name: it.name,
+            iconUrl: it.iconUrl,
+            composition: [],
+            isCraftable: true,
+            isEmblem: false,
+            isRadiant: false,
+            isArtifact: false,
+          });
+        }
+      }
+    }
+  }
+
+  return {
+    setNumber: snap.setNumber,
+    setName: snap.setName,
+    champions: [...champMap.values()].sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name)),
+    traits: [...traitMap.values()].sort((a, b) => a.name.localeCompare(b.name)),
+    items: [...itemMap.values()].sort((a, b) => a.name.localeCompare(b.name)),
+    components: [],
+  };
+}
+
 export async function fetchMetaSnapshot(): Promise<MetaSnapshot> {
-  const res = await fetch(`${API_BASE}/api/comps`);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return await res.json();
+  return await fetchWithCloudFallback<MetaSnapshot>('/api/comps', 'comps.json');
 }
 
-export async function fetchCatalog(): Promise<CatalogResponse> {
-  const res = await fetch(`${API_BASE}/api/catalog`);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return await res.json();
+export async function fetchCatalog(fallbackSnap?: MetaSnapshot | null): Promise<CatalogResponse> {
+  try {
+    return await fetchWithCloudFallback<CatalogResponse>('/api/catalog', 'catalog.json');
+  } catch {
+    if (fallbackSnap) return synthesizeCatalogFromSnapshot(fallbackSnap);
+    const snap = await fetchMetaSnapshot();
+    return synthesizeCatalogFromSnapshot(snap);
+  }
 }
 
-export async function fetchSyncConfig(): Promise<ConfigResponse> {
-  const res = await fetch(`${API_BASE}/api/config`);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return await res.json();
+export async function fetchSyncConfig(): Promise<ConfigResponse | null> {
+  if (!isLocalBackendEnvironment()) return null;
+  try {
+    const res = await fetch(`${API_BASE}/api/config`);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
 }
 
 export async function updateSyncConfig(
@@ -97,6 +201,7 @@ export async function updateSyncConfig(
 }
 
 export async function triggerSyncNow(forceRefreshCDragon = false): Promise<void> {
+  if (!isLocalBackendEnvironment()) return;
   await fetch(`${API_BASE}/api/sync`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -108,6 +213,11 @@ export function subscribeLiveEvents(handlers: {
   onProgress?: (p: SyncProgress) => void;
   onSnapshot?: (s: MetaSnapshot) => void;
 }): () => void {
+  // Static Web hosting (GitHub Pages / Vercel) does not have an SSE /api/events endpoint
+  if (!isLocalBackendEnvironment()) {
+    return () => {};
+  }
+
   const es = new EventSource(`${API_BASE}/api/events`);
 
   es.addEventListener('progress', (ev) => {

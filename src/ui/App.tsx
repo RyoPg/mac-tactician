@@ -7,35 +7,58 @@ import {
   fetchMetaSnapshot,
   fetchSyncConfig,
   GameStatusInfo,
+  isLocalBackendEnvironment,
   subscribeLiveEvents,
   triggerSyncNow,
 } from './apiClient';
 import { FilterBar, FilterState } from './components/FilterBar';
 import { CompCard } from './components/CompCard';
 import { AugmentTierView } from './components/AugmentTierView';
+import { ItemsUnitsTierView } from './components/ItemsUnitsTierView';
+import { TeamBuilderView } from './components/TeamBuilderView';
 import { OverlayPinView } from './components/OverlayPinView';
 import { SyncStatusModal } from './components/SyncStatusModal';
 import {
   RefreshCw,
   Settings2,
-  Pin,
   Database,
   Sparkles,
   Radio,
   MonitorSmartphone,
   LayoutGrid,
+  Swords,
+  Hammer,
+  Download,
 } from 'lucide-react';
 
+type ActiveTab = 'comps' | 'augments' | 'items' | 'builder';
+
+function getInitialTab(): ActiveTab {
+  if (typeof window === 'undefined') return 'comps';
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('build')) return 'builder';
+  const t = params.get('tab');
+  if (t === 'augments' || t === 'items' || t === 'builder') return t;
+  return 'comps';
+}
+
+function getSharedCompId(): string | null {
+  if (typeof window === 'undefined') return null;
+  return new URLSearchParams(window.location.search).get('comp');
+}
+
 export const App: React.FC = () => {
+  const isLocalBackend = isLocalBackendEnvironment();
   const [isOverlayRoute, setIsOverlayRoute] = useState(
     () => window.location.hash === '#overlay'
   );
   const [snapshot, setSnapshot] = useState<MetaSnapshot | null>(null);
   const [catalog, setCatalog] = useState<CatalogResponse | null>(null);
   const [config, setConfig] = useState<ConfigResponse | null>(null);
+  const [webRefreshing, setWebRefreshing] = useState(false);
   const [progress, setProgress] = useState<SyncProgress>({
     status: 'idle',
-    message: 'Đang kết nối...',
+    message: 'Đang tải dữ liệu Meta...',
     fetchedMatchesThisRun: 0,
     targetMatchesThisRun: 0,
     totalMatchesInDb: 0,
@@ -45,10 +68,11 @@ export const App: React.FC = () => {
   });
 
   const [pinnedComp, setPinnedComp] = useState<MetaComp | null>(null);
-  const [webFloatingPreview, setWebFloatingPreview] = useState(false);
+  const [builderSeedComp, setBuilderSeedComp] = useState<MetaComp | null>(null);
   const [syncModalOpen, setSyncModalOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<'comps' | 'augments'>('comps');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(getInitialTab);
   const [gameStatus, setGameStatus] = useState<GameStatusInfo | null>(null);
+  const sharedCompId = useMemo(getSharedCompId, []);
 
   const [filters, setFilters] = useState<FilterState>({
     search: '',
@@ -66,24 +90,27 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  useEffect(() => {
-    fetchMetaSnapshot()
-      .then((snap) => {
-        setSnapshot(snap);
-        if (snap.comps.length > 0) {
-          setPinnedComp((prev) => prev || snap.comps[0]);
-        }
-      })
-      .catch(() => {});
+  const loadAllData = async () => {
+    try {
+      const snap = await fetchMetaSnapshot();
+      setSnapshot(snap);
+      if (snap.comps.length > 0) {
+        setPinnedComp((prev) => prev || snap.comps[0]);
+      }
+      const cat = await fetchCatalog(snap);
+      setCatalog(cat);
+    } catch {}
+  };
 
-    fetchCatalog().then(setCatalog).catch(() => {});
+  useEffect(() => {
+    loadAllData();
     fetchSyncConfig().then(setConfig).catch(() => {});
 
     const unsubEvents = subscribeLiveEvents({
       onProgress: (p) => setProgress(p),
       onSnapshot: (s) => {
         setSnapshot(s);
-        fetchCatalog().then(setCatalog).catch(() => {});
+        fetchCatalog(s).then(setCatalog).catch(() => {});
       },
     });
 
@@ -104,13 +131,27 @@ export const App: React.FC = () => {
     };
   }, []);
 
+  const handleRefreshClick = async () => {
+    if (isLocalBackend) {
+      triggerSyncNow(false);
+    } else {
+      setWebRefreshing(true);
+      await loadAllData();
+      setWebRefreshing(false);
+    }
+  };
+
   const handlePinComp = async (comp: MetaComp) => {
     setPinnedComp(comp);
     if (window.macMetaTft?.isElectron) {
       await window.macMetaTft.pinCompToOverlay(comp);
-    } else {
-      setWebFloatingPreview(true);
     }
+  };
+
+  const handleOpenInBuilder = (comp: MetaComp) => {
+    setBuilderSeedComp(comp);
+    setActiveTab('builder');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const filteredComps = useMemo(() => {
@@ -120,16 +161,10 @@ export const App: React.FC = () => {
     const matchesFilter = list.filter((c) => {
       if (filters.tier !== 'ALL' && c.tier !== filters.tier) return false;
       if (filters.playstyle !== 'ALL' && c.playstyle !== filters.playstyle) return false;
-      if (
-        filters.championApi &&
-        !c.units.some((u) => u.apiName === filters.championApi)
-      ) {
+      if (filters.championApi && !c.units.some((u) => u.apiName === filters.championApi)) {
         return false;
       }
-      if (
-        filters.traitName &&
-        !c.traits.some((t) => t.name === filters.traitName)
-      ) {
+      if (filters.traitName && !c.traits.some((t) => t.name === filters.traitName)) {
         return false;
       }
       if (
@@ -151,6 +186,11 @@ export const App: React.FC = () => {
     });
 
     matchesFilter.sort((a, b) => {
+      // If a shared comp URL was opened, pin that comp to the top!
+      if (sharedCompId) {
+        if (a.id === sharedCompId) return -1;
+        if (b.id === sharedCompId) return 1;
+      }
       switch (filters.sortBy) {
         case 'avg_place':
           return a.avgPlacement - b.avgPlacement;
@@ -167,9 +207,9 @@ export const App: React.FC = () => {
     });
 
     return matchesFilter;
-  }, [snapshot, filters]);
+  }, [snapshot, filters, sharedCompId]);
 
-  // Dedicated Transparent Click-Through HUD Overlay (#overlay)
+  // Dedicated Transparent Click-Through HUD Overlay (#overlay) for macOS Electron App
   if (isOverlayRoute) {
     return (
       <div className="w-screen h-screen bg-transparent">
@@ -191,19 +231,49 @@ export const App: React.FC = () => {
   }
 
   const isSyncing =
+    webRefreshing ||
     progress.status === 'syncing_cdragon' ||
     progress.status === 'harvesting_riot' ||
     progress.status === 'clustering';
 
   const lastUpdatedLabel = snapshot?.generatedAt
-    ? new Date(snapshot.generatedAt).toLocaleTimeString('vi-VN', {
+    ? new Date(snapshot.generatedAt).toLocaleString('vi-VN', {
         hour: '2-digit',
         minute: '2-digit',
+        day: '2-digit',
+        month: '2-digit',
       })
     : '--:--';
 
+  const navItems: Array<{ id: ActiveTab; label: string; shortLabel: string; icon: React.ReactNode }> = [
+    {
+      id: 'comps',
+      label: `Đội hình Meta (${snapshot?.comps.length ?? 0})`,
+      shortLabel: 'Đội hình',
+      icon: <LayoutGrid className="w-4 h-4" />,
+    },
+    {
+      id: 'augments',
+      label: `Lõi Công Nghệ S–F (${snapshot?.augments?.length ?? 0})`,
+      shortLabel: 'Lõi S–F',
+      icon: <Sparkles className="w-4 h-4" />,
+    },
+    {
+      id: 'items',
+      label: 'Trang bị & Tướng',
+      shortLabel: 'Trang bị',
+      icon: <Swords className="w-4 h-4" />,
+    },
+    {
+      id: 'builder',
+      label: 'Xếp Đội Hình',
+      shortLabel: 'Xếp bài',
+      icon: <Hammer className="w-4 h-4" />,
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-[#0b0e14] text-slate-100 pb-16">
+    <div className="min-h-screen bg-[#0b0e14] text-slate-100 pb-24 md:pb-16 flex flex-col">
       {/* Top Header Bar */}
       <header className="sticky top-0 z-30 bg-[#0d111a]/95 backdrop-blur-md border-b border-slate-800/80">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -212,7 +282,7 @@ export const App: React.FC = () => {
               TFT
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="font-extrabold text-base tracking-tight text-white">
                   Mac Tactician
                 </h1>
@@ -222,7 +292,7 @@ export const App: React.FC = () => {
                   </span>
                 )}
                 <span
-                  className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium ${
+                  className={`hidden sm:flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium ${
                     snapshot?.dataSource === 'riot_live'
                       ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
                       : 'bg-indigo-500/15 text-indigo-300 border border-indigo-500/30'
@@ -231,57 +301,75 @@ export const App: React.FC = () => {
                   <Radio className="w-3 h-3" />
                   {snapshot?.dataSource === 'riot_live'
                     ? `Live Riot API (${snapshot.regions.map((r) => r.toUpperCase()).join(', ')})`
-                    : 'Dữ liệu Khởi chạy CDragon'}
+                    : 'Dữ liệu CDragon'}
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
-                {isSyncing
+                {isSyncing && isLocalBackend
                   ? progress.message
-                  : `Cập nhật lúc ${lastUpdatedLabel} • Phân tích ${
+                  : `Cập nhật ${lastUpdatedLabel} • Phân tích ${
                       snapshot?.totalMatchesAnalyzed ?? 0
-                    } trận (${snapshot?.totalBoardsAnalyzed ?? 0} bàn đấu)`}
+                    } trận Thách Đấu / Cao Thủ (${snapshot?.totalBoardsAnalyzed ?? 0} bàn)`}
               </p>
             </div>
           </div>
 
-          {/* Right Header Controls */}
+          {/* Right Header Controls (Context-aware: Public Web vs Local Mac App) */}
           <div className="flex items-center gap-2">
             <button
               type="button"
               disabled={isSyncing}
-              onClick={() => triggerSyncNow(false)}
+              onClick={handleRefreshClick}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#161d2b] hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-200 disabled:opacity-50 transition cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 text-amber-400 ${isSyncing ? 'animate-spin' : ''}`} />
-              {isSyncing ? 'Đang đồng bộ...' : 'Cập nhật ngay'}
+              <span className="hidden sm:inline">
+                {isSyncing ? 'Đang tải...' : 'Làm mới'}
+              </span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                if (pinnedComp) handlePinComp(pinnedComp);
-              }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#161d2b] hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-amber-300 transition cursor-pointer"
-            >
-              <MonitorSmartphone className="w-3.5 h-3.5" />
-              Mini Overlay
-            </button>
+            {isLocalBackend ? (
+              <>
+                {window.macMetaTft?.isElectron && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (pinnedComp) handlePinComp(pinnedComp);
+                    }}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#161d2b] hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-amber-300 transition cursor-pointer"
+                  >
+                    <MonitorSmartphone className="w-3.5 h-3.5" />
+                    HUD Trong Trận
+                  </button>
+                )}
 
-            <button
-              type="button"
-              onClick={() => setSyncModalOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs font-bold shadow-md shadow-amber-500/15 transition cursor-pointer"
-            >
-              <Settings2 className="w-3.5 h-3.5" />
-              Cấu hình Riot API
-            </button>
+                <button
+                  type="button"
+                  onClick={() => setSyncModalOpen(true)}
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs font-bold shadow-md shadow-amber-500/15 transition cursor-pointer"
+                >
+                  <Settings2 className="w-3.5 h-3.5" />
+                  Cấu hình Riot API
+                </button>
+              </>
+            ) : (
+              <a
+                href="https://github.com/RyoPg/mac-tactician/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs font-bold shadow-md shadow-amber-500/15 transition"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Tải App macOS (HUD Tự đọc Lõi)
+              </a>
+            )}
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 pt-5 space-y-4">
-        {/* macOS Screen Recording Permission Callout */}
+      <main className="max-w-7xl w-full mx-auto px-4 pt-4 space-y-4 flex-1">
+        {/* macOS Screen Recording Permission Callout (Electron only) */}
         {window.macMetaTft?.isElectron && gameStatus?.screenPermission !== 'granted' && (
           <div className="bg-rose-950/50 border border-rose-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="text-rose-100">
@@ -297,61 +385,41 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* Main Navigation Tabs: Comps vs Augments (S-F) */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        {/* Desktop Navigation Bar */}
+        <div className="hidden md:flex items-center justify-between gap-3">
           <div className="inline-flex items-center bg-[#121722] p-1 rounded-xl border border-slate-800/90 shadow">
-            <button
-              type="button"
-              onClick={() => setActiveTab('comps')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
-                activeTab === 'comps'
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow'
-                  : 'text-slate-400 hover:text-slate-100'
-              }`}
-            >
-              <LayoutGrid className="w-3.5 h-3.5" />
-              Đội hình Meta ({snapshot?.comps.length ?? 0})
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('augments')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
-                activeTab === 'augments'
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow'
-                  : 'text-slate-400 hover:text-slate-100'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              Lõi Công Nghệ • Bậc S–F ({snapshot?.augments?.length ?? 0})
-            </button>
+            {navItems.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  activeTab === tab.id
+                    ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow'
+                    : 'text-slate-400 hover:text-slate-100'
+                }`}
+              >
+                {tab.icon}
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Callout banner when Riot API Key hasn't been configured yet */}
-        {snapshot?.dataSource === 'bootstrap_demo' && (
-          <div className="bg-gradient-to-r from-indigo-950/70 via-[#131926] to-amber-950/40 border border-indigo-500/30 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2.5">
-              <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-              <div className="text-slate-200">
-                <strong>Sẵn sàng sử dụng!</strong> Hệ thống đã tự tải toàn bộ tướng, tộc/hệ & trang bị tiếng Việt mới nhất của{' '}
-                <strong>{snapshot.setName}</strong>. Dán <strong>Riot API Key</strong> miễn phí vào Cài đặt để bắt đầu kéo trận Thách Đấu / Cao Thủ thực tế liên tục 24/7.
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setSyncModalOpen(true)}
-              className="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-semibold shrink-0 cursor-pointer"
-            >
-              Nhập Riot API Key →
-            </button>
-          </div>
-        )}
-
+        {/* Active View */}
         {activeTab === 'augments' ? (
           <AugmentTierView augments={snapshot?.augments || []} />
+        ) : activeTab === 'items' ? (
+          <ItemsUnitsTierView comps={snapshot?.comps || []} catalog={catalog} />
+        ) : activeTab === 'builder' ? (
+          <TeamBuilderView
+            catalog={catalog}
+            comps={snapshot?.comps || []}
+            seedComp={builderSeedComp}
+            onConsumedSeed={() => setBuilderSeedComp(null)}
+          />
         ) : (
           <>
-            {/* Filter Bar */}
             <FilterBar
               filters={filters}
               onChange={setFilters}
@@ -360,15 +428,14 @@ export const App: React.FC = () => {
               totalComps={snapshot?.comps.length ?? 0}
             />
 
-            {/* Comps List */}
             {filteredComps.length === 0 ? (
               <div className="bg-[#121722] border border-slate-800 rounded-xl p-10 text-center space-y-2">
                 <Database className="w-7 h-7 text-slate-500 mx-auto" />
                 <div className="text-sm font-semibold text-slate-300">
-                  Không tìm thấy đội hình phù hợp với bộ lọc hiện tại
+                  {snapshot ? 'Không tìm thấy đội hình phù hợp với bộ lọc' : 'Đang tải dữ liệu đội hình Meta...'}
                 </div>
                 <div className="text-xs text-slate-500">
-                  Hãy thử xóa bớt điều kiện lọc tướng/trang bị hoặc đợi đồng bộ xong dữ liệu.
+                  Hãy thử xóa bớt điều kiện lọc tướng/trang bị hoặc đợi dữ liệu tải xong.
                 </div>
               </div>
             ) : (
@@ -378,7 +445,9 @@ export const App: React.FC = () => {
                     key={comp.id}
                     comp={comp}
                     onPinComp={handlePinComp}
+                    onOpenInBuilder={handleOpenInBuilder}
                     isPinned={pinnedComp?.id === comp.id}
+                    defaultExpanded={sharedCompId === comp.id}
                   />
                 ))}
               </div>
@@ -387,33 +456,56 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* In-browser Floating Overlay Preview (when running in Safari/Chrome instead of Electron) */}
-      {webFloatingPreview && !window.macMetaTft?.isElectron && (
-        <div className="fixed bottom-4 right-4 z-40 w-[490px] max-w-[95vw]">
-          <div className="mb-1 flex items-center justify-end">
-            <span className="px-2 py-0.5 rounded bg-slate-900/90 border border-slate-700 text-[10px] text-slate-400 flex items-center gap-1">
-              <Pin className="w-3 h-3 text-amber-400" />
-              Xem trước Mini Overlay (Chạy bản Mac App để nổi đè lên cửa sổ game TFT)
-            </span>
-          </div>
-          <OverlayPinView
-            pinnedComp={pinnedComp}
-            allComps={snapshot?.comps || []}
-            augments={snapshot?.augments || []}
-            onSelectComp={setPinnedComp}
-            onCloseOverlay={() => setWebFloatingPreview(false)}
-          />
+      {/* Footer (SEO & Riot Legal Jibber Jabber Disclaimer) */}
+      <footer className="max-w-7xl w-full mx-auto px-4 pt-10 pb-4 text-[11px] text-slate-500">
+        <div className="border-t border-slate-800/80 pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <p>
+            <strong className="text-slate-300">Mac Tactician</strong> — Công cụ tra cứu Đội hình Meta, Bậc Lõi Công Nghệ (S–F), Trang bị & Xếp đội hình Đấu Trường Chân Lý miễn phí.
+          </p>
+          <a
+            href="https://github.com/RyoPg/mac-tactician"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-amber-400/90 hover:text-amber-300 shrink-0"
+          >
+            Mã nguồn mở trên GitHub →
+          </a>
         </div>
-      )}
+        <p className="mt-1.5 text-[10px] text-slate-600">
+          Mac Tactician không được chứng nhận bởi Riot Games và không phản ánh quan điểm hay ý kiến của Riot Games hoặc bất kỳ ai tham gia sản xuất, quản lý Đấu Trường Chân Lý. Teamfight Tactics và Riot Games là nhãn hiệu của Riot Games, Inc.
+        </p>
+      </footer>
 
-      {/* Riot API & Continuous Sync Settings Modal */}
-      <SyncStatusModal
-        open={syncModalOpen}
-        onClose={() => setSyncModalOpen(false)}
-        config={config}
-        progress={progress}
-        onConfigUpdated={(updated) => setConfig(updated)}
-      />
+      {/* Mobile Sticky Bottom Tab Navigation (1-hand friendly for phones) */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0d111a]/95 backdrop-blur-md border-t border-slate-800 grid grid-cols-4 px-1 py-1.5">
+        {navItems.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => {
+              setActiveTab(tab.id);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className={`flex flex-col items-center justify-center gap-0.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer ${
+              activeTab === tab.id ? 'text-amber-400' : 'text-slate-400'
+            }`}
+          >
+            {tab.icon}
+            <span>{tab.shortLabel}</span>
+          </button>
+        ))}
+      </nav>
+
+      {/* Riot API & Continuous Sync Settings Modal (Local/Electron mode only) */}
+      {isLocalBackend && (
+        <SyncStatusModal
+          open={syncModalOpen}
+          onClose={() => setSyncModalOpen(false)}
+          config={config}
+          progress={progress}
+          onConfigUpdated={(updated) => setConfig(updated)}
+        />
+      )}
     </div>
   );
 };

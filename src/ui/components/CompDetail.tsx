@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { MetaComp } from '../../engine/types';
-import { Copy, Check, Pin, Sparkles, Shield, Swords } from 'lucide-react';
+import { HexBoardPreview } from './HexBoardPreview';
+import { Copy, Check, Pin, Sparkles, Shield, Swords, Share2, Hammer } from 'lucide-react';
 
 interface Props {
   comp: MetaComp;
   onPinComp: (comp: MetaComp) => void;
+  onOpenInBuilder?: (comp: MetaComp) => void;
 }
 
 const COST_TEXT_COLORS: Record<number, string> = {
@@ -15,9 +17,10 @@ const COST_TEXT_COLORS: Record<number, string> = {
   5: 'text-amber-400',
 };
 
-export const CompDetail: React.FC<Props> = ({ comp, onPinComp }) => {
+export const CompDetail: React.FC<Props> = ({ comp, onPinComp, onOpenInBuilder }) => {
   const [copiedSummary, setCopiedSummary] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [copiedShare, setCopiedShare] = useState(false);
 
   const itemizedUnits = comp.units.filter(
     (u) => (u.isCarry || u.isMainTank) && u.bisItems.length > 0
@@ -43,6 +46,14 @@ export const CompDetail: React.FC<Props> = ({ comp, onPinComp }) => {
     await navigator.clipboard.writeText(comp.teamPlannerString);
     setCopiedCode(true);
     setTimeout(() => setCopiedCode(false), 1800);
+  };
+
+  const copyShareUrl = async () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('comp', comp.id);
+    await navigator.clipboard.writeText(url.toString());
+    setCopiedShare(true);
+    setTimeout(() => setCopiedShare(false), 1800);
   };
 
   return (
@@ -75,12 +86,32 @@ export const CompDetail: React.FC<Props> = ({ comp, onPinComp }) => {
             </button>
             <button
               type="button"
-              onClick={() => onPinComp(comp)}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-medium transition cursor-pointer"
+              onClick={copyShareUrl}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 transition cursor-pointer"
             >
-              <Pin className="w-3.5 h-3.5" />
-              Ghim lên góc màn hình
+              {copiedShare ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5" />}
+              {copiedShare ? 'Đã chép link!' : 'Chia sẻ bài'}
             </button>
+            {onOpenInBuilder && (
+              <button
+                type="button"
+                onClick={() => onOpenInBuilder(comp)}
+                className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-300 hover:bg-sky-500/25 transition cursor-pointer"
+              >
+                <Hammer className="w-3.5 h-3.5" />
+                Mở Xếp Đội Hình
+              </button>
+            )}
+            {window.macMetaTft?.isElectron && (
+              <button
+                type="button"
+                onClick={() => onPinComp(comp)}
+                className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-medium transition cursor-pointer"
+              >
+                <Pin className="w-3.5 h-3.5" />
+                Ghim HUD
+              </button>
+            )}
           </div>
         </div>
 
@@ -161,6 +192,9 @@ export const CompDetail: React.FC<Props> = ({ comp, onPinComp }) => {
             </div>
           ))}
         </div>
+
+        {/* 4x7 Hexagonal Board Positioning Guide */}
+        <HexBoardPreview comp={comp} />
       </div>
 
       {/* Right 5 cols: Placement Distribution #1..#8 & Unit Stats */}

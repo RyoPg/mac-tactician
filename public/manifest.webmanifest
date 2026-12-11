@@ -1,0 +1,18 @@
+{
+  "name": "Mac Tactician — Đội Hình & Lõi TFT",
+  "short_name": "Tactician",
+  "description": "Đội hình Đấu Trường Chân Lý Meta, Bậc Lõi S–F, Trang bị BIS & Xếp đội hình 4x7",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
