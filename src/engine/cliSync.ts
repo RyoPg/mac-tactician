@@ -50,11 +50,15 @@ async function main() {
     const perCycle = process.env.MATCHES_PER_REGION
       ? Number(process.env.MATCHES_PER_REGION)
       : undefined;
+    const rollingHours = process.env.ROLLING_HOURS_WINDOW
+      ? Number(process.env.ROLLING_HOURS_WINDOW)
+      : undefined;
 
     await orchestrator.updateConfig({
       riotApiKey: process.env.RIOT_API_KEY,
       ...(envRegions ? { regions: envRegions } : {}),
       ...(perCycle ? { matchesPerRegionCycle: perCycle } : {}),
+      ...(rollingHours ? { rollingHoursWindow: rollingHours } : {}),
     });
   }
 

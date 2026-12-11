@@ -2,8 +2,8 @@ name: Continuous TFT Meta Sync
 
 on:
   schedule:
-    # Tự động chạy mỗi 4 giờ (0đ trên GitHub Actions)
-    - cron: '15 */4 * * *'
+    # Tự động kéo thêm hàng trăm trận mỗi 2 giờ & gộp vào kho nghìn trận 48h (Patch 19.1c)
+    - cron: '15 */2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,22 +22,31 @@ jobs:
           node-version: '24'
           cache: 'npm'
 
+      - name: Restore rolling SQLite high-elo match database
+        uses: actions/cache@v4
+        with:
+          path: data/metatft.sqlite
+          key: tft-sqlite-v2-${{ github.run_id }}
+          restore-keys: |
+            tft-sqlite-v2-
+
       - name: Install dependencies
         run: npm ci
 
-      - name: Harvest High-Elo Matches & Recompute Meta Comps
+      - name: Harvest Multi-Region High-Elo Matches & Recompute Meta Comps
         env:
           RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
-          META_REGIONS: 'vn2,kr'
-          MATCHES_PER_REGION: '40'
+          META_REGIONS: 'vn2,kr,na1,euw1'
+          MATCHES_PER_REGION: '110'
+          ROLLING_HOURS_WINDOW: '48'
         run: npm run sync
 
-      - name: Commit updated comps.json snapshot
+      - name: Commit updated multi-thousand-match snapshot & portable pool
         run: |
           if [[ -f data/comps.json ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add -f data/comps.json data/catalog.json 2>/dev/null || git add -f data/comps.json
-            git diff --staged --quiet || git commit -m "chore(meta): update live TFT meta comps snapshot"
+            git add -f data/comps.json data/catalog.json data/matches_pool.json.gz 2>/dev/null || git add -f data/comps.json
+            git diff --staged --quiet || git commit -m "chore(meta): update live 19.1c high-elo meta snapshot"
             git push
           fi

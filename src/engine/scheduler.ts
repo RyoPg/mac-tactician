@@ -132,35 +132,39 @@ export class MetaSyncOrchestrator extends EventEmitter {
 
       const apiKey = config.riotApiKey.trim();
       if (apiKey) {
-        const regions = config.regions.length > 0 ? config.regions : (['vn2', 'kr'] as const);
-        const perRegionTarget = Math.max(10, config.matchesPerRegionCycle || 45);
+        const regions =
+          config.regions.length > 0 ? config.regions : (['vn2', 'kr', 'na1', 'euw1'] as const);
+        const perRegionTarget = Math.max(15, config.matchesPerRegionCycle || 80);
         this.progress.targetMatchesThisRun = regions.length * perRegionTarget;
 
-        let totalFetched = 0;
-        for (const region of regions) {
-          const regionCount = await this.harvester.harvestRegion(
-            region,
-            apiKey,
-            perRegionTarget,
-            {
-              onStatus: (msg, fetchedInRegion) => {
-                this.progress.fetchedMatchesThisRun = totalFetched + fetchedInRegion;
-                this.progress.totalMatchesInDb = this.storage.getTotalMatchCount();
-                this.updateStatus('harvesting_riot', msg);
+        // Harvest all configured regions IN PARALLEL (each regional routing cluster has its own independent rate-limit bucket!)
+        const perRegionCounts = new Map<string, number>();
+        await Promise.all(
+          regions.map((region) =>
+            this.harvester.harvestRegion(
+              region,
+              apiKey,
+              perRegionTarget,
+              {
+                onStatus: (msg, fetchedInRegion) => {
+                  perRegionCounts.set(region, fetchedInRegion);
+                  let sum = 0;
+                  for (const v of perRegionCounts.values()) sum += v;
+                  this.progress.fetchedMatchesThisRun = sum;
+                  this.progress.totalMatchesInDb = this.storage.getTotalMatchCount();
+                  this.updateStatus('harvesting_riot', msg);
+                },
               },
-              onBatchSaved: async () => {
-                // Recompute intermediate live snapshot every 20 matches so UI updates continuously!
-                await this.recomputeLiveSnapshot(config, cdragonDb);
-              },
-            }
-          );
-          totalFetched += regionCount;
-        }
+              Math.max(24, config.rollingHoursWindow || 48)
+            )
+          )
+        );
 
-        this.storage.pruneOldMatches(10);
+        this.storage.pruneOldMatches(6);
+        this.storage.exportPortableMatchPool(Math.max(48, (config.rollingHoursWindow || 48) + 6));
         this.progress.totalMatchesInDb = this.storage.getTotalMatchCount();
 
-        this.updateStatus('clustering', 'Đang gom cụm bàn đấu & tính toán chỉ số Meta...');
+        this.updateStatus('clustering', 'Đang gom cụm hàng nghìn bàn đấu & tính toán chỉ số Meta...');
         const liveSnap = await this.recomputeLiveSnapshot(config, cdragonDb);
         if (liveSnap && liveSnap.comps.length > 0) {
           this.finishSuccess(liveSnap);

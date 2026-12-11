@@ -50,22 +50,39 @@ export interface HarvestCallbacks {
 }
 
 export class RiotHarvester {
-  private limiter: RiotRateLimiter;
+  private regionLimiters = new Map<ServerRegion, RiotRateLimiter>();
   private storage: MetaStorage;
 
-  constructor(storage: MetaStorage, limiter = new RiotRateLimiter()) {
+  constructor(storage: MetaStorage, defaultLimiter?: RiotRateLimiter) {
     this.storage = storage;
-    this.limiter = limiter;
+    if (defaultLimiter) {
+      for (const r of ['vn2', 'kr', 'na1', 'euw1'] as ServerRegion[]) {
+        this.regionLimiters.set(r, defaultLimiter);
+      }
+    }
+  }
+
+  private getLimiter(region: ServerRegion): RiotRateLimiter {
+    let lim = this.regionLimiters.get(region);
+    if (!lim) {
+      // Riot enforces app rate limits independently per regional/platform routing cluster!
+      lim = new RiotRateLimiter(18, 92);
+      this.regionLimiters.set(region, lim);
+    }
+    return lim;
   }
 
   public async harvestRegion(
     region: ServerRegion,
     apiKey: string,
-    targetNewMatches = 45,
-    callbacks?: HarvestCallbacks
+    targetNewMatches = 80,
+    callbacks?: HarvestCallbacks,
+    maxAgeHours = 48
   ): Promise<number> {
     const routing = REGION_ROUTING[region];
     if (!routing) throw new Error(`Không hỗ trợ máy chủ: ${region}`);
+    const limiter = this.getLimiter(region);
+    const cutoffMs = Date.now() - maxAgeHours * 3600 * 1000;
 
     callbacks?.onStatus?.(
       `Đang tải danh sách Thách Đấu / Đại Cao Thủ ${routing.label}...`,
@@ -78,8 +95,8 @@ export class RiotHarvester {
       return 0;
     }
 
-    // Shuffle slightly among top players so repeated 30-min syncs sample fresh lobbies across the ladder
-    const topSlice = players.slice(0, 120);
+    // Sample broadly across Challenger + GM + Master ladder (up to 240 players) for large, unbiased sample sizes
+    const topSlice = players.slice(0, 240);
     for (let i = topSlice.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [topSlice[i], topSlice[j]] = [topSlice[j], topSlice[i]];
@@ -93,13 +110,12 @@ export class RiotHarvester {
 
       const idsUrl = `${routing.regionalHost}/tft/match/v1/matches/by-puuid/${encodeURIComponent(
         player.puuid
-      )}/ids?start=0&count=15`;
+      )}/ids?start=0&count=20`;
 
       let matchIds: string[] = [];
       try {
-        matchIds = await this.limiter.fetchJson<string[]>(idsUrl, apiKey);
+        matchIds = await limiter.fetchJson<string[]>(idsUrl, apiKey);
       } catch (err: any) {
-        // Propagate auth errors immediately; skip single-player transient errors
         if (String(err?.message || '').includes('Riot API Key')) throw err;
         continue;
       }
@@ -112,23 +128,29 @@ export class RiotHarvester {
           matchId
         )}`;
         try {
-          const matchDto = await this.limiter.fetchJson<RiotMatchDto>(matchUrl, apiKey);
-          // Only store standard TFT Ranked (1100) or Normal (1090) with 8 players
+          const matchDto = await limiter.fetchJson<RiotMatchDto>(matchUrl, apiKey);
+          const gameTime = Number(matchDto?.info?.game_datetime || 0);
+          // Match IDs are returned newest-first: stop scanning older matches for this player once past 48h window!
+          if (gameTime > 0 && gameTime < cutoffMs) {
+            break;
+          }
+
+          // Strictly Ranked TFT (queue_id === 1100) with 8 players — never pollute meta stats with Normal games!
           if (
             matchDto?.info?.participants?.length >= 8 &&
-            (matchDto.info.queue_id === 1100 || matchDto.info.queue_id === 1090)
+            matchDto.info.queue_id === 1100
           ) {
             this.storage.saveMatch(region, matchDto);
             newlySaved++;
             sinceLastBatchCallback++;
 
             callbacks?.onStatus?.(
-              `[${routing.label}] Đã tải ${newlySaved}/${targetNewMatches} trận mới (${matchId})...`,
+              `[${routing.label}] Đã tải ${newlySaved}/${targetNewMatches} trận Xếp Hạng mới (${matchId})...`,
               newlySaved,
               targetNewMatches
             );
 
-            if (sinceLastBatchCallback >= 20) {
+            if (sinceLastBatchCallback >= 35) {
               sinceLastBatchCallback = 0;
               await callbacks?.onBatchSaved?.(newlySaved);
             }
@@ -147,10 +169,11 @@ export class RiotHarvester {
     apiKey: string
   ): Promise<StoredPlayerEntry[]> {
     const cached = this.storage.getCachedPlayers(region);
-    if (cached.length >= 25) {
+    if (cached.length >= 80) {
       return cached;
     }
 
+    const limiter = this.getLimiter(region);
     const routing = REGION_ROUTING[region];
     const tiers = ['challenger', 'grandmaster', 'master'] as const;
     const collected: StoredPlayerEntry[] = [];
@@ -158,18 +181,17 @@ export class RiotHarvester {
 
     for (const tier of tiers) {
       const url = `${routing.platformHost}/tft/league/v1/${tier}`;
-      const league = await this.limiter.fetchJson<LeagueListResponse>(url, apiKey);
+      const league = await limiter.fetchJson<LeagueListResponse>(url, apiKey);
       const entries = Array.isArray(league?.entries) ? league.entries : [];
       entries.sort((a, b) => Number(b.leaguePoints || 0) - Number(a.leaguePoints || 0));
 
-      for (const entry of entries.slice(0, 80)) {
+      for (const entry of entries.slice(0, 140)) {
         let puuid = entry.puuid;
         if (!puuid && entry.summonerId) {
-          // Fallback for older league schemas that only return summonerId
           const sumUrl = `${routing.platformHost}/tft/summoner/v1/summoners/${encodeURIComponent(
             entry.summonerId
           )}`;
-          const sum = await this.limiter.fetchJson<SummonerDto>(sumUrl, apiKey);
+          const sum = await limiter.fetchJson<SummonerDto>(sumUrl, apiKey);
           puuid = sum?.puuid;
         }
         if (puuid) {
@@ -181,10 +203,10 @@ export class RiotHarvester {
             updatedAt: now,
           });
         }
-        if (collected.length >= 100) break;
+        if (collected.length >= 250) break;
       }
 
-      if (collected.length >= 50) break;
+      if (collected.length >= 160) break;
     }
 
     // Early-set ladder reset fallback: if Challenger+GM+Master has < 40 players, include Diamond I & Emerald I
@@ -194,7 +216,7 @@ export class RiotHarvester {
         if (collected.length >= 80) break;
         try {
           const url = `${routing.platformHost}/tft/league/v1/${fallbackEp}`;
-          const rows = await this.limiter.fetchJson<
+          const rows = await limiter.fetchJson<
             Array<{ puuid?: string; summonerId?: string; leaguePoints?: number; tier?: string }>
           >(url, apiKey);
           const sorted = (Array.isArray(rows) ? rows : []).sort(

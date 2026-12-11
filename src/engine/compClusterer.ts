@@ -163,7 +163,10 @@ export class CompClusterer {
     }
 
     // Compute core units for candidate clusters with enough Top-4 appearances
-    const minTop4Count = Math.max(3, Math.floor(totalMatches * 0.015));
+    const minTop4Count =
+      totalMatches >= 300
+        ? Math.max(12, Math.floor(totalMatches * 0.007))
+        : Math.max(3, Math.floor(totalMatches * 0.015));
     let viableClusters = rawClusters.filter((c) => c.boards.length >= minTop4Count);
     if (viableClusters.length === 0) {
       viableClusters = rawClusters.slice(0, 12);
@@ -222,8 +225,11 @@ export class CompClusterer {
       }
     }
 
-    // Filter clusters with meaningful sample sizes
-    const minSample = Math.max(4, Math.floor(totalMatches * 0.025));
+    // Filter clusters with meaningful sample sizes (eliminates 2-7 game flukes on large datasets!)
+    const minSample =
+      totalMatches >= 300
+        ? Math.max(24, Math.floor(totalMatches * 0.011))
+        : Math.max(4, Math.floor(totalMatches * 0.025));
     const finalClusters = mergedClusters.filter((c) => c.boards.length >= minSample);
 
     // Previous snapshot map for trend delta calculation
@@ -401,8 +407,8 @@ export class CompClusterer {
     // Pick rate = average number of players playing this comp per 8-player lobby
     const pickRate = Number((n / Math.max(1, totalMatches)).toFixed(2));
 
-    // Bayesian smoothed placement toward global mean 4.50 (prior weight K = 14) + slight bonus for proven pick rate
-    const priorK = 14;
+    // Empirical Bayes smoothed placement toward global mean 4.50 (stronger prior K=28 on large datasets prevents small-sample outliers)
+    const priorK = totalMatches >= 400 ? 28 : 14;
     const smoothedPlace = (sumPlace + priorK * 4.5) / (n + priorK);
     const bayesianScore = Number(
       (smoothedPlace - Math.min(0.18, pickRate * 0.12)).toFixed(4)
@@ -634,17 +640,19 @@ export class CompClusterer {
     const total = sortedComps.length;
     if (total === 0) return;
 
+    const maxSMinSamples =
+      sortedComps.length > 0 && sortedComps[0].sampleCount >= 60 ? 80 : 8;
     for (let i = 0; i < total; i++) {
       const c = sortedComps[i];
       const pct = i / total;
       let tier: TierGrade;
-      if (c.sampleCount >= 8 && (c.bayesianScore <= 3.95 || pct < 0.22)) {
+      if (c.sampleCount >= maxSMinSamples && (c.bayesianScore <= 3.80 || pct < 0.20)) {
         tier = 'S';
-      } else if (c.bayesianScore <= 4.30 || pct < 0.50) {
+      } else if (c.bayesianScore <= 4.15 || pct < 0.48) {
         tier = 'A';
-      } else if (c.bayesianScore <= 4.55 || pct < 0.75) {
+      } else if (c.bayesianScore <= 4.48 || pct < 0.76) {
         tier = 'B';
-      } else if (c.bayesianScore <= 4.82 || pct < 0.90 || total < 6) {
+      } else if (c.bayesianScore <= 4.78 || pct < 0.90 || total < 6) {
         tier = 'C';
       } else {
         tier = 'F';

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import zlib from 'node:zlib';
 import {
   MetaSnapshot,
   RiotMatchDto,
@@ -8,21 +9,29 @@ import {
   SyncConfig,
 } from './types';
 
+// Current live TFT hotfix sub-patch (Riot's Unreal game_version omits server-side b/c hotfix letters)
+const LIVE_SET19_PATCH_OVERRIDE = process.env.TFT_PATCH_LABEL || '19.1c';
+
 export function extractPatchVersion(gameVersion?: string | null, setNumber?: number): string {
+  if (setNumber === 19 && (!gameVersion || gameVersion.includes('?.?'))) {
+    return LIVE_SET19_PATCH_OVERRIDE;
+  }
   if (!gameVersion) return setNumber ? `${setNumber}.1` : 'Unknown';
-  // Examples: "Linux Version 17.4.651.8912 (Dec 01 2026/...)" or "Version 19.1..."
-  const match = gameVersion.match(/(\d+\.\d+)/);
-  if (match) return match[1];
-  // Set 19 Unreal Engine builds may return "TFT Unreal Version ?.?.?.?"
+  const match = gameVersion.match(/(\d+\.\d+[a-z]?)/i);
+  if (match) {
+    const base = match[1];
+    if (base === '19.1') return LIVE_SET19_PATCH_OVERRIDE;
+    return base;
+  }
   return setNumber ? `${setNumber}.1` : 'Live';
 }
 
 const DEFAULT_CONFIG: SyncConfig = {
   riotApiKey: process.env.RIOT_API_KEY || '',
-  regions: ['vn2', 'kr'],
+  regions: ['vn2', 'kr', 'na1', 'euw1'],
   syncIntervalMinutes: 30,
-  matchesPerRegionCycle: 45,
-  rollingHoursWindow: 72,
+  matchesPerRegionCycle: 80,
+  rollingHoursWindow: 48, // 48h window ensures post-hotfix (e.g. 19.1c) purity
   remoteSnapshotUrl:
     process.env.REMOTE_SNAPSHOT_URL ||
     'https://raw.githubusercontent.com/RyoPg/mac-tactician/main/data/comps.json',
@@ -36,6 +45,19 @@ export interface StoredPlayerEntry {
   updatedAt: number;
 }
 
+interface CompactPoolMatch {
+  id: string;
+  r: ServerRegion;
+  s: number;
+  t: number;
+  p: Array<{
+    pl: number;
+    lv: number;
+    tr: Array<[string, number, number]>; // [name, num_units, style]
+    u: Array<[string, number, number, string[]]>; // [character_id, tier, rarity, itemNames]
+  }>;
+}
+
 export class MetaStorage {
   private db: DatabaseSync;
   private dataDir: string;
@@ -46,6 +68,11 @@ export class MetaStorage {
     const dbPath = path.join(this.dataDir, 'metatft.sqlite');
     this.db = new DatabaseSync(dbPath);
     this.initSchema();
+    this.importPortableMatchPool();
+  }
+
+  private getPoolFilePath(): string {
+    return path.join(this.dataDir, 'matches_pool.json.gz');
   }
 
   private initSchema(): void {
@@ -65,7 +92,7 @@ export class MetaStorage {
       );
 
       CREATE INDEX IF NOT EXISTS idx_matches_patch_time
-        ON matches(tft_set_number, patch_version, game_datetime DESC);
+        ON matches(tft_set_number, queue_id, game_datetime DESC);
 
       CREATE TABLE IF NOT EXISTS high_elo_puuids (
         puuid TEXT PRIMARY KEY,
@@ -93,6 +120,186 @@ export class MetaStorage {
     `);
   }
 
+  /**
+   * Hydrates SQLite from the portable anonymized compressed pool (data/matches_pool.json.gz)
+   * so GitHub Actions & fresh machines immediately start with THOUSANDS of high-elo matches
+   * instead of resetting to 0!
+   */
+  public importPortableMatchPool(): number {
+    const poolPath = this.getPoolFilePath();
+    if (!fs.existsSync(poolPath)) return 0;
+
+    try {
+      const compressed = fs.readFileSync(poolPath);
+      const rawJson = zlib.gunzipSync(compressed).toString('utf-8');
+      const items = JSON.parse(rawJson) as CompactPoolMatch[];
+      if (!Array.isArray(items) || items.length === 0) return 0;
+
+      const checkStmt = this.db.prepare('SELECT 1 FROM matches WHERE match_id = ?');
+      const insertStmt = this.db.prepare(`
+        INSERT OR IGNORE INTO matches(
+          match_id, region, patch_version, tft_set_number, queue_id, game_datetime, fetched_at, payload
+        ) VALUES (?, ?, ?, ?, 1100, ?, ?, ?)
+      `);
+
+      let imported = 0;
+      const now = Date.now();
+      this.db.exec('BEGIN');
+      try {
+        for (const m of items) {
+          if (!m?.id || checkStmt.get(m.id)) continue;
+          const dto: RiotMatchDto = {
+            metadata: { data_version: '6', match_id: m.id, participants: [] },
+            info: {
+              game_datetime: m.t,
+              game_length: 2100,
+              game_version: '',
+              queue_id: 1100,
+              tft_set_number: m.s,
+              participants: m.p.map((pt) => ({
+                puuid: '',
+                placement: pt.pl,
+                level: pt.lv,
+                last_round: 35,
+                gold_left: 0,
+                players_eliminated: 0,
+                traits: pt.tr.map(([name, num_units, style]) => ({
+                  name,
+                  num_units,
+                  style,
+                  tier_current: 1,
+                  tier_total: 1,
+                })),
+                units: pt.u.map(([character_id, tier, rarity, itemNames]) => ({
+                  character_id,
+                  tier,
+                  rarity,
+                  itemNames,
+                })),
+              })),
+            },
+          };
+          const patch = extractPatchVersion('', m.s);
+          insertStmt.run(m.id, m.r, patch, m.s, m.t, now, JSON.stringify(dto));
+          imported++;
+        }
+        this.db.exec('COMMIT');
+      } catch (e) {
+        this.db.exec('ROLLBACK');
+        throw e;
+      }
+      return imported;
+    } catch {
+      return 0;
+    }
+  }
+
+  /**
+   * Exports up to 4,500 recent Ranked matches (anonymized: zero PUUIDs, zero keys)
+   * into data/matches_pool.json.gz (~1 MB) so multi-thousand-match sample sizes persist across CI runs.
+   */
+  public exportPortableMatchPool(rollingHours = 54, maxMatches = 4500): number {
+    const cutoff = Date.now() - rollingHours * 3600 * 1000;
+    const rows = this.db
+      .prepare(
+        `
+        SELECT match_id, region, tft_set_number, game_datetime, payload
+        FROM matches
+        WHERE queue_id = 1100 AND game_datetime >= ?
+        ORDER BY game_datetime DESC
+        LIMIT ?
+      `
+      )
+      .all(cutoff, maxMatches) as Array<{
+      match_id: string;
+      region: ServerRegion;
+      tft_set_number: number;
+      game_datetime: number;
+      payload: string;
+    }>;
+
+    if (rows.length === 0) return 0;
+
+    const compact: CompactPoolMatch[] = [];
+    for (const r of rows) {
+      try {
+        const dto = JSON.parse(r.payload) as RiotMatchDto;
+        if (!dto?.info?.participants?.length) continue;
+        compact.push({
+          id: r.match_id,
+          r: r.region,
+          s: r.tft_set_number,
+          t: r.game_datetime,
+          p: dto.info.participants.map((pt) => ({
+            pl: pt.placement,
+            lv: pt.level,
+            tr: (pt.traits || [])
+              .filter((t) => t.style && t.style >= 1)
+              .map((t) => [t.name, t.num_units, t.style]),
+            u: (pt.units || []).map((u) => [
+              u.character_id,
+              u.tier || 1,
+              u.rarity || 0,
+              u.itemNames || [],
+            ]),
+          })),
+        });
+      } catch {}
+    }
+
+    const gz = zlib.gzipSync(Buffer.from(JSON.stringify(compact), 'utf-8'), { level: 9 });
+    const outPath = this.getPoolFilePath();
+    const tmpPath = `${outPath}.tmp`;
+    fs.writeFileSync(tmpPath, gz);
+    fs.renameSync(tmpPath, outPath);
+    return compact.length;
+  }
+
+  /** Merges matches from another SQLite database file into this storage */
+  public mergeFromAnotherSqlite(otherSqlitePath: string): number {
+    if (!fs.existsSync(otherSqlitePath)) return 0;
+    const other = new DatabaseSync(otherSqlitePath);
+    try {
+      const rows = other
+        .prepare(
+          `SELECT match_id, region, patch_version, tft_set_number, queue_id, game_datetime, fetched_at, payload
+           FROM matches WHERE queue_id = 1100`
+        )
+        .all() as Array<any>;
+
+      const insertStmt = this.db.prepare(`
+        INSERT OR IGNORE INTO matches(
+          match_id, region, patch_version, tft_set_number, queue_id, game_datetime, fetched_at, payload
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      `);
+      let added = 0;
+      this.db.exec('BEGIN');
+      try {
+        for (const r of rows) {
+          const patch = extractPatchVersion('', r.tft_set_number) || r.patch_version;
+          const res = insertStmt.run(
+            r.match_id,
+            r.region,
+            patch,
+            r.tft_set_number,
+            r.queue_id,
+            r.game_datetime,
+            r.fetched_at,
+            r.payload
+          );
+          added += Number(res.changes || 0);
+        }
+        this.db.exec('COMMIT');
+      } catch (e) {
+        this.db.exec('ROLLBACK');
+        throw e;
+      }
+      return added;
+    } finally {
+      other.close();
+    }
+  }
+
   public getConfig(): SyncConfig {
     const stmt = this.db.prepare('SELECT value FROM settings WHERE key = ?');
     const row = stmt.get('sync_config') as { value: string } | undefined;
@@ -104,7 +311,6 @@ export class MetaStorage {
       return {
         ...DEFAULT_CONFIG,
         ...parsed,
-        // Allow env variable override if config key is empty
         riotApiKey: parsed.riotApiKey || process.env.RIOT_API_KEY || '',
       };
     } catch {
@@ -190,24 +396,29 @@ export class MetaStorage {
   }
 
   public getTotalMatchCount(): number {
-    const row = this.db.prepare('SELECT COUNT(*) as cnt FROM matches').get() as { cnt: number };
+    const row = this.db.prepare('SELECT COUNT(*) as cnt FROM matches WHERE queue_id = 1100').get() as {
+      cnt: number;
+    };
     return Number(row?.cnt || 0);
   }
 
   public getRecentRankedMatches(
     regions: ServerRegion[],
-    rollingHours = 72
+    rollingHours = 48
   ): {
     matches: RiotMatchDto[];
     latestPatch: string;
     latestSetNumber: number;
   } {
     const cutoffMs = Date.now() - rollingHours * 3600 * 1000;
-    // Ranked TFT queue_id is 1100 (also accept 1090 normal only if no ranked exist)
     const placeholders = regions.map(() => '?').join(',');
     const regionFilter = regions.length > 0 ? `AND region IN (${placeholders})` : '';
 
-    // Find newest set & numeric patch (e.g. 17.10 > 17.4 > 17.3) among recent ranked matches
+    // Normalize any Set 19 "19.1" rows in DB to the active hotfix label (e.g. "19.1c") so they unify cleanly
+    this.db
+      .prepare(`UPDATE matches SET patch_version = ? WHERE tft_set_number = 19 AND patch_version LIKE '19.1%'`)
+      .run(LIVE_SET19_PATCH_OVERRIDE);
+
     const patchSortExpr = `
       tft_set_number DESC,
       CAST(
@@ -222,10 +433,11 @@ export class MetaStorage {
           ELSE '0'
         END AS INTEGER
       ) DESC,
+      patch_version DESC,
       MAX(game_datetime) DESC
     `;
 
-    const latestMetaStmt = this.db.prepare(`
+    const setStmt = this.db.prepare(`
       SELECT tft_set_number, patch_version, COUNT(*) as cnt
       FROM matches
       WHERE queue_id = 1100 AND game_datetime >= ? ${regionFilter}
@@ -233,12 +445,13 @@ export class MetaStorage {
       ORDER BY ${patchSortExpr}
       LIMIT 1
     `);
-    let latestMeta = latestMetaStmt.get(cutoffMs, ...regions) as
+    let latestMeta = setStmt.get(cutoffMs, ...regions) as
       | { tft_set_number: number; patch_version: string; cnt: number }
       | undefined;
 
-    // Fallback if matches are slightly older than rollingHours
+    let effectiveCutoff = cutoffMs;
     if (!latestMeta) {
+      effectiveCutoff = 0;
       const anyMetaStmt = this.db.prepare(`
         SELECT tft_set_number, patch_version, COUNT(*) as cnt
         FROM matches
@@ -256,19 +469,22 @@ export class MetaStorage {
       return { matches: [], latestPatch: 'Unknown', latestSetNumber: 0 };
     }
 
+    // STRICTLY filter by patch_version AND game_datetime >= effectiveCutoff (48h hotfix window!)
     const rowsStmt = this.db.prepare(`
       SELECT payload
       FROM matches
       WHERE queue_id = 1100
         AND tft_set_number = ?
         AND patch_version = ?
+        AND game_datetime >= ?
         ${regionFilter}
       ORDER BY game_datetime DESC
-      LIMIT 2500
+      LIMIT 10000
     `);
     const rows = rowsStmt.all(
       latestMeta.tft_set_number,
       latestMeta.patch_version,
+      effectiveCutoff,
       ...regions
     ) as Array<{ payload: string }>;
 
@@ -276,19 +492,23 @@ export class MetaStorage {
     for (const r of rows) {
       try {
         matches.push(JSON.parse(r.payload) as RiotMatchDto);
-      } catch {
-        // Ignore malformed row
-      }
+      } catch {}
     }
+
+    const resolvedPatch =
+      latestMeta.tft_set_number === 19
+        ? LIVE_SET19_PATCH_OVERRIDE
+        : extractPatchVersion(matches[0]?.info?.game_version, latestMeta.tft_set_number) ||
+          latestMeta.patch_version;
 
     return {
       matches,
-      latestPatch: latestMeta.patch_version,
+      latestPatch: resolvedPatch,
       latestSetNumber: latestMeta.tft_set_number,
     };
   }
 
-  public pruneOldMatches(keepDays = 10): number {
+  public pruneOldMatches(keepDays = 6): number {
     const cutoff = Date.now() - keepDays * 24 * 3600 * 1000;
     const res = this.db.prepare('DELETE FROM matches WHERE game_datetime < ?').run(cutoff);
     return Number(res.changes || 0);
@@ -306,13 +526,11 @@ export class MetaStorage {
       JSON.stringify(snapshot)
     );
 
-    // Keep last 25 snapshots in DB to avoid bloat
     this.db.exec(`
       DELETE FROM snapshots
       WHERE id NOT IN (SELECT id FROM snapshots ORDER BY id DESC LIMIT 25)
     `);
 
-    // Also write atomic comps.json for fast startup & GitHub Actions static hosting
     const outPath = path.join(this.dataDir, 'comps.json');
     const tmpPath = `${outPath}.tmp`;
     fs.writeFileSync(tmpPath, JSON.stringify(snapshot, null, 2), 'utf-8');
@@ -324,9 +542,7 @@ export class MetaStorage {
     if (fs.existsSync(jsonPath)) {
       try {
         return JSON.parse(fs.readFileSync(jsonPath, 'utf-8')) as MetaSnapshot;
-      } catch {
-        // Fallback to SQLite
-      }
+      } catch {}
     }
     const row = this.db
       .prepare('SELECT payload FROM snapshots ORDER BY id DESC LIMIT 1')
