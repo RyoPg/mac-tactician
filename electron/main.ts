@@ -73,12 +73,18 @@ function resolveWritableDataDir(projectRoot: string): string {
     }
   }
 
-  // Seed bundled live comps.json into userData if missing
-  const bundledComps = path.join(process.resourcesPath, 'data', 'comps.json');
-  const targetComps = path.join(userDataDir, 'comps.json');
-  if (fs.existsSync(bundledComps) && !fs.existsSync(targetComps)) {
+  // Seed or upgrade bundled data files (comps.json, catalog.json, explorer_boards.json) when app bundle has newer snapshot
+  for (const fname of ['comps.json', 'catalog.json', 'explorer_boards.json']) {
+    const bundledFile = path.join(process.resourcesPath, 'data', fname);
+    const targetFile = path.join(userDataDir, fname);
+    if (!fs.existsSync(bundledFile)) continue;
     try {
-      fs.copyFileSync(bundledComps, targetComps);
+      const shouldCopy =
+        !fs.existsSync(targetFile) ||
+        fs.statSync(bundledFile).mtimeMs > fs.statSync(targetFile).mtimeMs;
+      if (shouldCopy) {
+        fs.copyFileSync(bundledFile, targetFile);
+      }
     } catch {
       // Non-fatal
     }

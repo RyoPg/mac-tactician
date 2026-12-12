@@ -39,6 +39,14 @@
         "to": "data/comps.json"
       },
       {
+        "from": "data/catalog.json",
+        "to": "data/catalog.json"
+      },
+      {
+        "from": "data/explorer_boards.json",
+        "to": "data/explorer_boards.json"
+      },
+      {
         "from": "bin/tft-ocr",
         "to": "bin/tft-ocr"
       }
