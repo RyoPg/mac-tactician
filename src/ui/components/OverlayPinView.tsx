@@ -36,10 +36,12 @@ export const OverlayPinView: React.FC<Props> = () => {
   const [combat, setCombat] = useState<{
     inCombat: boolean;
     winRate: number | null;
+    summaryLabel: string;
     matchedTraits: string[];
   }>({
     inCombat: false,
     winRate: null,
+    summaryLabel: '',
     matchedTraits: [],
   });
   const [augmentHits, setAugmentHits] = useState<DetectedAugmentHit[]>([]);
@@ -50,6 +52,7 @@ export const OverlayPinView: React.FC<Props> = () => {
         setCombat({
           inCombat: Boolean(c.inCombat),
           winRate: typeof c.winRate === 'number' ? c.winRate : null,
+          summaryLabel: typeof (c as any).summaryLabel === 'string' ? (c as any).summaryLabel : '',
           matchedTraits: Array.isArray(c.matchedTraits) ? c.matchedTraits : [],
         });
       }
@@ -81,15 +84,22 @@ export const OverlayPinView: React.FC<Props> = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none select-none bg-transparent overflow-hidden">
-      {/* 1. Win Rate % Pill — ONLY visible during active combat round (never in lobby or planning!) */}
+      {/* 1. Win Rate % Pill — ONLY visible during active combat round, showing verified unit/star/item comparison! */}
       {combat.inCombat && combat.winRate !== null && augmentHits.length === 0 && (
-        <div className="fixed left-1/2 -translate-x-1/2 top-[76px] flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0b0e14]/88 backdrop-blur-md border border-slate-700/80 shadow-xl">
-          <span className="text-xs font-semibold text-slate-300 uppercase tracking-wide">
-            Tỉ lệ thắng
-          </span>
-          <span className={`text-lg font-black leading-none ${winRateColor(combat.winRate)}`}>
-            {combat.winRate.toFixed(1)}%
-          </span>
+        <div className="fixed left-1/2 -translate-x-1/2 top-[76px] flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-2xl bg-[#0b0e14]/90 backdrop-blur-md border border-slate-700/80 shadow-xl">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold text-slate-300 uppercase tracking-wide">
+              Tỉ lệ thắng
+            </span>
+            <span className={`text-lg font-black leading-none ${winRateColor(combat.winRate)}`}>
+              {combat.winRate.toFixed(1)}%
+            </span>
+          </div>
+          {combat.summaryLabel && (
+            <span className="text-[10px] text-slate-400 font-medium">
+              {combat.summaryLabel}
+            </span>
+          )}
         </div>
       )}
 

@@ -1,10 +1,14 @@
 import React, { useMemo, useState } from 'react';
-import { ItemMeta, MetaComp, TierGrade } from '../../engine/types';
+import {
+  ItemMeta,
+  MetaSnapshot,
+  TierGrade,
+} from '../../engine/types';
 import { CatalogResponse } from '../apiClient';
-import { Search, Swords, Shield, ArrowUpDown } from 'lucide-react';
+import { Search, ArrowUpDown } from 'lucide-react';
 
 interface Props {
-  comps: MetaComp[];
+  snapshot: MetaSnapshot | null;
   catalog: CatalogResponse | null;
 }
 
@@ -24,6 +28,14 @@ const COST_BORDER: Record<number, string> = {
   5: 'border-amber-400',
 };
 
+const TRAIT_STYLE_TAG: Record<number, { label: string; cls: string }> = {
+  1: { label: 'Đồng', cls: 'bg-amber-950/60 border-amber-700/60 text-amber-200' },
+  3: { label: 'Bạc', cls: 'bg-slate-700/70 border-slate-400/50 text-slate-100' },
+  4: { label: 'Độc nhất', cls: 'bg-orange-500/20 border-orange-400/60 text-orange-200' },
+  5: { label: 'Vàng', cls: 'bg-amber-500/20 border-amber-400/70 text-amber-300' },
+  6: { label: 'Kim Cương', cls: 'bg-fuchsia-500/25 border-cyan-300/70 text-cyan-200' },
+};
+
 function placeColor(avg: number): string {
   if (avg <= 4.1) return 'text-emerald-400';
   if (avg <= 4.35) return 'text-teal-300';
@@ -31,26 +43,12 @@ function placeColor(avg: number): string {
   return 'text-rose-400';
 }
 
-function assignPercentileTiers<T extends { avgPlacement: number; tier: TierGrade }>(rows: T[]) {
-  rows.sort((a, b) => a.avgPlacement - b.avgPlacement);
-  const total = Math.max(1, rows.length);
-  for (let i = 0; i < rows.length; i++) {
-    const pct = i / total;
-    const avg = rows[i].avgPlacement;
-    if (avg <= 4.02 || pct < 0.16) rows[i].tier = 'S';
-    else if (avg <= 4.28 || pct < 0.42) rows[i].tier = 'A';
-    else if (avg <= 4.52 || pct < 0.70) rows[i].tier = 'B';
-    else if (avg <= 4.78 || pct < 0.88) rows[i].tier = 'C';
-    else rows[i].tier = 'F';
-  }
-}
-
-export const ItemsUnitsTierView: React.FC<Props> = ({ comps, catalog }) => {
-  const [subTab, setSubTab] = useState<'items' | 'units'>('items');
+export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
+  const [subTab, setSubTab] = useState<'units' | 'items' | 'traits'>('units');
   const [search, setSearch] = useState('');
   const [tierFilter, setTierFilter] = useState<TierGrade | 'ALL'>('ALL');
   const [componentFilter, setComponentFilter] = useState<string>('');
-  const [costFilter, setCostFilter] = useState<number | 0>(0);
+  const [costFilter, setCostFilter] = useState<number>(0);
   const [sortBy, setSortBy] = useState<'avg_place' | 'picks' | 'win'>('avg_place');
 
   const componentById = useMemo(() => {
@@ -62,246 +60,72 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ comps, catalog }) => {
     return map;
   }, [catalog]);
 
-  const catalogItemById = useMemo(() => {
-    const map = new Map<string, ItemMeta>();
-    for (const it of catalog?.items || []) map.set(it.apiName, it);
-    return map;
-  }, [catalog]);
-
-  // Aggregate real live Item stats across MetaComps
-  const itemRows = useMemo(() => {
-    const agg = new Map<
-      string,
-      {
-        apiName: string;
-        name: string;
-        iconUrl: string;
-        totalCount: number;
-        placeSum: number;
-        winWeightedSum: number;
-        holders: Map<string, { name: string; iconUrl: string; cost: number; count: number }>;
-      }
-    >();
-
-    for (const comp of comps) {
-      for (const u of comp.units) {
-        for (const it of [...u.bisItems, ...u.altItems]) {
-          const cur = agg.get(it.apiName) || {
-            apiName: it.apiName,
-            name: it.name,
-            iconUrl: it.iconUrl,
-            totalCount: 0,
-            placeSum: 0,
-            winWeightedSum: 0,
-            holders: new Map(),
-          };
-          const c = Math.max(1, it.count);
-          cur.totalCount += c;
-          cur.placeSum += it.avgPlacement * c;
-          cur.winWeightedSum += comp.winRate * c;
-          const prevHolder = cur.holders.get(u.apiName) || {
-            name: u.name,
-            iconUrl: u.iconUrl,
-            cost: u.cost,
-            count: 0,
-          };
-          prevHolder.count += c;
-          cur.holders.set(u.apiName, prevHolder);
-          agg.set(it.apiName, cur);
-        }
-      }
-    }
-
-    // Also include craftable catalog items even if low sample so recipe lookup is 100% complete
-    for (const catIt of catalog?.items || []) {
-      if (!agg.has(catIt.apiName) && catIt.composition?.length === 2) {
-        agg.set(catIt.apiName, {
-          apiName: catIt.apiName,
-          name: catIt.name,
-          iconUrl: catIt.iconUrl,
-          totalCount: 0,
-          placeSum: 4.55,
-          winWeightedSum: 11.5,
-          holders: new Map(),
-        });
-      }
-    }
-
-    const rows = [...agg.values()].map((r) => {
-      const catMeta = catalogItemById.get(r.apiName);
-      const denom = Math.max(1, r.totalCount);
-      const avgPlacement = Number(
-        (r.totalCount > 0 ? r.placeSum / denom : 4.55).toFixed(2)
-      );
-      const winRate = Number(
-        (r.totalCount > 0 ? r.winWeightedSum / denom : 11.5).toFixed(1)
-      );
-      const topHolders = [...r.holders.values()]
-        .sort((a, b) => b.count - a.count)
-        .slice(0, 4);
-
-      return {
-        apiName: r.apiName,
-        name: catMeta?.name || r.name,
-        iconUrl: catMeta?.iconUrl || r.iconUrl,
-        composition: catMeta?.composition || [],
-        tier: 'B' as TierGrade,
-        avgPlacement,
-        winRate,
-        totalCount: r.totalCount,
-        topHolders,
-      };
-    });
-
-    assignPercentileTiers(rows);
-    return rows;
-  }, [comps, catalog, catalogItemById]);
-
-  // Aggregate real live Champion stats across MetaComps
-  const unitRows = useMemo(() => {
-    const agg = new Map<
-      string,
-      {
-        apiName: string;
-        name: string;
-        cost: number;
-        iconUrl: string;
-        traits: string[];
-        boards: number;
-        placeWeighted: number;
-        winWeighted: number;
-        threeStarMax: number;
-        isCarryAny: boolean;
-        isTankAny: boolean;
-        items: Map<string, { apiName: string; name: string; iconUrl: string; weight: number }>;
-        compNames: string[];
-      }
-    >();
-
-    for (const comp of comps) {
-      for (const u of comp.units) {
-        const boards = Math.max(1, Math.round(comp.sampleCount * u.frequency));
-        const cur = agg.get(u.apiName) || {
-          apiName: u.apiName,
-          name: u.name,
-          cost: u.cost,
-          iconUrl: u.iconUrl,
-          traits: u.traits,
-          boards: 0,
-          placeWeighted: 0,
-          winWeighted: 0,
-          threeStarMax: 0,
-          isCarryAny: false,
-          isTankAny: false,
-          items: new Map(),
-          compNames: [],
-        };
-        cur.boards += boards;
-        cur.placeWeighted += comp.avgPlacement * boards;
-        cur.winWeighted += comp.winRate * boards;
-        cur.threeStarMax = Math.max(cur.threeStarMax, u.threeStarRate);
-        if (u.isCarry) cur.isCarryAny = true;
-        if (u.isMainTank) cur.isTankAny = true;
-        if (cur.compNames.length < 2 && !cur.compNames.includes(comp.name)) {
-          cur.compNames.push(comp.name);
-        }
-        for (const it of u.bisItems) {
-          const prevIt = cur.items.get(it.apiName) || {
-            apiName: it.apiName,
-            name: it.name,
-            iconUrl: it.iconUrl,
-            weight: 0,
-          };
-          prevIt.weight += it.count;
-          cur.items.set(it.apiName, prevIt);
-        }
-        agg.set(u.apiName, cur);
-      }
-    }
-
-    const rows = [...agg.values()].map((u) => {
-      const denom = Math.max(1, u.boards);
-      return {
-        apiName: u.apiName,
-        name: u.name,
-        cost: u.cost,
-        iconUrl: u.iconUrl,
-        traits: u.traits,
-        tier: 'B' as TierGrade,
-        avgPlacement: Number((u.placeWeighted / denom).toFixed(2)),
-        winRate: Number((u.winWeighted / denom).toFixed(1)),
-        threeStarPct: Math.round(u.threeStarMax * 100),
-        boards: u.boards,
-        isCarryAny: u.isCarryAny,
-        isTankAny: u.isTankAny,
-        bisItems: [...u.items.values()].sort((a, b) => b.weight - a.weight).slice(0, 3),
-        compNames: u.compNames,
-      };
-    });
-
-    assignPercentileTiers(rows);
-    return rows;
-  }, [comps]);
-
-  const filteredItems = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    const list = itemRows.filter((r) => {
-      if (tierFilter !== 'ALL' && r.tier !== tierFilter) return false;
-      if (componentFilter && !r.composition.includes(componentFilter)) return false;
-      if (q) {
-        const hitName = r.name.toLowerCase().includes(q);
-        const hitHolder = r.topHolders.some((h) => h.name.toLowerCase().includes(q));
-        if (!hitName && !hitHolder) return false;
-      }
-      return true;
-    });
-    list.sort((a, b) => {
-      if (sortBy === 'picks') return b.totalCount - a.totalCount || a.avgPlacement - b.avgPlacement;
-      if (sortBy === 'win') return b.winRate - a.winRate || a.avgPlacement - b.avgPlacement;
-      return a.avgPlacement - b.avgPlacement || b.totalCount - a.totalCount;
-    });
-    return list;
-  }, [itemRows, search, tierFilter, componentFilter, sortBy]);
+  const unitStats = snapshot?.unitStats || [];
+  const itemStats = snapshot?.itemStats || [];
+  const traitStats = snapshot?.traitStats || [];
 
   const filteredUnits = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const list = unitRows.filter((u) => {
+    const list = unitStats.filter((u) => {
       if (tierFilter !== 'ALL' && u.tier !== tierFilter) return false;
       if (costFilter > 0 && u.cost !== costFilter) return false;
       if (q) {
         const hit =
           u.name.toLowerCase().includes(q) ||
-          u.traits.some((t) => t.toLowerCase().includes(q)) ||
-          u.compNames.some((cn) => cn.toLowerCase().includes(q));
+          u.traits.some((t) => t.toLowerCase().includes(q));
         if (!hit) return false;
       }
       return true;
     });
     list.sort((a, b) => {
-      if (sortBy === 'picks') return b.boards - a.boards || a.avgPlacement - b.avgPlacement;
+      if (sortBy === 'picks') return b.sampleCount - a.sampleCount;
       if (sortBy === 'win') return b.winRate - a.winRate || a.avgPlacement - b.avgPlacement;
-      return a.avgPlacement - b.avgPlacement || b.boards - a.boards;
+      return a.avgPlacement - b.avgPlacement;
     });
     return list;
-  }, [unitRows, search, tierFilter, costFilter, sortBy]);
+  }, [unitStats, search, tierFilter, costFilter, sortBy]);
+
+  const filteredItems = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const list = itemStats.filter((r) => {
+      if (tierFilter !== 'ALL' && r.tier !== tierFilter) return false;
+      if (componentFilter && !r.composition.includes(componentFilter)) return false;
+      if (q) {
+        const hitName = r.name.toLowerCase().includes(q);
+        const hitHolder = r.bestHolders.some((h) => h.name.toLowerCase().includes(q));
+        if (!hitName && !hitHolder) return false;
+      }
+      return true;
+    });
+    list.sort((a, b) => {
+      if (sortBy === 'picks') return b.sampleCount - a.sampleCount;
+      if (sortBy === 'win') return b.winRate - a.winRate || a.avgPlacement - b.avgPlacement;
+      return a.avgPlacement - b.avgPlacement;
+    });
+    return list;
+  }, [itemStats, search, tierFilter, componentFilter, sortBy]);
+
+  const filteredTraits = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const list = traitStats.filter((t) => {
+      if (tierFilter !== 'ALL' && t.tier !== tierFilter) return false;
+      if (q && !t.name.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    list.sort((a, b) => {
+      if (sortBy === 'picks') return b.sampleCount - a.sampleCount;
+      if (sortBy === 'win') return b.winRate - a.winRate || a.avgPlacement - b.avgPlacement;
+      return a.avgPlacement - b.avgPlacement;
+    });
+    return list;
+  }, [traitStats, search, tierFilter, sortBy]);
 
   return (
     <div className="space-y-4">
       {/* Sub-navigation & Filters */}
       <div className="bg-[#121722] border border-slate-800/80 rounded-xl p-3.5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="inline-flex bg-[#0b0e14] p-1 rounded-lg border border-slate-800">
-            <button
-              type="button"
-              onClick={() => setSubTab('items')}
-              className={`px-3.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer ${
-                subTab === 'items'
-                  ? 'bg-amber-500 text-slate-950'
-                  : 'text-slate-400 hover:text-slate-100'
-              }`}
-            >
-              Trang Bị & Công Thức Ghép ({itemRows.length})
-            </button>
+          <div className="inline-flex bg-[#0b0e14] p-1 rounded-lg border border-slate-800 flex-wrap">
             <button
               type="button"
               onClick={() => setSubTab('units')}
@@ -311,11 +135,32 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ comps, catalog }) => {
                   : 'text-slate-400 hover:text-slate-100'
               }`}
             >
-              Tướng Chủ Lực ({unitRows.length})
+              Tướng 1★/2★/3★ ({unitStats.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubTab('items')}
+              className={`px-3.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer ${
+                subTab === 'items'
+                  ? 'bg-amber-500 text-slate-950'
+                  : 'text-slate-400 hover:text-slate-100'
+              }`}
+            >
+              Trang Bị & Công Thức ({itemStats.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubTab('traits')}
+              className={`px-3.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer ${
+                subTab === 'traits'
+                  ? 'bg-amber-500 text-slate-950'
+                  : 'text-slate-400 hover:text-slate-100'
+              }`}
+            >
+              Tộc / Hệ ({traitStats.length})
             </button>
           </div>
 
-          {/* Tier Filter */}
           <div className="flex items-center bg-[#0b0e14] p-1 rounded-lg border border-slate-800">
             {(['ALL', 'S', 'A', 'B', 'C', 'F'] as const).map((t) => (
               <button
@@ -333,7 +178,6 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ comps, catalog }) => {
             ))}
           </div>
 
-          {/* Sort */}
           <div className="flex items-center gap-1.5 bg-[#0b0e14] border border-slate-800 rounded-lg px-2.5 py-1.5">
             <ArrowUpDown className="w-3.5 h-3.5 text-amber-400" />
             <select
@@ -342,13 +186,13 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ comps, catalog }) => {
               className="bg-transparent text-xs text-slate-200 outline-none cursor-pointer"
             >
               <option value="avg_place" className="bg-[#121722]">
-                Bậc S → F (Hạng TB tốt nhất)
+                Hạng TB tốt nhất (S → F)
               </option>
               <option value="win" className="bg-[#121722]">
-                Tỉ lệ thắng (Win%) cao nhất
+                Tỉ lệ Thắng (Top 1%) cao nhất
               </option>
               <option value="picks" className="bg-[#121722]">
-                Độ phổ biến cao nhất
+                Số bàn xuất hiện nhiều nhất
               </option>
             </select>
           </div>
@@ -364,7 +208,9 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ comps, catalog }) => {
               placeholder={
                 subTab === 'items'
                   ? 'Tìm tên trang bị hoặc tướng cầm đồ...'
-                  : 'Tìm tên tướng, tộc/hệ hoặc đội hình...'
+                  : subTab === 'traits'
+                    ? 'Tìm tên Tộc / Hệ (K/DA, Vệ Sĩ, Pentakill...)...'
+                    : 'Tìm tên tướng hoặc tộc/hệ...'
               }
               className="w-full bg-[#0b0e14] border border-slate-800 focus:border-amber-500/70 rounded-lg pl-9 pr-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none"
             />
@@ -383,14 +229,13 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ comps, catalog }) => {
                       : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  {cost === 0 ? 'Mọi giá' : `${cost}★ vàng`}
+                  {cost === 0 ? 'Mọi giá' : `${cost} vàng`}
                 </button>
               ))}
             </div>
           )}
         </div>
 
-        {/* Base Component Quick Recipe Bar */}
         {subTab === 'items' && (catalog?.components?.length ?? 0) > 0 && (
           <div className="flex items-center gap-1.5 overflow-x-auto pt-1">
             <span className="text-[11px] text-slate-400 shrink-0 mr-1">Ghép từ mảnh:</span>
@@ -427,133 +272,35 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ comps, catalog }) => {
             ))}
           </div>
         )}
+
+        <div className="text-[11px] text-slate-400">
+          Thống kê xác minh trực tiếp từ{' '}
+          <strong className="text-emerald-300">
+            {snapshot?.totalBoardsAnalyzed?.toLocaleString('vi-VN') ?? 0} bàn đấu Xếp Hạng thật
+          </strong>{' '}
+          ({snapshot?.totalMatchesAnalyzed?.toLocaleString('vi-VN') ?? 0} trận • Patch{' '}
+          {snapshot?.patchVersion}) — không dùng bất kỳ con số ước lượng nào.
+        </div>
       </div>
 
-      {/* Table Content */}
-      {subTab === 'items' ? (
+      {/* 1. VERIFIED UNITS TABLE (with 1* / 2* / 3* Avg Placement & Item Delta!) */}
+      {subTab === 'units' && (
         <div className="bg-[#121722] border border-slate-800/80 rounded-xl overflow-hidden">
-          <div className="hidden md:grid grid-cols-[54px_1.3fr_150px_1.2fr_90px_90px] gap-2 px-4 py-2.5 bg-[#0d111a] border-b border-slate-800 text-[11px] font-semibold text-slate-400 uppercase">
+          <div className="hidden lg:grid grid-cols-[50px_1.3fr_195px_190px_80px_80px_80px] gap-2 px-4 py-2.5 bg-[#0d111a] border-b border-slate-800 text-[11px] font-semibold text-slate-400 uppercase">
             <div>Bậc</div>
-            <div>Trang bị</div>
-            <div>Công thức ghép</div>
-            <div>Tướng dùng tốt nhất</div>
+            <div>Tướng & Mẫu thật</div>
+            <div>Hạng TB theo Cấp Sao (1★/2★/3★)</div>
+            <div>Đồ hiệu quả nhất (Delta)</div>
+            <div className="text-right">Top 4%</div>
             <div className="text-right">Thắng %</div>
             <div className="text-right">Hạng TB</div>
           </div>
 
-          <div className="divide-y divide-slate-800/60 max-h-[640px] overflow-y-auto">
-            {filteredItems.map((row) => (
-              <div
-                key={row.apiName}
-                className="grid grid-cols-1 md:grid-cols-[54px_1.3fr_150px_1.2fr_90px_90px] gap-2.5 px-4 py-2.5 items-center hover:bg-slate-800/35 transition"
-              >
-                <div className="flex items-center gap-2.5 md:block">
-                  <span
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm font-black ${TIER_BADGE[row.tier]}`}
-                  >
-                    {row.tier}
-                  </span>
-                  <span className="md:hidden font-bold text-sm text-white">{row.name}</span>
-                </div>
-
-                <div className="flex items-center gap-2.5 min-w-0">
-                  {row.iconUrl ? (
-                    <img
-                      src={row.iconUrl}
-                      alt={row.name}
-                      loading="lazy"
-                      className="w-9 h-9 rounded-lg border border-slate-700 bg-slate-900 shrink-0"
-                    />
-                  ) : (
-                    <div className="w-9 h-9 rounded-lg bg-slate-800 shrink-0" />
-                  )}
-                  <div className="min-w-0">
-                    <div className="hidden md:block font-bold text-sm text-slate-100 truncate">
-                      {row.name}
-                    </div>
-                    <div className="text-[11px] text-slate-400">
-                      {row.totalCount > 0 ? `${row.totalCount} lượt ghép trong Meta` : 'Đồ ghép cơ bản'}
-                    </div>
-                  </div>
-                </div>
-
-                {/* 2-component recipe */}
-                <div className="flex items-center gap-1.5">
-                  {row.composition.length === 2 ? (
-                    row.composition.map((cid, idx) => {
-                      const cMeta = componentById.get(cid);
-                      return (
-                        <React.Fragment key={`${cid}_${idx}`}>
-                          {idx === 1 && <span className="text-slate-500 text-xs">+</span>}
-                          <div
-                            title={cMeta?.name || cid}
-                            className="flex items-center gap-1 bg-[#0b0e14] border border-slate-800 rounded-md px-1.5 py-1"
-                          >
-                            {cMeta?.iconUrl && (
-                              <img
-                                src={cMeta.iconUrl}
-                                alt={cMeta.name}
-                                className="w-5 h-5 rounded"
-                              />
-                            )}
-                          </div>
-                        </React.Fragment>
-                      );
-                    })
-                  ) : (
-                    <span className="text-[11px] text-slate-500">Ấn / Đặc biệt</span>
-                  )}
-                </div>
-
-                {/* Top holders */}
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  {row.topHolders.map((h) => (
-                    <div
-                      key={h.name}
-                      title={h.name}
-                      className="flex items-center gap-1 bg-[#0b0e14] border border-slate-800 rounded-md pr-2 overflow-hidden"
-                    >
-                      {h.iconUrl && (
-                        <img src={h.iconUrl} alt={h.name} className="w-6 h-6 object-cover" />
-                      )}
-                      <span className="text-[11px] text-slate-200">{h.name}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex md:block justify-between text-right text-sm font-bold text-amber-300">
-                  <span className="md:hidden text-xs text-slate-400">Thắng:</span>
-                  {row.winRate.toFixed(1)}%
-                </div>
-
-                <div
-                  className={`flex md:block justify-between text-right text-sm font-bold ${placeColor(
-                    row.avgPlacement
-                  )}`}
-                >
-                  <span className="md:hidden text-xs text-slate-400">Hạng TB:</span>
-                  #{row.avgPlacement.toFixed(2)}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      ) : (
-        <div className="bg-[#121722] border border-slate-800/80 rounded-xl overflow-hidden">
-          <div className="hidden md:grid grid-cols-[54px_1.4fr_130px_1fr_86px_86px] gap-2 px-4 py-2.5 bg-[#0d111a] border-b border-slate-800 text-[11px] font-semibold text-slate-400 uppercase">
-            <div>Bậc</div>
-            <div>Tướng</div>
-            <div>3 Đồ chuẩn BIS</div>
-            <div>Đội hình tiêu biểu</div>
-            <div className="text-right">Thắng %</div>
-            <div className="text-right">Hạng TB</div>
-          </div>
-
-          <div className="divide-y divide-slate-800/60 max-h-[640px] overflow-y-auto">
+          <div className="divide-y divide-slate-800/60 max-h-[650px] overflow-y-auto">
             {filteredUnits.map((u) => (
               <div
                 key={u.apiName}
-                className="grid grid-cols-1 md:grid-cols-[54px_1.4fr_130px_1fr_86px_86px] gap-2.5 px-4 py-2.5 items-center hover:bg-slate-800/35 transition"
+                className="grid grid-cols-1 lg:grid-cols-[50px_1.3fr_195px_190px_80px_80px_80px] gap-2.5 px-4 py-2.5 items-center hover:bg-slate-800/35 transition"
               >
                 <div>
                   <span
@@ -579,34 +326,56 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ comps, catalog }) => {
                       <span className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-amber-300">
                         {u.cost} vàng
                       </span>
-                      {u.isCarryAny && <Swords className="w-3.5 h-3.5 text-rose-400" />}
-                      {u.isTankAny && <Shield className="w-3.5 h-3.5 text-sky-400" />}
                     </div>
                     <div className="text-[11px] text-slate-400 truncate">
-                      {u.traits.join(' • ') || 'Tướng Mùa hiện tại'}
-                      {u.threeStarPct >= 25 ? ` • 3★: ${u.threeStarPct}%` : ''}
+                      {u.sampleCount.toLocaleString('vi-VN')} bàn ({u.pickRate}%) • 3★:{' '}
+                      {u.threeStarRate}%
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1">
-                  {u.bisItems.length > 0 ? (
-                    u.bisItems.map((it) => (
-                      <img
-                        key={it.apiName}
-                        src={it.iconUrl}
-                        alt={it.name}
-                        title={it.name}
-                        className="w-7 h-7 rounded-md border border-slate-700 bg-slate-900"
-                      />
-                    ))
-                  ) : (
-                    <span className="text-[11px] text-slate-500">Linh hoạt</span>
-                  )}
+                {/* 1* / 2* / 3* verified breakdown */}
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {u.starBreakdown.map((sb) => (
+                    <div
+                      key={sb.star}
+                      title={`${sb.star}★: ${sb.sampleCount} bàn • Thắng ${sb.winRate}% • Top 4 ${sb.top4Rate}%`}
+                      className="px-2 py-1 rounded-md bg-[#0b0e14] border border-slate-800 text-[11px]"
+                    >
+                      <span className="text-amber-400 font-bold">{sb.star}★</span>{' '}
+                      <span className={`font-semibold ${placeColor(sb.avgPlacement)}`}>
+                        #{sb.avgPlacement}
+                      </span>
+                    </div>
+                  ))}
                 </div>
 
-                <div className="text-xs text-slate-300 truncate" title={u.compNames.join(' | ')}>
-                  {u.compNames[0] || 'Flex'}
+                {/* Best items with exact Item Delta */}
+                <div className="flex items-center gap-1.5">
+                  {u.bestItems.slice(0, 3).map((it) => (
+                    <div
+                      key={it.apiName}
+                      title={`${it.name} (${it.sampleCount} bàn) — Hạng TB #${it.avgPlacement} (${
+                        it.delta <= 0 ? it.delta : `+${it.delta}`
+                      } so với trung bình tướng)`}
+                      className="flex flex-col items-center bg-[#0b0e14] border border-slate-800 rounded-md px-1.5 py-1"
+                    >
+                      {it.iconUrl && (
+                        <img src={it.iconUrl} alt={it.name} className="w-6 h-6 rounded" />
+                      )}
+                      <span
+                        className={`text-[9px] font-bold mt-0.5 ${
+                          it.delta <= 0 ? 'text-emerald-400' : 'text-rose-400'
+                        }`}
+                      >
+                        {it.delta <= 0 ? it.delta.toFixed(2) : `+${it.delta.toFixed(2)}`}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="text-right font-semibold text-sm text-slate-200">
+                  {u.top4Rate.toFixed(1)}%
                 </div>
 
                 <div className="text-right font-bold text-sm text-amber-300">
@@ -618,6 +387,182 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ comps, catalog }) => {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* 2. VERIFIED ITEMS TABLE */}
+      {subTab === 'items' && (
+        <div className="bg-[#121722] border border-slate-800/80 rounded-xl overflow-hidden">
+          <div className="hidden md:grid grid-cols-[54px_1.3fr_120px_1.3fr_82px_82px_82px] gap-2 px-4 py-2.5 bg-[#0d111a] border-b border-slate-800 text-[11px] font-semibold text-slate-400 uppercase">
+            <div>Bậc</div>
+            <div>Trang bị & Mẫu thật</div>
+            <div>Công thức</div>
+            <div>Tướng cầm hiệu quả nhất</div>
+            <div className="text-right">Top 4%</div>
+            <div className="text-right">Thắng %</div>
+            <div className="text-right">Hạng TB</div>
+          </div>
+
+          <div className="divide-y divide-slate-800/60 max-h-[650px] overflow-y-auto">
+            {filteredItems.map((row) => (
+              <div
+                key={row.apiName}
+                className="grid grid-cols-1 md:grid-cols-[54px_1.3fr_120px_1.3fr_82px_82px_82px] gap-2.5 px-4 py-2.5 items-center hover:bg-slate-800/35 transition"
+              >
+                <div>
+                  <span
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm font-black ${TIER_BADGE[row.tier]}`}
+                  >
+                    {row.tier}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2.5 min-w-0">
+                  {row.iconUrl ? (
+                    <img
+                      src={row.iconUrl}
+                      alt={row.name}
+                      loading="lazy"
+                      className="w-9 h-9 rounded-lg border border-slate-700 bg-slate-900 shrink-0"
+                    />
+                  ) : (
+                    <div className="w-9 h-9 rounded-lg bg-slate-800 shrink-0" />
+                  )}
+                  <div className="min-w-0">
+                    <div className="font-bold text-sm text-slate-100 truncate">{row.name}</div>
+                    <div className="text-[11px] text-slate-400">
+                      {row.sampleCount.toLocaleString('vi-VN')} bàn ({row.pickRate}%)
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1">
+                  {row.composition.length === 2 ? (
+                    row.composition.map((cid, idx) => {
+                      const cMeta = componentById.get(cid);
+                      return (
+                        <React.Fragment key={`${cid}_${idx}`}>
+                          {idx === 1 && <span className="text-slate-500 text-xs">+</span>}
+                          <div
+                            title={cMeta?.name || cid}
+                            className="bg-[#0b0e14] border border-slate-800 rounded p-1"
+                          >
+                            {cMeta?.iconUrl && (
+                              <img src={cMeta.iconUrl} alt={cMeta.name} className="w-5 h-5 rounded" />
+                            )}
+                          </div>
+                        </React.Fragment>
+                      );
+                    })
+                  ) : (
+                    <span className="text-[11px] text-slate-500">Ấn / Đặc biệt</span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {row.bestHolders.map((h) => (
+                    <div
+                      key={h.apiName}
+                      title={`${h.name}: ${h.sampleCount} bàn • Hạng TB #${h.avgPlacement}`}
+                      className="flex items-center gap-1 bg-[#0b0e14] border border-slate-800 rounded-md pr-2 overflow-hidden"
+                    >
+                      {h.iconUrl && (
+                        <img src={h.iconUrl} alt={h.name} className="w-6 h-6 object-cover" />
+                      )}
+                      <span className="text-[11px] text-slate-200">{h.name}</span>
+                      <span className={`text-[10px] font-bold ${placeColor(h.avgPlacement)}`}>
+                        #{h.avgPlacement}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="text-right text-sm font-semibold text-slate-200">
+                  {row.top4Rate.toFixed(1)}%
+                </div>
+
+                <div className="text-right text-sm font-bold text-amber-300">
+                  {row.winRate.toFixed(1)}%
+                </div>
+
+                <div className={`text-right text-sm font-bold ${placeColor(row.avgPlacement)}`}>
+                  #{row.avgPlacement.toFixed(2)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 3. VERIFIED TRAITS BREAKPOINT TABLE (like metatft.com/traits) */}
+      {subTab === 'traits' && (
+        <div className="bg-[#121722] border border-slate-800/80 rounded-xl overflow-hidden">
+          <div className="grid grid-cols-[54px_1fr_110px_100px_90px_90px_90px] gap-2 px-4 py-2.5 bg-[#0d111a] border-b border-slate-800 text-[11px] font-semibold text-slate-400 uppercase">
+            <div>Bậc</div>
+            <div>Mốc Tộc / Hệ</div>
+            <div>Bậc Mốc</div>
+            <div className="text-right">Số bàn thật</div>
+            <div className="text-right">Top 4%</div>
+            <div className="text-right">Thắng %</div>
+            <div className="text-right">Hạng TB</div>
+          </div>
+
+          <div className="divide-y divide-slate-800/60 max-h-[650px] overflow-y-auto">
+            {filteredTraits.map((tr) => {
+              const stTag = TRAIT_STYLE_TAG[tr.style] || TRAIT_STYLE_TAG[1];
+              return (
+                <div
+                  key={`${tr.apiName}_${tr.style}`}
+                  className="grid grid-cols-[54px_1fr_110px_100px_90px_90px_90px] gap-2 px-4 py-2.5 items-center hover:bg-slate-800/35 transition"
+                >
+                  <div>
+                    <span
+                      className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm font-black ${TIER_BADGE[tr.tier]}`}
+                    >
+                      {tr.tier}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    {tr.iconUrl && (
+                      <img
+                        src={tr.iconUrl}
+                        alt={tr.name}
+                        className="w-6 h-6 invert brightness-200 opacity-90 shrink-0"
+                      />
+                    )}
+                    <span className="font-bold text-sm text-slate-100 truncate">
+                      {tr.numUnits} {tr.name}
+                    </span>
+                  </div>
+
+                  <div>
+                    <span
+                      className={`px-2 py-0.5 rounded border text-[11px] font-semibold ${stTag.cls}`}
+                    >
+                      {stTag.label}
+                    </span>
+                  </div>
+
+                  <div className="text-right text-xs text-slate-300 font-medium">
+                    {tr.sampleCount.toLocaleString('vi-VN')} ({tr.pickRate}%)
+                  </div>
+
+                  <div className="text-right text-sm font-semibold text-slate-200">
+                    {tr.top4Rate.toFixed(1)}%
+                  </div>
+
+                  <div className="text-right text-sm font-bold text-amber-300">
+                    {tr.winRate.toFixed(1)}%
+                  </div>
+
+                  <div className={`text-right text-sm font-bold ${placeColor(tr.avgPlacement)}`}>
+                    #{tr.avgPlacement.toFixed(2)}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}

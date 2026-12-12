@@ -3,6 +3,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { MetaSyncOrchestrator } from '../engine/scheduler';
 import { SyncConfig } from '../engine/types';
+import { buildExplorerDataset } from '../engine/verifiedAnalytics';
 
 function sendJson(res: http.ServerResponse, status: number, body: unknown): void {
   const payload = JSON.stringify(body);
@@ -110,6 +111,26 @@ export async function startLocalApiServer(options: {
           generatedAt: snapshot.generatedAt,
           augments: snapshot.augments || [],
         });
+        return;
+      }
+
+      if (pathname === '/api/explorer' && req.method === 'GET') {
+        const prebuiltPath = path.join(options.dataDir, 'explorer_boards.json');
+        if (fs.existsSync(prebuiltPath)) {
+          const raw = fs.readFileSync(prebuiltPath, 'utf-8');
+          res.writeHead(200, {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Access-Control-Allow-Origin': '*',
+            'Cache-Control': 'no-store',
+          });
+          res.end(raw);
+          return;
+        }
+        const cfg = orchestrator.getConfig();
+        const { matches, latestPatch } = orchestrator
+          .getStorage()
+          .getRecentRankedMatches(cfg.regions, cfg.rollingHoursWindow);
+        sendJson(res, 200, buildExplorerDataset(matches, latestPatch));
         return;
       }
 

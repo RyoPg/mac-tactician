@@ -4,11 +4,20 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { AugmentAnalyzer } from '../src/engine/augmentAnalyzer';
-import { matchAugmentsFromOcr } from '../src/engine/augmentMatcher';
+import {
+  detectCombatPhaseFromOcr,
+  estimateLiveCombatWinChance,
+  matchAugmentsFromOcr,
+} from '../src/engine/augmentMatcher';
 import { resolveCDragonAssetUrl } from '../src/engine/cdragonService';
 import { CompClusterer } from '../src/engine/compClusterer';
 import { extractPatchVersion, MetaStorage } from '../src/engine/storage';
 import { CDragonDatabase, RiotMatchDto } from '../src/engine/types';
+import {
+  buildExplorerDataset,
+  buildVerifiedAnalytics,
+  predictHeadToHeadWinChance,
+} from '../src/engine/verifiedAnalytics';
 
 function createMockCDragonDb(): CDragonDatabase {
   const champions = {
@@ -418,4 +427,149 @@ test('AugmentAnalyzer assigns S/A/B/C/F tiers and live trait win rates', () => {
   assert.equal(hits.length, 2);
   assert.equal(hits[0].augment.apiName, 'DA_19_DarkStarCrown');
   assert.equal(hits[1].augment.apiName, 'DA_19_RandomWeak');
+
+  // Verify non-trait augment does NOT fabricate fake random sample counts
+  const randomWeak = stats.find((a) => a.apiName === 'DA_19_RandomWeak');
+  assert.ok(randomWeak);
+  assert.equal(randomWeak.dataBasis, 'riot_api_hidden');
+  assert.equal(randomWeak.sampleCount, 0);
+});
+
+test('VerifiedAnalytics & Bradley-Terry Head-to-Head win chance depend strictly on units, stars, items and traits', () => {
+  const db = createMockCDragonDb();
+  const matches: RiotMatchDto[] = Array.from({ length: 30 }, (_, i) => ({
+    metadata: { data_version: '6', match_id: `V_${i}`, participants: [] },
+    info: {
+      game_datetime: Date.now(),
+      game_length: 2050,
+      game_version: '19.1c',
+      queue_id: 1100,
+      tft_set_number: 19,
+      participants: [
+        {
+          puuid: `w_${i}`,
+          placement: 1,
+          level: 9,
+          last_round: 40,
+          gold_left: 20,
+          players_eliminated: 4,
+          traits: [{ name: 'TFT17_DarkStar', num_units: 6, style: 5, tier_current: 3, tier_total: 3 }],
+          units: [
+            {
+              character_id: 'TFT17_Jhin',
+              tier: 2,
+              rarity: 4,
+              itemNames: ['TFT_Item_InfinityEdge', 'TFT_Item_LastWhisper'],
+            },
+            {
+              character_id: 'TFT17_Mordekaiser',
+              tier: 2,
+              rarity: 3,
+              itemNames: ['TFT_Item_WarmogsArmor'],
+            },
+          ],
+        },
+        {
+          puuid: `l_${i}`,
+          placement: 8,
+          level: 7,
+          last_round: 28,
+          gold_left: 0,
+          players_eliminated: 0,
+          traits: [{ name: 'TFT17_Rogue', num_units: 3, style: 3, tier_current: 1, tier_total: 2 }],
+          units: [
+            { character_id: 'TFT17_Briar', tier: 1, rarity: 0, itemNames: [] },
+            { character_id: 'TFT17_Kennen', tier: 1, rarity: 1, itemNames: [] },
+          ],
+        },
+      ],
+    },
+  }));
+
+  const analytics = buildVerifiedAnalytics({ matches, cdragon: db });
+  assert.ok(analytics.unitStats.length >= 2);
+  assert.ok(analytics.itemStats.length >= 2);
+  assert.ok(analytics.traitStats.length >= 2);
+  assert.equal(analytics.combatModel.trainedBoards, 60);
+  assert.ok(analytics.combatModel.validationAccuracy >= 90);
+
+  const explorer = buildExplorerDataset(matches, '19.1c');
+  assert.equal(explorer.totalBoards, 60);
+
+  // Equal boards -> ~50%
+  const baseBoard = {
+    units: [
+      { apiName: 'TFT17_Jhin', cost: 5, star: 1, items: [] },
+      { apiName: 'TFT17_Mordekaiser', cost: 4, star: 1, items: [] },
+    ],
+    traits: [{ apiName: 'TFT17_DarkStar', style: 1 }],
+  };
+  const evenPred = predictHeadToHeadWinChance(baseBoard, baseBoard, analytics.combatModel);
+  assert.equal(evenPred.winRate, 50.0);
+
+  // Upgrading stars (1★ -> 2★) increases win rate
+  const starUpBoard = {
+    ...baseBoard,
+    units: [
+      { apiName: 'TFT17_Jhin', cost: 5, star: 2, items: [] },
+      { apiName: 'TFT17_Mordekaiser', cost: 4, star: 2, items: [] },
+    ],
+  };
+  const starPred = predictHeadToHeadWinChance(starUpBoard, baseBoard, analytics.combatModel);
+  assert.ok(starPred.winRate > 65, `Expected star upgrade winRate > 65, got ${starPred.winRate}`);
+
+  // Adding items + higher trait tier increases win rate even further
+  const fullBoard = {
+    units: [
+      {
+        apiName: 'TFT17_Jhin',
+        cost: 5,
+        star: 2,
+        items: ['TFT_Item_InfinityEdge', 'TFT_Item_LastWhisper'],
+      },
+      {
+        apiName: 'TFT17_Mordekaiser',
+        cost: 4,
+        star: 2,
+        items: ['TFT_Item_WarmogsArmor'],
+      },
+    ],
+    traits: [{ apiName: 'TFT17_DarkStar', style: 5 }],
+  };
+  const fullPred = predictHeadToHeadWinChance(fullBoard, starUpBoard, analytics.combatModel);
+  assert.ok(fullPred.winRate > 65, `Expected item+trait upgrade winRate > 65, got ${fullPred.winRate}`);
+
+  // Live CV head-to-head combat estimator uses friendly vs enemy unit/star/item observations
+  const cvPred = estimateLiveCombatWinChance({
+    boxes: [
+      { text: 'Cap 8', x: 0.14, y: 0.85, width: 0.06, height: 0.03 },
+      { text: 'Hac Tinh', x: 0.05, y: 0.35, width: 0.08, height: 0.02 },
+      { text: '6', x: 0.02, y: 0.35, width: 0.02, height: 0.02 },
+    ],
+    comps: [],
+    combatModel: analytics.combatModel,
+    friendlyUnits: [
+      { star: 2, itemCount: 3 },
+      { star: 2, itemCount: 2 },
+      { star: 2, itemCount: 0 },
+    ],
+    enemyUnits: [
+      { star: 1, itemCount: 0 },
+      { star: 1, itemCount: 1 },
+    ],
+  });
+  assert.ok(cvPred);
+  assert.equal(cvPred.source, 'cv_head_to_head');
+  assert.ok(cvPred.winRate > 65);
+
+  // Own overlay pill text must NOT self-trigger combat phase when enemyHpStripes === 0
+  const selfPillBoxes = [
+    { text: 'Cap 8', x: 0.14, y: 0.85, width: 0.06, height: 0.03 },
+    { text: 'Ti le thang 72.4%', x: 0.45, y: 0.07, width: 0.1, height: 0.02 },
+    { text: cvPred.summaryLabel, x: 0.42, y: 0.09, width: 0.16, height: 0.02 },
+  ];
+  assert.equal(
+    detectCombatPhaseFromOcr(selfPillBoxes, { hasMatchedTraits: true, enemyHpStripes: 0 }),
+    false
+  );
 });

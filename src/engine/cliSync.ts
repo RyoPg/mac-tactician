@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { MetaSyncOrchestrator } from './scheduler';
 import { ServerRegion } from './types';
+import { buildExplorerDataset } from './verifiedAnalytics';
 
 async function exportStaticCatalog(orchestrator: MetaSyncOrchestrator, dataDir: string, setNumber?: number) {
   try {
@@ -71,6 +72,22 @@ async function main() {
   try {
     const snap = await orchestrator.runSyncCycle({ forceBootstrapIfNoKey: true });
     await exportStaticCatalog(orchestrator, dataDir, snap.setNumber);
+    try {
+      const cfg = orchestrator.getConfig();
+      const { matches, latestPatch } = orchestrator
+        .getStorage()
+        .getRecentRankedMatches(cfg.regions, cfg.rollingHoursWindow);
+      if (matches.length > 0) {
+        const explorerData = buildExplorerDataset(matches, latestPatch || snap.patchVersion);
+        fs.writeFileSync(
+          path.join(dataDir, 'explorer_boards.json'),
+          JSON.stringify(explorerData),
+          'utf-8'
+        );
+      }
+    } catch (e) {
+      console.warn('Không thể xuất explorer_boards.json:', e);
+    }
     console.log(
       `Hoàn tất đồng bộ! Nguồn: ${snap.dataSource} | Mùa ${snap.setNumber} | Patch ${snap.patchVersion} | Số bài Meta: ${snap.comps.length} | Số Lõi: ${snap.augments?.length ?? 0}`
     );

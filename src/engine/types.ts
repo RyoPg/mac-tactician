@@ -27,7 +27,7 @@ export interface AugmentStat {
   winRate: number; // 0..100 (Top 1%)
   pickRate: number; // %
   sampleCount: number;
-  dataBasis: 'live_trait_meta' | 'meta_model';
+  dataBasis: 'live_trait_meta' | 'meta_model' | 'riot_api_hidden';
   associatedTraitName?: string | null;
   bestCompIds: string[];
   bestCompNames: string[];
@@ -195,6 +195,86 @@ export interface MetaComp {
   teamPlannerString?: string | null;
 }
 
+export interface VerifiedStarStat {
+  star: number; // 1, 2, 3
+  sampleCount: number;
+  avgPlacement: number;
+  winRate: number;
+  top4Rate: number;
+}
+
+export interface VerifiedUnitStat {
+  apiName: string;
+  name: string;
+  cost: number;
+  iconUrl: string;
+  traits: string[];
+  tier: TierGrade;
+  sampleCount: number;
+  pickRate: number; // % of all boards
+  avgPlacement: number;
+  top4Rate: number;
+  winRate: number;
+  threeStarRate: number; // % among appearances
+  starBreakdown: VerifiedStarStat[];
+  bestItems: Array<{
+    apiName: string;
+    name: string;
+    iconUrl: string;
+    sampleCount: number;
+    avgPlacement: number;
+    delta: number; // negative = improves placement vs unit average!
+  }>;
+}
+
+export interface VerifiedItemStat {
+  apiName: string;
+  name: string;
+  iconUrl: string;
+  composition: string[];
+  tier: TierGrade;
+  sampleCount: number;
+  pickRate: number; // % of all boards
+  avgPlacement: number;
+  top4Rate: number;
+  winRate: number;
+  bestHolders: Array<{
+    apiName: string;
+    name: string;
+    cost: number;
+    iconUrl: string;
+    sampleCount: number;
+    avgPlacement: number;
+  }>;
+}
+
+export interface VerifiedTraitStat {
+  apiName: string;
+  name: string;
+  iconUrl: string;
+  numUnits: number;
+  style: number;
+  tier: TierGrade;
+  sampleCount: number;
+  pickRate: number; // % of all boards
+  avgPlacement: number;
+  top4Rate: number;
+  winRate: number;
+}
+
+export interface CombatModelWeights {
+  trainedMatches: number;
+  trainedBoards: number;
+  validationAccuracy: number; // e.g. 81.7
+  logisticScale: number; // Bradley-Terry k parameter
+  // "unitApi:star" -> empirical placement delta (4.50 - smoothedAvgPlace)
+  unitStarDelta: Record<string, number>;
+  // "itemApi" -> empirical placement delta
+  itemDelta: Record<string, number>;
+  // "traitName:style" or "traitApi:style" -> empirical placement delta
+  traitStyleDelta: Record<string, number>;
+}
+
 export interface MetaSnapshot {
   generatedAt: string;
   dataSource: 'riot_live' | 'bootstrap_demo';
@@ -206,6 +286,10 @@ export interface MetaSnapshot {
   regions: ServerRegion[];
   comps: MetaComp[];
   augments?: AugmentStat[];
+  unitStats?: VerifiedUnitStat[];
+  itemStats?: VerifiedItemStat[];
+  traitStats?: VerifiedTraitStat[];
+  combatModel?: CombatModelWeights;
 }
 
 export interface SyncConfig {

@@ -7,6 +7,7 @@ import {
   SyncProgress,
   TraitMeta,
 } from '../engine/types';
+import { ExplorerDataset } from '../engine/verifiedAnalytics';
 
 export interface CatalogResponse {
   setNumber: number;
@@ -55,6 +56,7 @@ declare global {
         cb: (combat: {
           inCombat: boolean;
           winRate: number | null;
+          summaryLabel?: string;
           matchedTraits: string[];
         }) => void
       ) => () => void;
@@ -174,6 +176,14 @@ export async function fetchCatalog(fallbackSnap?: MetaSnapshot | null): Promise<
     if (fallbackSnap) return synthesizeCatalogFromSnapshot(fallbackSnap);
     const snap = await fetchMetaSnapshot();
     return synthesizeCatalogFromSnapshot(snap);
+  }
+}
+
+export async function fetchExplorerDataset(): Promise<ExplorerDataset | null> {
+  try {
+    return await fetchWithCloudFallback<ExplorerDataset>('/api/explorer', 'explorer_boards.json');
+  } catch {
+    return null;
   }
 }
 

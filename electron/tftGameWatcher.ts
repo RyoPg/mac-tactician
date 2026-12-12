@@ -6,9 +6,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import {
+  CvUnitObservation,
   detectCombatPhaseFromOcr,
   DetectedAugmentHit,
-  estimateBoardWinRateFromOcr,
+  estimateLiveCombatWinChance,
   LiveBoardWinRateEstimate,
   matchAugmentsFromOcr,
   OcrTextBox,
@@ -41,6 +42,10 @@ export class TftGameWatcher extends EventEmitter {
   private lastSignature = '';
   private cachedSnapshot: MetaSnapshot | null = null;
   private cachedSnapshotAt = 0;
+  // Lock combat prediction at round start (when full boards clash, before units die mid-fight!)
+  private lockedCombatEstimate: LiveBoardWinRateEstimate | null = null;
+  private lockedCombatPeakUnits = 0;
+  private lockedCombatStartedAt = 0;
 
   constructor(apiPort: number) {
     super();
@@ -226,6 +231,12 @@ export class TftGameWatcher extends EventEmitter {
           : [];
       const enemyHpStripes: number | undefined =
         typeof parsedOut?.enemyHpStripes === 'number' ? parsedOut.enemyHpStripes : undefined;
+      const friendlyUnits: CvUnitObservation[] = Array.isArray(parsedOut?.friendlyUnits)
+        ? parsedOut.friendlyUnits
+        : [];
+      const enemyUnits: CvUnitObservation[] = Array.isArray(parsedOut?.enemyUnits)
+        ? parsedOut.enemyUnits
+        : [];
 
       const snapshot = await this.getSnapshot();
       if (!snapshot) return { detected: [] };
@@ -235,23 +246,56 @@ export class TftGameWatcher extends EventEmitter {
       const hits = matchAugmentsFromOcr(boxes, catalog);
       const detected = hits.map((h) => h.augment);
 
-      const winRateEstimate = estimateBoardWinRateFromOcr(boxes, comps);
+      const rawEstimate = estimateLiveCombatWinChance({
+        boxes,
+        friendlyUnits,
+        enemyUnits,
+        comps,
+        combatModel: snapshot.combatModel || null,
+      });
+
       const inCombat =
         hits.length === 0 &&
+        enemyUnits.length >= 2 &&
+        friendlyUnits.length >= 1 &&
         detectCombatPhaseFromOcr(boxes, {
-          hasMatchedTraits: Boolean(winRateEstimate && winRateEstimate.matchedTraits.length > 0),
+          hasMatchedTraits: true,
           enemyHpStripes,
         });
-      const combatWinRate = inCombat && winRateEstimate ? winRateEstimate.winRate : null;
+
+      // Lock initial full-board prediction at start of combat (first 4.5s window takes frame with maximum alive units!)
+      if (inCombat && rawEstimate) {
+        const totalAlive = friendlyUnits.length + enemyUnits.length;
+        const now = Date.now();
+        if (!this.lockedCombatEstimate) {
+          this.lockedCombatEstimate = rawEstimate;
+          this.lockedCombatPeakUnits = totalAlive;
+          this.lockedCombatStartedAt = now;
+        } else if (
+          now - this.lockedCombatStartedAt <= 4500 &&
+          totalAlive > this.lockedCombatPeakUnits
+        ) {
+          this.lockedCombatEstimate = rawEstimate;
+          this.lockedCombatPeakUnits = totalAlive;
+        }
+      } else if (!inCombat) {
+        this.lockedCombatEstimate = null;
+        this.lockedCombatPeakUnits = 0;
+        this.lockedCombatStartedAt = 0;
+      }
+
+      const activeEstimate = inCombat ? this.lockedCombatEstimate : null;
+      const combatWinRate = activeEstimate ? activeEstimate.winRate : null;
 
       this.writeDebugLog(
-        `boxes=${boxes.length} enemyBars=${enemyHpStripes} inCombat=${inCombat} winRate=${combatWinRate} traits=[${(winRateEstimate?.matchedTraits || []).join(',')}] augs=[${detected.map((d) => d.name).join(' | ')}]`
+        `boxes=${boxes.length} enemyBars=${enemyHpStripes} inCombat=${inCombat} winRate=${combatWinRate} (${activeEstimate?.summaryLabel || 'idle'}) augs=[${detected.map((d) => d.name).join(' | ')}]`
       );
 
       this.emit('combat-changed', {
         inCombat: Boolean(inCombat && combatWinRate !== null),
         winRate: combatWinRate,
-        matchedTraits: winRateEstimate?.matchedTraits || [],
+        summaryLabel: activeEstimate?.summaryLabel || '',
+        matchedTraits: activeEstimate?.matchedTraits || [],
       });
 
       this.status.lastScanAt = new Date().toISOString();
@@ -270,7 +314,7 @@ export class TftGameWatcher extends EventEmitter {
         this.emit('augments-detected', []);
       }
 
-      return { detected, hits, inCombat, winRateEstimate };
+      return { detected, hits, inCombat, winRateEstimate: activeEstimate };
     } catch (err: any) {
       const msg = err?.message ? String(err.message) : String(err);
       this.writeDebugLog(`ERROR: ${msg}`);

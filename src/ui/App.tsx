@@ -16,6 +16,8 @@ import { CompCard } from './components/CompCard';
 import { AugmentTierView } from './components/AugmentTierView';
 import { ItemsUnitsTierView } from './components/ItemsUnitsTierView';
 import { TeamBuilderView } from './components/TeamBuilderView';
+import { DataExplorerView } from './components/DataExplorerView';
+import { RerollCalculatorView } from './components/RerollCalculatorView';
 import { OverlayPinView } from './components/OverlayPinView';
 import { SyncStatusModal } from './components/SyncStatusModal';
 import {
@@ -28,17 +30,27 @@ import {
   LayoutGrid,
   Swords,
   Hammer,
+  Filter,
+  Dices,
   Download,
 } from 'lucide-react';
 
-type ActiveTab = 'comps' | 'augments' | 'items' | 'builder';
+type ActiveTab = 'comps' | 'items' | 'builder' | 'explorer' | 'reroll' | 'augments';
 
 function getInitialTab(): ActiveTab {
   if (typeof window === 'undefined') return 'comps';
   const params = new URLSearchParams(window.location.search);
   if (params.get('build')) return 'builder';
   const t = params.get('tab');
-  if (t === 'augments' || t === 'items' || t === 'builder') return t;
+  if (
+    t === 'augments' ||
+    t === 'items' ||
+    t === 'builder' ||
+    t === 'explorer' ||
+    t === 'reroll'
+  ) {
+    return t;
+  }
   return 'comps';
 }
 
@@ -186,7 +198,6 @@ export const App: React.FC = () => {
     });
 
     matchesFilter.sort((a, b) => {
-      // If a shared comp URL was opened, pin that comp to the top!
       if (sharedCompId) {
         if (a.id === sharedCompId) return -1;
         if (b.id === sharedCompId) return 1;
@@ -253,22 +264,34 @@ export const App: React.FC = () => {
       icon: <LayoutGrid className="w-4 h-4" />,
     },
     {
-      id: 'augments',
-      label: `Lõi Công Nghệ S–F (${snapshot?.augments?.length ?? 0})`,
-      shortLabel: 'Lõi S–F',
-      icon: <Sparkles className="w-4 h-4" />,
-    },
-    {
       id: 'items',
-      label: 'Trang bị & Tướng',
-      shortLabel: 'Trang bị',
+      label: 'Tướng • Đồ • Tộc Hệ',
+      shortLabel: 'Tướng/Đồ',
       icon: <Swords className="w-4 h-4" />,
     },
     {
       id: 'builder',
-      label: 'Xếp Đội Hình',
-      shortLabel: 'Xếp bài',
+      label: 'Xếp Bài & Đấu Thử Win%',
+      shortLabel: 'Đấu Win%',
       icon: <Hammer className="w-4 h-4" />,
+    },
+    {
+      id: 'explorer',
+      label: 'Data Explorer',
+      shortLabel: 'Explorer',
+      icon: <Filter className="w-4 h-4" />,
+    },
+    {
+      id: 'reroll',
+      label: 'Máy Tính Roll',
+      shortLabel: 'Roll %',
+      icon: <Dices className="w-4 h-4" />,
+    },
+    {
+      id: 'augments',
+      label: `Lõi S–F (${snapshot?.augments?.length ?? 0})`,
+      shortLabel: 'Lõi S–F',
+      icon: <Sparkles className="w-4 h-4" />,
     },
   ];
 
@@ -307,9 +330,11 @@ export const App: React.FC = () => {
               <p className="text-xs text-slate-400 mt-0.5">
                 {isSyncing && isLocalBackend
                   ? progress.message
-                  : `Cập nhật ${lastUpdatedLabel} • Phân tích ${
+                  : `Cập nhật ${lastUpdatedLabel} • Xác minh từ ${(
                       snapshot?.totalMatchesAnalyzed ?? 0
-                    } trận Thách Đấu / Cao Thủ (${snapshot?.totalBoardsAnalyzed ?? 0} bàn)`}
+                    ).toLocaleString('vi-VN')} trận Thách Đấu / Cao Thủ (${(
+                      snapshot?.totalBoardsAnalyzed ?? 0
+                    ).toLocaleString('vi-VN')} bàn thật)`}
               </p>
             </div>
           </div>
@@ -360,7 +385,7 @@ export const App: React.FC = () => {
                 className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs font-bold shadow-md shadow-amber-500/15 transition"
               >
                 <Download className="w-3.5 h-3.5" />
-                Tải App macOS (HUD Tự đọc Lõi)
+                Tải App macOS (HUD Tự đọc Lõi & Win%)
               </a>
             )}
           </div>
@@ -373,7 +398,7 @@ export const App: React.FC = () => {
         {window.macMetaTft?.isElectron && gameStatus?.screenPermission !== 'granted' && (
           <div className="bg-rose-950/50 border border-rose-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="text-rose-100">
-              <strong>Cần cấp quyền Ghi màn hình (Screen Recording) trên macOS</strong> để App tự nhận diện <strong>3 Lõi Công Nghệ</strong> & <strong>Tỉ lệ thắng %</strong> khi vào trận TFT. Sau khi bật cho <strong>Mac Tactician</strong>, hãy mở lại App.
+              <strong>Cần cấp quyền Ghi màn hình (Screen Recording) trên macOS</strong> để App tự nhận diện <strong>3 Lõi Công Nghệ</strong> & <strong>Tỉ lệ thắng giao tranh %</strong> khi vào trận TFT. Sau khi bật cho <strong>Mac Tactician</strong>, hãy mở lại App.
             </div>
             <button
               type="button"
@@ -386,14 +411,14 @@ export const App: React.FC = () => {
         )}
 
         {/* Desktop Navigation Bar */}
-        <div className="hidden md:flex items-center justify-between gap-3">
+        <div className="hidden md:flex items-center justify-between gap-3 overflow-x-auto">
           <div className="inline-flex items-center bg-[#121722] p-1 rounded-xl border border-slate-800/90 shadow">
             {navItems.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                   activeTab === tab.id
                     ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow'
                     : 'text-slate-400 hover:text-slate-100'
@@ -410,14 +435,19 @@ export const App: React.FC = () => {
         {activeTab === 'augments' ? (
           <AugmentTierView augments={snapshot?.augments || []} />
         ) : activeTab === 'items' ? (
-          <ItemsUnitsTierView comps={snapshot?.comps || []} catalog={catalog} />
+          <ItemsUnitsTierView snapshot={snapshot} catalog={catalog} />
         ) : activeTab === 'builder' ? (
           <TeamBuilderView
             catalog={catalog}
             comps={snapshot?.comps || []}
+            snapshot={snapshot}
             seedComp={builderSeedComp}
             onConsumedSeed={() => setBuilderSeedComp(null)}
           />
+        ) : activeTab === 'explorer' ? (
+          <DataExplorerView snapshot={snapshot} catalog={catalog} />
+        ) : activeTab === 'reroll' ? (
+          <RerollCalculatorView />
         ) : (
           <>
             <FilterBar
@@ -460,7 +490,7 @@ export const App: React.FC = () => {
       <footer className="max-w-7xl w-full mx-auto px-4 pt-10 pb-4 text-[11px] text-slate-500">
         <div className="border-t border-slate-800/80 pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <p>
-            <strong className="text-slate-300">Mac Tactician</strong> — Công cụ tra cứu Đội hình Meta, Bậc Lõi Công Nghệ (S–F), Trang bị & Xếp đội hình Đấu Trường Chân Lý miễn phí.
+            <strong className="text-slate-300">Mac Tactician</strong> — Công cụ phân tích Đội hình Meta, Tướng/Trang bị/Tộc Hệ, Data Explorer, Máy tính Roll & Mô phỏng Tỉ lệ thắng giao tranh Đấu Trường Chân Lý.
           </p>
           <a
             href="https://github.com/RyoPg/mac-tactician"
@@ -476,8 +506,8 @@ export const App: React.FC = () => {
         </p>
       </footer>
 
-      {/* Mobile Sticky Bottom Tab Navigation (1-hand friendly for phones) */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0d111a]/95 backdrop-blur-md border-t border-slate-800 grid grid-cols-4 px-1 py-1.5">
+      {/* Mobile Sticky Bottom Tab Navigation */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0d111a]/95 backdrop-blur-md border-t border-slate-800 grid grid-cols-6 px-1 py-1.5">
         {navItems.map((tab) => (
           <button
             key={tab.id}
@@ -486,7 +516,7 @@ export const App: React.FC = () => {
               setActiveTab(tab.id);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer ${
+            className={`flex flex-col items-center justify-center gap-0.5 py-1 rounded-lg text-[9px] font-bold transition cursor-pointer ${
               activeTab === tab.id ? 'text-amber-400' : 'text-slate-400'
             }`}
           >

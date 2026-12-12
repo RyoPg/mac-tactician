@@ -10,7 +10,7 @@
     "dev:mac": "concurrently -k -n API,WEB,MAC \"npm run dev:server\" \"npm run dev:vite\" \"wait-on http://127.0.0.1:5173 http://127.0.0.1:4577/api/health && npm run build:electron && electron .\"",
     "sync": "tsx src/engine/cliSync.ts",
     "test": "tsx --test tests/*.test.ts",
-    "sync:public": "mkdir -p public/data && cp -f data/comps.json public/data/comps.json && (test -f data/catalog.json && cp -f data/catalog.json public/data/catalog.json || true)",
+    "sync:public": "mkdir -p public/data && cp -f data/comps.json public/data/comps.json && (test -f data/catalog.json && cp -f data/catalog.json public/data/catalog.json || true) && (test -f data/explorer_boards.json && cp -f data/explorer_boards.json public/data/explorer_boards.json || true)",
     "build:ui": "npm run sync:public && vite build",
     "build:electron": "tsc -p tsconfig.electron.json",
     "build:ocr": "mkdir -p bin && swiftc -O scripts/tft_ocr.swift -o bin/tft-ocr",

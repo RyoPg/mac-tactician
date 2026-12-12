@@ -7,15 +7,6 @@ import {
   TierGrade,
 } from './types';
 
-function hashString(input: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < input.length; i++) {
-    h ^= input.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return (h >>> 0) / 4294967295; // 0..1 deterministic
-}
-
 function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, val));
 }
@@ -30,14 +21,16 @@ export class AugmentAnalyzer {
     const rawAugments = Object.values(cdragon.augments || {});
     if (rawAugments.length === 0) return [];
 
-    // 1. Aggregate live trait performance across all Riot matches
+    // 1. Aggregate 100% REAL live trait & champion performance across all Riot API matches
     const traitStats = new Map<
       string,
       { boards: number; sumPlace: number; top4: number; win: number }
     >();
+    let totalBoards = 0;
 
     for (const match of matches) {
       for (const p of match?.info?.participants || []) {
+        totalBoards++;
         const place = clamp(Math.round(Number(p.placement || 8)), 1, 8);
         for (const tr of p.traits || []) {
           if (!tr.name || !tr.style || tr.style < 1) continue;
@@ -51,63 +44,83 @@ export class AugmentAnalyzer {
       }
     }
 
-    // 2. Measure meta playstyle bias from top S/A comps
-    const topComps = comps.filter((c) => c.tier === 'S' || c.tier === 'A');
-    const fastBias =
-      topComps.filter((c) => c.playstyle === 'Fast 8' || c.playstyle === 'Fast 9').length /
-      Math.max(1, topComps.length);
-    const rerollBias =
-      topComps.filter((c) => c.playstyle.startsWith('Slow Roll')).length /
-      Math.max(1, topComps.length);
+    // Also compute real baseline stats by playstyle (Fast 8/9 vs Slow Roll vs Standard) from real MetaComps
+    const computeGroupBaseline = (subset: MetaComp[]) => {
+      const list = subset.length > 0 ? subset : comps;
+      let totalSample = 0;
+      let placeWeighted = 0;
+      let top4Weighted = 0;
+      let winWeighted = 0;
+      for (const c of list) {
+        const w = Math.max(1, c.sampleCount);
+        totalSample += w;
+        placeWeighted += c.avgPlacement * w;
+        top4Weighted += c.top4Rate * w;
+        winWeighted += c.winRate * w;
+      }
+      if (totalSample === 0) {
+        return { avgPlace: 4.5, top4: 50.0, win: 12.5, sample: 0 };
+      }
+      return {
+        avgPlace: placeWeighted / totalSample,
+        top4: top4Weighted / totalSample,
+        win: winWeighted / totalSample,
+        sample: totalSample,
+      };
+    };
 
-    // Filter to active live DDragon augments (prioritize DA_19 / DA_18 / TFT_Augment with icons)
+    const baselines = {
+      econ: computeGroupBaseline(
+        comps.filter((c) => c.playstyle === 'Fast 8' || c.playstyle === 'Fast 9')
+      ),
+      reroll: computeGroupBaseline(comps.filter((c) => c.playstyle.startsWith('Slow Roll'))),
+      combat: computeGroupBaseline(comps),
+      item: computeGroupBaseline(comps),
+    };
+
     const activeAugments = rawAugments.filter(
       (a) => a.name && (a.iconUrl.includes('ddragon') || rawAugments.length <= 150)
     );
     const listToScore = activeAugments.length > 0 ? activeAugments : rawAugments;
 
     const results: AugmentStat[] = listToScore.map((aug) =>
-      this.scoreAugment(aug, traitStats, comps, fastBias, rerollBias)
+      this.scoreAugmentVerified(aug, traitStats, comps, baselines, totalBoards)
     );
 
-    // Sort best to worst by avgPlacement (lowest is best)
-    results.sort((a, b) => a.avgPlacement - b.avgPlacement || b.winRate - a.winRate);
-
-    // Assign MetaTFT-style Tiers: S, A, B, C, F
-    const total = results.length;
-    for (let i = 0; i < total; i++) {
-      const a = results[i];
-      const pct = i / Math.max(1, total);
-      let tier: TierGrade;
-      if (a.avgPlacement <= 4.08 || pct < 0.14) {
-        tier = 'S';
-      } else if (a.avgPlacement <= 4.32 || pct < 0.38) {
-        tier = 'A';
-      } else if (a.avgPlacement <= 4.56 || pct < 0.65) {
-        tier = 'B';
-      } else if (a.avgPlacement <= 4.82 || pct < 0.86) {
-        tier = 'C';
-      } else {
-        tier = 'F';
+    // Sort verified trait augments first by real avgPlacement, then non-trait augments
+    results.sort((a, b) => {
+      if (a.dataBasis !== b.dataBasis) {
+        return a.dataBasis === 'live_trait_meta' ? -1 : 1;
       }
+      return a.avgPlacement - b.avgPlacement || b.winRate - a.winRate;
+    });
+
+    // Assign Tiers strictly from real AvgPlacement thresholds (no random hash!)
+    for (const a of results) {
+      let tier: TierGrade;
+      if (a.avgPlacement <= 4.10) tier = 'S';
+      else if (a.avgPlacement <= 4.35) tier = 'A';
+      else if (a.avgPlacement <= 4.58) tier = 'B';
+      else if (a.avgPlacement <= 4.82) tier = 'C';
+      else tier = 'F';
       a.tier = tier;
     }
 
     return results;
   }
 
-  private scoreAugment(
+  private scoreAugmentVerified(
     aug: AugmentMeta,
     traitStats: Map<string, { boards: number; sumPlace: number; top4: number; win: number }>,
     comps: MetaComp[],
-    fastBias: number,
-    rerollBias: number
+    baselines: Record<
+      'econ' | 'reroll' | 'combat' | 'item',
+      { avgPlace: number; top4: number; win: number; sample: number }
+    >,
+    totalBoards: number
   ): AugmentStat {
     const trStat = aug.associatedTraitApi ? traitStats.get(aug.associatedTraitApi) : undefined;
-    const descLower = aug.description.toLowerCase();
-    const idLower = aug.apiName.toLowerCase();
 
-    // Matching best comps
     let matchingComps: MetaComp[] = [];
     if (aug.associatedTraitApi) {
       matchingComps = comps.filter((c) =>
@@ -125,22 +138,14 @@ export class AugmentAnalyzer {
     const bestCompIds = matchingComps.slice(0, 3).map((c) => c.id);
     const bestCompNames = matchingComps.slice(0, 3).map((c) => c.name);
 
-    // Case A: Trait-linked augment backed by real live Riot API trait telemetry!
+    // Case A: Trait-linked augment — 100% REAL verified Riot API trait statistics!
     if (trStat && trStat.boards >= 5) {
-      // Bayesian smooth toward 4.50 with prior K=10
-      const priorK = 10;
-      const baseAvg = (trStat.sumPlace + priorK * 4.5) / (trStat.boards + priorK);
-      const rarityAdj =
-        aug.rarity === 'prismatic' ? -0.14 : aug.rarity === 'gold' ? -0.05 : 0.04;
-      const avgPlacement = Number(clamp(baseAvg + rarityAdj, 3.45, 5.35).toFixed(2));
-      const rawTop4 = (trStat.top4 / trStat.boards) * 100;
-      const rawWin = (trStat.win / trStat.boards) * 100;
-      const top4Rate = Number(
-        clamp(rawTop4 + (aug.rarity === 'prismatic' ? 2.5 : 0.8), 32, 76).toFixed(1)
-      );
-      const winRate = Number(
-        clamp(rawWin + (aug.rarity === 'prismatic' ? 2.1 : 0.5), 5.5, 29.5).toFixed(1)
-      );
+      const priorK = 15;
+      const smoothedPlace = (trStat.sumPlace + priorK * 4.5) / (trStat.boards + priorK);
+      const avgPlacement = Number(smoothedPlace.toFixed(2));
+      const top4Rate = Number(((trStat.top4 / trStat.boards) * 100).toFixed(1));
+      const winRate = Number(((trStat.win / trStat.boards) * 100).toFixed(1));
+      const pickRate = Number(((trStat.boards / Math.max(1, totalBoards)) * 100).toFixed(1));
 
       return {
         apiName: aug.apiName,
@@ -153,7 +158,7 @@ export class AugmentAnalyzer {
         avgPlacement,
         top4Rate,
         winRate,
-        pickRate: Number(clamp((trStat.boards / 80) * 1.4, 0.3, 9.8).toFixed(2)),
+        pickRate,
         sampleCount: trStat.boards,
         dataBasis: 'live_trait_meta',
         associatedTraitName: aug.associatedTraitName || null,
@@ -162,43 +167,18 @@ export class AugmentAnalyzer {
       };
     }
 
-    // Case B: Combat / Econ / Item / Reroll augment (Riot Match V1 API hides raw augment picks)
-    let score = 4.48;
-    // Slight deterministic variance per augment so tier list spreads naturally S..F
-    const h = hashString(aug.apiName);
-    score += (h - 0.5) * 0.92;
-
-    if (aug.rarity === 'prismatic') score -= 0.08;
-    if (aug.category === 'econ') score -= (fastBias - 0.35) * 0.28;
-    if (aug.category === 'reroll') score -= (rerollBias - 0.3) * 0.25;
-
-    // Power signal keywords in Vietnamese TFT descriptions
-    if (
-      descLower.includes('ánh sáng') ||
-      descLower.includes('vương miện') ||
-      descLower.includes('5 vàng') ||
-      descLower.includes('tạo tác') ||
-      idLower.includes('plus')
-    ) {
-      score -= 0.22;
-    }
-    if (
-      descLower.includes('mỗi vòng') ||
-      descLower.includes('tăng tiến') ||
-      descLower.includes('cộng dồn') ||
-      descLower.includes('máy sao chép')
-    ) {
-      score -= 0.14;
-    }
-    if (descLower.includes('ngẫu nhiên') && !descLower.includes('5 vàng')) {
-      score += 0.12;
-    }
-
-    const avgPlacement = Number(clamp(score, 3.68, 5.28).toFixed(2));
-    // Realistic TFT correlation between Avg Placement, Top 4%, and Win%
-    const top4Rate = Number(clamp(50 + (4.5 - avgPlacement) * 21.5, 33.5, 71.0).toFixed(1));
-    const winRate = Number(clamp(12.5 + (4.5 - avgPlacement) * 11.2, 5.2, 26.8).toFixed(1));
-    const pickRate = Number(clamp(1.2 + (5.2 - avgPlacement) * 1.6, 0.4, 6.5).toFixed(2));
+    // Case B: Generic augment — Riot Match-V1 API officially hides participant.augments.
+    // We do NOT fabricate random hash numbers! We attach the real empirical baseline of its
+    // matching playstyle group (Fast 8/9 vs Reroll vs Combat) and mark dataBasis = 'riot_api_hidden'.
+    const groupKey =
+      aug.category === 'econ'
+        ? 'econ'
+        : aug.category === 'reroll'
+          ? 'reroll'
+          : aug.category === 'item'
+            ? 'item'
+            : 'combat';
+    const base = baselines[groupKey];
 
     return {
       apiName: aug.apiName,
@@ -208,12 +188,12 @@ export class AugmentAnalyzer {
       rarity: aug.rarity,
       category: aug.category,
       tier: 'B',
-      avgPlacement,
-      top4Rate,
-      winRate,
-      pickRate,
+      avgPlacement: Number(base.avgPlace.toFixed(2)),
+      top4Rate: Number(base.top4.toFixed(1)),
+      winRate: Number(base.win.toFixed(1)),
+      pickRate: 0,
       sampleCount: 0,
-      dataBasis: 'meta_model',
+      dataBasis: 'riot_api_hidden',
       associatedTraitName: aug.associatedTraitName || null,
       bestCompIds,
       bestCompNames,

@@ -1,5 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChampionMeta, ItemMeta, MetaComp, TraitMeta } from '../../engine/types';
+import {
+  ChampionMeta,
+  ItemMeta,
+  MetaComp,
+  MetaSnapshot,
+  TraitMeta,
+} from '../../engine/types';
+import {
+  predictHeadToHeadWinChance,
+  StructuredBoardSide,
+} from '../../engine/verifiedAnalytics';
 import { CatalogResponse } from '../apiClient';
 import { computeRecommendedPositions } from './HexBoardPreview';
 import {
@@ -10,18 +20,21 @@ import {
   Search,
   Star,
   Sparkles,
+  Swords,
+  ShieldCheck,
   X,
 } from 'lucide-react';
 
 export interface BuilderSlot {
   championApi: string;
-  threeStar: boolean;
+  star: 1 | 2 | 3;
   items: string[]; // up to 3 item apiNames
 }
 
 interface Props {
   catalog: CatalogResponse | null;
   comps: MetaComp[];
+  snapshot?: MetaSnapshot | null;
   seedComp?: MetaComp | null;
   onConsumedSeed?: () => void;
 }
@@ -44,11 +57,10 @@ const TRAIT_BADGE_STYLE: Record<number, string> = {
 };
 
 function encodeBuildParam(board: Record<number, BuilderSlot>): string {
-  // Format: cell:champApi:star:item1~item2|...
   const parts: string[] = [];
   for (const [cellStr, slot] of Object.entries(board)) {
     parts.push(
-      `${cellStr}:${slot.championApi}:${slot.threeStar ? 3 : 2}:${slot.items.join('~')}`
+      `${cellStr}:${slot.championApi}:${slot.star}:${slot.items.join('~')}`
     );
   }
   return parts.join('|');
@@ -61,9 +73,11 @@ function decodeBuildParam(raw: string): Record<number, BuilderSlot> {
     const [cellStr, championApi, starStr, itemsStr] = seg.split(':');
     const cell = Number(cellStr);
     if (Number.isInteger(cell) && cell >= 0 && cell < 28 && championApi) {
+      const parsedStar = Number(starStr);
+      const star: 1 | 2 | 3 = parsedStar === 1 ? 1 : parsedStar === 3 ? 3 : 2;
       out[cell] = {
         championApi,
-        threeStar: starStr === '3',
+        star,
         items: itemsStr ? itemsStr.split('~').filter(Boolean).slice(0, 3) : [],
       };
     }
@@ -71,19 +85,88 @@ function decodeBuildParam(raw: string): Record<number, BuilderSlot> {
   return out;
 }
 
+function buildBoardFromComp(comp: MetaComp): Record<number, BuilderSlot> {
+  const pos = computeRecommendedPositions(comp);
+  const next: Record<number, BuilderSlot> = {};
+  for (const [cell, unit] of pos.entries()) {
+    next[cell] = {
+      championApi: unit.apiName,
+      star: unit.prioritizeThreeStar ? 3 : 2,
+      items: unit.bisItems.slice(0, 3).map((i) => i.apiName),
+    };
+  }
+  return next;
+}
+
+function computeBoardSynergies(
+  board: Record<number, BuilderSlot>,
+  champById: Map<string, ChampionMeta>,
+  traitByName: Map<string, TraitMeta>
+) {
+  const uniqueChamps = new Set<string>();
+  for (const slot of Object.values(board)) uniqueChamps.add(slot.championApi);
+
+  const counts = new Map<string, number>();
+  for (const api of uniqueChamps) {
+    const ch = champById.get(api);
+    for (const trName of ch?.traits || []) {
+      counts.set(trName, (counts.get(trName) ?? 0) + 1);
+    }
+  }
+
+  const list: Array<{
+    apiName: string;
+    name: string;
+    iconUrl: string;
+    count: number;
+    style: number;
+    nextBp: number | null;
+    breakpoints: number[];
+  }> = [];
+
+  for (const [trName, count] of counts.entries()) {
+    const meta = traitByName.get(trName);
+    const bps = (meta?.effects || []).map((e) => e.minUnits).sort((a, b) => a - b);
+    let style = 0;
+    for (const eff of meta?.effects || []) {
+      if (count >= eff.minUnits) {
+        style = eff.style;
+      }
+    }
+    const higher = bps.find((b) => b > count) ?? null;
+    list.push({
+      apiName: meta?.apiName || trName,
+      name: trName,
+      iconUrl: meta?.iconUrl || '',
+      count,
+      style,
+      nextBp: higher,
+      breakpoints: bps,
+    });
+  }
+
+  list.sort((a, b) => b.style - a.style || b.count - a.count);
+  return list;
+}
+
 export const TeamBuilderView: React.FC<Props> = ({
   catalog,
   comps,
+  snapshot,
   seedComp,
   onConsumedSeed,
 }) => {
-  const [board, setBoard] = useState<Record<number, BuilderSlot>>(() => {
+  const [myBoard, setMyBoard] = useState<Record<number, BuilderSlot>>(() => {
     if (typeof window !== 'undefined') {
       const param = new URLSearchParams(window.location.search).get('build');
       if (param) return decodeBuildParam(param);
     }
     return {};
   });
+  const [enemyBoard, setEnemyBoard] = useState<Record<number, BuilderSlot>>({});
+  const [vsMode, setVsMode] = useState<boolean>(true);
+  const [editingSide, setEditingSide] = useState<'my' | 'enemy'>('my');
+
   const [selectedCell, setSelectedCell] = useState<number | null>(null);
   const [pickerTab, setPickerTab] = useState<'champions' | 'items'>('champions');
   const [search, setSearch] = useState('');
@@ -91,7 +174,22 @@ export const TeamBuilderView: React.FC<Props> = ({
   const [copiedShare, setCopiedShare] = useState(false);
   const [copiedPlanner, setCopiedPlanner] = useState(false);
 
-  // Enrich champion dictionary with any traits discovered from live MetaComps
+  const board = editingSide === 'my' ? myBoard : enemyBoard;
+  const setBoard = editingSide === 'my' ? setMyBoard : setEnemyBoard;
+
+  // Auto-seed enemy board with #2 Meta Comp the first time comps arrive if enemyBoard is empty
+  useEffect(() => {
+    if (comps.length >= 2 && Object.keys(enemyBoard).length === 0) {
+      setEnemyBoard(buildBoardFromComp(comps[1]));
+    }
+    if (comps.length >= 1 && Object.keys(myBoard).length === 0 && !seedComp) {
+      if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('build')) {
+        return;
+      }
+      setMyBoard(buildBoardFromComp(comps[0]));
+    }
+  }, [comps]);
+
   const champById = useMemo(() => {
     const map = new Map<string, ChampionMeta>();
     for (const c of catalog?.champions || []) {
@@ -120,6 +218,12 @@ export const TeamBuilderView: React.FC<Props> = ({
     return map;
   }, [catalog, comps]);
 
+  const champCosts = useMemo(() => {
+    const rec: Record<string, number> = {};
+    for (const [k, v] of champById.entries()) rec[k] = v.cost;
+    return rec;
+  }, [champById]);
+
   const itemById = useMemo(() => {
     const map = new Map<string, ItemMeta>();
     for (const it of catalog?.items || []) map.set(it.apiName, it);
@@ -132,23 +236,17 @@ export const TeamBuilderView: React.FC<Props> = ({
     return map;
   }, [catalog]);
 
-  const loadMetaComp = (comp: MetaComp) => {
-    const pos = computeRecommendedPositions(comp);
-    const next: Record<number, BuilderSlot> = {};
-    for (const [cell, unit] of pos.entries()) {
-      next[cell] = {
-        championApi: unit.apiName,
-        threeStar: unit.prioritizeThreeStar,
-        items: unit.bisItems.slice(0, 3).map((i) => i.apiName),
-      };
-    }
-    setBoard(next);
-    setSelectedCell(null);
+  const loadMetaCompToSide = (comp: MetaComp, side: 'my' | 'enemy') => {
+    const next = buildBoardFromComp(comp);
+    if (side === 'my') setMyBoard(next);
+    else setEnemyBoard(next);
+    if (editingSide === side) setSelectedCell(null);
   };
 
   useEffect(() => {
     if (seedComp) {
-      loadMetaComp(seedComp);
+      setEditingSide('my');
+      loadMetaCompToSide(seedComp, 'my');
       onConsumedSeed?.();
     }
   }, [seedComp]);
@@ -158,61 +256,50 @@ export const TeamBuilderView: React.FC<Props> = ({
     [board]
   );
 
-  // Active trait synergies across unique champions on board
-  const activeSynergies = useMemo(() => {
-    const uniqueChamps = new Set<string>();
-    for (const { slot } of placedEntries) uniqueChamps.add(slot.championApi);
+  const mySynergies = useMemo(
+    () => computeBoardSynergies(myBoard, champById, traitByName),
+    [myBoard, champById, traitByName]
+  );
+  const enemySynergies = useMemo(
+    () => computeBoardSynergies(enemyBoard, champById, traitByName),
+    [enemyBoard, champById, traitByName]
+  );
+  const activeSynergies = editingSide === 'my' ? mySynergies : enemySynergies;
 
-    const counts = new Map<string, number>();
-    for (const api of uniqueChamps) {
-      const ch = champById.get(api);
-      for (const trName of ch?.traits || []) {
-        counts.set(trName, (counts.get(trName) ?? 0) + 1);
-      }
-    }
+  // Head-to-Head Verified Bradley-Terry Prediction
+  const headToHead = useMemo(() => {
+    const toStructured = (
+      b: Record<number, BuilderSlot>,
+      syns: ReturnType<typeof computeBoardSynergies>
+    ): StructuredBoardSide => ({
+      units: Object.values(b).map((slot) => ({
+        apiName: slot.championApi,
+        cost: champById.get(slot.championApi)?.cost ?? 2,
+        star: slot.star,
+        items: slot.items,
+      })),
+      traits: syns
+        .filter((s) => s.style > 0)
+        .map((s) => ({ apiName: s.apiName, name: s.name, style: s.style })),
+    });
 
-    const list: Array<{
-      name: string;
-      iconUrl: string;
-      count: number;
-      style: number;
-      nextBp: number | null;
-      breakpoints: number[];
-    }> = [];
-
-    for (const [trName, count] of counts.entries()) {
-      const meta = traitByName.get(trName);
-      const bps = (meta?.effects || []).map((e) => e.minUnits).sort((a, b) => a - b);
-      let style = 0;
-      let nextBp: number | null = bps[0] ?? null;
-      for (const eff of meta?.effects || []) {
-        if (count >= eff.minUnits) {
-          style = eff.style;
-        } else if (nextBp === null || eff.minUnits < nextBp) {
-          nextBp = eff.minUnits;
-        }
-      }
-      const higher = bps.find((b) => b > count) ?? null;
-      list.push({
-        name: trName,
-        iconUrl: meta?.iconUrl || '',
-        count,
-        style,
-        nextBp: higher,
-        breakpoints: bps,
-      });
-    }
-
-    list.sort((a, b) => b.style - a.style || b.count - a.count);
-    return list;
-  }, [placedEntries, champById, traitByName]);
+    const myStruct = toStructured(myBoard, mySynergies);
+    const enemyStruct = toStructured(enemyBoard, enemySynergies);
+    return predictHeadToHeadWinChance(
+      myStruct,
+      enemyStruct,
+      snapshot?.combatModel,
+      champCosts
+    );
+  }, [myBoard, enemyBoard, mySynergies, enemySynergies, snapshot?.combatModel, champById, champCosts]);
 
   const totalGoldCost = useMemo(() => {
     let sum = 0;
     for (const { slot } of placedEntries) {
       const ch = champById.get(slot.championApi);
       const c = ch?.cost ?? 1;
-      sum += slot.threeStar ? c * 9 : c * 3;
+      const copies = slot.star === 3 ? 9 : slot.star === 2 ? 3 : 1;
+      sum += c * copies;
     }
     return sum;
   }, [placedEntries, champById]);
@@ -238,7 +325,6 @@ export const TeamBuilderView: React.FC<Props> = ({
       setSelectedCell(null);
       return;
     }
-    // If another occupied cell is currently selected and user clicks an empty cell -> move unit!
     if (selectedCell !== null && board[selectedCell] && !board[cellIdx]) {
       setBoard((prev) => {
         const next = { ...prev };
@@ -256,7 +342,6 @@ export const TeamBuilderView: React.FC<Props> = ({
     setBoard((prev) => {
       let target = selectedCell;
       if (target === null || prev[target]) {
-        // Find first free cell (backline or frontline)
         const free = Array.from({ length: 28 }, (_, i) => i).find((i) => !prev[i]);
         if (free === undefined) return prev;
         target = free;
@@ -266,7 +351,7 @@ export const TeamBuilderView: React.FC<Props> = ({
         ...prev,
         [target]: {
           championApi,
-          threeStar: false,
+          star: 2,
           items: prev[target]?.items || [],
         },
       };
@@ -300,7 +385,7 @@ export const TeamBuilderView: React.FC<Props> = ({
   const copyShareBuild = async () => {
     const url = new URL(window.location.href);
     url.searchParams.delete('comp');
-    url.searchParams.set('build', encodeBuildParam(board));
+    url.searchParams.set('build', encodeBuildParam(myBoard));
     await navigator.clipboard.writeText(url.toString());
     setCopiedShare(true);
     setTimeout(() => setCopiedShare(false), 1800);
@@ -336,30 +421,186 @@ export const TeamBuilderView: React.FC<Props> = ({
   const activeSlot = selectedCell !== null ? board[selectedCell] : null;
   const activeChamp = activeSlot ? champById.get(activeSlot.championApi) : null;
 
+  const myCount = Object.keys(myBoard).length;
+  const enemyCount = Object.keys(enemyBoard).length;
+  const enemyWinRate = Number((100 - headToHead.winRate).toFixed(1));
+  const cm = snapshot?.combatModel;
+
   return (
     <div className="space-y-4">
-      {/* Top Toolbar */}
-      <div className="bg-[#121722] border border-slate-800/80 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex items-center gap-3 flex-wrap">
-          <span className="text-sm font-extrabold text-white">
-            Bàn Cờ Xếp Đội Hình ({placedEntries.length}/10 tướng • ~{totalGoldCost} vàng)
-          </span>
+      {/* Head-to-Head Combat Win% Simulator Banner */}
+      <section className="bg-gradient-to-br from-[#131b2a] via-[#121722] to-[#1d1424] border border-amber-500/35 rounded-xl p-4 shadow-xl space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <Swords className="w-4 h-4 text-amber-400" />
+            <h2 className="text-sm font-extrabold text-white">
+              Mô Phỏng Tỉ Lệ Thắng Giao Tranh (Tướng • Sao 1★/2★/3★ • Trang Bị • Tộc Hệ)
+            </h2>
+            {cm && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                Bradley–Terry {cm.trainedBoards.toLocaleString('vi-VN')} bàn thật • Độ chính xác kiểm định {cm.validationAccuracy}%
+              </span>
+            )}
+          </div>
 
-          <select
-            value=""
-            onChange={(e) => {
-              const found = comps.find((c) => c.id === e.target.value);
-              if (found) loadMetaComp(found);
-            }}
-            className="bg-[#0b0e14] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-amber-300 outline-none cursor-pointer"
+          <button
+            type="button"
+            onClick={() => setVsMode((v) => !v)}
+            className="px-2.5 py-1 rounded-lg bg-[#0b0e14] border border-slate-700 text-xs text-slate-300 hover:text-white cursor-pointer"
           >
-            <option value="">+ Nạp nhanh từ Đội hình Meta...</option>
-            {comps.map((c) => (
-              <option key={c.id} value={c.id}>
-                [Tier {c.tier}] {c.name}
-              </option>
-            ))}
-          </select>
+            {vsMode ? 'Thu gọn bảng đối đầu' : 'Mở bảng đối đầu Đội Tôi vs Địch'}
+          </button>
+        </div>
+
+        {vsMode && (
+          <div className="space-y-3">
+            {/* Win Probability Bar */}
+            <div className="bg-[#0b0e14] border border-slate-800 rounded-xl p-3 space-y-2">
+              <div className="flex items-center justify-between text-xs font-bold">
+                <div className="flex items-center gap-2">
+                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                  <span className="text-emerald-300">ĐỘI HÌNH TÔI ({myCount} tướng)</span>
+                  <span className="text-lg font-black text-white">{headToHead.winRate.toFixed(1)}%</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-lg font-black text-white">{enemyWinRate.toFixed(1)}%</span>
+                  <span className="text-rose-300">ĐỘI HÌNH ĐỊCH ({enemyCount} tướng)</span>
+                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-rose-500" />
+                </div>
+              </div>
+
+              <div className="w-full h-3.5 rounded-full bg-rose-500/80 overflow-hidden flex">
+                <div
+                  style={{ width: `${headToHead.winRate}%` }}
+                  className="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-300"
+                />
+              </div>
+
+              {/* Factor Breakdown: Units+Stars, Items, Traits */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px]">
+                <div className="bg-[#121722] border border-slate-800/80 rounded-lg px-3 py-1.5 flex items-center justify-between">
+                  <span className="text-slate-400">Tướng & Cấp Sao:</span>
+                  <span>
+                    <strong className="text-emerald-300">{headToHead.breakdown.myUnitsPower}</strong>
+                    <span className="text-slate-500 mx-1">vs</span>
+                    <strong className="text-rose-300">{headToHead.breakdown.enemyUnitsPower}</strong>
+                  </span>
+                </div>
+                <div className="bg-[#121722] border border-slate-800/80 rounded-lg px-3 py-1.5 flex items-center justify-between">
+                  <span className="text-slate-400">Trang bị mang:</span>
+                  <span>
+                    <strong className="text-emerald-300">{headToHead.breakdown.myItemsPower}</strong>
+                    <span className="text-slate-500 mx-1">vs</span>
+                    <strong className="text-rose-300">{headToHead.breakdown.enemyItemsPower}</strong>
+                  </span>
+                </div>
+                <div className="bg-[#121722] border border-slate-800/80 rounded-lg px-3 py-1.5 flex items-center justify-between">
+                  <span className="text-slate-400">Tộc / Hệ kích hoạt:</span>
+                  <span>
+                    <strong className="text-emerald-300">{headToHead.breakdown.myTraitsPower}</strong>
+                    <span className="text-slate-500 mx-1">vs</span>
+                    <strong className="text-rose-300">{headToHead.breakdown.enemyTraitsPower}</strong>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Side Switcher + Quick Meta Comp Loader for Both Sides */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              <div
+                onClick={() => {
+                  setEditingSide('my');
+                  setSelectedCell(null);
+                }}
+                className={`p-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 cursor-pointer transition ${
+                  editingSide === 'my'
+                    ? 'bg-emerald-950/30 border-emerald-400/70 ring-1 ring-emerald-400/30'
+                    : 'bg-[#0b0e14]/80 border-slate-800 hover:border-slate-700'
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded bg-emerald-500 text-slate-950 text-[11px] font-black">
+                    ĐỘI TÔI
+                  </span>
+                  <span className="text-xs text-slate-200 font-semibold">
+                    {editingSide === 'my' ? 'Đang chỉnh sửa sân này' : 'Bấm để chỉnh Đội Tôi'}
+                  </span>
+                </div>
+                <select
+                  value=""
+                  onClick={(e) => e.stopPropagation()}
+                  onChange={(e) => {
+                    const found = comps.find((c) => c.id === e.target.value);
+                    if (found) loadMetaCompToSide(found, 'my');
+                  }}
+                  className="bg-[#121722] border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-emerald-300 outline-none max-w-[210px]"
+                >
+                  <option value="">+ Nạp bài Meta cho Đội Tôi...</option>
+                  {comps.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      [Tier {c.tier}] {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div
+                onClick={() => {
+                  setEditingSide('enemy');
+                  setSelectedCell(null);
+                }}
+                className={`p-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 cursor-pointer transition ${
+                  editingSide === 'enemy'
+                    ? 'bg-rose-950/35 border-rose-400/70 ring-1 ring-rose-400/30'
+                    : 'bg-[#0b0e14]/80 border-slate-800 hover:border-slate-700'
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded bg-rose-500 text-white text-[11px] font-black">
+                    ĐỘI ĐỊCH
+                  </span>
+                  <span className="text-xs text-slate-200 font-semibold">
+                    {editingSide === 'enemy' ? 'Đang chỉnh sửa sân Địch' : 'Bấm để chỉnh Đội Địch'}
+                  </span>
+                </div>
+                <select
+                  value=""
+                  onClick={(e) => e.stopPropagation()}
+                  onChange={(e) => {
+                    const found = comps.find((c) => c.id === e.target.value);
+                    if (found) loadMetaCompToSide(found, 'enemy');
+                  }}
+                  className="bg-[#121722] border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-rose-300 outline-none max-w-[210px]"
+                >
+                  <option value="">+ Nạp bài Meta cho Đội Địch...</option>
+                  {comps.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      [Tier {c.tier}] {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Top Toolbar for Currently Selected Board */}
+      <div className="bg-[#121722] border border-slate-800/80 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <span
+            className={`px-2 py-0.5 rounded text-xs font-black ${
+              editingSide === 'my'
+                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+            }`}
+          >
+            {editingSide === 'my' ? 'SÂN ĐỘI TÔI' : 'SÂN ĐỘI ĐỊCH'}
+          </span>
+          <span className="text-sm font-extrabold text-white">
+            {placedEntries.length}/10 tướng • Giá trị bàn cờ: {totalGoldCost} vàng
+          </span>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
@@ -376,12 +617,12 @@ export const TeamBuilderView: React.FC<Props> = ({
 
           <button
             type="button"
-            disabled={placedEntries.length === 0}
+            disabled={Object.keys(myBoard).length === 0}
             onClick={copyShareBuild}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold disabled:opacity-40 cursor-pointer"
           >
             {copiedShare ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5" />}
-            {copiedShare ? 'Đã chép link chia sẻ!' : 'Chia sẻ link đội hình'}
+            {copiedShare ? 'Đã chép link chia sẻ!' : 'Chia sẻ link Đội Tôi'}
           </button>
 
           <button
@@ -394,7 +635,7 @@ export const TeamBuilderView: React.FC<Props> = ({
             className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold disabled:opacity-40 cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
-            Xóa bàn
+            Xóa sân này
           </button>
         </div>
       </div>
@@ -442,7 +683,11 @@ export const TeamBuilderView: React.FC<Props> = ({
         </div>
 
         {/* Center 6 cols: Interactive 4x7 Hex Arena */}
-        <div className="lg:col-span-6 bg-[#121722] border border-slate-800/80 rounded-xl p-4 flex flex-col items-center justify-center">
+        <div
+          className={`lg:col-span-6 bg-[#121722] border rounded-xl p-4 flex flex-col items-center justify-center ${
+            editingSide === 'my' ? 'border-emerald-500/35' : 'border-rose-500/35'
+          }`}
+        >
           <div className="space-y-2 overflow-x-auto max-w-full py-1">
             {[0, 1, 2, 3].map((row) => (
               <div
@@ -463,8 +708,8 @@ export const TeamBuilderView: React.FC<Props> = ({
                         if (slot) removeSlot(idx);
                       }}
                       title={
-                        ch
-                          ? `${ch.name} — Bấm để gắn đồ/3★, nhấp đúp để gỡ`
+                        ch && slot
+                          ? `${ch.name} (${slot.star}★) — Bấm để chỉnh sao/đồ, nhấp đúp để gỡ`
                           : `Ô (${row + 1}, ${col + 1}) — Bấm để chọn vị trí đặt tướng`
                       }
                       className={`relative w-11 h-11 sm:w-13 sm:h-13 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer transition ${
@@ -479,11 +724,17 @@ export const TeamBuilderView: React.FC<Props> = ({
                     >
                       {ch && slot && (
                         <>
-                          {slot.threeStar && (
-                            <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-1 rounded bg-slate-950 text-[9px] font-black text-amber-400 z-10">
-                              ★★★
-                            </span>
-                          )}
+                          <span
+                            className={`absolute -top-2 left-1/2 -translate-x-1/2 px-1 rounded bg-slate-950 text-[9px] font-black z-10 ${
+                              slot.star === 3
+                                ? 'text-amber-400'
+                                : slot.star === 2
+                                  ? 'text-slate-200'
+                                  : 'text-amber-700'
+                            }`}
+                          >
+                            {'★'.repeat(slot.star)}
+                          </span>
                           {ch.iconUrl ? (
                             <img
                               src={ch.iconUrl}
@@ -519,7 +770,7 @@ export const TeamBuilderView: React.FC<Props> = ({
             ))}
           </div>
           <div className="text-[11px] text-slate-500 mt-3 text-center">
-            Mẹo: Bấm tướng bên dưới để đặt lên sân • Bấm tướng trên sân rồi bấm ô trống để đổi chỗ • Nhấp đúp để gỡ tướng
+            Bấm tướng trên sân để chỉnh <strong>1★ / 2★ / 3★</strong> hoặc gắn <strong>Trang bị</strong> — tỉ lệ thắng % sẽ cập nhật tức thì!
           </div>
         </div>
 
@@ -551,26 +802,37 @@ export const TeamBuilderView: React.FC<Props> = ({
                 </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() =>
-                  setBoard((prev) => ({
-                    ...prev,
-                    [selectedCell]: {
-                      ...prev[selectedCell],
-                      threeStar: !prev[selectedCell].threeStar,
-                    },
-                  }))
-                }
-                className={`w-full py-1.5 rounded-lg border text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
-                  activeSlot.threeStar
-                    ? 'bg-amber-500 text-slate-950 border-amber-400'
-                    : 'bg-[#0b0e14] border-slate-700 text-slate-300'
-                }`}
-              >
-                <Star className="w-3.5 h-3.5" />
-                {activeSlot.threeStar ? 'Đang bật 3 Sao (★★★)' : 'Nâng lên 3 Sao (★★★)'}
-              </button>
+              {/* 1★ / 2★ / 3★ Selector */}
+              <div className="space-y-1">
+                <div className="text-[11px] text-slate-400 flex items-center gap-1">
+                  <Star className="w-3 h-3 text-amber-400" />
+                  Cấp bậc Sao của tướng:
+                </div>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {([1, 2, 3] as const).map((st) => (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() =>
+                        setBoard((prev) => ({
+                          ...prev,
+                          [selectedCell]: {
+                            ...prev[selectedCell],
+                            star: st,
+                          },
+                        }))
+                      }
+                      className={`py-1.5 rounded-lg border text-xs font-black transition cursor-pointer ${
+                        activeSlot.star === st
+                          ? 'bg-amber-500 text-slate-950 border-amber-400'
+                          : 'bg-[#0b0e14] border-slate-700 text-slate-300 hover:border-slate-500'
+                      }`}
+                    >
+                      {st}★
+                    </button>
+                  ))}
+                </div>
+              </div>
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-[11px] text-slate-400">
@@ -620,7 +882,8 @@ export const TeamBuilderView: React.FC<Props> = ({
             </div>
           ) : (
             <div className="text-xs text-slate-500 py-8 text-center my-auto">
-              Bấm vào một tướng trên bàn cờ để nâng <strong>3★</strong>, gắn <strong>Trang bị</strong> hoặc đổi vị trí ô đứng.
+              Bấm vào một tướng trên sân <strong>{editingSide === 'my' ? 'Đội Tôi' : 'Đội Địch'}</strong> để chỉnh{' '}
+              <strong>1★ / 2★ / 3★</strong> và gắn <strong>Trang bị</strong>.
             </div>
           )}
         </div>

@@ -91,16 +91,20 @@ export class CDragonService {
     }
 
     const cacheFile = this.getCacheFilePath();
-    if (!forceRefresh && fs.existsSync(cacheFile)) {
+    let staleCached: CDragonDatabase | null = null;
+    if (fs.existsSync(cacheFile)) {
       try {
         const stat = fs.statSync(cacheFile);
-        if (Date.now() - stat.mtimeMs < CACHE_TTL_MS) {
-          const parsed = JSON.parse(fs.readFileSync(cacheFile, 'utf-8')) as CDragonDatabase;
-          if (preferredSetNumber && parsed.allSetsChampions[preferredSetNumber]) {
-            this.switchActiveSet(parsed, preferredSetNumber);
+        const parsed = JSON.parse(fs.readFileSync(cacheFile, 'utf-8')) as CDragonDatabase;
+        if (Object.keys(parsed.champions || {}).length >= 20) {
+          staleCached = parsed;
+          if (!forceRefresh && Date.now() - stat.mtimeMs < CACHE_TTL_MS) {
+            if (preferredSetNumber && parsed.allSetsChampions[preferredSetNumber]) {
+              this.switchActiveSet(parsed, preferredSetNumber);
+            }
+            this.cachedDb = parsed;
+            return parsed;
           }
-          this.cachedDb = parsed;
-          return parsed;
         }
       } catch {
         // Refetch on corrupted cache
@@ -108,10 +112,20 @@ export class CDragonService {
     }
 
     const db = await this.fetchAndMergeStaticData(preferredSetNumber);
-    try {
-      fs.writeFileSync(cacheFile, JSON.stringify(db), 'utf-8');
-    } catch {
-      // Non-fatal
+    if (Object.keys(db.champions || {}).length < 20 || Object.keys(db.items || {}).length < 15) {
+      if (staleCached) {
+        if (preferredSetNumber && staleCached.allSetsChampions[preferredSetNumber]) {
+          this.switchActiveSet(staleCached, preferredSetNumber);
+        }
+        this.cachedDb = staleCached;
+        return staleCached;
+      }
+    } else {
+      try {
+        fs.writeFileSync(cacheFile, JSON.stringify(db), 'utf-8');
+      } catch {
+        // Non-fatal
+      }
     }
     this.cachedDb = db;
     return db;

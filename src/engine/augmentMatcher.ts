@@ -1,4 +1,10 @@
-import { AugmentStat, MetaComp } from './types';
+import { AugmentStat, CombatModelWeights, MetaComp, TraitMeta } from './types';
+import { predictHeadToHeadWinChance } from './verifiedAnalytics';
+
+export interface CvUnitObservation {
+  star: number;
+  itemCount: number;
+}
 
 export interface OcrTextBox {
   text: string;
@@ -51,6 +57,7 @@ function isOwnOverlayText(norm: string): boolean {
     norm.startsWith('thang ') ||
     norm.startsWith('hang tb') ||
     norm.includes('ti le thang') ||
+    (norm.startsWith('toi ') && norm.includes('dich ')) ||
     norm.includes('top 4 ') ||
     norm.includes('top4 ')
   );
@@ -256,76 +263,119 @@ export interface LiveBoardWinRateEstimate {
   winRate: number; // 0..100
   matchedCompName: string | null;
   matchedTraits: string[];
-  source: 'ocr_traits' | 'pinned_comp';
+  summaryLabel: string;
+  myUnitsCount: number;
+  enemyUnitsCount: number;
+  myStarsTotal: number;
+  enemyStarsTotal: number;
+  myItemsTotal: number;
+  enemyItemsTotal: number;
+  source: 'cv_head_to_head';
 }
 
 /**
- * Reads active TFT traits from the left sidebar (x < 0.18) via OCR and matches
- * them against live Riot API MetaComps to estimate the player's current Win Rate %.
+ * Computes live Head-to-Head Combat Win % between YOUR board and the ENEMY board
+ * using real detected units, star levels (1★/2★/3★), equipped items on BOTH sides,
+ * plus active trait breakpoints, evaluated by the empirically trained Bradley-Terry model!
  */
-export function estimateBoardWinRateFromOcr(
-  boxes: OcrTextBox[],
-  comps: MetaComp[]
-): LiveBoardWinRateEstimate | null {
-  if (!boxes.length || !comps.length) return null;
+export function estimateLiveCombatWinChance(params: {
+  boxes: OcrTextBox[];
+  friendlyUnits: CvUnitObservation[];
+  enemyUnits: CvUnitObservation[];
+  comps: MetaComp[];
+  traitsCatalog?: TraitMeta[];
+  combatModel?: CombatModelWeights | null;
+}): LiveBoardWinRateEstimate | null {
+  const { boxes, friendlyUnits, enemyUnits, comps, traitsCatalog = [], combatModel } = params;
+  if (friendlyUnits.length === 0 || enemyUnits.length === 0) return null;
 
-  const traitMap = new Map<string, string>(); // normalized -> display name
+  // Build normalized trait lookup -> TraitMeta (with breakpoints)
+  const traitMetaByNorm = new Map<string, { name: string; apiName: string; effects: Array<{ minUnits: number; style: number }> }>();
+  for (const t of traitsCatalog) {
+    const norm = normalizeVietnamese(t.name);
+    if (norm.length >= 3) traitMetaByNorm.set(norm, t);
+  }
   for (const c of comps) {
     for (const tr of c.traits) {
       const norm = normalizeVietnamese(tr.name);
-      if (norm.length >= 3) {
-        traitMap.set(norm, tr.name);
+      if (norm.length >= 3 && !traitMetaByNorm.has(norm)) {
+        traitMetaByNorm.set(norm, {
+          name: tr.name,
+          apiName: tr.apiName,
+          effects: [{ minUnits: Math.max(1, tr.numUnits), style: tr.style || 3 }],
+        });
       }
     }
   }
 
+  // Parse active traits & unit counts from left sidebar (e.g. "3 Rock", "2 Jazz", "Pentakill")
   const leftBoxes = boxes.filter((b) => b.x < 0.18 && b.y >= 0.18 && b.y <= 0.76);
-  const detectedTraits = new Set<string>();
+  const myActiveTraits: Array<{ apiName: string; name: string; style: number }> = [];
+  const seenTraits = new Set<string>();
 
   for (const b of leftBoxes) {
     const norm = normalizeVietnamese(b.text);
     if (norm.length < 3 || isOwnOverlayText(norm)) continue;
-    const cleaned = norm.replace(/^\d+\s+/, '');
-    for (const [trNorm, trName] of traitMap.entries()) {
+    const countMatch = norm.match(/^(\d+)\s+(.+)$/);
+    const parsedCount = countMatch ? Number(countMatch[1]) : 2;
+    const cleaned = countMatch ? countMatch[2] : norm;
+
+    for (const [trNorm, tMeta] of traitMetaByNorm.entries()) {
+      if (seenTraits.has(tMeta.apiName)) continue;
       if (
         cleaned === trNorm ||
         cleaned.includes(trNorm) ||
-        (trNorm.length >= 4 && bigramDice(compactAlnum(cleaned), compactAlnum(trNorm)) >= 0.72)
+        (trNorm.length >= 4 && bigramDice(compactAlnum(cleaned), compactAlnum(trNorm)) >= 0.74)
       ) {
-        detectedTraits.add(trName);
+        let style = 1;
+        for (const eff of tMeta.effects || []) {
+          if (parsedCount >= eff.minUnits) style = Math.max(style, eff.style);
+        }
+        seenTraits.add(tMeta.apiName);
+        myActiveTraits.push({ apiName: tMeta.apiName, name: tMeta.name, style });
       }
     }
   }
 
-  if (detectedTraits.size === 0) return null;
+  // Estimate average active trait power for enemy proportional to enemy board size (since TFT only displays our own trait sidebar)
+  const enemyEstimatedTraitStyles: Array<{ style: number }> =
+    enemyUnits.length >= 8
+      ? [{ style: 5 }, { style: 3 }, { style: 1 }, { style: 1 }]
+      : enemyUnits.length >= 6
+        ? [{ style: 3 }, { style: 3 }, { style: 1 }]
+        : enemyUnits.length >= 4
+          ? [{ style: 3 }, { style: 1 }]
+          : [{ style: 1 }];
 
-  let bestComp: MetaComp | null = null;
-  let bestScore = 0;
-
-  for (const comp of comps) {
-    let overlap = 0;
-    for (const tr of comp.traits) {
-      if (detectedTraits.has(tr.name)) {
-        overlap += tr.style >= 5 ? 2.2 : tr.style >= 3 ? 1.5 : 1.0;
-      }
-    }
-    if (overlap > bestScore) {
-      bestScore = overlap;
-      bestComp = comp;
-    }
-  }
-
-  if (!bestComp || bestScore <= 0) return null;
-
-  const liveWinChance = Number(
-    Math.max(12, Math.min(88, bestComp.top4Rate * 0.72 + bestComp.winRate * 0.85)).toFixed(1)
+  const pred = predictHeadToHeadWinChance(
+    {
+      units: friendlyUnits.map((u) => ({ star: u.star, itemCount: u.itemCount })),
+      traits: myActiveTraits,
+    },
+    {
+      units: enemyUnits.map((u) => ({ star: u.star, itemCount: u.itemCount })),
+      traits: enemyEstimatedTraitStyles,
+    },
+    combatModel
   );
 
+  const myStarsTotal = friendlyUnits.reduce((s, u) => s + u.star, 0);
+  const enemyStarsTotal = enemyUnits.reduce((s, u) => s + u.star, 0);
+  const myItemsTotal = friendlyUnits.reduce((s, u) => s + u.itemCount, 0);
+  const enemyItemsTotal = enemyUnits.reduce((s, u) => s + u.itemCount, 0);
+
   return {
-    winRate: liveWinChance,
-    matchedCompName: bestComp.name,
-    matchedTraits: [...detectedTraits].slice(0, 4),
-    source: 'ocr_traits',
+    winRate: pred.winRate,
+    matchedCompName: null,
+    matchedTraits: myActiveTraits.map((t) => t.name),
+    summaryLabel: `Tôi ${friendlyUnits.length} tướng (${myStarsTotal}★ • ${myItemsTotal} đồ) ⚔ Địch ${enemyUnits.length} tướng (${enemyStarsTotal}★ • ${enemyItemsTotal} đồ)`,
+    myUnitsCount: friendlyUnits.length,
+    enemyUnitsCount: enemyUnits.length,
+    myStarsTotal,
+    enemyStarsTotal,
+    myItemsTotal,
+    enemyItemsTotal,
+    source: 'cv_head_to_head',
   };
 }
 
@@ -357,6 +407,7 @@ export function detectCombatPhaseFromOcr(
     const cx = b.x + b.width / 2;
     if (cx < 0.25 || cx > 0.75) continue;
     const norm = normalizeVietnamese(b.text);
+    if (!norm || isOwnOverlayText(norm)) continue;
     const compact = compactAlnum(norm);
     if (
       norm === 'vs' ||

@@ -1,4 +1,5 @@
 import { AugmentAnalyzer } from './augmentAnalyzer';
+import { buildVerifiedAnalytics } from './verifiedAnalytics';
 import {
   CDragonDatabase,
   ChampionMeta,
@@ -253,6 +254,7 @@ export class CompClusterer {
       comps: finalComps,
       matches,
     });
+    const verified = buildVerifiedAnalytics({ matches, cdragon });
 
     return {
       generatedAt: new Date().toISOString(),
@@ -265,6 +267,10 @@ export class CompClusterer {
       regions,
       comps: finalComps,
       augments,
+      unitStats: verified.unitStats,
+      itemStats: verified.itemStats,
+      traitStats: verified.traitStats,
+      combatModel: verified.combatModel,
     };
   }
 
