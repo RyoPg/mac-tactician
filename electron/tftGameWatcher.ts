@@ -246,11 +246,27 @@ export class TftGameWatcher extends EventEmitter {
       const hits = matchAugmentsFromOcr(boxes, catalog);
       const detected = hits.map((h) => h.augment);
 
+      const traitsCatalog = (() => {
+        const byApi = new Map<string, { apiName: string; name: string; iconUrl: string; effects: Array<{ minUnits: number; maxUnits: number; style: number }> }>();
+        for (const ts of snapshot.traitStats || []) {
+          const cur = byApi.get(ts.apiName) || {
+            apiName: ts.apiName,
+            name: ts.name,
+            iconUrl: ts.iconUrl,
+            effects: [],
+          };
+          cur.effects.push({ minUnits: ts.numUnits, maxUnits: 99, style: ts.style });
+          byApi.set(ts.apiName, cur);
+        }
+        return [...byApi.values()];
+      })();
+
       const rawEstimate = estimateLiveCombatWinChance({
         boxes,
         friendlyUnits,
         enemyUnits,
         comps,
+        traitsCatalog,
         combatModel: snapshot.combatModel || null,
       });
 

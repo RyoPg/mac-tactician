@@ -1,34 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { MetaSyncOrchestrator } from './scheduler';
-import { ServerRegion } from './types';
-import { buildExplorerDataset } from './verifiedAnalytics';
+import { RiotMatchDto, ServerRegion } from './types';
+import { buildCleanCatalogPayload, buildExplorerDataset } from './verifiedAnalytics';
 
-async function exportStaticCatalog(orchestrator: MetaSyncOrchestrator, dataDir: string, setNumber?: number) {
+async function exportStaticCatalog(
+  orchestrator: MetaSyncOrchestrator,
+  dataDir: string,
+  setNumber?: number,
+  matches?: RiotMatchDto[]
+) {
   try {
     const db = await orchestrator.getCDragon().getDatabase(false, setNumber);
-    const allItems = Object.values(db.items);
-    const craftableItems = allItems.filter(
-      (it) => it.isCraftable && !it.isRadiant && !it.isArtifact
-    );
-    // Map component apiNames -> { apiName, name, iconUrl } for recipe display on Web
-    const componentIds = new Set<string>();
-    for (const it of craftableItems) {
-      for (const compId of it.composition || []) componentIds.add(compId);
-    }
-    const components = allItems.filter((it) => componentIds.has(it.apiName));
-    const playableChamps = Object.values(db.champions).filter(
-      (c) => c.cost >= 1 && c.cost <= 7 && !c.apiName.toLowerCase().includes('dummy')
-    );
-
-    const catalogPayload = {
-      setNumber: db.activeSetNumber,
-      setName: db.activeSetName,
-      champions: playableChamps.sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name)),
-      traits: Object.values(db.traits).sort((a, b) => a.name.localeCompare(b.name)),
-      items: craftableItems.sort((a, b) => a.name.localeCompare(b.name)),
-      components,
-    };
+    const catalogPayload = buildCleanCatalogPayload(db, matches);
     fs.writeFileSync(
       path.join(dataDir, 'catalog.json'),
       JSON.stringify(catalogPayload, null, 2),
@@ -71,12 +55,12 @@ async function main() {
 
   try {
     const snap = await orchestrator.runSyncCycle({ forceBootstrapIfNoKey: true });
-    await exportStaticCatalog(orchestrator, dataDir, snap.setNumber);
+    const cfg = orchestrator.getConfig();
+    const { matches, latestPatch } = orchestrator
+      .getStorage()
+      .getRecentRankedMatches(cfg.regions, cfg.rollingHoursWindow);
+    await exportStaticCatalog(orchestrator, dataDir, snap.setNumber, matches);
     try {
-      const cfg = orchestrator.getConfig();
-      const { matches, latestPatch } = orchestrator
-        .getStorage()
-        .getRecentRankedMatches(cfg.regions, cfg.rollingHoursWindow);
       if (matches.length > 0) {
         const explorerData = buildExplorerDataset(matches, latestPatch || snap.patchVersion);
         fs.writeFileSync(

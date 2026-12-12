@@ -44,14 +44,16 @@ const COST_BORDER: Record<number, string> = {
   3: 'border-sky-400',
   4: 'border-fuchsia-500',
   5: 'border-amber-400 shadow-sm shadow-amber-500/30',
+  7: 'border-cyan-300 shadow-sm shadow-cyan-400/30',
 };
 
 const TRAIT_BADGE_STYLE: Record<number, string> = {
   0: 'bg-slate-900/80 border-slate-800 text-slate-500',
   1: 'bg-amber-950/60 border-amber-700/70 text-amber-200',
-  3: 'bg-slate-700/70 border-slate-400/60 text-slate-100',
-  4: 'bg-orange-500/20 border-orange-400/70 text-orange-200',
-  5: 'bg-amber-500/20 border-amber-400/80 text-amber-300',
+  2: 'bg-slate-700/70 border-slate-400/60 text-slate-100',
+  3: 'bg-orange-500/20 border-orange-400/70 text-orange-200',
+  4: 'bg-amber-500/20 border-amber-400/80 text-amber-300',
+  5: 'bg-fuchsia-500/25 border-cyan-300/80 text-cyan-200',
   6: 'bg-fuchsia-500/25 border-cyan-300/80 text-cyan-200',
 };
 
@@ -659,7 +661,11 @@ export const TeamBuilderView: React.FC<Props> = ({
                       <img
                         src={syn.iconUrl}
                         alt={syn.name}
-                        className="w-4 h-4 invert brightness-200 opacity-90 shrink-0"
+                        className={`w-4 h-4 opacity-95 shrink-0 ${
+                          syn.iconUrl.includes('communitydragon')
+                            ? 'invert brightness-200'
+                            : 'brightness-110'
+                        }`}
                       />
                     )}
                     <span className="font-semibold truncate">{syn.name}</span>
@@ -817,7 +823,7 @@ export const TeamBuilderView: React.FC<Props> = ({
                           : 'bg-[#0b0e14] border-slate-700 text-slate-300 hover:border-slate-500'
                       }`}
                     >
-                      {st}★
+                      {`${st}★`}
                     </button>
                   ))}
                 </div>
@@ -920,8 +926,8 @@ export const TeamBuilderView: React.FC<Props> = ({
           </div>
 
           {pickerTab === 'champions' && (
-            <div className="flex items-center gap-1 bg-[#0b0e14] p-1 rounded-lg border border-slate-800">
-              {[0, 1, 2, 3, 4, 5].map((c) => (
+            <div className="flex items-center gap-1 bg-[#0b0e14] p-1 rounded-lg border border-slate-800 flex-wrap">
+              {[0, 1, 2, 3, 4, 5, 7].map((c) => (
                 <button
                   key={c}
                   type="button"

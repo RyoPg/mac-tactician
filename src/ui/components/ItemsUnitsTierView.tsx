@@ -26,13 +26,17 @@ const COST_BORDER: Record<number, string> = {
   3: 'border-sky-400',
   4: 'border-fuchsia-500',
   5: 'border-amber-400',
+  7: 'border-cyan-300',
 };
+
+const TIER_ORDER: Record<TierGrade, number> = { S: 0, A: 1, B: 2, C: 3, F: 4 };
 
 const TRAIT_STYLE_TAG: Record<number, { label: string; cls: string }> = {
   1: { label: 'Đồng', cls: 'bg-amber-950/60 border-amber-700/60 text-amber-200' },
-  3: { label: 'Bạc', cls: 'bg-slate-700/70 border-slate-400/50 text-slate-100' },
-  4: { label: 'Độc nhất', cls: 'bg-orange-500/20 border-orange-400/60 text-orange-200' },
-  5: { label: 'Vàng', cls: 'bg-amber-500/20 border-amber-400/70 text-amber-300' },
+  2: { label: 'Bạc', cls: 'bg-slate-700/70 border-slate-400/50 text-slate-100' },
+  3: { label: 'Độc nhất', cls: 'bg-orange-500/20 border-orange-400/60 text-orange-200' },
+  4: { label: 'Vàng', cls: 'bg-amber-500/20 border-amber-400/70 text-amber-300' },
+  5: { label: 'Kim Cương', cls: 'bg-fuchsia-500/25 border-cyan-300/70 text-cyan-200' },
   6: { label: 'Kim Cương', cls: 'bg-fuchsia-500/25 border-cyan-300/70 text-cyan-200' },
 };
 
@@ -80,7 +84,7 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
     list.sort((a, b) => {
       if (sortBy === 'picks') return b.sampleCount - a.sampleCount;
       if (sortBy === 'win') return b.winRate - a.winRate || a.avgPlacement - b.avgPlacement;
-      return a.avgPlacement - b.avgPlacement;
+      return TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || a.avgPlacement - b.avgPlacement;
     });
     return list;
   }, [unitStats, search, tierFilter, costFilter, sortBy]);
@@ -100,7 +104,7 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
     list.sort((a, b) => {
       if (sortBy === 'picks') return b.sampleCount - a.sampleCount;
       if (sortBy === 'win') return b.winRate - a.winRate || a.avgPlacement - b.avgPlacement;
-      return a.avgPlacement - b.avgPlacement;
+      return TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || a.avgPlacement - b.avgPlacement;
     });
     return list;
   }, [itemStats, search, tierFilter, componentFilter, sortBy]);
@@ -115,7 +119,7 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
     list.sort((a, b) => {
       if (sortBy === 'picks') return b.sampleCount - a.sampleCount;
       if (sortBy === 'win') return b.winRate - a.winRate || a.avgPlacement - b.avgPlacement;
-      return a.avgPlacement - b.avgPlacement;
+      return TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || a.avgPlacement - b.avgPlacement;
     });
     return list;
   }, [traitStats, search, tierFilter, sortBy]);
@@ -217,8 +221,8 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
           </div>
 
           {subTab === 'units' && (
-            <div className="flex items-center gap-1 bg-[#0b0e14] p-1 rounded-lg border border-slate-800">
-              {[0, 1, 2, 3, 4, 5].map((cost) => (
+            <div className="flex items-center gap-1 bg-[#0b0e14] p-1 rounded-lg border border-slate-800 flex-wrap">
+              {[0, 1, 2, 3, 4, 5, 7].map((cost) => (
                 <button
                   key={cost}
                   type="button"
@@ -237,7 +241,7 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
         </div>
 
         {subTab === 'items' && (catalog?.components?.length ?? 0) > 0 && (
-          <div className="flex items-center gap-1.5 overflow-x-auto pt-1">
+          <div className="flex items-center gap-1.5 flex-wrap pt-1">
             <span className="text-[11px] text-slate-400 shrink-0 mr-1">Ghép từ mảnh:</span>
             <button
               type="button"
@@ -451,21 +455,36 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
                 </div>
 
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  {row.bestHolders.map((h) => (
-                    <div
-                      key={h.apiName}
-                      title={`${h.name}: ${h.sampleCount} bàn • Hạng TB #${h.avgPlacement}`}
-                      className="flex items-center gap-1 bg-[#0b0e14] border border-slate-800 rounded-md pr-2 overflow-hidden"
-                    >
-                      {h.iconUrl && (
-                        <img src={h.iconUrl} alt={h.name} className="w-6 h-6 object-cover" />
-                      )}
-                      <span className="text-[11px] text-slate-200">{h.name}</span>
-                      <span className={`text-[10px] font-bold ${placeColor(h.avgPlacement)}`}>
-                        #{h.avgPlacement}
-                      </span>
-                    </div>
-                  ))}
+                  {row.bestHolders.map((h) => {
+                    const d = typeof h.delta === 'number' ? h.delta : null;
+                    return (
+                      <div
+                        key={h.apiName}
+                        title={`${h.name}: Hạng TB #${h.avgPlacement}${
+                          d !== null ? ` (${d <= 0 ? d.toFixed(2) : `+${d.toFixed(2)}`} Δ)` : ''
+                        }`}
+                        className="flex items-center gap-1 bg-[#0b0e14] border border-slate-800 rounded-md pr-2 overflow-hidden"
+                      >
+                        {h.iconUrl && (
+                          <img src={h.iconUrl} alt={h.name} className="w-6 h-6 object-cover" />
+                        )}
+                        <span className="text-[11px] text-slate-200">{h.name}</span>
+                        {d !== null ? (
+                          <span
+                            className={`text-[10px] font-bold ${
+                              d <= 0 ? 'text-emerald-400' : 'text-rose-400'
+                            }`}
+                          >
+                            {d <= 0 ? d.toFixed(2) : `+${d.toFixed(2)}`}
+                          </span>
+                        ) : (
+                          <span className={`text-[10px] font-bold ${placeColor(h.avgPlacement)}`}>
+                            #{h.avgPlacement}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
 
                 <div className="text-right text-sm font-semibold text-slate-200">
@@ -516,14 +535,22 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
 
                   <div className="flex items-center gap-2.5 min-w-0">
                     {tr.iconUrl && (
-                      <img
-                        src={tr.iconUrl}
-                        alt={tr.name}
-                        className="w-6 h-6 invert brightness-200 opacity-90 shrink-0"
-                      />
+                      <div className="w-7 h-7 rounded-md bg-slate-800/90 border border-slate-700/80 flex items-center justify-center shrink-0">
+                        <img
+                          src={tr.iconUrl}
+                          alt={tr.name}
+                          className={`w-4.5 h-4.5 opacity-95 ${
+                            tr.iconUrl.includes('communitydragon')
+                              ? 'invert brightness-200'
+                              : 'brightness-110'
+                          }`}
+                        />
+                      </div>
                     )}
                     <span className="font-bold text-sm text-slate-100 truncate">
-                      {tr.numUnits} {tr.name}
+                      {tr.apiName === 'DA_KDA19'
+                        ? `${tr.name} (${stTag.label})`
+                        : `${tr.numUnits} ${tr.name}`}
                     </span>
                   </div>
 

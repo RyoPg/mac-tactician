@@ -1,6 +1,7 @@
 import {
   CDragonDatabase,
   CombatModelWeights,
+  ItemMeta,
   RiotMatchDto,
   RiotParticipant,
   TierGrade,
@@ -10,32 +11,297 @@ import {
   VerifiedUnitStat,
 } from './types';
 
+export function buildCleanCatalogPayload(db: CDragonDatabase, matches?: RiotMatchDto[]) {
+  if (matches && matches.length > 0) {
+    enrichCDragonFromMatches(db, matches);
+  }
+  const allItems = Object.values(db.items).filter(
+    (it) => it.name && !it.name.startsWith('tft_item_name_')
+  );
+  const rawCraftable = allItems.filter(
+    (it) =>
+      it.isCraftable &&
+      !it.isRadiant &&
+      !it.isArtifact &&
+      !it.apiName.toLowerCase().startsWith('da_component_')
+  );
+
+  // Deduplicate items sharing identical Vietnamese display names (prefer active Set `DA_*19` / `DA_*`)
+  const itemByKey = new Map<string, ItemMeta>();
+  for (const it of rawCraftable) {
+    const key = `${it.name.trim().toLowerCase()}__${it.isEmblem ? 'emb' : 'std'}`;
+    const prev = itemByKey.get(key);
+    if (!prev || (it.apiName.startsWith('DA_') && !prev.apiName.startsWith('DA_'))) {
+      itemByKey.set(key, it);
+    }
+  }
+  const craftableItems = [...itemByKey.values()];
+
+  const componentIds = new Set<string>();
+  for (const it of craftableItems) {
+    for (const compId of it.composition || []) componentIds.add(compId);
+  }
+  let components = allItems.filter(
+    (it) =>
+      componentIds.has(it.apiName) ||
+      (db.activeSetNumber >= 19 && it.apiName.startsWith('DA_Component_'))
+  );
+  if (db.activeSetNumber >= 19) {
+    components = components.filter((c) => c.apiName.startsWith('DA_Component_'));
+  }
+  const compByName = new Map<string, ItemMeta>();
+  for (const c of components) {
+    const k = c.name.trim().toLowerCase();
+    if (!compByName.has(k)) compByName.set(k, c);
+  }
+
+  const playableChamps = Object.values(db.champions).filter(
+    (c) => c.cost >= 1 && c.cost <= 7 && !c.apiName.toLowerCase().includes('dummy')
+  );
+  const validTraits = Object.values(db.traits).filter(
+    (t) => t.name && t.name.trim().length > 0
+  );
+
+  return {
+    setNumber: db.activeSetNumber,
+    setName: db.activeSetName,
+    champions: playableChamps.sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name)),
+    traits: validTraits.sort((a, b) => a.name.localeCompare(b.name)),
+    items: craftableItems.sort((a, b) => a.name.localeCompare(b.name)),
+    components: [...compByName.values()],
+  };
+}
+
 function assignEmpiricalTiers<T extends { avgPlacement: number; sampleCount: number; tier: TierGrade }>(
-  rows: T[],
-  minSampleForS = 15
+  rows: T[]
 ): void {
-  // Sort by Bayesian smoothed placement (prior K=18 toward 4.50)
-  rows.sort((a, b) => {
-    const sa = (a.avgPlacement * a.sampleCount + 18 * 4.5) / (a.sampleCount + 18);
-    const sb = (b.avgPlacement * b.sampleCount + 18 * 4.5) / (b.sampleCount + 18);
-    return sa - sb;
-  });
+  // Sort strictly by Bayesian smoothed placement (prior K=12 toward 4.50) and assign monotonic tiers
+  const score = (r: T) => (r.avgPlacement * r.sampleCount + 12 * 4.5) / (r.sampleCount + 12);
+  rows.sort((a, b) => a.avgPlacement - b.avgPlacement || score(a) - score(b));
 
   const n = Math.max(1, rows.length);
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
+    const s = score(r);
     const pct = i / n;
-    if (r.sampleCount >= minSampleForS && (r.avgPlacement <= 4.08 || pct < 0.16)) {
+    if (s <= 4.08 || pct < 0.16) {
       r.tier = 'S';
-    } else if (r.avgPlacement <= 4.34 || pct < 0.44) {
+    } else if (s <= 4.34 || pct < 0.44) {
       r.tier = 'A';
-    } else if (r.avgPlacement <= 4.55 || pct < 0.72) {
+    } else if (s <= 4.55 || pct < 0.72) {
       r.tier = 'B';
-    } else if (r.avgPlacement <= 4.82 || pct < 0.88) {
+    } else if (s <= 4.82 || pct < 0.88) {
       r.tier = 'C';
     } else {
       r.tier = 'F';
     }
+  }
+}
+
+/**
+ * Enriches CDragon static dictionary directly from real Riot Match-V1 boards when Riot Data Dragon
+ * omits champion.traits or trait breakpoint effects on live sets (e.g. Set 19 `DA_*19`).
+ */
+export function enrichCDragonFromMatches(
+  cdragon: CDragonDatabase,
+  matches: RiotMatchDto[]
+): void {
+  if (!cdragon.champions) return;
+
+  // Disambiguate multi-form champions even on pre-cached CDragon payloads
+  if (cdragon.champions['DA_AkaliKDA19']) {
+    cdragon.champions['DA_AkaliKDA19'].name = 'Akali (K/DA)';
+  }
+  if (cdragon.champions['DA_Akali_TrueDamage19']) {
+    cdragon.champions['DA_Akali_TrueDamage19'].name = 'Akali (True Damage)';
+  }
+
+  // Purge historical non-Set-19 items (`TFT3_`..`TFT17_`, `DA_18_`, untranslated `tft_item_name_*`) when Set 19+ is active
+  if (cdragon.activeSetNumber >= 19 && cdragon.items) {
+    for (const [k, it] of Object.entries(cdragon.items)) {
+      if (
+        !k.startsWith('DA_') ||
+        k.startsWith('DA_18_') ||
+        !it.name ||
+        it.name.startsWith('tft_item_name_')
+      ) {
+        delete cdragon.items[k];
+      }
+    }
+  }
+
+  if (!matches || matches.length < 5) return;
+
+  const champApis = Object.keys(cdragon.champions);
+  const champIdx = new Map<string, number>();
+  champApis.forEach((c, i) => champIdx.set(c, i));
+  const N = champApis.length;
+
+  // 1. Learn empirical trait breakpoints (minUnits -> style) and prune empty/unplayed internal traits
+  const traitStyleMinUnits = new Map<string, Map<number, number>>();
+  const traitPresenceCount = new Map<string, number>();
+  let totalBoards = 0;
+
+  for (const m of matches) {
+    for (const p of m?.info?.participants || []) {
+      if (!p?.units?.length) continue;
+      totalBoards++;
+      for (const tr of p.traits || []) {
+        if (!tr.name || !tr.style || tr.style < 1) continue;
+        traitPresenceCount.set(tr.name, (traitPresenceCount.get(tr.name) ?? 0) + 1);
+        let sm = traitStyleMinUnits.get(tr.name);
+        if (!sm) {
+          sm = new Map();
+          traitStyleMinUnits.set(tr.name, sm);
+        }
+        const curMin = sm.get(tr.style);
+        const nu = Math.max(1, Number(tr.num_units || 1));
+        if (curMin === undefined || nu < curMin) {
+          sm.set(tr.style, nu);
+        }
+      }
+    }
+  }
+
+  for (const [tApi, tMeta] of Object.entries(cdragon.traits || {})) {
+    if (!tMeta.name || !tMeta.name.trim()) {
+      delete cdragon.traits[tApi];
+      continue;
+    }
+    if (totalBoards >= 200 && (traitPresenceCount.get(tApi) ?? 0) === 0) {
+      delete cdragon.traits[tApi];
+      continue;
+    }
+    const sm = traitStyleMinUnits.get(tApi);
+    if (sm && sm.size > 0 && tApi !== 'DA_KDA19') {
+      const sorted = [...sm.entries()]
+        .map(([style, minUnits]) => ({ minUnits, style }))
+        .sort((a, b) => a.minUnits - b.minUnits || a.style - b.style);
+      // Deduplicate same minUnits (keep lowest normal style)
+      const cleanEffects: Array<{ minUnits: number; maxUnits: number; style: number }> = [];
+      for (const bp of sorted) {
+        if (cleanEffects.length > 0 && cleanEffects[cleanEffects.length - 1].minUnits === bp.minUnits) {
+          continue;
+        }
+        cleanEffects.push({ minUnits: bp.minUnits, maxUnits: 99, style: bp.style });
+      }
+      for (let i = 0; i < cleanEffects.length - 1; i++) {
+        cleanEffects[i].maxUnits = Math.max(cleanEffects[i].minUnits, cleanEffects[i + 1].minUnits - 1);
+      }
+      if (cleanEffects.length > 0) {
+        tMeta.effects = cleanEffects;
+      }
+    } else if (tApi === 'DA_KDA19') {
+      // K/DA reports fan stacks in Match-V1, while on-board unit breakpoints are 3 / 5 / 7 / 10
+      tMeta.effects = [
+        { minUnits: 3, maxUnits: 4, style: 1 },
+        { minUnits: 5, maxUnits: 6, style: 2 },
+        { minUnits: 7, maxUnits: 9, style: 4 },
+        { minUnits: 10, maxUnits: 99, style: 5 },
+      ];
+    }
+  }
+
+  // Rebuild traitsByName cleanly
+  const byName: Record<string, (typeof cdragon.traits)[string]> = {};
+  for (const t of Object.values(cdragon.traits || {})) {
+    byName[t.name] = t;
+  }
+  cdragon.traitsByName = byName;
+
+  // 2. Solve intrinsic champion -> trait memberships if DDragon omitted champion.traits
+  const champsAlreadyHaveTraits = champApis.filter(
+    (c) => (cdragon.champions[c]?.traits?.length ?? 0) > 0
+  ).length;
+  if (champsAlreadyHaveTraits >= Math.floor(N * 0.8)) return;
+
+  const champTraits = new Map<string, Set<string>>();
+  for (const c of champApis) {
+    champTraits.set(c, new Set(cdragon.champions[c]?.traits || []));
+  }
+
+  // Explicit multi-form / unique mappings
+  if (cdragon.champions['DA_AkaliKDA19'] && cdragon.traits['DA_KDA19']) {
+    champTraits.get('DA_AkaliKDA19')!.add(cdragon.traits['DA_KDA19'].name);
+    if (cdragon.traits['DA_Renegade19']) {
+      champTraits.get('DA_AkaliKDA19')!.add(cdragon.traits['DA_Renegade19'].name);
+    }
+  }
+
+  for (const [traitApi, traitMeta] of Object.entries(cdragon.traits || {})) {
+    // Unique traits named DA_<Champ>19_UniqueTrait or DA_Seraphine19_*
+    const uMatch = traitApi.match(/^(DA_[A-Za-z_]+19)_(?:Unique|Indie|RisingStar|Superstar)Trait$/);
+    if (uMatch) {
+      const targetChamp =
+        cdragon.champions[uMatch[1]] ||
+        Object.values(cdragon.champions).find((ch) =>
+          ch.apiName.toLowerCase().includes(uMatch[1].replace(/^DA_|19$/g, '').toLowerCase())
+        );
+      if (targetChamp && traitApi.includes('UniqueTrait')) {
+        champTraits.get(targetChamp.apiName)!.add(traitMeta.name);
+        continue;
+      }
+    }
+
+    const emblemApi = `${traitApi}_Emblem`;
+    const rows: Array<{ cols: number[]; y: number }> = [];
+
+    for (const m of matches) {
+      for (const p of m?.info?.participants || []) {
+        const tr = (p.traits || []).find((t) => t.name === traitApi && t.style >= 1);
+        if (!tr) continue;
+        let hasEmblem = false;
+        const uSet = new Set<number>();
+        for (const u of p.units || []) {
+          const idx = champIdx.get(u.character_id);
+          if (idx !== undefined) uSet.add(idx);
+          for (const it of u.itemNames || []) {
+            if (it === emblemApi || it.toLowerCase().includes('emblem')) {
+              hasEmblem = true;
+            }
+          }
+        }
+        if (hasEmblem || uSet.size === 0 || tr.num_units > uSet.size) continue;
+        rows.push({ cols: [...uSet], y: tr.num_units });
+      }
+    }
+
+    if (rows.length >= 12) {
+      const x = new Float64Array(N);
+      const residuals = rows.map((r) => r.y);
+      const colToRows: Array<number[]> = Array.from({ length: N }, () => []);
+      rows.forEach((r, ri) => {
+        for (const c of r.cols) colToRows[c].push(ri);
+      });
+
+      for (let iter = 0; iter < 28; iter++) {
+        for (let j = 0; j < N; j++) {
+          const rList = colToRows[j];
+          if (rList.length < 3) continue;
+          let sum = 0;
+          for (const ri of rList) sum += residuals[ri] + x[j];
+          const nextVal = Math.max(0, Math.min(1, sum / (rList.length + 0.5)));
+          const delta = nextVal - x[j];
+          if (Math.abs(delta) > 1e-6) {
+            x[j] = nextVal;
+            for (const ri of rList) residuals[ri] -= delta;
+          }
+        }
+      }
+
+      for (let j = 0; j < N; j++) {
+        if (x[j] >= 0.55) {
+          champTraits.get(champApis[j])!.add(traitMeta.name);
+        }
+      }
+    }
+  }
+
+  for (const cid of champApis) {
+    cdragon.champions[cid].traits = [...(champTraits.get(cid) || [])];
+  }
+  if (cdragon.allSetsChampions[cdragon.activeSetNumber]) {
+    cdragon.allSetsChampions[cdragon.activeSetNumber] = cdragon.champions;
   }
 }
 
@@ -104,15 +370,16 @@ export function scoreStructuredBoard(
 
   for (const tr of board.traits || []) {
     if (!tr.style || tr.style < 1) continue;
+    // Supports Set 19 Riot Match-V1 styles (1=Bronze, 2=Silver, 3=Unique, 4=Gold, 5=Prismatic) and legacy (6=Prismatic)
     const styleBase =
-      tr.style >= 6
-        ? 2.4
-        : tr.style === 5
-          ? 1.35
-          : tr.style === 4
-            ? 0.88
-            : tr.style >= 3
-              ? 0.75
+      tr.style >= 5
+        ? 2.35
+        : tr.style === 4
+          ? 1.4
+          : tr.style === 3
+            ? 0.85
+            : tr.style === 2
+              ? 0.78
               : 0.36;
     const keyApi = tr.apiName ? `${tr.apiName}:${tr.style}` : '';
     const keyName = tr.name ? `${tr.name}:${tr.style}` : '';
@@ -446,7 +713,10 @@ export function buildVerifiedAnalytics(params: {
       bestItems,
     });
   }
-  assignEmpiricalTiers(unitStats, totalBoards >= 1000 ? 60 : 5);
+  assignEmpiricalTiers(unitStats);
+
+  const unitAvgById = new Map<string, number>();
+  for (const u of unitStats) unitAvgById.set(u.apiName, u.avgPlacement);
 
   // 2. Build VerifiedItemStat[]
   const itemStats: VerifiedItemStat[] = [];
@@ -454,6 +724,8 @@ export function buildVerifiedAnalytics(params: {
     if (ia.n < minItemSample) continue;
     const im = itemDict[itApi];
     if (!im) continue;
+    // Skip raw base components from the completed items ranking table
+    if (itApi.toLowerCase().startsWith('da_component_')) continue;
 
     const bestHolders = [...ia.holders.entries()]
       .filter(([, h]) => h.n >= Math.max(2, Math.floor(ia.n * 0.03)))
@@ -461,13 +733,16 @@ export function buildVerifiedAnalytics(params: {
       .slice(0, 4)
       .map(([uId, h]) => {
         const ch = champDict[uId];
+        const holderAvg = Number((h.placeSum / h.n).toFixed(2));
+        const unitBase = unitAvgById.get(uId) ?? 4.5;
         return {
           apiName: uId,
           name: ch?.name || uId,
           cost: ch?.cost ?? 1,
           iconUrl: ch?.iconUrl || '',
           sampleCount: h.n,
-          avgPlacement: Number((h.placeSum / h.n).toFixed(2)),
+          avgPlacement: holderAvg,
+          delta: Number((holderAvg - unitBase).toFixed(2)),
         };
       });
 
@@ -485,7 +760,7 @@ export function buildVerifiedAnalytics(params: {
       bestHolders,
     });
   }
-  assignEmpiricalTiers(itemStats, totalBoards >= 1000 ? 50 : 4);
+  assignEmpiricalTiers(itemStats);
 
   // 3. Build VerifiedTraitStat[]
   const traitStats: VerifiedTraitStat[] = [];
@@ -508,7 +783,7 @@ export function buildVerifiedAnalytics(params: {
       winRate: Number(((ta.win / ta.n) * 100).toFixed(1)),
     });
   }
-  assignEmpiricalTiers(traitStats, totalBoards >= 1000 ? 40 : 4);
+  assignEmpiricalTiers(traitStats);
 
   // 4. Fit & Validate Empirical Bradley-Terry Combat Win-Chance Model
   const combatModel = fitAndValidateCombatModel(matches, cdragon, totalBoards);

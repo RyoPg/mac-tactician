@@ -3,7 +3,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { MetaSyncOrchestrator } from '../engine/scheduler';
 import { SyncConfig } from '../engine/types';
-import { buildExplorerDataset } from '../engine/verifiedAnalytics';
+import { buildCleanCatalogPayload, buildExplorerDataset } from '../engine/verifiedAnalytics';
 
 function sendJson(res: http.ServerResponse, status: number, body: unknown): void {
   const payload = JSON.stringify(body);
@@ -135,28 +135,24 @@ export async function startLocalApiServer(options: {
       }
 
       if (pathname === '/api/catalog' && req.method === 'GET') {
+        const prebuiltCatalog = path.join(options.dataDir, 'catalog.json');
+        if (fs.existsSync(prebuiltCatalog)) {
+          const raw = fs.readFileSync(prebuiltCatalog, 'utf-8');
+          res.writeHead(200, {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Access-Control-Allow-Origin': '*',
+            'Cache-Control': 'no-store',
+          });
+          res.end(raw);
+          return;
+        }
         const snap = orchestrator.getStorage().getLatestSnapshot();
         const db = await orchestrator.getCDragon().getDatabase(false, snap?.setNumber);
-        const allItems = Object.values(db.items);
-        const craftableItems = allItems.filter(
-          (it) => it.isCraftable && !it.isRadiant && !it.isArtifact
-        );
-        const componentIds = new Set<string>();
-        for (const it of craftableItems) {
-          for (const cid of it.composition || []) componentIds.add(cid);
-        }
-        const components = allItems.filter((it) => componentIds.has(it.apiName));
-        const playableChamps = Object.values(db.champions).filter(
-          (c) => c.cost >= 1 && c.cost <= 7 && !c.apiName.toLowerCase().includes('dummy')
-        );
-        sendJson(res, 200, {
-          setNumber: db.activeSetNumber,
-          setName: db.activeSetName,
-          champions: playableChamps.sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name)),
-          traits: Object.values(db.traits).sort((a, b) => a.name.localeCompare(b.name)),
-          items: craftableItems.sort((a, b) => a.name.localeCompare(b.name)),
-          components,
-        });
+        const cfg = orchestrator.getConfig();
+        const { matches } = orchestrator
+          .getStorage()
+          .getRecentRankedMatches(cfg.regions, cfg.rollingHoursWindow);
+        sendJson(res, 200, buildCleanCatalogPayload(db, matches));
         return;
       }
 

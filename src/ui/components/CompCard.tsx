@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { MetaComp } from '../../engine/types';
+import { CatalogResponse } from '../apiClient';
 import { CompDetail } from './CompDetail';
 import { ChevronDown, ChevronUp, Pin, TrendingUp, TrendingDown } from 'lucide-react';
 
 interface Props {
   comp: MetaComp;
+  catalog?: CatalogResponse | null;
   onPinComp: (comp: MetaComp) => void;
   onOpenInBuilder?: (comp: MetaComp) => void;
   isPinned?: boolean;
@@ -25,14 +27,16 @@ const COST_BORDER_STYLES: Record<number, string> = {
   3: 'border-sky-400',
   4: 'border-fuchsia-500',
   5: 'border-amber-400 shadow-sm shadow-amber-500/30',
+  7: 'border-cyan-300 shadow-sm shadow-cyan-400/30',
 };
 
 const TRAIT_STYLE_COLORS: Record<number, string> = {
   1: 'bg-amber-900/40 border-amber-700/60 text-amber-200', // Bronze
-  3: 'bg-slate-700/60 border-slate-400/50 text-slate-100', // Silver
-  4: 'bg-orange-500/20 border-orange-400/60 text-orange-200', // Unique
-  5: 'bg-amber-500/20 border-amber-400/70 text-amber-300', // Gold
-  6: 'bg-fuchsia-500/25 border-cyan-300/70 text-cyan-200', // Prismatic
+  2: 'bg-slate-700/60 border-slate-400/50 text-slate-100', // Silver (Set 19)
+  3: 'bg-orange-500/20 border-orange-400/60 text-orange-200', // Unique (Set 19)
+  4: 'bg-amber-500/20 border-amber-400/70 text-amber-300', // Gold (Set 19)
+  5: 'bg-fuchsia-500/25 border-cyan-300/70 text-cyan-200', // Prismatic (Set 19)
+  6: 'bg-fuchsia-500/25 border-cyan-300/70 text-cyan-200', // Prismatic (Legacy)
 };
 
 function placeTextColor(avgPlace: number): string {
@@ -44,6 +48,7 @@ function placeTextColor(avgPlace: number): string {
 
 export const CompCard: React.FC<Props> = ({
   comp,
+  catalog,
   onPinComp,
   onOpenInBuilder,
   isPinned,
@@ -118,7 +123,13 @@ export const CompCard: React.FC<Props> = ({
                   }`}
                 >
                   {tr.iconUrl && (
-                    <img src={tr.iconUrl} alt={tr.name} className="w-3 h-3 invert brightness-200 opacity-90" />
+                    <img
+                      src={tr.iconUrl}
+                      alt={tr.name}
+                      className={`w-3.5 h-3.5 opacity-95 ${
+                        tr.iconUrl.includes('communitydragon') ? 'invert brightness-200' : 'brightness-110'
+                      }`}
+                    />
                   )}
                   <span>{tr.numUnits}</span>
                 </div>
@@ -244,7 +255,12 @@ export const CompCard: React.FC<Props> = ({
 
       {/* Expanded Details */}
       {expanded && (
-        <CompDetail comp={comp} onPinComp={onPinComp} onOpenInBuilder={onOpenInBuilder} />
+        <CompDetail
+          comp={comp}
+          catalog={catalog}
+          onPinComp={onPinComp}
+          onOpenInBuilder={onOpenInBuilder}
+        />
       )}
     </div>
   );

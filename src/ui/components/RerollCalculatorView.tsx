@@ -1,5 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { Dices, Calculator } from 'lucide-react';
+import { CatalogResponse } from '../apiClient';
+
+interface Props {
+  catalog?: CatalogResponse | null;
+}
 
 // Official TFT Shop Odds (% for [1-cost, 2-cost, 3-cost, 4-cost, 5-cost]) & Pool Sizes
 const SHOP_ODDS: Record<number, [number, number, number, number, number]> = {
@@ -12,21 +17,23 @@ const SHOP_ODDS: Record<number, [number, number, number, number, number]> = {
   10: [5, 10, 20, 40, 25],
 };
 
-// Total copies per unique champion in the shared TFT pool + distinct champions per cost tier
+// Total copies per unique champion in the shared TFT pool
 const BAG_SIZE_BY_COST: Record<number, number> = {
   1: 30,
   2: 25,
   3: 18,
   4: 10,
   5: 9,
+  7: 9,
 };
 
-const UNIQUE_CHAMPS_BY_COST: Record<number, number> = {
-  1: 13,
+const DEFAULT_UNIQUE_CHAMPS_BY_COST: Record<number, number> = {
+  1: 14,
   2: 13,
   3: 13,
-  4: 12,
+  4: 13,
   5: 8,
+  7: 4,
 };
 
 /**
@@ -36,15 +43,25 @@ const UNIQUE_CHAMPS_BY_COST: Record<number, number> = {
 function computeHitProbabilities(params: {
   level: number;
   cost: number;
+  uniqueInTier: number;
   owned: number;
   takenByOthers: number;
   otherTierCopiesTaken: number;
   maxGold: number;
 }): Array<{ gold: number; rolls: number; hitOne: number; hitTwoStar: number; hitThreeStar: number }> {
-  const { level, cost, owned, takenByOthers, otherTierCopiesTaken, maxGold } = params;
-  const bagSize = BAG_SIZE_BY_COST[cost] || 10;
-  const uniqueInTier = UNIQUE_CHAMPS_BY_COST[cost] || 12;
-  const tierOdds = (SHOP_ODDS[level]?.[cost - 1] ?? 0) / 100;
+  const { level, cost, uniqueInTier, owned, takenByOthers, otherTierCopiesTaken, maxGold } = params;
+  const bagSize = BAG_SIZE_BY_COST[cost] || 9;
+  const rawOdds =
+    cost === 7
+      ? level >= 10
+        ? 4
+        : level >= 9
+          ? 2
+          : level >= 8
+            ? 0.5
+            : 0
+      : SHOP_ODDS[level]?.[cost - 1] ?? 0;
+  const tierOdds = rawOdds / 100;
 
   const initialRemainingTarget = Math.max(0, bagSize - owned - takenByOthers);
   const totalTierPoolInitial = Math.max(
@@ -111,7 +128,7 @@ function computeHitProbabilities(params: {
   return series;
 }
 
-export const RerollCalculatorView: React.FC = () => {
+export const RerollCalculatorView: React.FC<Props> = ({ catalog }) => {
   const [level, setLevel] = useState<number>(8);
   const [cost, setCost] = useState<number>(4);
   const [owned, setOwned] = useState<number>(2);
@@ -119,21 +136,46 @@ export const RerollCalculatorView: React.FC = () => {
   const [otherTierTaken, setOtherTierTaken] = useState<number>(12);
   const [goldToSpend, setGoldToSpend] = useState<number>(40);
 
-  const bagSize = BAG_SIZE_BY_COST[cost];
+  const uniqueCountsByCost = useMemo(() => {
+    const counts: Record<number, number> = { ...DEFAULT_UNIQUE_CHAMPS_BY_COST };
+    if (catalog?.champions && catalog.champions.length >= 30) {
+      const dynamic: Record<number, number> = {};
+      for (const ch of catalog.champions) {
+        dynamic[ch.cost] = (dynamic[ch.cost] || 0) + 1;
+      }
+      for (const [k, v] of Object.entries(dynamic)) {
+        if (v > 0) counts[Number(k)] = v;
+      }
+    }
+    return counts;
+  }, [catalog]);
+
+  const bagSize = BAG_SIZE_BY_COST[cost] || 9;
+  const uniqueInTier = uniqueCountsByCost[cost] || 12;
   const remainingInBag = Math.max(0, bagSize - owned - takenByOthers);
-  const oddsAtLevel = SHOP_ODDS[level]?.[cost - 1] ?? 0;
+  const oddsAtLevel =
+    cost === 7
+      ? level >= 10
+        ? 4
+        : level >= 9
+          ? 2
+          : level >= 8
+            ? 0.5
+            : 0
+      : SHOP_ODDS[level]?.[cost - 1] ?? 0;
 
   const curve = useMemo(
     () =>
       computeHitProbabilities({
         level,
         cost,
+        uniqueInTier,
         owned,
         takenByOthers,
         otherTierCopiesTaken: otherTierTaken,
         maxGold: goldToSpend,
       }),
-    [level, cost, owned, takenByOthers, otherTierTaken, goldToSpend]
+    [level, cost, uniqueInTier, owned, takenByOthers, otherTierTaken, goldToSpend]
   );
 
   const finalPoint = curve[curve.length - 1] || {
@@ -191,10 +233,12 @@ export const RerollCalculatorView: React.FC = () => {
           <div className="bg-[#0b0e14] border border-slate-800 rounded-xl p-3 space-y-2">
             <div className="flex justify-between font-semibold text-slate-300">
               <span>Bậc giá tướng cần tìm</span>
-              <span className="text-amber-300 font-bold">{cost} vàng (Bể {bagSize} con)</span>
+              <span className="text-amber-300 font-bold">
+                {cost} vàng ({uniqueInTier} tướng • Bể {bagSize} con)
+              </span>
             </div>
-            <div className="grid grid-cols-5 gap-1.5">
-              {[1, 2, 3, 4, 5].map((c) => (
+            <div className="grid grid-cols-6 gap-1.5">
+              {[1, 2, 3, 4, 5, 7].map((c) => (
                 <button
                   key={c}
                   type="button"
@@ -225,8 +269,8 @@ export const RerollCalculatorView: React.FC = () => {
             </div>
             <input
               type="range"
-              min={4}
-              max={100}
+              min={2}
+              max={120}
               step={2}
               value={goldToSpend}
               onChange={(e) => setGoldToSpend(Number(e.target.value))}

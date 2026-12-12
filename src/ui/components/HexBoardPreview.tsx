@@ -12,6 +12,7 @@ const COST_RING: Record<number, string> = {
   3: 'border-sky-400',
   4: 'border-fuchsia-500',
   5: 'border-amber-400 shadow-md shadow-amber-500/30',
+  7: 'border-cyan-300 shadow-md shadow-cyan-400/30',
 };
 
 /**

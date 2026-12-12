@@ -1,5 +1,5 @@
 import { AugmentAnalyzer } from './augmentAnalyzer';
-import { buildVerifiedAnalytics } from './verifiedAnalytics';
+import { buildVerifiedAnalytics, enrichCDragonFromMatches } from './verifiedAnalytics';
 import {
   CDragonDatabase,
   ChampionMeta,
@@ -92,6 +92,8 @@ export class CompClusterer {
     previousSnapshot?: MetaSnapshot | null;
   }): MetaSnapshot {
     const { matches, cdragon, patchVersion, regions, dataSource, previousSnapshot } = params;
+
+    enrichCDragonFromMatches(cdragon, matches);
 
     const allBoards: ParsedBoard[] = [];
     for (const match of matches) {
@@ -249,6 +251,42 @@ export class CompClusterer {
     this.assignTiers(rawComps);
 
     const finalComps = rawComps.slice(0, 28);
+
+    // Guarantee 100% unique comp.id (React key integrity!) and unique human-readable comp.name
+    const usedIds = new Set<string>();
+    const usedNames = new Set<string>();
+    for (let idx = 0; idx < finalComps.length; idx++) {
+      const comp = finalComps[idx];
+      if (usedIds.has(comp.id)) {
+        const altTrait = comp.traits[1]?.apiName || comp.playstyle.replace(/\s+/g, '');
+        let candId = `${comp.id}__${altTrait}`;
+        if (usedIds.has(candId)) candId = `${comp.id}__${idx + 1}`;
+        comp.id = candId;
+      }
+      usedIds.add(comp.id);
+
+      if (usedNames.has(comp.name)) {
+        const secondTrait = comp.traits.find(
+          (t) => !comp.name.includes(t.name) && !(t.style === 3 && t.numUnits === 1)
+        );
+        const carryNames = comp.units
+          .filter((u) => u.isCarry)
+          .slice(0, 2)
+          .map((u) => u.name)
+          .join(' & ');
+        let candName = secondTrait
+          ? `${secondTrait.apiName === 'DA_KDA19' ? secondTrait.name : `${secondTrait.numUnits} ${secondTrait.name}`} — ${carryNames}`
+          : `${comp.name} (${comp.playstyle})`;
+        if (usedNames.has(candName)) {
+          candName = `${comp.name} (${comp.playstyle})`;
+        }
+        if (usedNames.has(candName)) {
+          candName = `${comp.name} #${idx + 1}`;
+        }
+        comp.name = candName;
+      }
+      usedNames.add(comp.name);
+    }
     const augments = this.augmentAnalyzer.buildAugmentStats({
       cdragon,
       comps: finalComps,
@@ -293,7 +331,9 @@ export class CompClusterer {
       // Skip non-champion summons/dummies not in playable dictionary if dictionary is populated
       if (Object.keys(champDict).length > 20 && !meta) continue;
 
-      const validItems = (u.itemNames || []).filter((it) => Boolean(cdragon.items[it]));
+      const validItems = (u.itemNames || []).filter(
+        (it) => Boolean(cdragon.items[it]) && !it.toLowerCase().startsWith('da_component_')
+      );
       const weight = computeUnitBoardWeight(meta, u.tier || 1, validItems.length);
 
       const prevWeight = unitWeights.get(unitId) ?? 0;
@@ -514,14 +554,14 @@ export class CompClusterer {
     // falling back to standardized compUnits traits if needed.
     const traitBoardStats = new Map<
       string,
-      { count: number; numUnitsSum: number; maxStyle: number }
+      { count: number; numUnitsSum: number; styleSum: number }
     >();
     for (const b of boards) {
       for (const [trApi, trInfo] of b.activeTraits.entries()) {
-        const st = traitBoardStats.get(trApi) || { count: 0, numUnitsSum: 0, maxStyle: 0 };
+        const st = traitBoardStats.get(trApi) || { count: 0, numUnitsSum: 0, styleSum: 0 };
         st.count += 1;
         st.numUnitsSum += trInfo.numUnits;
-        st.maxStyle = Math.max(st.maxStyle, trInfo.style);
+        st.styleSum += trInfo.style;
         traitBoardStats.set(trApi, st);
       }
     }
@@ -531,12 +571,21 @@ export class CompClusterer {
       if (st.count / n < 0.4) continue;
       const trMeta = cdragon.traits[trApi];
       if (!trMeta) continue;
+      const avgUnits = Math.max(1, Math.round(st.numUnitsSum / st.count));
+      // For stack-based K/DA, count actual K/DA units in compUnits so badge shows real team size (e.g. 4 or 7 K/DA) instead of 16 fan stacks!
+      const displayUnits =
+        trApi === 'DA_KDA19'
+          ? Math.max(
+              3,
+              compUnits.filter((u) => u.traits.includes(trMeta.name)).length
+            )
+          : avgUnits;
       compTraits.push({
         apiName: trMeta.apiName,
         name: trMeta.name,
         iconUrl: trMeta.iconUrl,
-        numUnits: Math.max(1, Math.round(st.numUnitsSum / st.count)),
-        style: st.maxStyle || 1,
+        numUnits: displayUnits,
+        style: Math.max(1, Math.round(st.styleSum / st.count)),
       });
     }
 
@@ -585,10 +634,10 @@ export class CompClusterer {
 
     const headTrait =
       [...compTraits]
-        .filter((t) => t.numUnits >= 2)
+        .filter((t) => t.numUnits >= 2 && !(t.style === 3 && t.numUnits === 1))
         .sort((a, b) => {
-          if (b.numUnits !== a.numUnits) return b.numUnits - a.numUnits;
-          return b.style - a.style;
+          if (b.style !== a.style) return b.style - a.style;
+          return b.numUnits - a.numUnits;
         })[0] || compTraits[0];
     const carryNames = compUnits
       .filter((u) => u.isCarry)

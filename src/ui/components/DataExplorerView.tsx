@@ -108,13 +108,21 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
   }, [catalog]);
 
   const availableTraits = useMemo(() => {
-    const list = [...(catalog?.traits || [])];
+    const list = [...(catalog?.traits || [])].filter((t) => t.name && t.name.trim().length > 0);
     list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
   }, [catalog]);
 
   const availableItems = useMemo(() => {
-    const list = [...(catalog?.items || [])];
+    const seen = new Set<string>();
+    const list: ItemMeta[] = [];
+    for (const it of catalog?.items || []) {
+      if (!it.name || it.name.startsWith('tft_item_name_')) continue;
+      const k = it.name.trim().toLowerCase();
+      if (seen.has(k)) continue;
+      seen.add(k);
+      list.push(it);
+    }
     list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
   }, [catalog]);
@@ -598,24 +606,26 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
             {/* Placement Distribution Mini Histogram #1..#8 */}
             <div className="col-span-2 md:col-span-1 bg-[#121722] border border-slate-800 rounded-xl p-3.5 flex flex-col justify-between">
               <div className="text-[11px] text-slate-400">Phân bố Hạng #1 → #8</div>
-              <div className="flex items-end gap-1 h-11 pt-1">
+              <div className="grid grid-cols-8 gap-1 items-end h-12 pt-1.5">
                 {result.placeHist.map((cnt, i) => {
                   const maxCnt = Math.max(1, ...result.placeHist);
                   const hPct = Math.max(8, Math.round((cnt / maxCnt) * 100));
                   return (
-                    <div key={i} className="flex-1 flex flex-col items-center gap-0.5">
-                      <div
-                        style={{ height: `${hPct}%` }}
-                        title={`Hạng #${i + 1}: ${cnt} bàn`}
-                        className={`w-full rounded-t ${
-                          i === 0
-                            ? 'bg-amber-400'
-                            : i < 4
-                              ? 'bg-emerald-400/80'
-                              : 'bg-slate-600'
-                        }`}
-                      />
-                      <span className="text-[9px] text-slate-500">{i + 1}</span>
+                    <div key={i} className="flex flex-col items-center gap-0.5 h-full justify-end">
+                      <div className="w-full h-8 bg-[#0b0e14] rounded-t flex items-end overflow-hidden">
+                        <div
+                          style={{ height: `${hPct}%` }}
+                          title={`Hạng #${i + 1}: ${cnt} bàn`}
+                          className={`w-full rounded-t ${
+                            i === 0
+                              ? 'bg-amber-400'
+                              : i < 4
+                                ? 'bg-emerald-400/85'
+                                : 'bg-slate-600'
+                          }`}
+                        />
+                      </div>
+                      <span className="text-[9px] text-slate-500 leading-none">{i + 1}</span>
                     </div>
                   );
                 })}

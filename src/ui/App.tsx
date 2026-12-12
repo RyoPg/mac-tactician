@@ -419,7 +419,7 @@ export const App: React.FC = () => {
         ) : activeTab === 'explorer' ? (
           <DataExplorerView snapshot={snapshot} catalog={catalog} />
         ) : activeTab === 'reroll' ? (
-          <RerollCalculatorView />
+          <RerollCalculatorView catalog={catalog} />
         ) : (
           <>
             <FilterBar
@@ -446,6 +446,7 @@ export const App: React.FC = () => {
                   <CompCard
                     key={comp.id}
                     comp={comp}
+                    catalog={catalog}
                     onPinComp={handlePinComp}
                     onOpenInBuilder={handleOpenInBuilder}
                     isPinned={pinnedComp?.id === comp.id}

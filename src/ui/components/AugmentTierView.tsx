@@ -232,27 +232,30 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
             return (
               <div
                 key={aug.apiName}
-                className={`relative rounded-xl p-3.5 border transition ${
+                className={`relative rounded-xl p-3.5 border transition flex flex-col justify-between ${
                   isBest
                     ? 'bg-emerald-950/35 border-emerald-400/70 ring-1 ring-emerald-400/30'
                     : 'bg-[#0e131e] border-slate-700/80'
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => toggleSelect(aug.apiName)}
-                  title="Bỏ chọn"
-                  className="absolute top-2 right-2 p-1 rounded-md hover:bg-slate-800 text-slate-400 hover:text-rose-300 cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => toggleSelect(aug.apiName)}
+                    title="Bỏ chọn"
+                    className="absolute top-2 right-2 p-1 rounded-md hover:bg-slate-800 text-slate-400 hover:text-rose-300 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
 
-                {isBest && (
-                  <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] font-bold mb-2">
-                    <Trophy className="w-3 h-3" />
-                    TỐT NHẤT
+                  <div className="h-5 mb-1.5 flex items-center">
+                    {isBest && (
+                      <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] font-bold">
+                        <Trophy className="w-3 h-3" />
+                        TỐT NHẤT
+                      </div>
+                    )}
                   </div>
-                )}
 
                 <div className="flex items-start gap-2.5 pr-5">
                   <div
@@ -283,8 +286,10 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
                     </div>
                   </div>
                 </div>
+                </div>
 
-                <div className="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-slate-800/80 text-center">
+                <div>
+                  <div className="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-slate-800/80 text-center">
                   <div className="bg-[#0b0e14] rounded-lg py-1.5">
                     <div className="text-[10px] text-slate-400 uppercase">Thắng</div>
                     <div className="text-sm font-extrabold text-amber-300">
@@ -305,11 +310,12 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
                   </div>
                 </div>
 
-                {aug.description && (
-                  <p className="text-[11px] text-slate-400 mt-2 line-clamp-2" title={aug.description}>
-                    {aug.description}
-                  </p>
-                )}
+                  {aug.description && (
+                    <p className="text-[11px] text-slate-400 mt-2 line-clamp-2" title={aug.description}>
+                      {aug.description}
+                    </p>
+                  )}
+                </div>
               </div>
             );
           })}

@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
-import { MetaComp } from '../../engine/types';
+import React, { useMemo, useState } from 'react';
+import { ItemMeta, MetaComp } from '../../engine/types';
+import { CatalogResponse } from '../apiClient';
 import { HexBoardPreview } from './HexBoardPreview';
-import { Copy, Check, Pin, Sparkles, Shield, Swords, Share2, Hammer } from 'lucide-react';
+import { Copy, Check, Pin, Sparkles, Shield, Swords, Share2, Hammer, ArrowRight } from 'lucide-react';
 
 interface Props {
   comp: MetaComp;
+  catalog?: CatalogResponse | null;
   onPinComp: (comp: MetaComp) => void;
   onOpenInBuilder?: (comp: MetaComp) => void;
 }
@@ -15,9 +17,10 @@ const COST_TEXT_COLORS: Record<number, string> = {
   3: 'text-sky-400',
   4: 'text-fuchsia-400',
   5: 'text-amber-400',
+  7: 'text-cyan-300',
 };
 
-export const CompDetail: React.FC<Props> = ({ comp, onPinComp, onOpenInBuilder }) => {
+export const CompDetail: React.FC<Props> = ({ comp, catalog, onPinComp, onOpenInBuilder }) => {
   const [copiedSummary, setCopiedSummary] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
@@ -25,6 +28,39 @@ export const CompDetail: React.FC<Props> = ({ comp, onPinComp, onOpenInBuilder }
   const itemizedUnits = comp.units.filter(
     (u) => (u.isCarry || u.isMainTank) && u.bisItems.length > 0
   );
+
+  const carouselComponents = useMemo(() => {
+    if (!catalog?.items?.length && !catalog?.components?.length) return [];
+    const itemByApi = new Map<string, ItemMeta>();
+    for (const it of catalog?.items || []) itemByApi.set(it.apiName, it);
+    const compByApi = new Map<string, ItemMeta>();
+    for (const c of catalog?.components || []) compByApi.set(c.apiName, c);
+
+    const counts = new Map<string, number>();
+    for (const u of itemizedUnits) {
+      const weight = u.isCarry ? 1.5 : 1.0;
+      for (const bis of u.bisItems) {
+        const recipe = itemByApi.get(bis.apiName)?.composition || [];
+        for (const cid of recipe) {
+          if (compByApi.has(cid)) {
+            counts.set(cid, (counts.get(cid) ?? 0) + weight);
+          }
+        }
+      }
+    }
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4)
+      .map(([cid]) => compByApi.get(cid)!)
+      .filter(Boolean);
+  }, [catalog, itemizedUnits]);
+
+  const earlyCoreUnits = useMemo(() => {
+    return [...comp.units]
+      .filter((u) => u.cost <= 3)
+      .sort((a, b) => a.cost - b.cost || b.frequency - a.frequency)
+      .slice(0, 5);
+  }, [comp.units]);
 
   const maxDist = Math.max(1, ...comp.placementDistribution);
 
@@ -243,6 +279,53 @@ export const CompDetail: React.FC<Props> = ({ comp, onPinComp, onOpenInBuilder }
             })}
           </div>
         </div>
+
+        {/* Carousel Component Priority & Early Lv5 Core */}
+        {(carouselComponents.length > 0 || earlyCoreUnits.length > 0) && (
+          <div className="border-t border-slate-800 pt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {carouselComponents.length > 0 && (
+              <div>
+                <div className="text-[11px] text-slate-400 mb-1.5">
+                  Mảnh đồ ưu tiên đi Chợ:
+                </div>
+                <div className="flex items-center gap-1 flex-wrap">
+                  {carouselComponents.map((c, idx) => (
+                    <React.Fragment key={c.apiName}>
+                      {idx > 0 && <ArrowRight className="w-3 h-3 text-slate-500" />}
+                      <div
+                        title={c.name}
+                        className="flex items-center gap-1 bg-[#0b0e14] border border-slate-800 rounded-md px-1.5 py-1"
+                      >
+                        {c.iconUrl && <img src={c.iconUrl} alt={c.name} className="w-4 h-4 rounded" />}
+                        <span className="text-[10px] text-slate-200 font-medium">{c.name}</span>
+                      </div>
+                    </React.Fragment>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {earlyCoreUnits.length > 0 && (
+              <div>
+                <div className="text-[11px] text-slate-400 mb-1.5">
+                  Khung giữ máu đầu trận (Lv5):
+                </div>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {earlyCoreUnits.map((u) => (
+                    <div
+                      key={u.apiName}
+                      title={`${u.name} (${u.cost} vàng)`}
+                      className="flex items-center gap-1 bg-[#0b0e14] border border-slate-800 rounded-md pr-1.5 overflow-hidden"
+                    >
+                      {u.iconUrl && <img src={u.iconUrl} alt={u.name} className="w-5 h-5 object-cover" />}
+                      <span className="text-[10px] text-slate-200">{u.name}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Unit 3-star & presence quick chips */}
         <div className="border-t border-slate-800 pt-2.5">

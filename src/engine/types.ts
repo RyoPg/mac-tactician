@@ -245,6 +245,7 @@ export interface VerifiedItemStat {
     iconUrl: string;
     sampleCount: number;
     avgPlacement: number;
+    delta?: number;
   }>;
 }
 

@@ -18,6 +18,53 @@ const CDRAGON_ASSET_BASE = 'https://raw.communitydragon.org/latest/game/';
 
 const CACHE_TTL_MS = 4 * 60 * 60 * 1000; // Refresh static game data every 4 hours
 
+const DA_CRAFTABLE_RECIPES: Record<string, [string, string]> = {
+  DA_Deathblade: ['DA_Component_BFSword', 'DA_Component_BFSword'],
+  DA_GiantSlayer: ['DA_Component_BFSword', 'DA_Component_RecurveBow'],
+  DA_EdgeOfNight: ['DA_Component_BFSword', 'DA_Component_ChainVest'],
+  DA_Bloodthirster: ['DA_Component_BFSword', 'DA_Component_NegatronCloak'],
+  DA_HextechGunblade: ['DA_Component_BFSword', 'DA_Component_NeedlesslyLargeRod'],
+  DA_SpearOfShojin: ['DA_Component_BFSword', 'DA_Component_TearOfTheGoddess'],
+  DA_SteraksGage: ['DA_Component_BFSword', 'DA_Component_GiantsBelt'],
+  DA_InfinityEdge: ['DA_Component_BFSword', 'DA_Component_SparringGloves'],
+  DA_RedBuff: ['DA_Component_RecurveBow', 'DA_Component_RecurveBow'],
+  DA_TitansResolve: ['DA_Component_RecurveBow', 'DA_Component_ChainVest'],
+  DA_RunaansHurricane: ['DA_Component_RecurveBow', 'DA_Component_NegatronCloak'],
+  DA_KrakenSlayer: ['DA_Component_RecurveBow', 'DA_Component_NegatronCloak'],
+  DA_GuinsoosRageblade: ['DA_Component_RecurveBow', 'DA_Component_NeedlesslyLargeRod'],
+  DA_VoidStaff: ['DA_Component_RecurveBow', 'DA_Component_TearOfTheGoddess'],
+  DA_StatikkShiv: ['DA_Component_RecurveBow', 'DA_Component_TearOfTheGoddess'],
+  DA_NashorsTooth: ['DA_Component_RecurveBow', 'DA_Component_GiantsBelt'],
+  DA_LastWhisper: ['DA_Component_RecurveBow', 'DA_Component_SparringGloves'],
+  DA_BrambleVest: ['DA_Component_ChainVest', 'DA_Component_ChainVest'],
+  DA_GargoyleStoneplate: ['DA_Component_ChainVest', 'DA_Component_NegatronCloak'],
+  DA_Crownguard: ['DA_Component_ChainVest', 'DA_Component_NeedlesslyLargeRod'],
+  DA_ProtectorsVow: ['DA_Component_ChainVest', 'DA_Component_TearOfTheGoddess'],
+  DA_SunfireCape: ['DA_Component_ChainVest', 'DA_Component_GiantsBelt'],
+  DA_SteadfastHeart: ['DA_Component_ChainVest', 'DA_Component_SparringGloves'],
+  DA_DragonsClaw: ['DA_Component_NegatronCloak', 'DA_Component_NegatronCloak'],
+  DA_IonicSpark: ['DA_Component_NegatronCloak', 'DA_Component_NeedlesslyLargeRod'],
+  DA_ChaliceOfPower: ['DA_Component_NegatronCloak', 'DA_Component_TearOfTheGoddess'],
+  DA_AdaptiveHelm: ['DA_Component_NegatronCloak', 'DA_Component_TearOfTheGoddess'],
+  DA_Evenshroud: ['DA_Component_NegatronCloak', 'DA_Component_GiantsBelt'],
+  DA_Quicksilver: ['DA_Component_NegatronCloak', 'DA_Component_SparringGloves'],
+  DA_RabadonsDeathcap: ['DA_Component_NeedlesslyLargeRod', 'DA_Component_NeedlesslyLargeRod'],
+  DA_ArchangelsStaff: ['DA_Component_NeedlesslyLargeRod', 'DA_Component_TearOfTheGoddess'],
+  DA_Morellonomicon: ['DA_Component_NeedlesslyLargeRod', 'DA_Component_GiantsBelt'],
+  DA_JeweledGauntlet: ['DA_Component_NeedlesslyLargeRod', 'DA_Component_SparringGloves'],
+  DA_BlueBuff: ['DA_Component_TearOfTheGoddess', 'DA_Component_TearOfTheGoddess'],
+  DA_SpiritVisage: ['DA_Component_TearOfTheGoddess', 'DA_Component_GiantsBelt'],
+  DA_Redemption: ['DA_Component_TearOfTheGoddess', 'DA_Component_GiantsBelt'],
+  DA_HandOfJustice: ['DA_Component_TearOfTheGoddess', 'DA_Component_SparringGloves'],
+  DA_WarmogsArmor: ['DA_Component_GiantsBelt', 'DA_Component_GiantsBelt'],
+  DA_StrikersFlail: ['DA_Component_GiantsBelt', 'DA_Component_SparringGloves'],
+  DA_Guardbreaker: ['DA_Component_GiantsBelt', 'DA_Component_SparringGloves'],
+  DA_ThiefsGloves: ['DA_Component_SparringGloves', 'DA_Component_SparringGloves'],
+  DA_TacticiansCrown: ['DA_Component_Spatula', 'DA_Component_Spatula'],
+  DA_TacticiansCape: ['DA_Component_Spatula', 'DA_Component_FryingPan'],
+  DA_TacticiansShield: ['DA_Component_FryingPan', 'DA_Component_FryingPan'],
+};
+
 export function resolveCDragonAssetUrl(rawPath?: string | null): string {
   if (!rawPath || typeof rawPath !== 'string') return '';
   if (rawPath.startsWith('http://') || rawPath.startsWith('https://')) return rawPath;
@@ -388,8 +435,12 @@ export class CDragonService {
     // Champions from DDragon
     for (const [key, rc] of champEntries) {
       const apiName = String(rc?.id || key);
-      const name = String(rc?.name || '');
+      let name = String(rc?.name || '').trim();
       if (!apiName || !name) continue;
+      // Disambiguate multi-form champions sharing the same base name (e.g. Set 19 Akali K/DA vs True Damage)
+      if (apiName === 'DA_AkaliKDA19') name = 'Akali (K/DA)';
+      else if (apiName === 'DA_Akali_TrueDamage19') name = 'Akali (True Damage)';
+
       const cost = Number(rc?.cost ?? rc?.tier ?? 1);
       const imgFile = rc?.image?.icon || rc?.image?.full || `${apiName}.png`;
       const existing = allSetsChampions[setNum][apiName];
@@ -404,30 +455,48 @@ export class CDragonService {
       };
     }
 
-    // Items from DDragon (includes DA_* Set 19 items + TFT_Item_* items)
+    // When live DDragon Set 19+ (`DA_*`) is active, purge stale historical set items (`TFT3_`..`TFT17_`, `DA_18_`, untranslated `tft_item_name_*`)
+    if (setNum >= 19) {
+      for (const existingKey of Object.keys(items)) {
+        if (!existingKey.startsWith('DA_') || existingKey.startsWith('DA_18_')) {
+          delete items[existingKey];
+        }
+      }
+    }
+
+    // Items from DDragon (includes DA_* Set 19 items + DA_Component_* base components)
     for (const [key, ri] of Object.entries(itemJson.data || {})) {
       const apiName = String(ri?.id || key);
-      const name = String(ri?.name || '');
-      if (!apiName || !name) continue;
+      const name = String(ri?.name || '').trim();
+      if (!apiName || !name || name.startsWith('tft_item_name_')) continue;
       const lower = apiName.toLowerCase();
-      if (lower.includes('consumable') || lower.includes('component_')) continue;
+      if (lower.includes('consumable')) continue;
+      if (setNum >= 19 && (!apiName.startsWith('DA_') || apiName.startsWith('DA_18_'))) {
+        continue;
+      }
 
+      const isComponent = lower.startsWith('da_component_') || lower.includes('component_');
       const imgFile = ri?.image?.full || `${apiName}.png`;
-      const isEmblem = lower.includes('emblem') || name.toLowerCase().includes('ấn ');
+      const isEmblem = !isComponent && (lower.includes('emblem') || name.toLowerCase().includes('ấn '));
       const isRadiant = lower.includes('radiant');
       const isArtifact = lower.includes('artifact') || lower.includes('ornn');
       const isUnique = lower.includes('uniqueitem');
       const isCraftable =
+        !isComponent &&
         !isRadiant &&
         !isArtifact &&
         !isUnique &&
         (apiName.startsWith('DA_') || apiName.startsWith('TFT_Item_'));
 
+      const recipe =
+        DA_CRAFTABLE_RECIPES[apiName] ||
+        (isEmblem && apiName.startsWith('DA_') ? ['DA_Component_Spatula'] : items[apiName]?.composition || []);
+
       items[apiName] = {
         apiName,
         name,
         iconUrl: `${base}/img/tft-item/${imgFile}`,
-        composition: items[apiName]?.composition || [],
+        composition: recipe,
         isCraftable,
         isEmblem,
         isRadiant,
