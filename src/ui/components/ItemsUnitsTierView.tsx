@@ -135,7 +135,7 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
                   : 'text-slate-400 hover:text-slate-100'
               }`}
             >
-              Tướng 1★/2★/3★ ({unitStats.length})
+              Tướng
             </button>
             <button
               type="button"
@@ -146,7 +146,7 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
                   : 'text-slate-400 hover:text-slate-100'
               }`}
             >
-              Trang Bị & Công Thức ({itemStats.length})
+              Trang Bị
             </button>
             <button
               type="button"
@@ -157,7 +157,7 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
                   : 'text-slate-400 hover:text-slate-100'
               }`}
             >
-              Tộc / Hệ ({traitStats.length})
+              Tộc / Hệ
             </button>
           </div>
 
@@ -272,15 +272,6 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
             ))}
           </div>
         )}
-
-        <div className="text-[11px] text-slate-400">
-          Thống kê xác minh trực tiếp từ{' '}
-          <strong className="text-emerald-300">
-            {snapshot?.totalBoardsAnalyzed?.toLocaleString('vi-VN') ?? 0} bàn đấu Xếp Hạng thật
-          </strong>{' '}
-          ({snapshot?.totalMatchesAnalyzed?.toLocaleString('vi-VN') ?? 0} trận • Patch{' '}
-          {snapshot?.patchVersion}) — không dùng bất kỳ con số ước lượng nào.
-        </div>
       </div>
 
       {/* 1. VERIFIED UNITS TABLE (with 1* / 2* / 3* Avg Placement & Item Delta!) */}
@@ -288,9 +279,9 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
         <div className="bg-[#121722] border border-slate-800/80 rounded-xl overflow-hidden">
           <div className="hidden lg:grid grid-cols-[50px_1.3fr_195px_190px_80px_80px_80px] gap-2 px-4 py-2.5 bg-[#0d111a] border-b border-slate-800 text-[11px] font-semibold text-slate-400 uppercase">
             <div>Bậc</div>
-            <div>Tướng & Mẫu thật</div>
-            <div>Hạng TB theo Cấp Sao (1★/2★/3★)</div>
-            <div>Đồ hiệu quả nhất (Delta)</div>
+            <div>Tướng</div>
+            <div>Theo Cấp Sao</div>
+            <div>Trang bị tối ưu</div>
             <div className="text-right">Top 4%</div>
             <div className="text-right">Thắng %</div>
             <div className="text-right">Hạng TB</div>
@@ -328,8 +319,7 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
                       </span>
                     </div>
                     <div className="text-[11px] text-slate-400 truncate">
-                      {u.sampleCount.toLocaleString('vi-VN')} bàn ({u.pickRate}%) • 3★:{' '}
-                      {u.threeStarRate}%
+                      Tỉ lệ chọn {u.pickRate}% • 3★: {u.threeStarRate}%
                     </div>
                   </div>
                 </div>
@@ -396,9 +386,9 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
         <div className="bg-[#121722] border border-slate-800/80 rounded-xl overflow-hidden">
           <div className="hidden md:grid grid-cols-[54px_1.3fr_120px_1.3fr_82px_82px_82px] gap-2 px-4 py-2.5 bg-[#0d111a] border-b border-slate-800 text-[11px] font-semibold text-slate-400 uppercase">
             <div>Bậc</div>
-            <div>Trang bị & Mẫu thật</div>
+            <div>Trang bị</div>
             <div>Công thức</div>
-            <div>Tướng cầm hiệu quả nhất</div>
+            <div>Tướng phù hợp</div>
             <div className="text-right">Top 4%</div>
             <div className="text-right">Thắng %</div>
             <div className="text-right">Hạng TB</div>
@@ -432,7 +422,7 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
                   <div className="min-w-0">
                     <div className="font-bold text-sm text-slate-100 truncate">{row.name}</div>
                     <div className="text-[11px] text-slate-400">
-                      {row.sampleCount.toLocaleString('vi-VN')} bàn ({row.pickRate}%)
+                      Tỉ lệ chọn {row.pickRate}%
                     </div>
                   </div>
                 </div>
@@ -502,7 +492,7 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
             <div>Bậc</div>
             <div>Mốc Tộc / Hệ</div>
             <div>Bậc Mốc</div>
-            <div className="text-right">Số bàn thật</div>
+            <div className="text-right">Tỉ lệ chọn</div>
             <div className="text-right">Top 4%</div>
             <div className="text-right">Thắng %</div>
             <div className="text-right">Hạng TB</div>
@@ -546,7 +536,7 @@ export const ItemsUnitsTierView: React.FC<Props> = ({ snapshot, catalog }) => {
                   </div>
 
                   <div className="text-right text-xs text-slate-300 font-medium">
-                    {tr.sampleCount.toLocaleString('vi-VN')} ({tr.pickRate}%)
+                    {tr.pickRate}%
                   </div>
 
                   <div className="text-right text-sm font-semibold text-slate-200">

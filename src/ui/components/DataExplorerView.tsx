@@ -7,7 +7,6 @@ import {
   Filter,
   Plus,
   RotateCcw,
-  ShieldCheck,
   Trash2,
 } from 'lucide-react';
 
@@ -325,17 +324,11 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
       {/* Query Builder Card */}
       <section className="bg-gradient-to-br from-[#141b29] via-[#121722] to-[#171422] border border-amber-500/35 rounded-xl p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-2">
             <Filter className="w-4 h-4 text-amber-400" />
             <h2 className="text-sm font-extrabold text-white">
-              Data Explorer — Truy Vấn Thống Kê Đa Điều Kiện (Giống MetaTFT Explorer)
+              Data Explorer
             </h2>
-            {dataset && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                Quét trực tiếp {dataset.totalBoards.toLocaleString('vi-VN')} bàn thật ({dataset.totalMatches.toLocaleString('vi-VN')} trận Patch {dataset.patchVersion})
-              </span>
-            )}
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
@@ -567,12 +560,12 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
           {/* Summary KPI Cards */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
             <div className="bg-[#121722] border border-slate-800 rounded-xl p-3.5">
-              <div className="text-[11px] text-slate-400">Số bàn khớp thật</div>
+              <div className="text-[11px] text-slate-400">Tỉ lệ xuất hiện</div>
               <div className="text-xl font-black text-white mt-0.5">
-                {result.matchedCount.toLocaleString('vi-VN')}
+                {result.pickRate}%
               </div>
               <div className="text-[11px] text-slate-500">
-                Tỉ lệ chọn: {result.pickRate}% / {result.totalBoards.toLocaleString('vi-VN')} bàn
+                {result.matchedCount.toLocaleString('vi-VN')} trận khớp
               </div>
             </div>
 
@@ -634,7 +627,7 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="bg-[#121722] border border-slate-800/80 rounded-xl overflow-hidden">
               <div className="px-4 py-2.5 bg-[#0d111a] border-b border-slate-800 text-xs font-bold text-slate-200">
-                Tướng Đi Kèm Hiệu Quả Nhất (Trong {result.matchedCount.toLocaleString('vi-VN')} bàn khớp)
+                Tướng Đi Kèm Hiệu Quả
               </div>
               <div className="divide-y divide-slate-800/60">
                 {result.topCoUnits.map((u) => (
@@ -669,7 +662,7 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
 
             <div className="bg-[#121722] border border-slate-800/80 rounded-xl overflow-hidden">
               <div className="px-4 py-2.5 bg-[#0d111a] border-b border-slate-800 text-xs font-bold text-slate-200">
-                Trang Bị Xuất Hiện Hiệu Quả Nhất (Trong {result.matchedCount.toLocaleString('vi-VN')} bàn khớp)
+                Trang Bị Hiệu Quả
               </div>
               <div className="divide-y divide-slate-800/60">
                 {result.topCoItems.map((it) => (

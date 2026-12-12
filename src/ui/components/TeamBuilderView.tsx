@@ -21,7 +21,6 @@ import {
   Star,
   Sparkles,
   Swords,
-  ShieldCheck,
   X,
 } from 'lucide-react';
 
@@ -424,24 +423,17 @@ export const TeamBuilderView: React.FC<Props> = ({
   const myCount = Object.keys(myBoard).length;
   const enemyCount = Object.keys(enemyBoard).length;
   const enemyWinRate = Number((100 - headToHead.winRate).toFixed(1));
-  const cm = snapshot?.combatModel;
 
   return (
     <div className="space-y-4">
       {/* Head-to-Head Combat Win% Simulator Banner */}
       <section className="bg-gradient-to-br from-[#131b2a] via-[#121722] to-[#1d1424] border border-amber-500/35 rounded-xl p-4 shadow-xl space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-2">
             <Swords className="w-4 h-4 text-amber-400" />
             <h2 className="text-sm font-extrabold text-white">
-              Mô Phỏng Tỉ Lệ Thắng Giao Tranh (Tướng • Sao 1★/2★/3★ • Trang Bị • Tộc Hệ)
+              Mô Phỏng Đối Đầu
             </h2>
-            {cm && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                Bradley–Terry {cm.trainedBoards.toLocaleString('vi-VN')} bàn thật • Độ chính xác kiểm định {cm.validationAccuracy}%
-              </span>
-            )}
           </div>
 
           <button
@@ -768,9 +760,6 @@ export const TeamBuilderView: React.FC<Props> = ({
                 })}
               </div>
             ))}
-          </div>
-          <div className="text-[11px] text-slate-500 mt-3 text-center">
-            Bấm tướng trên sân để chỉnh <strong>1★ / 2★ / 3★</strong> hoặc gắn <strong>Trang bị</strong> — tỉ lệ thắng % sẽ cập nhật tức thì!
           </div>
         </div>
 

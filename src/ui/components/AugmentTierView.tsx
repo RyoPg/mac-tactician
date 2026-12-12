@@ -14,8 +14,6 @@ import {
   Check,
   ArrowUpDown,
   RotateCcw,
-  ShieldCheck,
-  Info,
 } from 'lucide-react';
 
 interface Props {
@@ -77,14 +75,8 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
   const [tierFilter, setTierFilter] = useState<TierGrade | 'ALL'>('ALL');
   const [rarityFilter, setRarityFilter] = useState<AugmentRarity | 'ALL'>('ALL');
   const [categoryFilter, setCategoryFilter] = useState<AugmentCategory | 'ALL'>('ALL');
-  const [verifiedOnly, setVerifiedOnly] = useState<boolean>(false);
-  const [sortBy, setSortBy] = useState<'avg_place' | 'win_rate' | 'top4' | 'sample'>('avg_place');
+  const [sortBy, setSortBy] = useState<'avg_place' | 'win_rate' | 'top4'>('avg_place');
   const [quickPickQuery, setQuickPickQuery] = useState('');
-
-  const verifiedCount = useMemo(
-    () => augments.filter((a) => a.dataBasis === 'live_trait_meta').length,
-    [augments]
-  );
 
   const augmentById = useMemo(() => {
     const map = new Map<string, AugmentStat>();
@@ -135,7 +127,6 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = augments.filter((a) => {
-      if (verifiedOnly && a.dataBasis !== 'live_trait_meta') return false;
       if (tierFilter !== 'ALL' && a.tier !== tierFilter) return false;
       if (rarityFilter !== 'ALL' && a.rarity !== rarityFilter) return false;
       if (categoryFilter !== 'ALL' && a.category !== categoryFilter) return false;
@@ -150,60 +141,22 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
     });
 
     list.sort((a, b) => {
-      if (sortBy === 'sample') return b.sampleCount - a.sampleCount || a.avgPlacement - b.avgPlacement;
       if (sortBy === 'win_rate') return b.winRate - a.winRate || a.avgPlacement - b.avgPlacement;
       if (sortBy === 'top4') return b.top4Rate - a.top4Rate || a.avgPlacement - b.avgPlacement;
       return a.avgPlacement - b.avgPlacement || b.winRate - a.winRate;
     });
     return list;
-  }, [augments, verifiedOnly, search, tierFilter, rarityFilter, categoryFilter, sortBy]);
+  }, [augments, search, tierFilter, rarityFilter, categoryFilter, sortBy]);
 
   return (
     <div className="space-y-4">
-      {/* Transparency Notice on Riot Match-V1 Augment Policy */}
-      <div className="bg-[#121722] border border-emerald-500/30 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2.5 text-xs">
-        <div className="flex items-start sm:items-center gap-2 text-slate-300">
-          <Info className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
-          <span>
-            <strong className="text-emerald-300">Minh bạch dữ liệu thật 100%:</strong> Các Lõi Ấn / Vương Miện Tộc Hệ tính trực tiếp từ{' '}
-            <strong className="text-white">số bàn thắng thực tế trên Riot API</strong>. Với lõi chung (Riot khóa trường{' '}
-            <code className="text-amber-300">augments</code> khỏi Match-V1 API), hệ thống hiển thị rõ nhãn{' '}
-            <strong className="text-slate-200">Riot ẩn API</strong> và lấy mức trung bình nhóm lối chơi — tuyệt đối không tự bịa số ngẫu nhiên.
-          </span>
-        </div>
-
-        <div className="inline-flex bg-[#0b0e14] p-1 rounded-lg border border-slate-800 shrink-0">
-          <button
-            type="button"
-            onClick={() => setVerifiedOnly(false)}
-            className={`px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
-              !verifiedOnly ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            Tất cả Lõi ({augments.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setVerifiedOnly(true)}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
-              verifiedOnly
-                ? 'bg-emerald-500 text-slate-950'
-                : 'text-emerald-300/80 hover:text-emerald-300'
-            }`}
-          >
-            <ShieldCheck className="w-3.5 h-3.5" />
-            Chỉ Lõi có trận thật ({verifiedCount})
-          </button>
-        </div>
-      </div>
-
-      {/* 3-Augment In-Game Picker & Comparator */}
+      {/* 3-Augment Comparator */}
       <section className="bg-gradient-to-br from-[#141b29] via-[#121722] to-[#1a1525] border border-amber-500/35 rounded-xl p-4 shadow-xl shadow-black/30 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-amber-400" />
             <h2 className="text-sm font-extrabold text-white">
-              So sánh 3 Lõi được chọn (Bậc S / A / B / C / F & Phần trăm thắng)
+              So sánh Lõi Công Nghệ
             </h2>
           </div>
 
@@ -265,21 +218,17 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
               return (
                 <div
                   key={slotIdx}
-                  className="border border-dashed border-slate-700/80 rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[138px] bg-[#0b0e14]/50"
+                  className="border border-dashed border-slate-700/80 rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[126px] bg-[#0b0e14]/50"
                 >
                   <Plus className="w-5 h-5 text-slate-600 mb-1" />
                   <div className="text-xs font-semibold text-slate-400">
                     Ô Lõi #{slotIdx + 1}
-                  </div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">
-                    Bấm vào Lõi ở bảng dưới hoặc gõ tên để so sánh
                   </div>
                 </div>
               );
             }
 
             const isBest = bestSelectedId === aug.apiName && selectedAugments.length >= 2;
-            const isVerified = aug.dataBasis === 'live_trait_meta';
             return (
               <div
                 key={aug.apiName}
@@ -292,7 +241,7 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
                 <button
                   type="button"
                   onClick={() => toggleSelect(aug.apiName)}
-                  title="Bỏ chọn Lõi này"
+                  title="Bỏ chọn"
                   className="absolute top-2 right-2 p-1 rounded-md hover:bg-slate-800 text-slate-400 hover:text-rose-300 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -301,7 +250,7 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
                 {isBest && (
                   <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] font-bold mb-2">
                     <Trophy className="w-3 h-3" />
-                    KHUYÊN CHỌN TỐT NHẤT
+                    TỐT NHẤT
                   </div>
                 )}
 
@@ -328,22 +277,16 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
                       >
                         {RARITY_LABEL[aug.rarity].label}
                       </span>
-                      {isVerified ? (
-                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-semibold">
-                          {aug.sampleCount.toLocaleString('vi-VN')} bàn thật ({aug.associatedTraitName})
-                        </span>
-                      ) : (
-                        <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">
-                          Riot ẩn API • TB nhóm {CATEGORY_LABEL[aug.category]}
-                        </span>
-                      )}
+                      <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">
+                        {CATEGORY_LABEL[aug.category]}
+                      </span>
                     </div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-slate-800/80 text-center">
                   <div className="bg-[#0b0e14] rounded-lg py-1.5">
-                    <div className="text-[10px] text-slate-400 uppercase">Thắng (Top 1)</div>
+                    <div className="text-[10px] text-slate-400 uppercase">Thắng</div>
                     <div className="text-sm font-extrabold text-amber-300">
                       {aug.winRate.toFixed(1)}%
                     </div>
@@ -373,8 +316,8 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
         </div>
       </section>
 
-      {/* Filter Bar for Augment Tier List */}
-      <div className="bg-[#121722] border border-slate-800/80 rounded-xl p-3.5 space-y-3">
+      {/* Filter Bar */}
+      <div className="bg-[#121722] border border-slate-800/80 rounded-xl p-3.5">
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="relative flex-1 min-w-[220px]">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -382,7 +325,7 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Tìm Lõi Công Nghệ theo tên, tộc/hệ hoặc mô tả..."
+              placeholder="Tìm Lõi Công Nghệ..."
               className="w-full bg-[#0b0e14] border border-slate-800 focus:border-amber-500/70 rounded-lg pl-9 pr-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none"
             />
           </div>
@@ -430,18 +373,15 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
             <select
               value={sortBy}
               onChange={(e) =>
-                setSortBy(e.target.value as 'avg_place' | 'win_rate' | 'top4' | 'sample')
+                setSortBy(e.target.value as 'avg_place' | 'win_rate' | 'top4')
               }
               className="bg-transparent text-xs text-slate-200 outline-none cursor-pointer"
             >
               <option value="avg_place" className="bg-[#121722]">
                 Bậc S → F (Hạng TB)
               </option>
-              <option value="sample" className="bg-[#121722]">
-                Số bàn xác minh nhiều nhất
-              </option>
               <option value="win_rate" className="bg-[#121722]">
-                Tỉ lệ thắng (Win%) cao nhất
+                Tỉ lệ thắng cao nhất
               </option>
               <option value="top4" className="bg-[#121722]">
                 Tỉ lệ Top 4% cao nhất
@@ -449,25 +389,13 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
             </select>
           </div>
         </div>
-
-        <div className="flex items-center justify-between text-[11px] text-slate-400">
-          <span>
-            Hiển thị <strong className="text-slate-100">{filtered.length}</strong> /{' '}
-            {augments.length} Lõi Công Nghệ • Bấm vào Lõi để đưa lên khung so sánh 3 Lõi
-          </span>
-          <span className="flex items-center gap-1 text-emerald-400 font-medium">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            {verifiedCount} Lõi Tộc/Hệ có mẫu bàn đấu trực tiếp từ Riot API
-          </span>
-        </div>
       </div>
 
       {/* Augment Tier Table */}
       <div className="bg-[#121722] border border-slate-800/80 rounded-xl overflow-hidden">
-        <div className="grid grid-cols-[50px_1fr_118px_86px_82px_82px_92px] gap-2 px-4 py-2.5 bg-[#0d111a] border-b border-slate-800 text-[11px] font-semibold text-slate-400 uppercase">
+        <div className="grid grid-cols-[54px_1fr_92px_92px_92px_96px] gap-2 px-4 py-2.5 bg-[#0d111a] border-b border-slate-800 text-[11px] font-semibold text-slate-400 uppercase">
           <div>Bậc</div>
           <div>Lõi Công Nghệ</div>
-          <div className="text-right">Mẫu xác minh</div>
           <div className="text-right">Thắng %</div>
           <div className="text-right">Top 4%</div>
           <div className="text-right">Hạng TB</div>
@@ -477,12 +405,11 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
         <div className="divide-y divide-slate-800/60 max-h-[620px] overflow-y-auto">
           {filtered.map((aug) => {
             const isPicked = selectedIds.includes(aug.apiName);
-            const isVerified = aug.dataBasis === 'live_trait_meta';
             return (
               <div
                 key={aug.apiName}
                 onClick={() => toggleSelect(aug.apiName)}
-                className={`grid grid-cols-[50px_1fr_118px_86px_82px_82px_92px] gap-2 px-4 py-2.5 items-center cursor-pointer transition ${
+                className={`grid grid-cols-[54px_1fr_92px_92px_92px_96px] gap-2 px-4 py-2.5 items-center cursor-pointer transition ${
                   isPicked
                     ? 'bg-amber-500/10 hover:bg-amber-500/15'
                     : 'hover:bg-slate-800/40'
@@ -517,28 +444,11 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
                       >
                         {RARITY_LABEL[aug.rarity].label}
                       </span>
-                      {isVerified && (
-                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-medium">
-                          Tộc {aug.associatedTraitName}
-                        </span>
-                      )}
                     </div>
                     <div className="text-[11px] text-slate-400 truncate" title={aug.description}>
                       {aug.description || CATEGORY_LABEL[aug.category]}
                     </div>
                   </div>
-                </div>
-
-                <div className="text-right text-xs">
-                  {isVerified ? (
-                    <span className="font-bold text-emerald-300">
-                      {aug.sampleCount.toLocaleString('vi-VN')} bàn
-                    </span>
-                  ) : (
-                    <span className="text-[11px] text-slate-500" title="Riot Match-V1 ẩn danh sách lõi từng người chơi">
-                      TB nhóm {CATEGORY_LABEL[aug.category]}
-                    </span>
-                  )}
                 </div>
 
                 <div className="text-right font-bold text-sm text-amber-300">

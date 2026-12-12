@@ -25,7 +25,6 @@ import {
   Settings2,
   Database,
   Sparkles,
-  Radio,
   MonitorSmartphone,
   LayoutGrid,
   Swords,
@@ -247,32 +246,23 @@ export const App: React.FC = () => {
     progress.status === 'harvesting_riot' ||
     progress.status === 'clustering';
 
-  const lastUpdatedLabel = snapshot?.generatedAt
-    ? new Date(snapshot.generatedAt).toLocaleString('vi-VN', {
-        hour: '2-digit',
-        minute: '2-digit',
-        day: '2-digit',
-        month: '2-digit',
-      })
-    : '--:--';
-
   const navItems: Array<{ id: ActiveTab; label: string; shortLabel: string; icon: React.ReactNode }> = [
     {
       id: 'comps',
-      label: `Đội hình Meta (${snapshot?.comps.length ?? 0})`,
+      label: 'Đội hình Meta',
       shortLabel: 'Đội hình',
       icon: <LayoutGrid className="w-4 h-4" />,
     },
     {
       id: 'items',
-      label: 'Tướng • Đồ • Tộc Hệ',
+      label: 'Tướng & Trang bị',
       shortLabel: 'Tướng/Đồ',
       icon: <Swords className="w-4 h-4" />,
     },
     {
       id: 'builder',
-      label: 'Xếp Bài & Đấu Thử Win%',
-      shortLabel: 'Đấu Win%',
+      label: 'Xếp Đội Hình',
+      shortLabel: 'Xếp bài',
       icon: <Hammer className="w-4 h-4" />,
     },
     {
@@ -289,8 +279,8 @@ export const App: React.FC = () => {
     },
     {
       id: 'augments',
-      label: `Lõi S–F (${snapshot?.augments?.length ?? 0})`,
-      shortLabel: 'Lõi S–F',
+      label: 'Lõi Công Nghệ',
+      shortLabel: 'Lõi',
       icon: <Sparkles className="w-4 h-4" />,
     },
   ];
@@ -314,28 +304,10 @@ export const App: React.FC = () => {
                     {snapshot.setName} • Patch {snapshot.patchVersion}
                   </span>
                 )}
-                <span
-                  className={`hidden sm:flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium ${
-                    snapshot?.dataSource === 'riot_live'
-                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                      : 'bg-indigo-500/15 text-indigo-300 border border-indigo-500/30'
-                  }`}
-                >
-                  <Radio className="w-3 h-3" />
-                  {snapshot?.dataSource === 'riot_live'
-                    ? `Live Riot API (${snapshot.regions.map((r) => r.toUpperCase()).join(', ')})`
-                    : 'Dữ liệu CDragon'}
-                </span>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">
-                {isSyncing && isLocalBackend
-                  ? progress.message
-                  : `Cập nhật ${lastUpdatedLabel} • Xác minh từ ${(
-                      snapshot?.totalMatchesAnalyzed ?? 0
-                    ).toLocaleString('vi-VN')} trận Thách Đấu / Cao Thủ (${(
-                      snapshot?.totalBoardsAnalyzed ?? 0
-                    ).toLocaleString('vi-VN')} bàn thật)`}
-              </p>
+              {isSyncing && isLocalBackend && (
+                <p className="text-xs text-slate-400 mt-0.5">{progress.message}</p>
+              )}
             </div>
           </div>
 
@@ -385,7 +357,7 @@ export const App: React.FC = () => {
                 className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs font-bold shadow-md shadow-amber-500/15 transition"
               >
                 <Download className="w-3.5 h-3.5" />
-                Tải App macOS (HUD Tự đọc Lõi & Win%)
+                Tải App macOS
               </a>
             )}
           </div>
