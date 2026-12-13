@@ -248,16 +248,14 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
                     <X className="w-3.5 h-3.5" />
                   </button>
 
-                  <div className="h-5 mb-1.5 flex items-center">
-                    {isBest && (
-                      <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] font-bold">
-                        <Trophy className="w-3 h-3" />
-                        TỐT NHẤT
-                      </div>
-                    )}
-                  </div>
+                  {isBest && (
+                    <div className="absolute top-2.5 right-9 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] font-bold">
+                      <Trophy className="w-3 h-3" />
+                      TỐT NHẤT
+                    </div>
+                  )}
 
-                <div className="flex items-start gap-2.5 pr-5">
+                  <div className="flex items-start gap-2.5 pr-24">
                   <div
                     className={`w-10 h-10 rounded-lg flex items-center justify-center text-lg font-black shrink-0 ${TIER_BADGE[aug.tier]}`}
                   >

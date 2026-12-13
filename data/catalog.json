@@ -68,8 +68,7 @@
       "cost": 1,
       "traits": [
         "Hát Chính",
-        "Hyperpop",
-        "Siêu Sao"
+        "Hyperpop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kobuko19.png",
       "role": null,
@@ -255,8 +254,7 @@
       "traits": [
         "Rock",
         "Hát Chính",
-        "Illbeats",
-        "Tân Binh"
+        "Illbeats"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Illaoi19.png",
       "role": null,
@@ -269,8 +267,6 @@
       "traits": [
         "Vệ Sĩ",
         "EDM",
-        "Tân Binh",
-        "Siêu Sao",
         "Tốc Kích"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Jax19.png",
@@ -395,7 +391,8 @@
       "name": "Seraphine",
       "cost": 2,
       "traits": [
-        "K/DA"
+        "K/DA",
+        "Indie"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Seraphine19_Indie.png",
       "role": null,

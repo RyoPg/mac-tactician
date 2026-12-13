@@ -234,11 +234,11 @@ export function enrichCDragonFromMatches(
     if (uMatch) {
       const targetChamp =
         cdragon.champions[uMatch[1]] ||
-        Object.values(cdragon.champions).find((ch) =>
-          ch.apiName.toLowerCase().includes(uMatch[1].replace(/^DA_|19$/g, '').toLowerCase())
-        );
-      if (targetChamp && traitApi.includes('UniqueTrait')) {
-        champTraits.get(targetChamp.apiName)!.add(traitMeta.name);
+        Object.values(cdragon.champions).find((ch) => ch.apiName.startsWith(uMatch[1]));
+      if (targetChamp) {
+        if (traitApi.includes('UniqueTrait') || traitApi.includes('IndieTrait')) {
+          champTraits.get(targetChamp.apiName)!.add(traitMeta.name);
+        }
         continue;
       }
     }
@@ -765,7 +765,8 @@ export function buildVerifiedAnalytics(params: {
   // 3. Build VerifiedTraitStat[]
   const traitStats: VerifiedTraitStat[] = [];
   for (const ta of traitAgg.values()) {
-    if (ta.n < minTraitSample) continue;
+    const reqSample = ta.style >= 5 ? Math.min(3, minTraitSample) : minTraitSample;
+    if (ta.n < reqSample) continue;
     const tm = traitDict[ta.apiName];
     if (!tm) continue;
 
