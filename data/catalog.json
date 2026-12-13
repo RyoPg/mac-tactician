@@ -20,6 +20,7 @@
       "name": "Gnar",
       "cost": 1,
       "traits": [
+        "Collab",
         "Pentakill",
         "Xạ Thuật Sư"
       ],
@@ -32,8 +33,7 @@
       "name": "Katarina",
       "cost": 1,
       "traits": [
-        "Đồ Tể",
-        "Cổ Điển"
+        "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Katarina19.png",
       "role": null,
@@ -71,7 +71,6 @@
       "traits": [
         "Pháp Sư",
         "Biên Đạo",
-        "Hát Chính",
         "Hyperpop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kobuko19.png",
@@ -95,7 +94,6 @@
       "name": "Neeko",
       "cost": 1,
       "traits": [
-        "Encore",
         "K/DA",
         "Phi Thường"
       ],
@@ -182,6 +180,8 @@
       "cost": 1,
       "traits": [
         "Pháp Sư",
+        "Collab",
+        "K/DA",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
@@ -232,7 +232,8 @@
       "cost": 2,
       "traits": [
         "Encore",
-        "Heartsteel"
+        "Heartsteel",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ezreal19.png",
       "role": null,
@@ -243,7 +244,6 @@
       "name": "Gragas",
       "cost": 2,
       "traits": [
-        "Collab",
         "Dũng Sĩ",
         "K/DA"
       ],
@@ -331,7 +331,6 @@
       "cost": 2,
       "traits": [
         "Vệ Sĩ",
-        "Collab",
         "Cổ Điển"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Nasus19.png",
@@ -369,8 +368,8 @@
       "name": "Renekton",
       "cost": 2,
       "traits": [
-        "Collab",
         "Hát Chính",
+        "K/DA",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Renekton19.png",
@@ -429,7 +428,6 @@
       "name": "Bard",
       "cost": 3,
       "traits": [
-        "Collab",
         "Jazz",
         "Tốc Kích"
       ],
@@ -442,6 +440,7 @@
       "name": "Braum",
       "cost": 3,
       "traits": [
+        "Collab",
         "Illbeats",
         "Dũng Sĩ",
         "K/DA"
@@ -508,6 +507,7 @@
         "Rock",
         "Encore",
         "Hát Chính",
+        "Hyperpop",
         "Jazz"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Galio19.png",
@@ -543,7 +543,6 @@
       "name": "Malzahar",
       "cost": 3,
       "traits": [
-        "Collab",
         "Nhạc Sĩ",
         "Phi Thường"
       ],
@@ -556,7 +555,6 @@
       "name": "Senna",
       "cost": 3,
       "traits": [
-        "Collab",
         "Hitmaker",
         "True Damage"
       ],
@@ -569,7 +567,8 @@
       "name": "Swain",
       "cost": 3,
       "traits": [
-        "Hát Chính"
+        "Hát Chính",
+        "Hyperpop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Swain19.png",
       "role": null,
@@ -654,6 +653,7 @@
       "cost": 4,
       "traits": [
         "Ionic Spark",
+        "K/DA",
         "Ngoại Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Aurora19.png",
@@ -666,7 +666,8 @@
       "cost": 4,
       "traits": [
         "Biên Đạo",
-        "Synthwave"
+        "Synthwave",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Garen19.png",
       "role": null,
@@ -747,7 +748,6 @@
       "name": "Mel",
       "cost": 4,
       "traits": [
-        "Pháp Sư",
         "R&B",
         "Cổ Điển"
       ],
@@ -889,6 +889,7 @@
       "cost": 5,
       "traits": [
         "Freestyle",
+        "K/DA",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Akali_TrueDamage19.png",
@@ -1007,7 +1008,6 @@
       "cost": 5,
       "traits": [
         "Rock",
-        "Beach Pop",
         "Ngoại Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Pyke19.png",
@@ -1137,7 +1137,7 @@
       "name": "Sona",
       "cost": 7,
       "traits": [
-        "Ionic Spark",
+        "Heartsteel",
         "K/DA",
         "Pentakill",
         "Nhà Sản Xuất"
