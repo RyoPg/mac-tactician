@@ -7,6 +7,7 @@
       "name": "Elise",
       "cost": 1,
       "traits": [
+        "Collab",
         "Hát Chính",
         "Ionic Spark"
       ],
@@ -56,6 +57,7 @@
       "cost": 1,
       "traits": [
         "Vệ Sĩ",
+        "Collab",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kennen19.png",
@@ -67,6 +69,8 @@
       "name": "Kobuko",
       "cost": 1,
       "traits": [
+        "Pháp Sư",
+        "Biên Đạo",
         "Hát Chính",
         "Hyperpop"
       ],
@@ -166,7 +170,6 @@
       "name": "Ziggs",
       "cost": 1,
       "traits": [
-        "Pháp Sư",
         "Tốc Kích"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ziggs19.png",
@@ -179,7 +182,6 @@
       "cost": 1,
       "traits": [
         "Pháp Sư",
-        "K/DA",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
@@ -203,6 +205,7 @@
       "name": "Ashe",
       "cost": 2,
       "traits": [
+        "Biên Đạo",
         "K/DA",
         "Beach Pop",
         "Tốc Kích"
@@ -240,6 +243,7 @@
       "name": "Gragas",
       "cost": 2,
       "traits": [
+        "Collab",
         "Dũng Sĩ",
         "K/DA"
       ],
@@ -302,8 +306,8 @@
       "name": "Lulu",
       "cost": 2,
       "traits": [
-        "Biên Đạo",
-        "Hyperpop"
+        "Hyperpop",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lulu19.png",
       "role": null,
@@ -339,7 +343,6 @@
       "name": "Qiyana",
       "cost": 2,
       "traits": [
-        "Collab",
         "K/DA",
         "Ngoại Đạo",
         "True Damage"
@@ -354,6 +357,7 @@
       "cost": 2,
       "traits": [
         "Biên Đạo",
+        "Collab",
         "Cổ Điển"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_RenataGlasc19.png",
@@ -403,8 +407,7 @@
       "name": "Tristana",
       "cost": 2,
       "traits": [
-        "Hyperpop",
-        "Hitmaker"
+        "Hyperpop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Tristana19.png",
       "role": null,
@@ -415,8 +418,7 @@
       "name": "Amumu",
       "cost": 3,
       "traits": [
-        "Emo",
-        "Collab"
+        "Emo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Amumu19.png",
       "role": null,
@@ -427,6 +429,7 @@
       "name": "Bard",
       "cost": 3,
       "traits": [
+        "Collab",
         "Jazz",
         "Tốc Kích"
       ],
@@ -452,7 +455,6 @@
       "name": "Briar",
       "cost": 3,
       "traits": [
-        "Collab",
         "Ionic Spark",
         "Đồ Tể"
       ],
@@ -480,8 +482,7 @@
       "traits": [
         "Dũng Sĩ",
         "K/DA",
-        "Phi Thường",
-        "True Damage"
+        "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ekko19.png",
       "role": null,
@@ -505,6 +506,7 @@
       "cost": 3,
       "traits": [
         "Rock",
+        "Encore",
         "Hát Chính",
         "Jazz"
       ],
@@ -591,7 +593,6 @@
       "cost": 3,
       "traits": [
         "Vệ Sĩ",
-        "Collab",
         "Ionic Spark"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Tibbers19.png",
@@ -665,8 +666,7 @@
       "cost": 4,
       "traits": [
         "Biên Đạo",
-        "Synthwave",
-        "K/DA"
+        "Synthwave"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Garen19.png",
       "role": null,
@@ -760,7 +760,6 @@
       "name": "Ngộ Không",
       "cost": 4,
       "traits": [
-        "Collab",
         "Cổ Phong"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Wukong19.png",
@@ -808,7 +807,6 @@
       "name": "Xayah",
       "cost": 4,
       "traits": [
-        "Cổ Phong",
         "Hitmaker"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Xayah19.png",
@@ -832,8 +830,7 @@
       "name": "Yone",
       "cost": 4,
       "traits": [
-        "Heartsteel",
-        "Đồ Tể"
+        "Heartsteel"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yone19.png",
       "role": null,
@@ -892,7 +889,6 @@
       "cost": 5,
       "traits": [
         "Freestyle",
-        "K/DA",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Akali_TrueDamage19.png",
@@ -1036,8 +1032,7 @@
       "cost": 5,
       "traits": [
         "Encore",
-        "Beach Pop",
-        "Cổ Điển"
+        "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Taliyah19.png",
       "role": null,
@@ -1106,7 +1101,8 @@
       "name": "Baron Nashor",
       "cost": 7,
       "traits": [
-        "Quái Vật Solo"
+        "Quái Vật Solo",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_BaronNashor19.png",
       "role": null,
@@ -1143,6 +1139,7 @@
       "traits": [
         "Ionic Spark",
         "K/DA",
+        "Pentakill",
         "Nhà Sản Xuất"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
