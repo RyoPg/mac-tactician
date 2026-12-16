@@ -7,10 +7,8 @@
       "name": "Elise",
       "cost": 1,
       "traits": [
-        "Collab",
         "Hát Chính",
-        "Ionic Spark",
-        "K/DA"
+        "Ionic Spark"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Elise19.png",
       "role": null,
@@ -109,6 +107,7 @@
       "name": "Olaf",
       "cost": 1,
       "traits": [
+        "Collab",
         "Rock",
         "Dũng Sĩ",
         "Pentakill"
@@ -159,7 +158,6 @@
       "name": "Yunara",
       "cost": 1,
       "traits": [
-        "Collab",
         "Ionic Spark",
         "Tốc Kích"
       ],
@@ -211,6 +209,7 @@
       "cost": 2,
       "traits": [
         "Biên Đạo",
+        "Beach Pop",
         "Tốc Kích"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ashe19.png",
@@ -286,7 +285,6 @@
       "cost": 2,
       "traits": [
         "Pháp Sư",
-        "K/DA",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
@@ -323,6 +321,7 @@
       "name": "Lux",
       "cost": 2,
       "traits": [
+        "Collab",
         "Ionic Spark",
         "Phi Thường"
       ],
@@ -410,7 +409,8 @@
       "name": "Tristana",
       "cost": 2,
       "traits": [
-        "Hyperpop"
+        "Hyperpop",
+        "Hitmaker"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Tristana19.png",
       "role": null,
@@ -444,6 +444,7 @@
       "name": "Braum",
       "cost": 3,
       "traits": [
+        "Collab",
         "Illbeats",
         "Dũng Sĩ",
         "K/DA"
@@ -509,6 +510,7 @@
       "cost": 3,
       "traits": [
         "Rock",
+        "Encore",
         "Hát Chính",
         "Jazz"
       ],
@@ -571,8 +573,8 @@
       "name": "Swain",
       "cost": 3,
       "traits": [
-        "Hát Chính",
-        "Hyperpop"
+        "Collab",
+        "Hát Chính"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Swain19.png",
       "role": null,
@@ -597,6 +599,7 @@
       "cost": 3,
       "traits": [
         "Vệ Sĩ",
+        "Collab",
         "Ionic Spark"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Tibbers19.png",
@@ -672,6 +675,7 @@
       "traits": [
         "Biên Đạo",
         "Synthwave",
+        "K/DA",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Garen19.png",
@@ -683,6 +687,7 @@
       "name": "Graves",
       "cost": 4,
       "traits": [
+        "K/DA",
         "Ngoại Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Graves19.png",
@@ -706,6 +711,7 @@
       "name": "Jinx",
       "cost": 4,
       "traits": [
+        "Collab",
         "Hitmaker",
         "Ionic Spark"
       ],
@@ -789,7 +795,6 @@
       "name": "Thresh",
       "cost": 4,
       "traits": [
-        "Collab",
         "Hát Chính",
         "Cổ Điển"
       ],
@@ -837,7 +842,8 @@
       "name": "Yone",
       "cost": 4,
       "traits": [
-        "Heartsteel"
+        "Heartsteel",
+        "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yone19.png",
       "role": null,
@@ -1145,6 +1151,7 @@
       "traits": [
         "Collab",
         "Heartsteel",
+        "Ionic Spark",
         "K/DA",
         "Nhà Sản Xuất"
       ],
@@ -1586,13 +1593,8 @@
         },
         {
           "minUnits": 7,
-          "maxUnits": 9,
-          "style": 4
-        },
-        {
-          "minUnits": 10,
           "maxUnits": 99,
-          "style": 5
+          "style": 4
         }
       ]
     },
