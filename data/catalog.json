@@ -32,6 +32,7 @@
       "name": "Katarina",
       "cost": 1,
       "traits": [
+        "Collab",
         "Đồ Tể",
         "Cổ Điển"
       ],
@@ -58,7 +59,6 @@
       "cost": 1,
       "traits": [
         "Vệ Sĩ",
-        "Collab",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kennen19.png",
@@ -83,6 +83,7 @@
       "cost": 1,
       "traits": [
         "Vệ Sĩ",
+        "Collab",
         "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lillia19.png",
@@ -157,6 +158,7 @@
       "name": "Yunara",
       "cost": 1,
       "traits": [
+        "Collab",
         "Ionic Spark",
         "Tốc Kích"
       ],
@@ -182,6 +184,7 @@
       "cost": 1,
       "traits": [
         "Pháp Sư",
+        "Collab",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
@@ -254,7 +257,6 @@
       "name": "Illaoi",
       "cost": 2,
       "traits": [
-        "Rock",
         "Hát Chính",
         "Illbeats"
       ],
@@ -281,6 +283,7 @@
       "cost": 2,
       "traits": [
         "Pháp Sư",
+        "Collab",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
@@ -305,8 +308,7 @@
       "name": "Lulu",
       "cost": 2,
       "traits": [
-        "Hyperpop",
-        "Beach Pop"
+        "Hyperpop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lulu19.png",
       "role": null,
@@ -317,6 +319,7 @@
       "name": "Lux",
       "cost": 2,
       "traits": [
+        "Collab",
         "Ionic Spark",
         "Phi Thường"
       ],
@@ -341,6 +344,7 @@
       "name": "Qiyana",
       "cost": 2,
       "traits": [
+        "Collab",
         "K/DA",
         "Ngoại Đạo",
         "True Damage"
@@ -366,7 +370,6 @@
       "name": "Renekton",
       "cost": 2,
       "traits": [
-        "Collab",
         "Hát Chính",
         "Beach Pop"
       ],
@@ -567,7 +570,8 @@
       "name": "Swain",
       "cost": 3,
       "traits": [
-        "Hát Chính"
+        "Hát Chính",
+        "Hyperpop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Swain19.png",
       "role": null,
@@ -652,6 +656,7 @@
       "cost": 4,
       "traits": [
         "Ionic Spark",
+        "K/DA",
         "Ngoại Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Aurora19.png",
@@ -664,7 +669,8 @@
       "cost": 4,
       "traits": [
         "Biên Đạo",
-        "Synthwave"
+        "Synthwave",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Garen19.png",
       "role": null,
@@ -746,8 +752,7 @@
       "cost": 4,
       "traits": [
         "Pháp Sư",
-        "R&B",
-        "Cổ Điển"
+        "R&B"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mel19.png",
       "role": null,
@@ -805,6 +810,7 @@
       "name": "Xayah",
       "cost": 4,
       "traits": [
+        "Collab",
         "Hitmaker"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Xayah19.png",
@@ -1137,7 +1143,6 @@
         "Heartsteel",
         "Ionic Spark",
         "K/DA",
-        "Pentakill",
         "Nhà Sản Xuất"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
