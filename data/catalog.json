@@ -8,7 +8,8 @@
       "cost": 1,
       "traits": [
         "Hát Chính",
-        "Ionic Spark"
+        "Ionic Spark",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Elise19.png",
       "role": null,
@@ -69,7 +70,6 @@
       "name": "Kobuko",
       "cost": 1,
       "traits": [
-        "Biên Đạo",
         "Hát Chính",
         "Hyperpop"
       ],
@@ -133,7 +133,6 @@
       "cost": 1,
       "traits": [
         "Dũng Sĩ",
-        "K/DA",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Taric19.png",
@@ -145,6 +144,7 @@
       "name": "Varus",
       "cost": 1,
       "traits": [
+        "Collab",
         "Rock",
         "Encore"
       ],
@@ -182,7 +182,6 @@
       "cost": 1,
       "traits": [
         "Pháp Sư",
-        "Collab",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
@@ -207,7 +206,6 @@
       "name": "Ashe",
       "cost": 2,
       "traits": [
-        "Biên Đạo",
         "Beach Pop",
         "Tốc Kích"
       ],
@@ -244,7 +242,6 @@
       "name": "Gragas",
       "cost": 2,
       "traits": [
-        "Collab",
         "Dũng Sĩ",
         "K/DA"
       ],
@@ -333,7 +330,6 @@
       "cost": 2,
       "traits": [
         "Vệ Sĩ",
-        "K/DA",
         "Cổ Điển"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Nasus19.png",
@@ -370,6 +366,7 @@
       "name": "Renekton",
       "cost": 2,
       "traits": [
+        "Collab",
         "Hát Chính",
         "Beach Pop"
       ],
@@ -441,7 +438,6 @@
       "name": "Braum",
       "cost": 3,
       "traits": [
-        "Collab",
         "Illbeats",
         "Dũng Sĩ",
         "K/DA"
@@ -571,8 +567,7 @@
       "name": "Swain",
       "cost": 3,
       "traits": [
-        "Hát Chính",
-        "Hyperpop"
+        "Hát Chính"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Swain19.png",
       "role": null,
@@ -584,7 +579,6 @@
       "cost": 3,
       "traits": [
         "Biên Đạo",
-        "Collab",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Syndra19.png",
@@ -681,7 +675,6 @@
       "name": "Graves",
       "cost": 4,
       "traits": [
-        "K/DA",
         "Ngoại Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Graves19.png",
@@ -693,7 +686,6 @@
       "name": "Jhin",
       "cost": 4,
       "traits": [
-        "Collab",
         "Encore"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Jhin19.png",
@@ -705,7 +697,6 @@
       "name": "Jinx",
       "cost": 4,
       "traits": [
-        "Collab",
         "Hitmaker",
         "Ionic Spark"
       ],
@@ -896,7 +887,6 @@
       "cost": 5,
       "traits": [
         "Freestyle",
-        "K/DA",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Akali_TrueDamage19.png",
