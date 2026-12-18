@@ -8,8 +8,7 @@
       "cost": 1,
       "traits": [
         "Hát Chính",
-        "Ionic Spark",
-        "K/DA"
+        "Ionic Spark"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Elise19.png",
       "role": null,
@@ -45,7 +44,6 @@
       "name": "Kayn",
       "cost": 1,
       "traits": [
-        "Collab",
         "Heartsteel",
         "Đồ Tể"
       ],
@@ -197,7 +195,6 @@
       "name": "Annie",
       "cost": 2,
       "traits": [
-        "Pháp Sư",
         "Ionic Spark",
         "Dũng Sĩ"
       ],
@@ -224,6 +221,7 @@
       "name": "Camille",
       "cost": 2,
       "traits": [
+        "Collab",
         "Rock",
         "Đồ Tể"
       ],
@@ -260,7 +258,7 @@
       "name": "Illaoi",
       "cost": 2,
       "traits": [
-        "Encore",
+        "Rock",
         "Hát Chính",
         "Illbeats"
       ],
@@ -364,6 +362,7 @@
       "cost": 2,
       "traits": [
         "Biên Đạo",
+        "Collab",
         "Cổ Điển"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_RenataGlasc19.png",
@@ -537,7 +536,6 @@
       "name": "Kai'Sa",
       "cost": 3,
       "traits": [
-        "Collab",
         "K/DA",
         "Xạ Thuật Sư"
       ],
@@ -758,7 +756,8 @@
       "cost": 4,
       "traits": [
         "Pháp Sư",
-        "R&B"
+        "R&B",
+        "Cổ Điển"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mel19.png",
       "role": null,
@@ -780,6 +779,7 @@
       "name": "Shyvana",
       "cost": 4,
       "traits": [
+        "Rock",
         "Hát Chính",
         "Ionic Spark"
       ],
@@ -816,8 +816,7 @@
       "name": "Xayah",
       "cost": 4,
       "traits": [
-        "Hitmaker",
-        "Pentakill"
+        "Hitmaker"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Xayah19.png",
       "role": null,
@@ -1148,7 +1147,6 @@
       "traits": [
         "Heartsteel",
         "K/DA",
-        "Pentakill",
         "Nhà Sản Xuất"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
