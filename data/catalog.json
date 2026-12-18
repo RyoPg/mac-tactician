@@ -170,7 +170,7 @@
       "name": "Ziggs",
       "cost": 1,
       "traits": [
-        "Pháp Sư",
+        "Collab",
         "Tốc Kích"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ziggs19.png",
@@ -183,7 +183,6 @@
       "cost": 1,
       "traits": [
         "Pháp Sư",
-        "Collab",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
@@ -207,7 +206,6 @@
       "name": "Ashe",
       "cost": 2,
       "traits": [
-        "Biên Đạo",
         "Hyperpop",
         "Beach Pop",
         "Tốc Kích"
@@ -223,6 +221,7 @@
       "traits": [
         "Collab",
         "Rock",
+        "K/DA",
         "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Camille19.png",
@@ -335,6 +334,7 @@
       "cost": 2,
       "traits": [
         "Vệ Sĩ",
+        "Collab",
         "K/DA",
         "Cổ Điển"
       ],
@@ -536,6 +536,7 @@
       "name": "Kai'Sa",
       "cost": 3,
       "traits": [
+        "Collab",
         "K/DA",
         "Xạ Thuật Sư"
       ],
@@ -572,8 +573,7 @@
       "name": "Swain",
       "cost": 3,
       "traits": [
-        "Hát Chính",
-        "Hyperpop"
+        "Hát Chính"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Swain19.png",
       "role": null,
@@ -779,6 +779,7 @@
       "name": "Shyvana",
       "cost": 4,
       "traits": [
+        "Collab",
         "Rock",
         "Hát Chính",
         "Ionic Spark"
@@ -816,6 +817,7 @@
       "name": "Xayah",
       "cost": 4,
       "traits": [
+        "Collab",
         "Hitmaker"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Xayah19.png",
@@ -898,6 +900,7 @@
       "cost": 5,
       "traits": [
         "Freestyle",
+        "K/DA",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Akali_TrueDamage19.png",
@@ -1147,7 +1150,8 @@
       "traits": [
         "Heartsteel",
         "K/DA",
-        "Nhà Sản Xuất"
+        "Nhà Sản Xuất",
+        "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
       "role": null,
