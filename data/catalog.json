@@ -95,6 +95,7 @@
       "name": "Neeko",
       "cost": 1,
       "traits": [
+        "Collab",
         "Encore",
         "K/DA",
         "Phi Thường"
@@ -184,6 +185,7 @@
       "cost": 1,
       "traits": [
         "Pháp Sư",
+        "Collab",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
@@ -196,7 +198,6 @@
       "cost": 2,
       "traits": [
         "Pháp Sư",
-        "Collab",
         "Ionic Spark",
         "Dũng Sĩ"
       ],
@@ -209,6 +210,7 @@
       "name": "Ashe",
       "cost": 2,
       "traits": [
+        "Biên Đạo",
         "Hyperpop",
         "Beach Pop",
         "Tốc Kích"
@@ -457,6 +459,7 @@
       "name": "Briar",
       "cost": 3,
       "traits": [
+        "Collab",
         "Ionic Spark",
         "Đồ Tể"
       ],
@@ -584,6 +587,7 @@
       "cost": 3,
       "traits": [
         "Biên Đạo",
+        "Collab",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Syndra19.png",
@@ -716,7 +720,6 @@
       "name": "Kayle",
       "cost": 4,
       "traits": [
-        "K/DA",
         "Pentakill",
         "Tốc Kích"
       ],
@@ -730,7 +733,8 @@
       "cost": 4,
       "traits": [
         "Vệ Sĩ",
-        "K/DA"
+        "K/DA",
+        "Quản Lý"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Leona19.png",
       "role": null,
@@ -1144,6 +1148,7 @@
       "traits": [
         "Heartsteel",
         "K/DA",
+        "Pentakill",
         "Nhà Sản Xuất"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
