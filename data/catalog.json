@@ -7,6 +7,7 @@
       "name": "Elise",
       "cost": 1,
       "traits": [
+        "Collab",
         "Hát Chính",
         "Ionic Spark"
       ],
@@ -33,8 +34,7 @@
       "cost": 1,
       "traits": [
         "Collab",
-        "Đồ Tể",
-        "Cổ Điển"
+        "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Katarina19.png",
       "role": null,
@@ -145,7 +145,6 @@
       "name": "Varus",
       "cost": 1,
       "traits": [
-        "Collab",
         "Rock",
         "Encore"
       ],
@@ -170,6 +169,7 @@
       "name": "Ziggs",
       "cost": 1,
       "traits": [
+        "Pháp Sư",
         "Collab",
         "Tốc Kích"
       ],
@@ -399,6 +399,7 @@
       "name": "Seraphine",
       "cost": 2,
       "traits": [
+        "Collab",
         "Indie"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Seraphine19_Indie.png",
@@ -446,8 +447,7 @@
       "cost": 3,
       "traits": [
         "Illbeats",
-        "Dũng Sĩ",
-        "K/DA"
+        "Dũng Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Braum19.png",
       "role": null,
@@ -584,7 +584,6 @@
       "cost": 3,
       "traits": [
         "Biên Đạo",
-        "Collab",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Syndra19.png",
@@ -633,7 +632,8 @@
       "name": "Alistar",
       "cost": 4,
       "traits": [
-        "Đồng Quê"
+        "Đồng Quê",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Alistar19.png",
       "role": null,
@@ -730,8 +730,7 @@
       "cost": 4,
       "traits": [
         "Vệ Sĩ",
-        "K/DA",
-        "Quản Lý"
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Leona19.png",
       "role": null,
@@ -814,7 +813,6 @@
       "name": "Xayah",
       "cost": 4,
       "traits": [
-        "Collab",
         "Hitmaker"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Xayah19.png",
@@ -1038,7 +1036,8 @@
       "cost": 5,
       "traits": [
         "Encore",
-        "Beach Pop"
+        "Beach Pop",
+        "Cổ Điển"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Taliyah19.png",
       "role": null,
@@ -1107,8 +1106,7 @@
       "name": "Baron Nashor",
       "cost": 7,
       "traits": [
-        "Quái Vật Solo",
-        "Collab"
+        "Quái Vật Solo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_BaronNashor19.png",
       "role": null,
