@@ -57,6 +57,7 @@
       "cost": 1,
       "traits": [
         "Vệ Sĩ",
+        "Collab",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kennen19.png",
@@ -93,7 +94,6 @@
       "name": "Neeko",
       "cost": 1,
       "traits": [
-        "Collab",
         "Encore",
         "K/DA",
         "Phi Thường"
@@ -221,7 +221,6 @@
       "traits": [
         "Collab",
         "Rock",
-        "K/DA",
         "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Camille19.png",
@@ -284,7 +283,6 @@
       "cost": 2,
       "traits": [
         "Pháp Sư",
-        "Collab",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
@@ -310,6 +308,7 @@
       "name": "Lulu",
       "cost": 2,
       "traits": [
+        "Biên Đạo",
         "Hyperpop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lulu19.png",
@@ -347,7 +346,6 @@
       "name": "Qiyana",
       "cost": 2,
       "traits": [
-        "Collab",
         "K/DA",
         "Ngoại Đạo",
         "True Damage"
@@ -536,7 +534,6 @@
       "name": "Kai'Sa",
       "cost": 3,
       "traits": [
-        "Collab",
         "K/DA",
         "Xạ Thuật Sư"
       ],
@@ -549,6 +546,7 @@
       "name": "Malzahar",
       "cost": 3,
       "traits": [
+        "Collab",
         "Nhạc Sĩ",
         "Phi Thường"
       ],
@@ -779,7 +777,6 @@
       "name": "Shyvana",
       "cost": 4,
       "traits": [
-        "Collab",
         "Rock",
         "Hát Chính",
         "Ionic Spark"
@@ -900,7 +897,6 @@
       "cost": 5,
       "traits": [
         "Freestyle",
-        "K/DA",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Akali_TrueDamage19.png",
@@ -1113,7 +1109,8 @@
       "name": "Baron Nashor",
       "cost": 7,
       "traits": [
-        "Quái Vật Solo"
+        "Quái Vật Solo",
+        "Collab"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_BaronNashor19.png",
       "role": null,
@@ -1148,10 +1145,9 @@
       "name": "Sona",
       "cost": 7,
       "traits": [
-        "Heartsteel",
         "K/DA",
-        "Nhà Sản Xuất",
-        "True Damage"
+        "Pentakill",
+        "Nhà Sản Xuất"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
       "role": null,
