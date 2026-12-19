@@ -59,6 +59,7 @@
       "traits": [
         "Vệ Sĩ",
         "Collab",
+        "K/DA",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kennen19.png",
@@ -169,7 +170,6 @@
       "name": "Ziggs",
       "cost": 1,
       "traits": [
-        "Pháp Sư",
         "Collab",
         "Tốc Kích"
       ],
@@ -183,6 +183,7 @@
       "cost": 1,
       "traits": [
         "Pháp Sư",
+        "Collab",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
@@ -485,8 +486,7 @@
       "traits": [
         "Dũng Sĩ",
         "K/DA",
-        "Phi Thường",
-        "True Damage"
+        "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ekko19.png",
       "role": null,
@@ -584,6 +584,7 @@
       "cost": 3,
       "traits": [
         "Biên Đạo",
+        "Collab",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Syndra19.png",
@@ -859,9 +860,7 @@
       "apiName": "DA_Yuumi19",
       "name": "Yuumi",
       "cost": 4,
-      "traits": [
-        "Illbeats"
-      ],
+      "traits": [],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yuumi19.png",
       "role": null,
       "teamPlannerCode": null
