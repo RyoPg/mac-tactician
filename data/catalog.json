@@ -19,6 +19,7 @@
       "name": "Gnar",
       "cost": 1,
       "traits": [
+        "Collab",
         "Pentakill",
         "Xạ Thuật Sư"
       ],
@@ -82,7 +83,6 @@
       "cost": 1,
       "traits": [
         "Vệ Sĩ",
-        "Collab",
         "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lillia19.png",
@@ -157,7 +157,6 @@
       "name": "Yunara",
       "cost": 1,
       "traits": [
-        "Collab",
         "Ionic Spark",
         "Tốc Kích"
       ],
@@ -170,6 +169,7 @@
       "name": "Ziggs",
       "cost": 1,
       "traits": [
+        "Pháp Sư",
         "Collab",
         "Tốc Kích"
       ],
@@ -283,6 +283,7 @@
       "cost": 2,
       "traits": [
         "Pháp Sư",
+        "Collab",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
@@ -346,6 +347,7 @@
       "name": "Qiyana",
       "cost": 2,
       "traits": [
+        "Collab",
         "K/DA",
         "Ngoại Đạo",
         "True Damage"
@@ -360,7 +362,6 @@
       "cost": 2,
       "traits": [
         "Biên Đạo",
-        "Collab",
         "Cổ Điển"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_RenataGlasc19.png",
@@ -583,7 +584,6 @@
       "cost": 3,
       "traits": [
         "Biên Đạo",
-        "Collab",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Syndra19.png",
@@ -777,7 +777,6 @@
       "name": "Shyvana",
       "cost": 4,
       "traits": [
-        "Rock",
         "Hát Chính",
         "Ionic Spark"
       ],
@@ -1146,7 +1145,6 @@
       "cost": 7,
       "traits": [
         "K/DA",
-        "Pentakill",
         "Nhà Sản Xuất"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
