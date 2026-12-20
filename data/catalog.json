@@ -20,7 +20,6 @@
       "name": "Gnar",
       "cost": 1,
       "traits": [
-        "Collab",
         "Pentakill",
         "Xạ Thuật Sư"
       ],
@@ -33,7 +32,6 @@
       "name": "Katarina",
       "cost": 1,
       "traits": [
-        "Collab",
         "Đồ Tể",
         "Cổ Điển"
       ],
@@ -146,7 +144,6 @@
       "name": "Varus",
       "cost": 1,
       "traits": [
-        "Collab",
         "Rock",
         "Encore"
       ],
@@ -361,6 +358,7 @@
       "cost": 2,
       "traits": [
         "Biên Đạo",
+        "Collab",
         "Cổ Điển"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_RenataGlasc19.png",
@@ -455,7 +453,6 @@
       "name": "Briar",
       "cost": 3,
       "traits": [
-        "Collab",
         "Ionic Spark",
         "Đồ Tể"
       ],
@@ -726,7 +723,8 @@
       "cost": 4,
       "traits": [
         "Vệ Sĩ",
-        "K/DA"
+        "K/DA",
+        "Quản Lý"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Leona19.png",
       "role": null,
@@ -772,7 +770,6 @@
       "name": "Shyvana",
       "cost": 4,
       "traits": [
-        "Collab",
         "Hát Chính",
         "Ionic Spark"
       ],
@@ -786,6 +783,7 @@
       "cost": 4,
       "traits": [
         "Hát Chính",
+        "K/DA",
         "Cổ Điển"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Thresh19.png",
