@@ -31,7 +31,6 @@
       "name": "Katarina",
       "cost": 1,
       "traits": [
-        "Collab",
         "Đồ Tể",
         "Cổ Điển"
       ],
@@ -44,7 +43,6 @@
       "name": "Kayn",
       "cost": 1,
       "traits": [
-        "Collab",
         "Heartsteel",
         "Đồ Tể"
       ],
@@ -59,6 +57,7 @@
       "traits": [
         "Vệ Sĩ",
         "Collab",
+        "K/DA",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kennen19.png",
@@ -108,6 +107,7 @@
       "name": "Olaf",
       "cost": 1,
       "traits": [
+        "Collab",
         "Rock",
         "Dũng Sĩ",
         "Pentakill"
@@ -133,9 +133,7 @@
       "name": "Taric",
       "cost": 1,
       "traits": [
-        "Collab",
         "Dũng Sĩ",
-        "K/DA",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Taric19.png",
@@ -159,7 +157,6 @@
       "name": "Yunara",
       "cost": 1,
       "traits": [
-        "Collab",
         "Ionic Spark",
         "Tốc Kích"
       ],
@@ -232,7 +229,6 @@
       "name": "Ezreal",
       "cost": 2,
       "traits": [
-        "Collab",
         "Encore",
         "Heartsteel"
       ],
@@ -399,6 +395,7 @@
       "name": "Seraphine",
       "cost": 2,
       "traits": [
+        "Collab",
         "Indie"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Seraphine19_Indie.png",
@@ -447,8 +444,7 @@
       "cost": 3,
       "traits": [
         "Illbeats",
-        "Dũng Sĩ",
-        "K/DA"
+        "Dũng Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Braum19.png",
       "role": null,
@@ -471,6 +467,7 @@
       "name": "Draven",
       "cost": 3,
       "traits": [
+        "Collab",
         "Illbeats",
         "K/DA",
         "Xạ Thuật Sư"
@@ -547,6 +544,7 @@
       "name": "Malzahar",
       "cost": 3,
       "traits": [
+        "Collab",
         "Nhạc Sĩ",
         "Phi Thường"
       ],
@@ -620,7 +618,8 @@
       "name": "Ahri",
       "cost": 4,
       "traits": [
-        "Biên Đạo"
+        "Biên Đạo",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_19_Ahri.png",
       "role": null,
@@ -656,6 +655,7 @@
       "cost": 4,
       "traits": [
         "Ionic Spark",
+        "K/DA",
         "Ngoại Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Aurora19.png",
@@ -703,6 +703,7 @@
       "name": "Jinx",
       "cost": 4,
       "traits": [
+        "Collab",
         "Hitmaker",
         "Ionic Spark"
       ],
@@ -787,7 +788,6 @@
       "cost": 4,
       "traits": [
         "Hát Chính",
-        "K/DA",
         "Cổ Điển"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Thresh19.png",
@@ -1143,9 +1143,11 @@
       "name": "Sona",
       "cost": 7,
       "traits": [
+        "Collab",
         "Heartsteel",
         "Ionic Spark",
         "K/DA",
+        "Pentakill",
         "Nhà Sản Xuất"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
