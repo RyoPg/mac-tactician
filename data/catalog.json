@@ -7,7 +7,6 @@
       "name": "Elise",
       "cost": 1,
       "traits": [
-        "Collab",
         "Hát Chính",
         "Ionic Spark"
       ],
@@ -133,6 +132,7 @@
       "cost": 1,
       "traits": [
         "Dũng Sĩ",
+        "K/DA",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Taric19.png",
@@ -281,8 +281,7 @@
       "traits": [
         "Pháp Sư",
         "Collab",
-        "Pentakill",
-        "Cổ Điển"
+        "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
       "role": null,
@@ -343,7 +342,6 @@
       "name": "Qiyana",
       "cost": 2,
       "traits": [
-        "Collab",
         "K/DA",
         "Ngoại Đạo",
         "True Damage"
@@ -358,7 +356,6 @@
       "cost": 2,
       "traits": [
         "Biên Đạo",
-        "Collab",
         "Cổ Điển"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_RenataGlasc19.png",
@@ -370,6 +367,7 @@
       "name": "Renekton",
       "cost": 2,
       "traits": [
+        "Collab",
         "Hát Chính",
         "Beach Pop"
       ],
@@ -395,6 +393,7 @@
       "name": "Seraphine",
       "cost": 2,
       "traits": [
+        "Collab",
         "Indie"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Seraphine19_Indie.png",
@@ -735,6 +734,7 @@
       "name": "Locke",
       "cost": 4,
       "traits": [
+        "Collab",
         "Rock",
         "Tốc Kích"
       ],
@@ -782,6 +782,7 @@
       "name": "Thresh",
       "cost": 4,
       "traits": [
+        "Rock",
         "Hát Chính",
         "K/DA",
         "Cổ Điển"
@@ -807,7 +808,6 @@
       "name": "Xayah",
       "cost": 4,
       "traits": [
-        "Collab",
         "Hitmaker"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Xayah19.png",
@@ -820,6 +820,7 @@
       "cost": 4,
       "traits": [
         "Đồ Tể",
+        "Beach Pop",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yasuo19.png",
@@ -853,7 +854,9 @@
       "apiName": "DA_Yuumi19",
       "name": "Yuumi",
       "cost": 4,
-      "traits": [],
+      "traits": [
+        "Illbeats"
+      ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yuumi19.png",
       "role": null,
       "teamPlannerCode": null
@@ -863,7 +866,6 @@
       "name": "Zac",
       "cost": 4,
       "traits": [
-        "Collab",
         "Dũng Sĩ",
         "Beach Pop"
       ],
@@ -1139,6 +1141,7 @@
       "name": "Sona",
       "cost": 7,
       "traits": [
+        "Collab",
         "K/DA",
         "Nhà Sản Xuất"
       ],
