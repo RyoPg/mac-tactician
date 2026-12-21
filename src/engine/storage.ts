@@ -9,21 +9,72 @@ import {
   SyncConfig,
 } from './types';
 
-// Current live TFT hotfix sub-patch (Riot's Unreal game_version omits server-side b/c hotfix letters)
-const LIVE_SET19_PATCH_OVERRIDE = process.env.TFT_PATCH_LABEL || '19.1c';
+// Set 19 patch cadence anchor: Patch 19.1 launched Dec 2, 2026 (Riot DDragon 16.23.x),
+// Patch 19.2 launched Dec 16, 2026 (Riot DDragon 16.24.x), bi-weekly thereafter.
+const SET19_PATCH_ANCHOR_UTC_MS = Date.UTC(2026, 11, 2); // 2026-12-02T00:00:00Z
+const PATCH_CYCLE_MS = 14 * 24 * 3600 * 1000;
 
-export function extractPatchVersion(gameVersion?: string | null, setNumber?: number): string {
-  if (setNumber === 19 && (!gameVersion || gameVersion.includes('?.?'))) {
-    return LIVE_SET19_PATCH_OVERRIDE;
+let liveDDragonVersionHint: string | null = null;
+
+export function setLiveDDragonVersion(version: string | null): void {
+  liveDDragonVersionHint = version?.trim() || null;
+}
+
+export function mapDDragonVersionToSet19Patch(ddragonVersion?: string | null): string | null {
+  if (!ddragonVersion) return null;
+  const m = ddragonVersion.trim().match(/^(\d+)\.(\d+)/);
+  if (!m) return null;
+  const major = Number(m[1]);
+  const minor = Number(m[2]);
+  if (major === 16 && minor >= 23) {
+    return `19.${minor - 22}`;
   }
-  if (!gameVersion) return setNumber ? `${setNumber}.1` : 'Unknown';
-  const match = gameVersion.match(/(\d+\.\d+[a-z]?)/i);
-  if (match) {
-    const base = match[1];
-    if (base === '19.1') return LIVE_SET19_PATCH_OVERRIDE;
-    return base;
+  return null;
+}
+
+export function resolveSet19PatchFromDate(gameDatetimeMs?: number): string {
+  const ts =
+    typeof gameDatetimeMs === 'number' && Number.isFinite(gameDatetimeMs) && gameDatetimeMs > 0
+      ? gameDatetimeMs
+      : Date.now();
+  const elapsed = ts - SET19_PATCH_ANCHOR_UTC_MS;
+  if (elapsed < 0) return '19.1';
+  const patchIndex = Math.floor(elapsed / PATCH_CYCLE_MS) + 1;
+  return `19.${Math.max(1, patchIndex)}`;
+}
+
+function getExplicitPatchOverride(): string | null {
+  const val = process.env.TFT_PATCH_LABEL?.trim();
+  return val ? val : null;
+}
+
+export function extractPatchVersion(
+  gameVersion?: string | null,
+  setNumber?: number,
+  gameDatetimeMs?: number
+): string {
+  const explicitOverride = getExplicitPatchOverride();
+  const isMissingOrMasked = !gameVersion || !gameVersion.trim() || gameVersion.includes('?.?');
+
+  if (!isMissingOrMasked) {
+    const match = gameVersion.match(/(\d+\.\d+[a-z]?)/i);
+    if (match) {
+      return match[1];
+    }
   }
-  return setNumber ? `${setNumber}.1` : 'Live';
+
+  if (setNumber === 19) {
+    if (explicitOverride) return explicitOverride;
+    if (typeof gameDatetimeMs === 'number' && Number.isFinite(gameDatetimeMs) && gameDatetimeMs > 0) {
+      return resolveSet19PatchFromDate(gameDatetimeMs);
+    }
+    const fromDDragon = mapDDragonVersionToSet19Patch(liveDDragonVersionHint);
+    if (fromDDragon) return fromDDragon;
+    return resolveSet19PatchFromDate(Date.now());
+  }
+
+  if (explicitOverride && isMissingOrMasked) return explicitOverride;
+  return setNumber ? `${setNumber}.1` : 'Unknown';
 }
 
 const DEFAULT_CONFIG: SyncConfig = {
@@ -179,7 +230,7 @@ export class MetaStorage {
               })),
             },
           };
-          const patch = extractPatchVersion('', m.s);
+          const patch = extractPatchVersion('', m.s, m.t);
           insertStmt.run(m.id, m.r, patch, m.s, m.t, now, JSON.stringify(dto));
           imported++;
         }
@@ -276,7 +327,14 @@ export class MetaStorage {
       this.db.exec('BEGIN');
       try {
         for (const r of rows) {
-          const patch = extractPatchVersion('', r.tft_set_number) || r.patch_version;
+          let payloadGameVersion = '';
+          try {
+            const parsed = JSON.parse(r.payload) as RiotMatchDto;
+            payloadGameVersion = parsed?.info?.game_version || '';
+          } catch {}
+          const patch =
+            extractPatchVersion(payloadGameVersion, r.tft_set_number, r.game_datetime) ||
+            r.patch_version;
           const res = insertStmt.run(
             r.match_id,
             r.region,
@@ -373,9 +431,9 @@ export class MetaStorage {
     if (!matchId || !info || !Array.isArray(info.participants)) return false;
 
     const setNum = Number(info.tft_set_number || 0);
-    const patch = extractPatchVersion(info.game_version, setNum);
     const queueId = Number(info.queue_id || 0);
     const gameDatetime = Number(info.game_datetime || Date.now());
+    const patch = extractPatchVersion(info.game_version, setNum, gameDatetime);
 
     const stmt = this.db.prepare(`
       INSERT OR IGNORE INTO matches(
@@ -414,10 +472,47 @@ export class MetaStorage {
     const placeholders = regions.map(() => '?').join(',');
     const regionFilter = regions.length > 0 ? `AND region IN (${placeholders})` : '';
 
-    // Normalize any Set 19 "19.1" rows in DB to the active hotfix label (e.g. "19.1c") so they unify cleanly
-    this.db
-      .prepare(`UPDATE matches SET patch_version = ? WHERE tft_set_number = 19 AND patch_version LIKE '19.1%'`)
-      .run(LIVE_SET19_PATCH_OVERRIDE);
+    // Heal any legacy Set 19 rows stamped with outdated patch labels (e.g. '19.1c' on post-Dec-16 games)
+    const explicitOverride = getExplicitPatchOverride();
+    if (explicitOverride) {
+      this.db
+        .prepare(`UPDATE matches SET patch_version = ? WHERE tft_set_number = 19 AND game_datetime >= ?`)
+        .run(explicitOverride, cutoffMs);
+    } else {
+      const legacyRows = this.db
+        .prepare(
+          `SELECT match_id, patch_version, game_datetime, payload
+           FROM matches
+           WHERE tft_set_number = 19 AND patch_version IN ('19.1c', '19.1b', '19.1', '') AND game_datetime >= ?`
+        )
+        .all(SET19_PATCH_ANCHOR_UTC_MS + PATCH_CYCLE_MS) as Array<{
+        match_id: string;
+        patch_version: string;
+        game_datetime: number;
+        payload: string;
+      }>;
+      if (legacyRows.length > 0) {
+        const updateStmt = this.db.prepare(`UPDATE matches SET patch_version = ? WHERE match_id = ?`);
+        this.db.exec('BEGIN');
+        try {
+          for (const row of legacyRows) {
+            let gameVer = '';
+            try {
+              const p = JSON.parse(row.payload) as RiotMatchDto;
+              gameVer = p?.info?.game_version || '';
+            } catch {}
+            const healed = extractPatchVersion(gameVer, 19, row.game_datetime);
+            if (healed && healed !== row.patch_version) {
+              updateStmt.run(healed, row.match_id);
+            }
+          }
+          this.db.exec('COMMIT');
+        } catch (err) {
+          this.db.exec('ROLLBACK');
+          throw err;
+        }
+      }
+    }
 
     const patchSortExpr = `
       tft_set_number DESC,
@@ -496,10 +591,13 @@ export class MetaStorage {
     }
 
     const resolvedPatch =
-      latestMeta.tft_set_number === 19
-        ? LIVE_SET19_PATCH_OVERRIDE
-        : extractPatchVersion(matches[0]?.info?.game_version, latestMeta.tft_set_number) ||
-          latestMeta.patch_version;
+      latestMeta.tft_set_number === 19 && explicitOverride
+        ? explicitOverride
+        : extractPatchVersion(
+            matches[0]?.info?.game_version,
+            latestMeta.tft_set_number,
+            matches[0]?.info?.game_datetime
+          ) || latestMeta.patch_version;
 
     return {
       matches,

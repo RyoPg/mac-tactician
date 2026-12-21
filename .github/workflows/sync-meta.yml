@@ -2,7 +2,7 @@ name: Continuous TFT Meta Sync
 
 on:
   schedule:
-    # Tự động kéo thêm hàng trăm trận mỗi 2 giờ & gộp vào kho nghìn trận 48h (Patch 19.1c)
+    # Tự động kéo thêm hàng trăm trận mỗi 2 giờ & gộp vào kho nghìn trận 48h (Set 19 live patch)
     - cron: '15 */2 * * *'
   workflow_dispatch:
 
@@ -47,6 +47,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add -f data/comps.json data/catalog.json data/explorer_boards.json data/matches_pool.json.gz 2>/dev/null || git add -f data/comps.json
-            git diff --staged --quiet || git commit -m "chore(meta): update live 19.1c high-elo meta snapshot"
+            PATCH_VER=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('data/comps.json','utf8')).patchVersion||'live')}catch{console.log('live')}")
+            git diff --staged --quiet || git commit -m "chore(meta): update live ${PATCH_VER} high-elo meta snapshot"
             git push
           fi
