@@ -31,7 +31,6 @@
       "name": "Katarina",
       "cost": 1,
       "traits": [
-        "Collab",
         "Đồ Tể",
         "Cổ Điển"
       ],
@@ -144,6 +143,7 @@
       "name": "Varus",
       "cost": 1,
       "traits": [
+        "Collab",
         "Rock",
         "Encore"
       ],
@@ -156,6 +156,7 @@
       "name": "Yunara",
       "cost": 1,
       "traits": [
+        "Collab",
         "Ionic Spark",
         "Tốc Kích"
       ],
@@ -318,7 +319,6 @@
       "name": "Lux",
       "cost": 2,
       "traits": [
-        "Collab",
         "Ionic Spark",
         "Phi Thường"
       ],
@@ -419,7 +419,8 @@
       "cost": 3,
       "traits": [
         "Emo",
-        "Collab"
+        "Collab",
+        "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Amumu19.png",
       "role": null,
@@ -542,6 +543,7 @@
       "name": "Malzahar",
       "cost": 3,
       "traits": [
+        "Collab",
         "Nhạc Sĩ",
         "Phi Thường"
       ],
@@ -690,6 +692,7 @@
       "name": "Jhin",
       "cost": 4,
       "traits": [
+        "Collab",
         "Encore",
         "Cổ Điển"
       ],
@@ -955,8 +958,7 @@
       "name": "Lee Sin",
       "cost": 5,
       "traits": [
-        "Cổ Phong",
-        "K/DA"
+        "Cổ Phong"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_LeeSin19.png",
       "role": null,
@@ -1146,6 +1148,7 @@
       "name": "Sona",
       "cost": 7,
       "traits": [
+        "Heartsteel",
         "K/DA",
         "Nhà Sản Xuất"
       ],
