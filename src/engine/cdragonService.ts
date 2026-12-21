@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { setLiveDDragonVersion } from './storage';
 import {
   AugmentCategory,
   AugmentMeta,
@@ -381,6 +382,7 @@ export class CDragonService {
     const versions = (await vRes.json()) as string[];
     const latestVersion = versions[0];
     if (!latestVersion) return 0;
+    setLiveDDragonVersion(latestVersion);
 
     const base = `https://ddragon.leagueoflegends.com/cdn/${latestVersion}`;
     const [champRes, traitRes, itemRes, augRes] = await Promise.all([

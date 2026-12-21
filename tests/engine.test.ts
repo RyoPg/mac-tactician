@@ -11,7 +11,13 @@ import {
 } from '../src/engine/augmentMatcher';
 import { resolveCDragonAssetUrl } from '../src/engine/cdragonService';
 import { CompClusterer } from '../src/engine/compClusterer';
-import { extractPatchVersion, MetaStorage } from '../src/engine/storage';
+import {
+  extractPatchVersion,
+  mapDDragonVersionToSet19Patch,
+  MetaStorage,
+  resolveSet19PatchFromDate,
+  setLiveDDragonVersion,
+} from '../src/engine/storage';
 import { CDragonDatabase, RiotMatchDto } from '../src/engine/types';
 import {
   buildExplorerDataset,
@@ -572,4 +578,53 @@ test('VerifiedAnalytics & Bradley-Terry Head-to-Head win chance depend strictly 
     detectCombatPhaseFromOcr(selfPillBoxes, { hasMatchedTraits: true, enemyHpStripes: 0 }),
     false
   );
+});
+
+test('Set 19 dynamic patch detection resolves live patches without hardcoded 19.1c lock', () => {
+  const prevOverride = process.env.TFT_PATCH_LABEL;
+  delete process.env.TFT_PATCH_LABEL;
+  try {
+    assert.equal(mapDDragonVersionToSet19Patch('16.23.1'), '19.1');
+    assert.equal(mapDDragonVersionToSet19Patch('16.24.1'), '19.2');
+    assert.equal(mapDDragonVersionToSet19Patch('16.25.1'), '19.3');
+
+    assert.equal(resolveSet19PatchFromDate(Date.UTC(2026, 11, 10)), '19.1');
+    assert.equal(resolveSet19PatchFromDate(Date.UTC(2026, 11, 16)), '19.2');
+    assert.equal(resolveSet19PatchFromDate(Date.UTC(2026, 11, 21)), '19.2');
+    assert.equal(resolveSet19PatchFromDate(Date.UTC(2026, 11, 30)), '19.3');
+
+    // Masked Unreal game_version resolves from match timestamp
+    assert.equal(
+      extractPatchVersion('TFT Unreal Version ?.?.?.?', 19, Date.UTC(2026, 11, 20)),
+      '19.2'
+    );
+    assert.equal(
+      extractPatchVersion('TFT Unreal Version ?.?.?.?', 19, Date.UTC(2026, 11, 10)),
+      '19.1'
+    );
+    // DDragon hint used when no timestamp is supplied
+    setLiveDDragonVersion('16.24.1');
+    assert.equal(extractPatchVersion('', 19), '19.2');
+    setLiveDDragonVersion(null);
+
+    // Real numeric game_version is preserved cleanly (never rewritten to 19.1c)
+    assert.equal(extractPatchVersion('Version 19.1.999', 19, Date.UTC(2026, 11, 10)), '19.1');
+    assert.equal(extractPatchVersion('Version 19.2b.100', 19, Date.UTC(2026, 11, 20)), '19.2b');
+
+    // Explicit TFT_PATCH_LABEL env var works when set
+    process.env.TFT_PATCH_LABEL = '19.2b';
+    assert.equal(
+      extractPatchVersion('TFT Unreal Version ?.?.?.?', 19, Date.UTC(2026, 11, 20)),
+      '19.2b'
+    );
+    // Non-Set-19 real game_version is untouched
+    assert.equal(extractPatchVersion('Linux Version 17.4.651.8912 (Dec 2026)', 17), '17.4');
+  } finally {
+    if (prevOverride === undefined) {
+      delete process.env.TFT_PATCH_LABEL;
+    } else {
+      process.env.TFT_PATCH_LABEL = prevOverride;
+    }
+    setLiveDDragonVersion(null);
+  }
 });

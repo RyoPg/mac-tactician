@@ -442,7 +442,7 @@ export interface ExplorerDataset {
 
 export function buildExplorerDataset(
   matches: RiotMatchDto[],
-  patchVersion = '19.1c',
+  patchVersion = '19.2',
   maxMatches = 3000
 ): ExplorerDataset {
   const champIndex = new Map<string, number>();
