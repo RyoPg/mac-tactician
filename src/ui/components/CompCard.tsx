@@ -14,36 +14,36 @@ interface Props {
 }
 
 const TIER_BADGE_STYLES: Record<string, string> = {
-  S: 'bg-gradient-to-br from-rose-500 to-amber-500 text-slate-950 shadow-md shadow-rose-500/20',
-  A: 'bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-md shadow-violet-500/20',
-  B: 'bg-gradient-to-br from-sky-400 to-blue-600 text-slate-950',
-  C: 'bg-slate-700 text-slate-200',
-  F: 'bg-red-950/90 text-red-400 border border-red-700/70',
+  S: 'bg-gradient-to-br from-[#F5B942] to-[#D99B26] text-[#0B0F17] shadow-sm shadow-[#F5B942]/20',
+  A: 'bg-indigo-500/90 text-white shadow-sm shadow-indigo-500/20',
+  B: 'bg-[#38BDF8]/90 text-[#0B0F17]',
+  C: 'bg-slate-700/90 text-slate-100',
+  F: 'bg-[#FB7185]/15 text-[#FB7185] border border-[#FB7185]/35',
 };
 
 const COST_BORDER_STYLES: Record<number, string> = {
-  1: 'border-slate-500',
-  2: 'border-emerald-500',
-  3: 'border-sky-400',
-  4: 'border-fuchsia-500',
-  5: 'border-amber-400 shadow-sm shadow-amber-500/30',
-  7: 'border-cyan-300 shadow-sm shadow-cyan-400/30',
+  1: 'border-slate-500/80',
+  2: 'border-[#34D399]/90',
+  3: 'border-[#38BDF8]/90',
+  4: 'border-fuchsia-400/90',
+  5: 'border-[#F5B942] shadow-sm shadow-[#F5B942]/25',
+  7: 'border-cyan-300 shadow-sm shadow-cyan-400/25',
 };
 
 const TRAIT_STYLE_COLORS: Record<number, string> = {
-  1: 'bg-amber-900/40 border-amber-700/60 text-amber-200', // Bronze
-  2: 'bg-slate-700/60 border-slate-400/50 text-slate-100', // Silver (Set 19)
-  3: 'bg-orange-500/20 border-orange-400/60 text-orange-200', // Unique (Set 19)
-  4: 'bg-amber-500/20 border-amber-400/70 text-amber-300', // Gold (Set 19)
-  5: 'bg-fuchsia-500/25 border-cyan-300/70 text-cyan-200', // Prismatic (Set 19)
-  6: 'bg-fuchsia-500/25 border-cyan-300/70 text-cyan-200', // Prismatic (Legacy)
+  1: 'bg-amber-900/35 border-amber-700/50 text-amber-200', // Bronze
+  2: 'bg-slate-700/55 border-slate-500/45 text-slate-100', // Silver (Set 19)
+  3: 'bg-orange-500/15 border-orange-400/50 text-orange-200', // Unique (Set 19)
+  4: 'bg-[#F5B942]/15 border-[#F5B942]/50 text-[#F5B942]', // Gold (Set 19)
+  5: 'bg-fuchsia-500/20 border-cyan-300/60 text-cyan-200', // Prismatic (Set 19)
+  6: 'bg-fuchsia-500/20 border-cyan-300/60 text-cyan-200', // Prismatic (Legacy)
 };
 
 function placeTextColor(avgPlace: number): string {
-  if (avgPlace <= 4.05) return 'text-emerald-400';
+  if (avgPlace <= 4.05) return 'text-[#34D399]';
   if (avgPlace <= 4.3) return 'text-teal-300';
-  if (avgPlace <= 4.55) return 'text-amber-300';
-  return 'text-rose-400';
+  if (avgPlace <= 4.55) return 'text-[#F5B942]';
+  return 'text-[#FB7185]';
 }
 
 export const CompCard: React.FC<Props> = ({
@@ -58,21 +58,21 @@ export const CompCard: React.FC<Props> = ({
 
   return (
     <div
-      className={`bg-[#121722] border rounded-xl overflow-hidden transition ${
+      className={`obsidian-card rounded-xl overflow-hidden transition ${
         isPinned
-          ? 'border-amber-500/70 ring-1 ring-amber-500/30'
-          : 'border-slate-800/80 hover:border-slate-700'
+          ? 'border-[#F5B942]/60 ring-1 ring-[#F5B942]/25'
+          : 'hover:border-slate-600/80'
       }`}
     >
       {/* Main row */}
       <div
         onClick={() => setExpanded((prev) => !prev)}
-        className="p-3.5 flex flex-col xl:flex-row xl:items-center gap-3.5 cursor-pointer select-none"
+        className="p-4 flex flex-col xl:flex-row xl:items-center gap-4 cursor-pointer select-none"
       >
         {/* Left: Tier + Name + Playstyle + Traits */}
-        <div className="flex items-start gap-3 xl:w-[290px] shrink-0">
+        <div className="flex items-start gap-3.5 xl:w-[292px] shrink-0">
           <div
-            className={`w-10 h-10 rounded-lg flex items-center justify-center text-lg font-black shrink-0 ${
+            className={`w-10 h-10 rounded-lg flex items-center justify-center text-lg font-extrabold shrink-0 ${
               TIER_BADGE_STYLES[comp.tier] || TIER_BADGE_STYLES.B
             }`}
           >
@@ -81,25 +81,25 @@ export const CompCard: React.FC<Props> = ({
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <h3 className="font-bold text-sm text-slate-100 truncate" title={comp.name}>
+              <h3 className="font-semibold text-sm text-slate-50 truncate tracking-tight" title={comp.name}>
                 {comp.name}
               </h3>
               {comp.isNew && (
-                <span className="px-1.5 py-0.5 text-[10px] font-bold rounded bg-emerald-500/20 text-emerald-300">
+                <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-[#34D399]/15 text-[#34D399]">
                   MỚI
                 </span>
               )}
             </div>
 
             <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-              <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-800 text-amber-300 border border-slate-700/80">
+              <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-[#0B0F17] text-[#F5B942] border border-[#1F293B]">
                 {comp.playstyle}
               </span>
               {typeof comp.trendDelta === 'number' && comp.trendDelta !== 0 && (
                 <span
                   title="Biến động hạng trung bình so với phiên cập nhật trước"
-                  className={`flex items-center gap-0.5 text-[11px] font-medium ${
-                    comp.trendDelta < 0 ? 'text-emerald-400' : 'text-rose-400'
+                  className={`flex items-center gap-0.5 text-[11px] font-medium tabular-nums ${
+                    comp.trendDelta < 0 ? 'text-[#34D399]' : 'text-[#FB7185]'
                   }`}
                 >
                   {comp.trendDelta < 0 ? (
@@ -151,11 +151,11 @@ export const CompCard: React.FC<Props> = ({
               {/* 3-star indicator */}
               <div className="h-3.5 flex items-center justify-center">
                 {unit.prioritizeThreeStar ? (
-                  <span className="text-[10px] font-bold text-amber-400 leading-none tracking-tighter">
+                  <span className="text-[10px] font-bold text-[#F5B942] leading-none tracking-tighter">
                     ★★★
                   </span>
                 ) : unit.isCarry ? (
-                  <span className="text-[9px] font-semibold text-rose-400 uppercase leading-none">
+                  <span className="text-[9px] font-semibold text-[#FB7185] uppercase leading-none">
                     Carry
                   </span>
                 ) : null}
@@ -202,29 +202,29 @@ export const CompCard: React.FC<Props> = ({
         </div>
 
         {/* Right: Stats columns + Quick Pin button */}
-        <div className="flex items-center justify-between xl:justify-end gap-4 border-t xl:border-t-0 border-slate-800/70 pt-2.5 xl:pt-0 shrink-0">
-          <div className="grid grid-cols-4 gap-3 text-center min-w-[235px]">
+        <div className="flex items-center justify-between xl:justify-end gap-4 border-t xl:border-t-0 border-[#1F293B] pt-3 xl:pt-0 shrink-0">
+          <div className="grid grid-cols-4 gap-3.5 text-center min-w-[248px] tabular-nums">
             <div>
-              <div className="text-[10px] text-slate-400 uppercase">Hạng TB</div>
-              <div className={`text-sm font-bold ${placeTextColor(comp.avgPlacement)}`}>
+              <div className="text-[10px] text-slate-400 uppercase tracking-wide">Hạng TB</div>
+              <div className={`text-sm font-bold mt-0.5 ${placeTextColor(comp.avgPlacement)}`}>
                 #{comp.avgPlacement.toFixed(2)}
               </div>
             </div>
             <div>
-              <div className="text-[10px] text-slate-400 uppercase">Top 4</div>
-              <div className="text-sm font-semibold text-slate-100">
+              <div className="text-[10px] text-slate-400 uppercase tracking-wide">Top 4</div>
+              <div className="text-sm font-semibold text-[#34D399] mt-0.5">
                 {comp.top4Rate.toFixed(1)}%
               </div>
             </div>
             <div>
-              <div className="text-[10px] text-slate-400 uppercase">Thắng</div>
-              <div className="text-sm font-semibold text-amber-300">
+              <div className="text-[10px] text-slate-400 uppercase tracking-wide">Thắng</div>
+              <div className="text-sm font-semibold text-[#F5B942] mt-0.5">
                 {comp.winRate.toFixed(1)}%
               </div>
             </div>
             <div>
-              <div className="text-[10px] text-slate-400 uppercase">Tỷ lệ chọn</div>
-              <div className="text-sm font-medium text-slate-300">
+              <div className="text-[10px] text-slate-400 uppercase tracking-wide">Tỷ lệ chọn</div>
+              <div className="text-sm font-medium text-slate-300 mt-0.5">
                 {comp.pickRate.toFixed(2)}/trận
               </div>
             </div>
@@ -240,8 +240,8 @@ export const CompCard: React.FC<Props> = ({
               title="Ghim bài này lên cửa sổ nổi góc màn hình Mac"
               className={`p-2 rounded-lg border transition cursor-pointer ${
                 isPinned
-                  ? 'bg-amber-500 text-slate-950 border-amber-400 font-semibold'
-                  : 'bg-[#0b0e14] border-slate-800 text-slate-300 hover:border-amber-500/60 hover:text-amber-300'
+                  ? 'bg-[#F5B942] text-[#0B0F17] border-[#F5B942] font-semibold'
+                  : 'bg-[#0B0F17] border-[#1F293B] text-slate-400 hover:border-[#F5B942]/50 hover:text-[#F5B942]'
               }`}
             >
               <Pin className="w-4 h-4" />

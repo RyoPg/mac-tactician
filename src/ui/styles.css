@@ -1,8 +1,28 @@
 @import "tailwindcss";
 
+@theme {
+  --color-canvas: #0b0f17;
+  --color-surface: #131926;
+  --color-surface-recessed: #0e131d;
+  --color-border-subtle: #1f293b;
+  --color-accent-gold: #f5b942;
+  --color-accent-emerald: #34d399;
+  --color-accent-sky: #38bdf8;
+  --color-accent-coral: #fb7185;
+}
+
 @layer base {
+  html {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.006em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 
   ::-webkit-scrollbar {
@@ -10,15 +30,21 @@
     height: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #0b0e14;
+    background: #0b0f17;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
+    background: #1f293b;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #334155;
   }
+}
+
+.obsidian-card {
+  background-color: #131926;
+  border: 1px solid #1f293b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -14px rgba(0, 0, 0, 0.6);
 }
 
 .app-drag {

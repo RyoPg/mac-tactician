@@ -188,28 +188,28 @@ export const RerollCalculatorView: React.FC<Props> = ({ catalog }) => {
 
   return (
     <div className="space-y-4">
-      <div className="bg-[#121722] border border-slate-800/80 rounded-xl p-4 space-y-4">
+      <div className="obsidian-card rounded-xl p-4 sm:p-5 space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
-            <Dices className="w-4 h-4 text-amber-400" />
-            <h2 className="text-sm font-extrabold text-white">
+            <Dices className="w-4 h-4 text-[#F5B942]" />
+            <h2 className="text-sm font-bold text-slate-50 tracking-tight">
               Máy Tính Tỉ Lệ Roll Tướng
             </h2>
           </div>
-          <span className="text-xs text-slate-400">
-            Còn trong bể tướng: <strong className="text-emerald-300">{remainingInBag}</strong> /{' '}
+          <span className="text-xs text-slate-400 tabular-nums">
+            Còn trong bể: <strong className="text-[#34D399]">{remainingInBag}</strong> /{' '}
             {bagSize} bản • Tỉ lệ ra {cost} vàng ở Cấp {level}:{' '}
-            <strong className="text-amber-300">{oddsAtLevel}%</strong>/ô
+            <strong className="text-[#F5B942]">{oddsAtLevel}%</strong>/ô
           </span>
         </div>
 
         {/* Controls Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
           {/* Level */}
-          <div className="bg-[#0b0e14] border border-slate-800 rounded-xl p-3 space-y-2">
-            <div className="flex justify-between font-semibold text-slate-300">
+          <div className="bg-[#0B0F17] border border-[#1F293B] rounded-xl p-3.5 space-y-2.5">
+            <div className="flex justify-between font-medium text-slate-300 tabular-nums">
               <span>Cấp độ người chơi</span>
-              <span className="text-amber-300 font-bold">Cấp {level}</span>
+              <span className="text-[#F5B942] font-semibold">Cấp {level}</span>
             </div>
             <div className="grid grid-cols-7 gap-1">
               {[4, 5, 6, 7, 8, 9, 10].map((lv) => (
@@ -217,10 +217,10 @@ export const RerollCalculatorView: React.FC<Props> = ({ catalog }) => {
                   key={lv}
                   type="button"
                   onClick={() => setLevel(lv)}
-                  className={`py-1.5 rounded-lg font-bold cursor-pointer ${
+                  className={`py-1.5 rounded-lg font-semibold tabular-nums transition cursor-pointer ${
                     level === lv
-                      ? 'bg-amber-500 text-slate-950'
-                      : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
+                      ? 'bg-[#F5B942] text-[#0B0F17]'
+                      : 'bg-[#131926] border border-[#1F293B] text-slate-300 hover:border-slate-600'
                   }`}
                 >
                   {lv}
@@ -230,11 +230,11 @@ export const RerollCalculatorView: React.FC<Props> = ({ catalog }) => {
           </div>
 
           {/* Champion Cost */}
-          <div className="bg-[#0b0e14] border border-slate-800 rounded-xl p-3 space-y-2">
-            <div className="flex justify-between font-semibold text-slate-300">
-              <span>Bậc giá tướng cần tìm</span>
-              <span className="text-amber-300 font-bold">
-                {cost} vàng ({uniqueInTier} tướng • Bể {bagSize} con)
+          <div className="bg-[#0B0F17] border border-[#1F293B] rounded-xl p-3.5 space-y-2.5">
+            <div className="flex justify-between font-medium text-slate-300 tabular-nums">
+              <span>Bậc giá tướng</span>
+              <span className="text-[#F5B942] font-semibold">
+                {cost} vàng ({uniqueInTier} tướng • Bể {bagSize})
               </span>
             </div>
             <div className="grid grid-cols-6 gap-1.5">
@@ -247,24 +247,24 @@ export const RerollCalculatorView: React.FC<Props> = ({ catalog }) => {
                     setOwned((prev) => Math.min(prev, BAG_SIZE_BY_COST[c]));
                     setTakenByOthers(0);
                   }}
-                  className={`py-1.5 rounded-lg font-bold cursor-pointer ${
+                  className={`py-1.5 rounded-lg font-semibold tabular-nums transition cursor-pointer ${
                     cost === c
-                      ? 'bg-amber-500 text-slate-950'
-                      : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
+                      ? 'bg-[#F5B942] text-[#0B0F17]'
+                      : 'bg-[#131926] border border-[#1F293B] text-slate-300 hover:border-slate-600'
                   }`}
                 >
-                  {c} vàng
+                  {c}v
                 </button>
               ))}
             </div>
           </div>
 
           {/* Gold to Roll */}
-          <div className="bg-[#0b0e14] border border-slate-800 rounded-xl p-3 space-y-2">
-            <div className="flex justify-between font-semibold text-slate-300">
-              <span>Số vàng dùng để Roll</span>
-              <span className="text-emerald-300 font-bold">
-                {goldToSpend} vàng ({Math.floor(goldToSpend / 2)} lượt đổi)
+          <div className="bg-[#0B0F17] border border-[#1F293B] rounded-xl p-3.5 space-y-2.5">
+            <div className="flex justify-between font-medium text-slate-300 tabular-nums">
+              <span>Số vàng Roll</span>
+              <span className="text-[#34D399] font-semibold">
+                {goldToSpend} vàng ({Math.floor(goldToSpend / 2)} lượt)
               </span>
             </div>
             <input
@@ -274,15 +274,15 @@ export const RerollCalculatorView: React.FC<Props> = ({ catalog }) => {
               step={2}
               value={goldToSpend}
               onChange={(e) => setGoldToSpend(Number(e.target.value))}
-              className="w-full accent-amber-500"
+              className="w-full accent-[#F5B942]"
             />
           </div>
 
           {/* Owned Copies */}
-          <div className="bg-[#0b0e14] border border-slate-800 rounded-xl p-3 space-y-2">
-            <div className="flex justify-between font-semibold text-slate-300">
-              <span>Số bản sao bạn đang có</span>
-              <span className="text-sky-300 font-bold">{owned} con</span>
+          <div className="bg-[#0B0F17] border border-[#1F293B] rounded-xl p-3.5 space-y-2.5">
+            <div className="flex justify-between font-medium text-slate-300 tabular-nums">
+              <span>Bản sao đang có</span>
+              <span className="text-[#38BDF8] font-semibold">{owned} con</span>
             </div>
             <input
               type="range"
@@ -290,15 +290,15 @@ export const RerollCalculatorView: React.FC<Props> = ({ catalog }) => {
               max={Math.min(8, bagSize)}
               value={owned}
               onChange={(e) => setOwned(Number(e.target.value))}
-              className="w-full accent-sky-400"
+              className="w-full accent-[#38BDF8]"
             />
           </div>
 
           {/* Taken by other players */}
-          <div className="bg-[#0b0e14] border border-slate-800 rounded-xl p-3 space-y-2">
-            <div className="flex justify-between font-semibold text-slate-300">
-              <span>Số bản sao nhà khác đang giữ</span>
-              <span className="text-rose-300 font-bold">{takenByOthers} con (bị tranh bài)</span>
+          <div className="bg-[#0B0F17] border border-[#1F293B] rounded-xl p-3.5 space-y-2.5">
+            <div className="flex justify-between font-medium text-slate-300 tabular-nums">
+              <span>Nhà khác đang giữ</span>
+              <span className="text-[#FB7185] font-semibold">{takenByOthers} con</span>
             </div>
             <input
               type="range"
@@ -306,15 +306,15 @@ export const RerollCalculatorView: React.FC<Props> = ({ catalog }) => {
               max={Math.max(0, bagSize - owned)}
               value={takenByOthers}
               onChange={(e) => setTakenByOthers(Number(e.target.value))}
-              className="w-full accent-rose-400"
+              className="w-full accent-[#FB7185]"
             />
           </div>
 
           {/* Other same-cost copies out of pool */}
-          <div className="bg-[#0b0e14] border border-slate-800 rounded-xl p-3 space-y-2">
-            <div className="flex justify-between font-semibold text-slate-300">
-              <span>Các tướng {cost} vàng khác đã bị mua</span>
-              <span className="text-slate-200 font-bold">{otherTierTaken} con</span>
+          <div className="bg-[#0B0F17] border border-[#1F293B] rounded-xl p-3.5 space-y-2.5">
+            <div className="flex justify-between font-medium text-slate-300 tabular-nums">
+              <span>Tướng {cost}v khác đã mua</span>
+              <span className="text-slate-200 font-semibold">{otherTierTaken} con</span>
             </div>
             <input
               type="range"
@@ -328,37 +328,37 @@ export const RerollCalculatorView: React.FC<Props> = ({ catalog }) => {
         </div>
 
         {/* 3 Result Highlight Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-          <div className="bg-[#0b0e14] border border-slate-800 rounded-xl p-3.5 text-center">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1 tabular-nums">
+          <div className="bg-[#0B0F17] border border-[#38BDF8]/25 rounded-xl p-4 text-center">
             <div className="text-xs text-slate-400">Xác suất ra ít nhất +1 con</div>
-            <div className="text-2xl font-black text-sky-300 mt-1">{finalPoint.hitOne}%</div>
-            <div className="text-[11px] text-slate-500 mt-0.5">
+            <div className="text-2xl font-extrabold text-[#38BDF8] mt-1">{finalPoint.hitOne}%</div>
+            <div className="text-[11px] text-slate-500 mt-1">
               Sau {finalPoint.rolls} lượt roll ({finalPoint.gold} vàng)
             </div>
           </div>
 
-          <div className="bg-[#0b0e14] border border-emerald-500/30 rounded-xl p-3.5 text-center">
+          <div className="bg-[#0B0F17] border border-[#34D399]/30 rounded-xl p-4 text-center">
             <div className="text-xs text-slate-400">
-              Xác suất đủ lên 2 Sao (cần thêm {Math.max(0, 3 - owned)} con)
+              Lên 2 Sao (cần +{Math.max(0, 3 - owned)} con)
             </div>
-            <div className="text-2xl font-black text-emerald-400 mt-1">
+            <div className="text-2xl font-extrabold text-[#34D399] mt-1">
               {finalPoint.hitTwoStar}%
             </div>
-            <div className="text-[11px] text-slate-500 mt-0.5">
+            <div className="text-[11px] text-slate-500 mt-1">
               {owned >= 3 ? 'Bạn đã đủ 2★' : `Còn ${remainingInBag} con trong bể`}
             </div>
           </div>
 
-          <div className="bg-[#0b0e14] border border-amber-500/30 rounded-xl p-3.5 text-center">
+          <div className="bg-[#0B0F17] border border-[#F5B942]/30 rounded-xl p-4 text-center">
             <div className="text-xs text-slate-400">
-              Xác suất đủ lên 3 Sao (cần thêm {Math.max(0, 9 - owned)} con)
+              Lên 3 Sao (cần +{Math.max(0, 9 - owned)} con)
             </div>
-            <div className="text-2xl font-black text-amber-300 mt-1">
+            <div className="text-2xl font-extrabold text-[#F5B942] mt-1">
               {finalPoint.hitThreeStar}%
             </div>
-            <div className="text-[11px] text-slate-500 mt-0.5">
+            <div className="text-[11px] text-slate-500 mt-1">
               {9 - owned > remainingInBag
-                ? 'Không đủ tướng trong bể (cần Máy Sao Chép!)'
+                ? 'Không đủ tướng trong bể (cần Máy Sao Chép)'
                 : `Sau ${finalPoint.gold} vàng`}
             </div>
           </div>
@@ -366,28 +366,28 @@ export const RerollCalculatorView: React.FC<Props> = ({ catalog }) => {
       </div>
 
       {/* Probability Table by Gold Milestone */}
-      <div className="bg-[#121722] border border-slate-800/80 rounded-xl p-4 space-y-2.5">
-        <div className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
-          <Calculator className="w-3.5 h-3.5 text-amber-400" />
-          Bảng xác suất tích lũy theo từng mốc Vàng bỏ ra
+      <div className="obsidian-card rounded-xl p-4 sm:p-5 space-y-2.5">
+        <div className="text-xs font-semibold text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+          <Calculator className="w-3.5 h-3.5 text-[#F5B942]" />
+          Xác suất tích lũy theo mốc Vàng
         </div>
 
-        <div className="grid grid-cols-4 gap-2 px-3 py-2 bg-[#0d111a] rounded-lg text-[11px] font-semibold text-slate-400 uppercase">
+        <div className="grid grid-cols-4 gap-2 px-3 py-2.5 bg-[#0E131D] border border-[#1F293B] rounded-lg text-[11px] font-semibold text-slate-400 uppercase tracking-wide">
           <div>Vàng (Lượt Roll)</div>
           <div className="text-right">Ra +1 con</div>
           <div className="text-right">Đủ 2 Sao (★★)</div>
           <div className="text-right">Đủ 3 Sao (★★★)</div>
         </div>
 
-        <div className="divide-y divide-slate-800/60 max-h-[300px] overflow-y-auto text-xs">
+        <div className="divide-y divide-[#1F293B]/70 max-h-[300px] overflow-y-auto text-xs tabular-nums">
           {curve.map((pt) => (
-            <div key={pt.gold} className="grid grid-cols-4 gap-2 px-3 py-2 items-center">
-              <div className="font-semibold text-slate-200">
+            <div key={pt.gold} className="grid grid-cols-4 gap-2 px-3 py-2 items-center hover:bg-[#192132]/60 transition">
+              <div className="font-medium text-slate-200">
                 {pt.gold} vàng <span className="text-slate-500">({pt.rolls} roll)</span>
               </div>
-              <div className="text-right font-semibold text-sky-300">{pt.hitOne}%</div>
-              <div className="text-right font-bold text-emerald-400">{pt.hitTwoStar}%</div>
-              <div className="text-right font-bold text-amber-300">{pt.hitThreeStar}%</div>
+              <div className="text-right font-semibold text-[#38BDF8]">{pt.hitOne}%</div>
+              <div className="text-right font-semibold text-[#34D399]">{pt.hitTwoStar}%</div>
+              <div className="text-right font-semibold text-[#F5B942]">{pt.hitThreeStar}%</div>
             </div>
           ))}
         </div>
