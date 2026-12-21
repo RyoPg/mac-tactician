@@ -69,7 +69,7 @@ export const App: React.FC = () => {
   const [webRefreshing, setWebRefreshing] = useState(false);
   const [progress, setProgress] = useState<SyncProgress>({
     status: 'idle',
-    message: 'Đang tải dữ liệu Meta...',
+    message: 'Đang tải dữ liệu...',
     fetchedMatchesThisRun: 0,
     targetMatchesThisRun: 0,
     totalMatchesInDb: 0,
@@ -219,7 +219,7 @@ export const App: React.FC = () => {
     return matchesFilter;
   }, [snapshot, filters, sharedCompId]);
 
-  // Dedicated Transparent Click-Through HUD Overlay (#overlay) for macOS Electron App
+  // Transparent Click-Through HUD Overlay (#overlay)
   if (isOverlayRoute) {
     return (
       <div className="w-screen h-screen bg-transparent">
@@ -251,75 +251,72 @@ export const App: React.FC = () => {
       id: 'comps',
       label: 'Đội hình Meta',
       shortLabel: 'Đội hình',
-      icon: <LayoutGrid className="w-4 h-4" />,
+      icon: <LayoutGrid className="w-3.5 h-3.5" />,
     },
     {
       id: 'items',
       label: 'Tướng & Trang bị',
       shortLabel: 'Tướng/Đồ',
-      icon: <Swords className="w-4 h-4" />,
+      icon: <Swords className="w-3.5 h-3.5" />,
     },
     {
       id: 'builder',
       label: 'Xếp Đội Hình',
       shortLabel: 'Xếp bài',
-      icon: <Hammer className="w-4 h-4" />,
+      icon: <Hammer className="w-3.5 h-3.5" />,
     },
     {
       id: 'explorer',
       label: 'Data Explorer',
       shortLabel: 'Explorer',
-      icon: <Filter className="w-4 h-4" />,
+      icon: <Filter className="w-3.5 h-3.5" />,
     },
     {
       id: 'reroll',
       label: 'Máy Tính Roll',
       shortLabel: 'Roll %',
-      icon: <Dices className="w-4 h-4" />,
+      icon: <Dices className="w-3.5 h-3.5" />,
     },
     {
       id: 'augments',
       label: 'Lõi Công Nghệ',
       shortLabel: 'Lõi',
-      icon: <Sparkles className="w-4 h-4" />,
+      icon: <Sparkles className="w-3.5 h-3.5" />,
     },
   ];
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-slate-100 pb-24 md:pb-16 flex flex-col">
-      {/* Top Header Bar */}
-      <header className="sticky top-0 z-30 bg-[#0B0F17]/90 backdrop-blur-xl border-b border-[#1F293B]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F5B942] to-[#D99B26] flex items-center justify-center font-extrabold text-[#0B0F17] text-sm tracking-tight shadow-md shadow-[#F5B942]/15">
+    <div className="min-h-screen bg-[#18191D] text-[#E6E8EB] pb-20 md:pb-12 flex flex-col">
+      {/* Flat Top Header + Integrated Tab Bar */}
+      <header className="sticky top-0 z-30 bg-[#1F2227] border-b border-[#30343B]">
+        <div className="max-w-[1320px] mx-auto px-3 sm:px-5 h-12 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-7 h-7 rounded bg-[#F0A44E] flex items-center justify-center font-extrabold text-[#111317] text-[11px] tracking-tight shrink-0">
               TFT
             </div>
-            <div>
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="font-bold text-[15px] tracking-tight text-slate-50">
-                  Mac Tactician
-                </h1>
-                {snapshot && (
-                  <span className="px-2 py-0.5 rounded-md text-[11px] font-medium tabular-nums bg-[#F5B942]/10 text-[#F5B942] border border-[#F5B942]/25">
-                    {snapshot.setName} • Patch {snapshot.patchVersion}
-                  </span>
-                )}
-              </div>
-              {isSyncing && isLocalBackend && (
-                <p className="text-xs text-slate-400 mt-0.5">{progress.message}</p>
-              )}
-            </div>
+            <h1 className="font-bold text-[14px] tracking-tight text-[#E6E8EB] whitespace-nowrap">
+              Mac Tactician
+            </h1>
+            {snapshot && (
+              <span className="px-1.5 py-0.5 rounded text-[11px] font-medium tabular-nums bg-[#2B2F36] text-[#9AA0A8] border border-[#30343B] whitespace-nowrap">
+                {snapshot.setName} • Patch {snapshot.patchVersion}
+              </span>
+            )}
+            {isSyncing && isLocalBackend && (
+              <span className="hidden lg:inline text-[11px] text-[#9AA0A8] truncate">
+                {progress.message}
+              </span>
+            )}
           </div>
 
-          {/* Right Header Controls (Context-aware: Public Web vs Local Mac App) */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               disabled={isSyncing}
               onClick={handleRefreshClick}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#131926] hover:bg-[#192132] border border-[#1F293B] hover:border-slate-600/80 text-xs font-medium text-slate-200 disabled:opacity-50 transition cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#22252A] hover:bg-[#2A2E35] border border-[#30343B] text-xs font-medium text-[#E6E8EB] disabled:opacity-50 transition cursor-pointer"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-[#F5B942] ${isSyncing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-[#F0A44E] ${isSyncing ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">
                 {isSyncing ? 'Đang tải...' : 'Làm mới'}
               </span>
@@ -333,20 +330,20 @@ export const App: React.FC = () => {
                     onClick={() => {
                       if (pinnedComp) handlePinComp(pinnedComp);
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#131926] hover:bg-[#192132] border border-[#1F293B] hover:border-[#38BDF8]/40 text-xs font-medium text-[#38BDF8] transition cursor-pointer"
+                    className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#22252A] hover:bg-[#2A2E35] border border-[#30343B] text-xs font-medium text-[#E6E8EB] transition cursor-pointer"
                   >
-                    <MonitorSmartphone className="w-3.5 h-3.5" />
-                    HUD Trong Trận
+                    <MonitorSmartphone className="w-3.5 h-3.5 text-[#F0A44E]" />
+                    <span className="hidden sm:inline">HUD</span>
                   </button>
                 )}
 
                 <button
                   type="button"
                   onClick={() => setSyncModalOpen(true)}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#F5B942] hover:bg-[#F7C55F] text-[#0B0F17] text-xs font-semibold shadow-sm shadow-[#F5B942]/20 transition cursor-pointer"
+                  className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#F0A44E] hover:bg-[#F3B164] text-[#111317] text-xs font-semibold transition cursor-pointer"
                 >
                   <Settings2 className="w-3.5 h-3.5" />
-                  Cấu hình Riot API
+                  <span className="hidden sm:inline">Riot API</span>
                 </button>
               </>
             ) : (
@@ -354,7 +351,7 @@ export const App: React.FC = () => {
                 href="https://github.com/RyoPg/mac-tactician/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#F5B942] hover:bg-[#F7C55F] text-[#0B0F17] text-xs font-semibold shadow-sm shadow-[#F5B942]/20 transition"
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#F0A44E] hover:bg-[#F3B164] text-[#111317] text-xs font-semibold transition"
               >
                 <Download className="w-3.5 h-3.5" />
                 Tải App macOS
@@ -362,46 +359,49 @@ export const App: React.FC = () => {
             )}
           </div>
         </div>
+
+        {/* Desktop Flat Tab Bar */}
+        <div className="hidden md:block border-t border-[#30343B] bg-[#1B1D21]">
+          <div className="max-w-[1320px] mx-auto px-3 sm:px-5 flex items-center overflow-x-auto">
+            {navItems.map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap border-b-2 transition cursor-pointer ${
+                    active
+                      ? 'bg-[#2B2F36] text-[#F0A44E] border-[#F0A44E]'
+                      : 'text-[#9AA0A8] hover:text-[#E6E8EB] hover:bg-[#22252A] border-transparent'
+                  }`}
+                >
+                  {tab.icon}
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 space-y-5 flex-1">
-        {/* macOS Screen Recording Permission Callout (Electron only) */}
+      <main className="max-w-[1320px] w-full mx-auto px-3 sm:px-5 pt-3.5 space-y-3 flex-1">
+        {/* macOS Screen Recording Permission Notice (Electron only) */}
         {window.macMetaTft?.isElectron && gameStatus?.screenPermission !== 'granted' && (
-          <div className="bg-[#FB7185]/10 border border-[#FB7185]/30 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="text-rose-100 leading-relaxed">
-              <strong className="text-[#FB7185]">Cần cấp quyền Ghi màn hình (Screen Recording) trên macOS</strong> để App tự nhận diện <strong>3 Lõi Công Nghệ</strong> & <strong>Tỉ lệ thắng giao tranh %</strong> khi vào trận TFT. Sau khi bật cho <strong>Mac Tactician</strong>, hãy mở lại App.
+          <div className="bg-[#22252A] border border-[#E06C75]/50 border-l-[3px] border-l-[#E06C75] rounded px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="text-[#E6E8EB]">
+              <strong className="text-[#E06C75]">Cần cấp quyền Ghi màn hình (Screen Recording)</strong> để tự đọc Lõi & Tỉ lệ thắng trong trận TFT.
             </div>
             <button
               type="button"
               onClick={() => window.macMetaTft?.openScreenPermissionSettings?.()}
-              className="px-3.5 py-1.5 rounded-lg bg-[#FB7185] hover:bg-rose-400 text-[#0B0F17] font-semibold shrink-0 transition cursor-pointer"
+              className="px-2.5 py-1 rounded bg-[#E06C75] hover:bg-[#e57e86] text-[#111317] font-semibold shrink-0 transition cursor-pointer"
             >
-              Mở Cài đặt Ghi màn hình →
+              Mở Cài đặt
             </button>
           </div>
         )}
-
-        {/* Desktop Navigation Bar */}
-        <div className="hidden md:flex items-center justify-between gap-3 overflow-x-auto">
-          <div className="inline-flex items-center gap-1 bg-[#131926] p-1 rounded-xl border border-[#1F293B] shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
-            {navItems.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
-                  activeTab === tab.id
-                    ? 'bg-[#F5B942] text-[#0B0F17] shadow-sm shadow-[#F5B942]/15'
-                    : 'text-slate-400 hover:text-slate-100 hover:bg-[#1A2233]'
-                }`}
-              >
-                {tab.icon}
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
 
         {/* Active View */}
         {activeTab === 'augments' ? (
@@ -431,17 +431,17 @@ export const App: React.FC = () => {
             />
 
             {filteredComps.length === 0 ? (
-              <div className="bg-[#131926] border border-[#1F293B] rounded-xl p-12 text-center space-y-2 shadow-[0_8px_24px_-14px_rgba(0,0,0,0.55)]">
-                <Database className="w-7 h-7 text-slate-500 mx-auto" />
-                <div className="text-sm font-semibold text-slate-200">
-                  {snapshot ? 'Không tìm thấy đội hình phù hợp với bộ lọc' : 'Đang tải dữ liệu đội hình Meta...'}
+              <div className="bg-[#22252A] border border-[#30343B] rounded-md p-10 text-center space-y-2">
+                <Database className="w-6 h-6 text-[#9AA0A8] mx-auto" />
+                <div className="text-sm font-semibold text-[#E6E8EB]">
+                  {snapshot ? 'Không tìm thấy đội hình phù hợp' : 'Đang tải dữ liệu đội hình...'}
                 </div>
-                <div className="text-xs text-slate-400">
-                  Hãy thử xóa bớt điều kiện lọc tướng/trang bị hoặc đợi dữ liệu tải xong.
+                <div className="text-xs text-[#9AA0A8]">
+                  Thử xóa bớt điều kiện lọc hoặc đợi dữ liệu tải xong.
                 </div>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="bg-[#22252A] border border-[#30343B] rounded-md overflow-hidden divide-y divide-[#30343B]">
                 {filteredComps.map((comp) => (
                   <CompCard
                     key={comp.id}
@@ -459,28 +459,28 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* Footer (SEO & Riot Legal Jibber Jabber Disclaimer) */}
-      <footer className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-12 pb-4 text-[11px] text-slate-500">
-        <div className="border-t border-[#1F293B] pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+      {/* Footer */}
+      <footer className="max-w-[1320px] w-full mx-auto px-3 sm:px-5 pt-10 pb-3 text-[11px] text-[#9AA0A8]">
+        <div className="border-t border-[#30343B] pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <p>
-            <strong className="text-slate-300 font-semibold">Mac Tactician</strong> — Công cụ phân tích Đội hình Meta, Tướng/Trang bị/Tộc Hệ, Data Explorer, Máy tính Roll & Mô phỏng Tỉ lệ thắng giao tranh Đấu Trường Chân Lý.
+            <strong className="text-[#E6E8EB] font-semibold">Mac Tactician</strong> — Đội hình Meta, Tướng/Trang bị, Xếp bài, Data Explorer & Máy tính Roll TFT.
           </p>
           <a
             href="https://github.com/RyoPg/mac-tactician"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#F5B942]/90 hover:text-[#F5B942] shrink-0 transition"
+            className="text-[#F0A44E] hover:underline shrink-0"
           >
-            Mã nguồn mở trên GitHub →
+            GitHub →
           </a>
         </div>
-        <p className="mt-1.5 text-[10px] text-slate-500/80 leading-relaxed">
-          Mac Tactician không được chứng nhận bởi Riot Games và không phản ánh quan điểm hay ý kiến của Riot Games hoặc bất kỳ ai tham gia sản xuất, quản lý Đấu Trường Chân Lý. Teamfight Tactics và Riot Games là nhãn hiệu của Riot Games, Inc.
+        <p className="mt-1 text-[10px] text-[#74849A] leading-relaxed">
+          Mac Tactician không được chứng nhận bởi Riot Games. Teamfight Tactics và Riot Games là nhãn hiệu của Riot Games, Inc.
         </p>
       </footer>
 
       {/* Mobile Sticky Bottom Tab Navigation */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B0F17]/95 backdrop-blur-xl border-t border-[#1F293B] grid grid-cols-6 px-1 py-1.5">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#1F2227] border-t border-[#30343B] grid grid-cols-6 px-1 py-1">
         {navItems.map((tab) => (
           <button
             key={tab.id}
@@ -489,8 +489,8 @@ export const App: React.FC = () => {
               setActiveTab(tab.id);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1 rounded-lg text-[9px] font-semibold transition cursor-pointer ${
-              activeTab === tab.id ? 'text-[#F5B942]' : 'text-slate-400'
+            className={`flex flex-col items-center justify-center gap-0.5 py-1 rounded text-[9px] font-semibold transition cursor-pointer ${
+              activeTab === tab.id ? 'text-[#F0A44E] bg-[#2B2F36]' : 'text-[#9AA0A8]'
             }`}
           >
             {tab.icon}
@@ -499,7 +499,7 @@ export const App: React.FC = () => {
         ))}
       </nav>
 
-      {/* Riot API & Continuous Sync Settings Modal (Local/Electron mode only) */}
+      {/* Riot API Settings Modal (Local/Electron mode only) */}
       {isLocalBackend && (
         <SyncStatusModal
           open={syncModalOpen}
