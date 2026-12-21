@@ -7,12 +7,12 @@ export interface PlacedBoardUnit {
 }
 
 const COST_RING: Record<number, string> = {
-  1: 'border-slate-400',
-  2: 'border-emerald-400',
-  3: 'border-sky-400',
-  4: 'border-fuchsia-500',
-  5: 'border-amber-400 shadow-md shadow-amber-500/30',
-  7: 'border-cyan-300 shadow-md shadow-cyan-400/30',
+  1: 'border-slate-400/80',
+  2: 'border-[#34D399]/90',
+  3: 'border-[#38BDF8]/90',
+  4: 'border-fuchsia-400/90',
+  5: 'border-[#F5B942] shadow-sm shadow-[#F5B942]/25',
+  7: 'border-cyan-300 shadow-sm shadow-cyan-400/25',
 };
 
 /**
@@ -68,8 +68,8 @@ export const HexBoardPreview: React.FC<Props> = ({ comp }) => {
   const placed = useMemo(() => computeRecommendedPositions(comp), [comp]);
 
   return (
-    <div className="bg-[#0b0e14] border border-slate-800/90 rounded-xl p-3">
-      <div className="flex items-center justify-between mb-2">
+    <div className="bg-[#0B0F17] border border-[#1F293B] rounded-xl p-3.5">
+      <div className="flex items-center justify-between mb-2.5 gap-2 flex-wrap">
         <span className="text-[11px] font-semibold text-slate-300 uppercase tracking-wider">
           Gợi ý xếp đội hình (Bàn cờ 4×7)
         </span>
@@ -101,13 +101,13 @@ export const HexBoardPreview: React.FC<Props> = ({ comp }) => {
                   className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 transition ${
                     unit
                       ? `border-2 bg-slate-900 ${COST_RING[unit.cost] || COST_RING[1]}`
-                      : 'border border-slate-800/80 bg-[#111622]/70'
+                      : 'border border-[#1F293B] bg-[#131926]/65'
                   }`}
                 >
                   {unit && (
                     <>
                       {unit.prioritizeThreeStar && (
-                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-1 rounded bg-slate-950/90 text-[8px] font-black text-amber-400 leading-tight z-10">
+                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-1 rounded bg-[#0B0F17]/95 text-[8px] font-bold text-[#F5B942] leading-tight z-10">
                           ★★★
                         </span>
                       )}
