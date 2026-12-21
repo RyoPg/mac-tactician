@@ -1,24 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #0b0f17;
-  --color-surface: #131926;
-  --color-surface-recessed: #0e131d;
-  --color-border-subtle: #1f293b;
-  --color-accent-gold: #f5b942;
-  --color-accent-emerald: #34d399;
-  --color-accent-sky: #38bdf8;
-  --color-accent-coral: #fb7185;
+  --color-canvas: #18191d;
+  --color-topbar: #1f2227;
+  --color-surface: #22252a;
+  --color-recessed: #1b1d21;
+  --color-hover: #2a2e35;
+  --color-border: #30343b;
+  --color-text-primary: #e6e8eb;
+  --color-text-muted: #9aa0a8;
+  --color-tier-s: #e06c75;
+  --color-tier-a: #f0a44e;
+  --color-tier-b: #e3c754;
+  --color-tier-c: #7dc879;
+  --color-tier-f: #74849a;
+  --color-stat-good: #4ade80;
+  --color-stat-win: #f0c65e;
+  --color-stat-bad: #e06c75;
+
+  /* Compatibility aliases for sibling views */
+  --color-surface-recessed: #1b1d21;
+  --color-border-subtle: #30343b;
+  --color-accent-gold: #f0a44e;
+  --color-accent-emerald: #4ade80;
+  --color-accent-sky: #74849a;
+  --color-accent-coral: #e06c75;
 }
 
 @layer base {
   html {
+    background-color: #18191d;
+    color: #e6e8eb;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   body {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    letter-spacing: -0.006em;
+    letter-spacing: -0.004em;
   }
 
   .tabular-nums {
@@ -30,21 +48,30 @@
     height: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #0b0f17;
+    background: #18191d;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1f293b;
-    border-radius: 9999px;
+    background: #30343b;
+    border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: #434952;
   }
 }
 
 .obsidian-card {
-  background-color: #131926;
-  border: 1px solid #1f293b;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -14px rgba(0, 0, 0, 0.6);
+  background-color: #22252a;
+  border: 1px solid #30343b;
+  box-shadow: none;
+}
+
+.tft-panel {
+  background-color: #22252a;
+  border: 1px solid #30343b;
+}
+
+.tft-hex {
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
 }
 
 .app-drag {

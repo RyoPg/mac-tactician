@@ -6,17 +6,19 @@ export interface PlacedBoardUnit {
   unit: CompUnit;
 }
 
-const COST_RING: Record<number, string> = {
-  1: 'border-slate-400/80',
-  2: 'border-[#34D399]/90',
-  3: 'border-[#38BDF8]/90',
-  4: 'border-fuchsia-400/90',
-  5: 'border-[#F5B942] shadow-sm shadow-[#F5B942]/25',
-  7: 'border-cyan-300 shadow-sm shadow-cyan-400/25',
+const HEX_CLIP = 'polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%)';
+
+const COST_HEX_BG: Record<number, string> = {
+  1: '#74849A',
+  2: '#4ADE80',
+  3: '#38BDF8',
+  4: '#C678DD',
+  5: '#F0C65E',
+  7: '#56B6C2',
 };
 
 /**
- * Computes smart default TFT 4x7 board placements for a MetaComp:
+ * Computes default TFT 4x7 board placements for a MetaComp:
  * - Row 0 (Frontline): Main Tank centered at col 3, secondary tanks/frontliners at cols 2, 4, 1, 5
  * - Row 3 (Backline): Primary Carries in corners (cols 6, 0), ranged/utility supports at cols 5, 1, 2
  */
@@ -26,10 +28,9 @@ export function computeRecommendedPositions(comp: MetaComp): Map<number, CompUni
   const mainTanks = comp.units.filter((u) => u.isMainTank);
   const others = comp.units.filter((u) => !u.isCarry && !u.isMainTank);
 
-  // Split remaining units between frontline (higher cost / melee tendency) and backline support
   const frontSlots = [3, 2, 4, 1, 5, 0, 6]; // Row 0 (indices 0..6)
   const midFrontSlots = [10, 9, 11, 8, 12]; // Row 1 (indices 7..13)
-  const backSlots = [27, 21, 26, 22, 25, 23, 24]; // Row 3 corners first: col 6 (27), col 0 (21)
+  const backSlots = [27, 21, 26, 22, 25, 23, 24]; // Row 3 corners first
 
   let fIdx = 0;
   for (const t of mainTanks) {
@@ -41,8 +42,10 @@ export function computeRecommendedPositions(comp: MetaComp): Map<number, CompUni
     if (bIdx < backSlots.length) map.set(backSlots[bIdx++], c);
   }
 
-  // Place ~60% of remaining units on frontline to protect carries, rest on backline/row 2
-  const frontQuota = Math.max(2, Math.ceil((comp.units.length - carries.length) * 0.65) - mainTanks.length);
+  const frontQuota = Math.max(
+    2,
+    Math.ceil((comp.units.length - carries.length) * 0.65) - mainTanks.length
+  );
   let placedFrontOthers = 0;
 
   for (const u of others) {
@@ -68,80 +71,95 @@ export const HexBoardPreview: React.FC<Props> = ({ comp }) => {
   const placed = useMemo(() => computeRecommendedPositions(comp), [comp]);
 
   return (
-    <div className="bg-[#0B0F17] border border-[#1F293B] rounded-xl p-3.5">
+    <div className="bg-[#22252A] border border-[#30343B] rounded p-3">
       <div className="flex items-center justify-between mb-2.5 gap-2 flex-wrap">
-        <span className="text-[11px] font-semibold text-slate-300 uppercase tracking-wider">
-          Gợi ý xếp đội hình (Bàn cờ 4×7)
+        <span className="text-[11px] font-bold text-[#E6E8EB] uppercase tracking-wider">
+          Vị trí đội hình (4×7)
         </span>
-        <span className="text-[10px] text-slate-500">
-          Hàng 1: Chống chịu • Hàng 4: Chủ lực góc
+        <span className="text-[10px] text-[#9AA0A8]">
+          Hàng 1: Chống chịu • Hàng 4: Chủ lực
         </span>
       </div>
 
-      <div className="space-y-1.5 py-1 overflow-x-auto">
-        {[0, 1, 2, 3].map((row) => (
-          <div
-            key={row}
-            className={`flex items-center gap-1.5 ${row % 2 === 1 ? 'pl-5' : 'pl-0'}`}
-          >
-            {[0, 1, 2, 3, 4, 5, 6].map((col) => {
-              const idx = row * 7 + col;
-              const unit = placed.get(idx);
+      <div className="py-1 overflow-x-auto">
+        <div className="inline-flex flex-col">
+          {[0, 1, 2, 3].map((row) => (
+            <div
+              key={row}
+              className={`flex items-center gap-[3px] ${row > 0 ? '-mt-[9px]' : ''} ${
+                row % 2 === 1 ? 'pl-[24px]' : 'pl-0'
+              }`}
+            >
+              {[0, 1, 2, 3, 4, 5, 6].map((col) => {
+                const idx = row * 7 + col;
+                const unit = placed.get(idx);
+                const borderColor = unit ? COST_HEX_BG[unit.cost] || COST_HEX_BG[1] : '#30343B';
 
-              return (
-                <div
-                  key={col}
-                  title={
-                    unit
-                      ? `${unit.name} (${unit.cost} vàng)${
-                          unit.isCarry ? ' • Chủ lực' : unit.isMainTank ? ' • Chống chịu chính' : ''
-                        }`
-                      : `Ô (${row + 1}, ${col + 1})`
-                  }
-                  className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 transition ${
-                    unit
-                      ? `border-2 bg-slate-900 ${COST_RING[unit.cost] || COST_RING[1]}`
-                      : 'border border-[#1F293B] bg-[#131926]/65'
-                  }`}
-                >
-                  {unit && (
-                    <>
-                      {unit.prioritizeThreeStar && (
-                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-1 rounded bg-[#0B0F17]/95 text-[8px] font-bold text-[#F5B942] leading-tight z-10">
-                          ★★★
-                        </span>
-                      )}
-                      {unit.iconUrl ? (
-                        <img
-                          src={unit.iconUrl}
-                          alt={unit.name}
-                          className="w-full h-full object-cover rounded-[10px]"
-                        />
-                      ) : (
-                        <span className="text-[9px] text-slate-200 text-center px-0.5 truncate">
-                          {unit.name}
-                        </span>
-                      )}
-
-                      {unit.bisItems.length > 0 && (
-                        <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 flex items-center gap-0.5 z-10">
-                          {unit.bisItems.slice(0, 3).map((it) => (
+                return (
+                  <div
+                    key={col}
+                    title={
+                      unit
+                        ? `${unit.name} (${unit.cost}g)${
+                            unit.isCarry ? ' • Chủ lực' : unit.isMainTank ? ' • Chống chịu' : ''
+                          }`
+                        : `Ô (${row + 1}, ${col + 1})`
+                    }
+                    className="relative w-[44px] h-[50px] shrink-0"
+                  >
+                    {/* Outer hex border layer */}
+                    <div
+                      style={{
+                        clipPath: HEX_CLIP,
+                        backgroundColor: borderColor,
+                      }}
+                      className="w-full h-full flex items-center justify-center p-[2px]"
+                    >
+                      {/* Inner hex fill / portrait */}
+                      <div
+                        style={{ clipPath: HEX_CLIP }}
+                        className="w-full h-full bg-[#1B1D21] flex items-center justify-center overflow-hidden"
+                      >
+                        {unit ? (
+                          unit.iconUrl ? (
                             <img
-                              key={it.apiName}
-                              src={it.iconUrl}
-                              alt={it.name}
-                              className="w-3 h-3 rounded-[2px] border border-slate-950 bg-slate-900"
+                              src={unit.iconUrl}
+                              alt={unit.name}
+                              className="w-full h-full object-cover"
                             />
-                          ))}
-                        </div>
-                      )}
-                    </>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        ))}
+                          ) : (
+                            <span className="text-[8px] font-semibold text-[#E6E8EB] text-center px-0.5 truncate">
+                              {unit.name}
+                            </span>
+                          )
+                        ) : null}
+                      </div>
+                    </div>
+
+                    {unit?.prioritizeThreeStar && (
+                      <span className="absolute -top-1 left-1/2 -translate-x-1/2 text-[8px] font-extrabold text-[#F0C65E] leading-none tracking-[-1px] z-10 whitespace-nowrap drop-shadow-[0_1px_1px_rgba(0,0,0,0.95)]">
+                        ★★★
+                      </span>
+                    )}
+
+                    {unit && unit.bisItems.length > 0 && (
+                      <div className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 flex items-center gap-[1px] z-10">
+                        {unit.bisItems.slice(0, 3).map((it) => (
+                          <img
+                            key={it.apiName}
+                            src={it.iconUrl}
+                            alt={it.name}
+                            className="w-3 h-3 rounded-[2px] border border-[#111317] bg-[#1B1D21]"
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
