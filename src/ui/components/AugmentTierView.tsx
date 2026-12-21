@@ -84,6 +84,43 @@ function formatTooltip(aug: AugmentStat): string {
   return parts.join('\n');
 }
 
+function getSafeAugmentIconUrl(url?: string): string {
+  if (!url) return '';
+  return url.replace(/\+/g, '%2B');
+}
+
+const AugmentIcon: React.FC<{
+  aug: AugmentStat;
+  sizeClass: string;
+  textClass?: string;
+}> = ({ aug, sizeClass, textClass = 'text-[10px]' }) => {
+  const safeUrl = getSafeAugmentIconUrl(aug.iconUrl);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const rarity = RARITY_META[aug.rarity];
+
+  if (!safeUrl || failedUrl === safeUrl) {
+    return (
+      <div
+        className={`${sizeClass} rounded-sm bg-[#1B1D21] flex items-center justify-center ${textClass} font-bold text-[#9AA0A8] shrink-0 select-none`}
+        style={{ border: `1.5px solid ${rarity.border}` }}
+      >
+        {aug.name.slice(0, 2).toUpperCase()}
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={safeUrl}
+      alt={aug.name}
+      decoding="async"
+      onError={() => setFailedUrl(safeUrl)}
+      className={`${sizeClass} rounded-sm bg-[#1B1D21] object-cover block shrink-0`}
+      style={{ border: `1.5px solid ${rarity.border}` }}
+    />
+  );
+};
+
 export const AugmentTierView: React.FC<Props> = ({ augments }) => {
   const [viewMode, setViewMode] = useState<ViewMode>('tier');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -400,19 +437,7 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
                       {aug.tier}
                     </div>
 
-                    {aug.iconUrl ? (
-                      <img
-                        src={aug.iconUrl}
-                        alt={aug.name}
-                        className="w-8 h-8 rounded-sm bg-[#1B1D21] object-cover shrink-0"
-                        style={{ border: `1.5px solid ${rarity.border}` }}
-                      />
-                    ) : (
-                      <div
-                        className="w-8 h-8 rounded-sm bg-[#1B1D21] shrink-0"
-                        style={{ border: `1.5px solid ${rarity.border}` }}
-                      />
-                    )}
+                    <AugmentIcon aug={aug} sizeClass="w-8 h-8" textClass="text-[9px]" />
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
@@ -512,7 +537,6 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
                 <div className="flex-1 flex flex-wrap gap-2 p-2.5 bg-[#22252A]">
                   {list.map((aug) => {
                     const isPicked = selectedIds.includes(aug.apiName);
-                    const rarity = RARITY_META[aug.rarity];
 
                     return (
                       <button
@@ -527,22 +551,7 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
                         }`}
                       >
                         <div className="relative w-12 h-12 shrink-0">
-                          {aug.iconUrl ? (
-                            <img
-                              src={aug.iconUrl}
-                              alt={aug.name}
-                              loading="lazy"
-                              className="w-12 h-12 rounded-sm bg-[#1B1D21] object-cover block"
-                              style={{ border: `1.5px solid ${rarity.border}` }}
-                            />
-                          ) : (
-                            <div
-                              className="w-12 h-12 rounded-sm bg-[#1B1D21] flex items-center justify-center text-[10px] font-bold text-[#9AA0A8]"
-                              style={{ border: `1.5px solid ${rarity.border}` }}
-                            >
-                              {aug.name.slice(0, 2).toUpperCase()}
-                            </div>
-                          )}
+                          <AugmentIcon aug={aug} sizeClass="w-12 h-12" textClass="text-[10px]" />
                           {isPicked && (
                             <span className="absolute -top-1 -right-1 w-4 h-4 rounded-sm bg-[#F0A44E] text-[#111317] flex items-center justify-center">
                               <Check className="w-2.5 h-2.5 stroke-[3]" />
@@ -623,20 +632,7 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
                     </div>
 
                     <div className="flex items-center gap-2.5 min-w-0">
-                      {aug.iconUrl ? (
-                        <img
-                          src={aug.iconUrl}
-                          alt={aug.name}
-                          loading="lazy"
-                          className="w-8 h-8 rounded-sm bg-[#1B1D21] object-cover shrink-0"
-                          style={{ border: `1.5px solid ${rarity.border}` }}
-                        />
-                      ) : (
-                        <div
-                          className="w-8 h-8 rounded-sm bg-[#1B1D21] shrink-0"
-                          style={{ border: `1.5px solid ${rarity.border}` }}
-                        />
-                      )}
+                      <AugmentIcon aug={aug} sizeClass="w-8 h-8" textClass="text-[9px]" />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
                           <span className="text-[13px] font-semibold text-[#E6E8EB] truncate">
