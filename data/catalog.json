@@ -44,6 +44,7 @@
       "name": "Kayn",
       "cost": 1,
       "traits": [
+        "Collab",
         "Heartsteel",
         "Đồ Tể"
       ],
@@ -158,6 +159,7 @@
       "name": "Yunara",
       "cost": 1,
       "traits": [
+        "Collab",
         "Ionic Spark",
         "Tốc Kích"
       ],
@@ -242,6 +244,7 @@
       "name": "Gragas",
       "cost": 2,
       "traits": [
+        "Collab",
         "Dũng Sĩ",
         "K/DA"
       ],
@@ -655,6 +658,7 @@
       "cost": 4,
       "traits": [
         "Ionic Spark",
+        "K/DA",
         "Ngoại Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Aurora19.png",

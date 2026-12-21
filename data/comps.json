@@ -193,6 +193,7 @@
           "cost": 2,
           "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Gragas19.png",
           "traits": [
+            "Collab",
             "Dũng Sĩ",
             "K/DA"
           ],
@@ -341,7 +342,7 @@
             "K/DA",
             "True Damage"
           ],
-          "frequency": 0.9,
+          "frequency": 0.89,
           "threeStarRate": 0.05,
           "prioritizeThreeStar": false,
           "isCarry": false,
@@ -1810,7 +1811,7 @@
           "apiName": "DA_Yorick19",
           "name": "Yorick",
           "cost": 4,
-          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yorick19.png",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yasuo19.png",
           "traits": [
             "Dũng Sĩ"
           ],
@@ -1836,9 +1837,67 @@
           "threeStarRate": 0,
           "prioritizeThreeStar": false,
           "isCarry": false,
-          "isMainTank": false,
-          "bisItems": [],
-          "altItems": []
+          "isMainTank": true,
+          "bisItems": [
+            {
+              "apiName": "DA_EdgeOfNight",
+              "name": "Áo Choàng Bóng Tối",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_EdgeOfNight.png",
+              "frequency": 0.21,
+              "avgPlacement": 3.22,
+              "count": 81
+            },
+            {
+              "apiName": "DA_SteraksGage",
+              "name": "Móng Vuốt Sterak",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SteraksGage.png",
+              "frequency": 0.18,
+              "avgPlacement": 2.81,
+              "count": 72
+            },
+            {
+              "apiName": "DA_InfinityEdge",
+              "name": "Vô Cực Kiếm",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_InfinityEdge.png",
+              "frequency": 0.16,
+              "avgPlacement": 2.79,
+              "count": 63
+            }
+          ],
+          "altItems": [
+            {
+              "apiName": "DA_HandOfJustice",
+              "name": "Bàn Tay Công Lý",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_HandOfJustice.png",
+              "frequency": 0.14,
+              "avgPlacement": 2.98,
+              "count": 54
+            },
+            {
+              "apiName": "DA_Bloodthirster",
+              "name": "Huyết Kiếm",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Bloodthirster.png",
+              "frequency": 0.14,
+              "avgPlacement": 3.23,
+              "count": 53
+            },
+            {
+              "apiName": "DA_ThiefsGloves",
+              "name": "Găng Đạo Tặc",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_ThiefsGloves.png",
+              "frequency": 0.1,
+              "avgPlacement": 2.8,
+              "count": 40
+            },
+            {
+              "apiName": "DA_Deathblade",
+              "name": "Kiếm Tử Thần",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Deathblade.png",
+              "frequency": 0.08,
+              "avgPlacement": 2.84,
+              "count": 31
+            }
+          ]
         },
         {
           "apiName": "DA_Mel19",
@@ -1894,10 +1953,10 @@
           "altItems": []
         },
         {
-          "apiName": "DA_Olaf19",
-          "name": "Olaf",
-          "cost": 1,
-          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Olaf19.png",
+          "apiName": "DA_Yone19",
+          "name": "Yone",
+          "cost": 4,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yone19.png",
           "traits": [
             "Collab",
             "Rock",
@@ -1962,13 +2021,370 @@
           "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Arcanist19.png",
           "numUnits": 2,
           "style": 1
+        },
+        {
+          "apiName": "DA_Heartsteel19",
+          "name": "Heartsteel",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Heartsteel19.png",
+          "numUnits": 1,
+          "style": 1
         }
       ],
       "carries": [
         "DA_Mordekaiser19",
         "DA_Nidalee19"
       ],
-      "isNew": true,
+      "trendDelta": 0.11,
+      "isNew": false,
+      "teamPlannerString": null
+    },
+    {
+      "id": "DA_Bodyguard19__DA_Jax19_DA_Seraphine19_Indie",
+      "name": "6 Vệ Sĩ — Jax & Seraphine",
+      "tier": "S",
+      "playstyle": "Slow Roll Lv6",
+      "avgPlacement": 3.86,
+      "bayesianScore": 3.7874,
+      "top4Rate": 65.1,
+      "winRate": 19.5,
+      "pickRate": 0.69,
+      "sampleCount": 2098,
+      "avgLevel": 8,
+      "placementDistribution": [
+        410,
+        350,
+        273,
+        333,
+        165,
+        171,
+        178,
+        218
+      ],
+      "units": [
+        {
+          "apiName": "DA_Jax19",
+          "name": "Jax",
+          "cost": 2,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Jax19.png",
+          "traits": [
+            "Vệ Sĩ",
+            "EDM",
+            "Tốc Kích"
+          ],
+          "frequency": 1,
+          "threeStarRate": 1,
+          "prioritizeThreeStar": true,
+          "isCarry": true,
+          "isMainTank": false,
+          "bisItems": [
+            {
+              "apiName": "DA_TitansResolve",
+              "name": "Quyền Năng Khổng Lồ",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_TitansResolve.png",
+              "frequency": 0.89,
+              "avgPlacement": 3.82,
+              "count": 1860
+            },
+            {
+              "apiName": "DA_SpearOfShojin",
+              "name": "Ngọn Giáo Shojin",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SpearOfShojin.png",
+              "frequency": 0.88,
+              "avgPlacement": 3.81,
+              "count": 1856
+            },
+            {
+              "apiName": "DA_Bloodthirster",
+              "name": "Huyết Kiếm",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Bloodthirster.png",
+              "frequency": 0.79,
+              "avgPlacement": 3.84,
+              "count": 1648
+            }
+          ],
+          "altItems": []
+        },
+        {
+          "apiName": "DA_Seraphine19_Indie",
+          "name": "Seraphine",
+          "cost": 2,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Seraphine19_Indie.png",
+          "traits": [
+            "Indie"
+          ],
+          "frequency": 0.99,
+          "threeStarRate": 0.99,
+          "prioritizeThreeStar": true,
+          "isCarry": true,
+          "isMainTank": false,
+          "bisItems": [
+            {
+              "apiName": "DA_Morellonomicon",
+              "name": "Quỷ Thư Morello",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Morellonomicon.png",
+              "frequency": 0.68,
+              "avgPlacement": 3.83,
+              "count": 1402
+            },
+            {
+              "apiName": "DA_VoidStaff",
+              "name": "Trượng Hư Vô",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_VoidStaff.png",
+              "frequency": 0.62,
+              "avgPlacement": 3.67,
+              "count": 1287
+            },
+            {
+              "apiName": "DA_JeweledGauntlet",
+              "name": "Găng Bảo Thạch",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_JeweledGauntlet.png",
+              "frequency": 0.27,
+              "avgPlacement": 3.67,
+              "count": 558
+            }
+          ],
+          "altItems": [
+            {
+              "apiName": "DA_SpearOfShojin",
+              "name": "Ngọn Giáo Shojin",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SpearOfShojin.png",
+              "frequency": 0.25,
+              "avgPlacement": 3.6,
+              "count": 513
+            },
+            {
+              "apiName": "DA_BlueBuff",
+              "name": "Bùa Xanh",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_BlueBuff.png",
+              "frequency": 0.15,
+              "avgPlacement": 3.27,
+              "count": 317
+            },
+            {
+              "apiName": "DA_RabadonsDeathcap",
+              "name": "Mũ Phù Thủy Rabadon",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_RabadonsDeathcap.png",
+              "frequency": 0.09,
+              "avgPlacement": 3.28,
+              "count": 185
+            },
+            {
+              "apiName": "DA_RedBuff",
+              "name": "Bùa Đỏ",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_RedBuff.png",
+              "frequency": 0.11,
+              "avgPlacement": 3.77,
+              "count": 221
+            }
+          ]
+        },
+        {
+          "apiName": "DA_Nasus19",
+          "name": "Nasus",
+          "cost": 2,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Nasus19.png",
+          "traits": [
+            "Vệ Sĩ",
+            "Cổ Điển"
+          ],
+          "frequency": 0.99,
+          "threeStarRate": 0.9,
+          "prioritizeThreeStar": true,
+          "isCarry": false,
+          "isMainTank": true,
+          "bisItems": [
+            {
+              "apiName": "DA_SpiritVisage",
+              "name": "Giáp Tâm Linh",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SpiritVisage.png",
+              "frequency": 0.38,
+              "avgPlacement": 3.62,
+              "count": 781
+            },
+            {
+              "apiName": "DA_Crownguard",
+              "name": "Vương Miện Hoàng Gia",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Crownguard.png",
+              "frequency": 0.33,
+              "avgPlacement": 3.62,
+              "count": 682
+            },
+            {
+              "apiName": "DA_WarmogsArmor",
+              "name": "Giáp Máu Warmog",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_WarmogsArmor.png",
+              "frequency": 0.33,
+              "avgPlacement": 3.77,
+              "count": 678
+            }
+          ],
+          "altItems": [
+            {
+              "apiName": "DA_SteadfastHeart",
+              "name": "Trái Tim Kiên Định",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SteadfastHeart.png",
+              "frequency": 0.24,
+              "avgPlacement": 3.92,
+              "count": 488
+            },
+            {
+              "apiName": "DA_IonicSpark",
+              "name": "Nỏ Sét",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_IonicSpark.png",
+              "frequency": 0.18,
+              "avgPlacement": 4.01,
+              "count": 367
+            },
+            {
+              "apiName": "DA_TitansResolve",
+              "name": "Quyền Năng Khổng Lồ",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_TitansResolve.png",
+              "frequency": 0.12,
+              "avgPlacement": 3.24,
+              "count": 249
+            },
+            {
+              "apiName": "DA_GargoyleStoneplate",
+              "name": "Thú Tượng Thạch Giáp",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_GargoyleStoneplate.png",
+              "frequency": 0.15,
+              "avgPlacement": 3.96,
+              "count": 315
+            }
+          ]
+        },
+        {
+          "apiName": "DA_Vi19",
+          "name": "Vi",
+          "cost": 5,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Vi19.png",
+          "traits": [
+            "Dũng Sĩ"
+          ],
+          "frequency": 0.61,
+          "threeStarRate": 0,
+          "prioritizeThreeStar": false,
+          "isCarry": false,
+          "isMainTank": false,
+          "bisItems": [],
+          "altItems": []
+        },
+        {
+          "apiName": "DA_Leona19",
+          "name": "Leona",
+          "cost": 4,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Leona19.png",
+          "traits": [
+            "Vệ Sĩ",
+            "K/DA",
+            "Quản Lý"
+          ],
+          "frequency": 0.79,
+          "threeStarRate": 0,
+          "prioritizeThreeStar": false,
+          "isCarry": false,
+          "isMainTank": false,
+          "bisItems": [],
+          "altItems": []
+        },
+        {
+          "apiName": "DA_KSante19",
+          "name": "K'Sante",
+          "cost": 3,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_KSante19.png",
+          "traits": [
+            "Vệ Sĩ",
+            "Heartsteel"
+          ],
+          "frequency": 0.93,
+          "threeStarRate": 0.02,
+          "prioritizeThreeStar": false,
+          "isCarry": false,
+          "isMainTank": false,
+          "bisItems": [],
+          "altItems": []
+        },
+        {
+          "apiName": "DA_Lillia19",
+          "name": "Lillia",
+          "cost": 1,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lillia19.png",
+          "traits": [
+            "Vệ Sĩ",
+            "Collab",
+            "K/DA"
+          ],
+          "frequency": 0.94,
+          "threeStarRate": 0.72,
+          "prioritizeThreeStar": true,
+          "isCarry": false,
+          "isMainTank": false,
+          "bisItems": [],
+          "altItems": []
+        },
+        {
+          "apiName": "DA_Kennen19",
+          "name": "Kennen",
+          "cost": 1,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kennen19.png",
+          "traits": [
+            "Vệ Sĩ",
+            "Collab",
+            "K/DA",
+            "True Damage"
+          ],
+          "frequency": 0.87,
+          "threeStarRate": 0.68,
+          "prioritizeThreeStar": true,
+          "isCarry": false,
+          "isMainTank": false,
+          "bisItems": [],
+          "altItems": []
+        }
+      ],
+      "traits": [
+        {
+          "apiName": "DA_Bodyguard19",
+          "name": "Vệ Sĩ",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Bodyguard19.png",
+          "numUnits": 6,
+          "style": 4
+        },
+        {
+          "apiName": "DA_EDM19",
+          "name": "EDM",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_EDM19.png",
+          "numUnits": 2,
+          "style": 4
+        },
+        {
+          "apiName": "DA_Seraphine19_SuperstarTrait",
+          "name": "Siêu Sao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_SuperstarTrait.png",
+          "numUnits": 1,
+          "style": 3
+        },
+        {
+          "apiName": "DA_KDA19",
+          "name": "K/DA",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_KDA19.png",
+          "numUnits": 3,
+          "style": 1
+        },
+        {
+          "apiName": "DA_Heartsteel19",
+          "name": "Heartsteel",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Heartsteel19.png",
+          "numUnits": 1,
+          "style": 1
+        }
+      ],
+      "carries": [
+        "DA_Jax19",
+        "DA_Seraphine19_Indie"
+      ],
+      "trendDelta": 0.15,
+      "isNew": false,
       "teamPlannerString": null
     },
     {
@@ -5870,7 +6286,7 @@
             "R&B",
             "Cổ Điển"
           ],
-          "frequency": 0.89,
+          "frequency": 0.88,
           "threeStarRate": 0,
           "prioritizeThreeStar": false,
           "isCarry": false,
@@ -6599,7 +7015,7 @@
             "Hyperpop"
           ],
           "frequency": 1,
-          "threeStarRate": 0.96,
+          "threeStarRate": 0.97,
           "prioritizeThreeStar": true,
           "isCarry": false,
           "isMainTank": true,
@@ -9916,7 +10332,26 @@
             "Tốc Kích"
           ],
           "frequency": 0.97,
-          "threeStarRate": 0.08,
+          "threeStarRate": 0.05,
+          "prioritizeThreeStar": false,
+          "isCarry": false,
+          "isMainTank": false,
+          "bisItems": [],
+          "altItems": []
+        },
+        {
+          "apiName": "DA_Lucian19",
+          "name": "Lucian",
+          "cost": 2,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lucian19.png",
+          "traits": [
+            "Hitmaker",
+            "Jazz",
+            "K/DA",
+            "Cổ Điển"
+          ],
+          "frequency": 0.21,
+          "threeStarRate": 0.03,
           "prioritizeThreeStar": false,
           "isCarry": false,
           "isMainTank": false,
@@ -10346,8 +10781,8 @@
           "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Viego19.png",
           "traits": [
             "Biên Đạo",
-            "Đồ Tể",
-            "Pentakill"
+            "Synthwave",
+            "K/DA"
           ],
           "frequency": 0.58,
           "threeStarRate": 0,
@@ -10747,6 +11182,382 @@
           ],
           "frequency": 0.94,
           "threeStarRate": 0.94,
+          "prioritizeThreeStar": true,
+          "isCarry": false,
+          "isMainTank": false,
+          "bisItems": [],
+          "altItems": []
+        }
+      ],
+      "traits": [
+        {
+          "apiName": "DA_KDA19",
+          "name": "K/DA",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_KDA19.png",
+          "numUnits": 7,
+          "style": 3
+        },
+        {
+          "apiName": "DA_Seraphine19_SuperstarTrait",
+          "name": "Siêu Sao",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_SuperstarTrait.png",
+          "numUnits": 1,
+          "style": 3
+        },
+        {
+          "apiName": "DA_Bodyguard19",
+          "name": "Vệ Sĩ",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Bodyguard19.png",
+          "numUnits": 2,
+          "style": 1
+        },
+        {
+          "apiName": "DA_Choreographer19",
+          "name": "Biên Đạo",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Choreographer19.png",
+          "numUnits": 2,
+          "style": 1
+        }
+      ],
+      "carries": [
+        "DA_Seraphine19_Indie",
+        "DA_Kobuko19"
+      ],
+      "trendDelta": 0.13,
+      "isNew": false,
+      "teamPlannerString": null
+    },
+    {
+      "id": "DA_KDA19__DA_Gragas19_DA_Seraphine19_Indie",
+      "name": "7 K/DA — Gragas & Seraphine",
+      "tier": "C",
+      "playstyle": "Slow Roll Lv6",
+      "avgPlacement": 4.81,
+      "bayesianScore": 4.7632,
+      "top4Rate": 44.9,
+      "winRate": 13.2,
+      "pickRate": 0.05,
+      "sampleCount": 167,
+      "avgLevel": 7.5,
+      "placementDistribution": [
+        22,
+        17,
+        19,
+        17,
+        14,
+        26,
+        19,
+        33
+      ],
+      "units": [
+        {
+          "apiName": "DA_Gragas19",
+          "name": "Gragas",
+          "cost": 2,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Gragas19.png",
+          "traits": [
+            "Collab",
+            "Dũng Sĩ",
+            "K/DA"
+          ],
+          "frequency": 0.99,
+          "threeStarRate": 0.97,
+          "prioritizeThreeStar": true,
+          "isCarry": true,
+          "isMainTank": false,
+          "bisItems": [
+            {
+              "apiName": "DA_GargoyleStoneplate",
+              "name": "Thú Tượng Thạch Giáp",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_GargoyleStoneplate.png",
+              "frequency": 0.71,
+              "avgPlacement": 4.41,
+              "count": 118
+            },
+            {
+              "apiName": "DA_Crownguard",
+              "name": "Vương Miện Hoàng Gia",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Crownguard.png",
+              "frequency": 0.34,
+              "avgPlacement": 4.58,
+              "count": 57
+            },
+            {
+              "apiName": "DA_SpiritVisage",
+              "name": "Giáp Tâm Linh",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SpiritVisage.png",
+              "frequency": 0.3,
+              "avgPlacement": 4.92,
+              "count": 49
+            }
+          ],
+          "altItems": [
+            {
+              "apiName": "DA_WarmogsArmor",
+              "name": "Giáp Máu Warmog",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_WarmogsArmor.png",
+              "frequency": 0.25,
+              "avgPlacement": 4.12,
+              "count": 41
+            },
+            {
+              "apiName": "DA_BrambleVest",
+              "name": "Áo Choàng Gai",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_BrambleVest.png",
+              "frequency": 0.08,
+              "avgPlacement": 3.36,
+              "count": 14
+            },
+            {
+              "apiName": "DA_ProtectorsVow",
+              "name": "Lời Thề Hộ Vệ",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_ProtectorsVow.png",
+              "frequency": 0.1,
+              "avgPlacement": 4.47,
+              "count": 17
+            },
+            {
+              "apiName": "DA_SteadfastHeart",
+              "name": "Trái Tim Kiên Định",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SteadfastHeart.png",
+              "frequency": 0.11,
+              "avgPlacement": 5.44,
+              "count": 18
+            }
+          ]
+        },
+        {
+          "apiName": "DA_Seraphine19_Indie",
+          "name": "Seraphine",
+          "cost": 2,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Seraphine19_Indie.png",
+          "traits": [
+            "Indie"
+          ],
+          "frequency": 0.92,
+          "threeStarRate": 0.98,
+          "prioritizeThreeStar": true,
+          "isCarry": true,
+          "isMainTank": false,
+          "bisItems": [
+            {
+              "apiName": "DA_VoidStaff",
+              "name": "Trượng Hư Vô",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_VoidStaff.png",
+              "frequency": 0.65,
+              "avgPlacement": 4.92,
+              "count": 100
+            },
+            {
+              "apiName": "DA_KDA19_Emblem",
+              "name": "Ấn K/DA",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_KDA19_Emblem.png",
+              "frequency": 0.6,
+              "avgPlacement": 4.86,
+              "count": 92
+            },
+            {
+              "apiName": "DA_Morellonomicon",
+              "name": "Quỷ Thư Morello",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Morellonomicon.png",
+              "frequency": 0.49,
+              "avgPlacement": 4.8,
+              "count": 75
+            }
+          ],
+          "altItems": [
+            {
+              "apiName": "DA_SpearOfShojin",
+              "name": "Ngọn Giáo Shojin",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SpearOfShojin.png",
+              "frequency": 0.32,
+              "avgPlacement": 5.36,
+              "count": 50
+            },
+            {
+              "apiName": "DA_JeweledGauntlet",
+              "name": "Găng Bảo Thạch",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_JeweledGauntlet.png",
+              "frequency": 0.2,
+              "avgPlacement": 5.45,
+              "count": 31
+            },
+            {
+              "apiName": "DA_RedBuff",
+              "name": "Bùa Đỏ",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_RedBuff.png",
+              "frequency": 0.17,
+              "avgPlacement": 4.92,
+              "count": 26
+            },
+            {
+              "apiName": "DA_BlueBuff",
+              "name": "Bùa Xanh",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_BlueBuff.png",
+              "frequency": 0.08,
+              "avgPlacement": 4.08,
+              "count": 13
+            }
+          ]
+        },
+        {
+          "apiName": "DA_Evelynn19",
+          "name": "Evelynn",
+          "cost": 3,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Evelynn19.png",
+          "traits": [
+            "K/DA",
+            "Ngoại Đạo"
+          ],
+          "frequency": 0.89,
+          "threeStarRate": 0.79,
+          "prioritizeThreeStar": true,
+          "isCarry": false,
+          "isMainTank": true,
+          "bisItems": [
+            {
+              "apiName": "DA_JeweledGauntlet",
+              "name": "Găng Bảo Thạch",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_JeweledGauntlet.png",
+              "frequency": 0.57,
+              "avgPlacement": 4.42,
+              "count": 85
+            },
+            {
+              "apiName": "DA_RabadonsDeathcap",
+              "name": "Mũ Phù Thủy Rabadon",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_RabadonsDeathcap.png",
+              "frequency": 0.26,
+              "avgPlacement": 4.47,
+              "count": 38
+            },
+            {
+              "apiName": "DA_SpearOfShojin",
+              "name": "Ngọn Giáo Shojin",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SpearOfShojin.png",
+              "frequency": 0.19,
+              "avgPlacement": 4,
+              "count": 29
+            }
+          ],
+          "altItems": [
+            {
+              "apiName": "DA_NashorsTooth",
+              "name": "Nanh Nashor",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_NashorsTooth.png",
+              "frequency": 0.19,
+              "avgPlacement": 4.04,
+              "count": 28
+            },
+            {
+              "apiName": "DA_HandOfJustice",
+              "name": "Bàn Tay Công Lý",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_HandOfJustice.png",
+              "frequency": 0.17,
+              "avgPlacement": 4.36,
+              "count": 25
+            },
+            {
+              "apiName": "DA_StrikersFlail",
+              "name": "Chùy Đoản Côn",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_StrikersFlail.png",
+              "frequency": 0.13,
+              "avgPlacement": 3.65,
+              "count": 20
+            },
+            {
+              "apiName": "DA_GiantSlayer",
+              "name": "Diệt Khổng Lồ",
+              "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_GiantSlayer.png",
+              "frequency": 0.11,
+              "avgPlacement": 4.06,
+              "count": 16
+            }
+          ]
+        },
+        {
+          "apiName": "DA_AkaliKDA19",
+          "name": "Akali (K/DA)",
+          "cost": 5,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_AkaliKDA19.png",
+          "traits": [
+            "K/DA",
+            "Ngoại Đạo"
+          ],
+          "frequency": 0.65,
+          "threeStarRate": 0,
+          "prioritizeThreeStar": false,
+          "isCarry": false,
+          "isMainTank": false,
+          "bisItems": [],
+          "altItems": []
+        },
+        {
+          "apiName": "DA_Leona19",
+          "name": "Leona",
+          "cost": 4,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Leona19.png",
+          "traits": [
+            "Vệ Sĩ",
+            "K/DA",
+            "Quản Lý"
+          ],
+          "frequency": 0.63,
+          "threeStarRate": 0,
+          "prioritizeThreeStar": false,
+          "isCarry": false,
+          "isMainTank": false,
+          "bisItems": [],
+          "altItems": []
+        },
+        {
+          "apiName": "DA_Ekko19",
+          "name": "Ekko",
+          "cost": 3,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ekko19.png",
+          "traits": [
+            "Dũng Sĩ",
+            "K/DA",
+            "Phi Thường"
+          ],
+          "frequency": 0.8,
+          "threeStarRate": 0.06,
+          "prioritizeThreeStar": false,
+          "isCarry": false,
+          "isMainTank": false,
+          "bisItems": [],
+          "altItems": []
+        },
+        {
+          "apiName": "DA_Lillia19",
+          "name": "Lillia",
+          "cost": 1,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lillia19.png",
+          "traits": [
+            "Vệ Sĩ",
+            "Collab",
+            "K/DA"
+          ],
+          "frequency": 0.99,
+          "threeStarRate": 0.93,
+          "prioritizeThreeStar": true,
+          "isCarry": false,
+          "isMainTank": false,
+          "bisItems": [],
+          "altItems": []
+        },
+        {
+          "apiName": "DA_Neeko19",
+          "name": "Neeko",
+          "cost": 1,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Neeko19.png",
+          "traits": [
+            "Encore",
+            "K/DA",
+            "Phi Thường"
+          ],
+          "frequency": 0.95,
+          "threeStarRate": 0.91,
           "prioritizeThreeStar": true,
           "isCarry": false,
           "isMainTank": false,
@@ -11393,6 +12204,56 @@
         "5 K/DA — Evelynn & Qiyana",
         "6 Vệ Sĩ — Jax & Seraphine",
         "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_TrueDamage19_PainIntoPassion",
+      "name": "Đau Thương Hóa Đam Mê",
+      "description": "Ở Mặt A, tướng True Damage nhận 1% Tốc Độ Đánh và 10 Máu cho mỗi 30 Hào Nhoáng thu thập được. Ở Mặt B, nhận 3 Vàng sau khi thua giao tranh. Nhận 1 Kennen, 1 Qiyana và 1 Senna.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_TrueDamage19_PainIntoPassion.png",
+      "rarity": "gold",
+      "category": "trait",
+      "tier": "S",
+      "avgPlacement": 4.07,
+      "top4Rate": 59.1,
+      "winRate": 15.9,
+      "pickRate": 8.8,
+      "sampleCount": 2159,
+      "dataBasis": "live_trait_meta",
+      "associatedTraitName": "True Damage",
+      "bestCompIds": [
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19"
+      ],
+      "bestCompNames": [
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_CapitalGainsII",
+      "name": "Tăng Vốn II",
+      "description": "Tích trữ vàng bằng với lượng lợi tức bạn kiếm được. Ở vòng 3-3, nhận lượng vàng bằng 125% số vàng đã tích trữ. Nhận ngay 3 vàng.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_CapitalGainsII.png",
+      "rarity": "gold",
+      "category": "econ",
+      "tier": "S",
+      "avgPlacement": 4.08,
+      "top4Rate": 59,
+      "winRate": 16.4,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_Swiftstriker19__DA_Kayle19_DA_Yorick19",
+        "DA_Alistar19_UniqueTrait__DA_Alistar19_DA_Aurora19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "3 Tốc Kích — Kayle & Yorick",
+        "3 Rock — Aurora & Alistar"
       ]
     },
     {
@@ -13657,6 +14518,238 @@
       "rarity": "gold",
       "category": "econ",
       "tier": "A",
+      "avgPlacement": 4.35,
+      "top4Rate": 53.2,
+      "winRate": 13.9,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_Swiftstriker19__DA_Kayle19_DA_Yorick19",
+        "DA_Alistar19_UniqueTrait__DA_Alistar19_DA_Aurora19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "3 Tốc Kích — Kayle & Yorick",
+        "3 Rock — Aurora & Alistar"
+      ]
+    },
+    {
+      "apiName": "DA_Augment19_Manager_ManagementTrack",
+      "name": "Tiến Trình Quản Lý",
+      "description": "Nhận 1 Ấn Quản Lý và 1 Leona. Khi tướng nhận hiệu ứng thưởng từ Quản Lý, có 50% tỉ lệ nhận 1 vàng. Sau khi thu được 35 vàng từ tộc/hệ Quản Lý, nhận 1 Dr. Mundo và 1 Giáp Máu Warmog.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Augment19_Manager_ManagementTrack.png",
+      "rarity": "gold",
+      "category": "trait",
+      "tier": "A",
+      "avgPlacement": 4.36,
+      "top4Rate": 51,
+      "winRate": 16.3,
+      "pickRate": 14.9,
+      "sampleCount": 3632,
+      "dataBasis": "live_trait_meta",
+      "associatedTraitName": "Quản Lý",
+      "bestCompIds": [
+        "DA_Heavenscale19__DA_Wukong19_DA_Xayah19",
+        "DA_Prodigy19__DA_BaronNashor19_DA_Malzahar19",
+        "DA_Heartsteel19__DA_Aphelios19_DA_Yone19"
+      ],
+      "bestCompNames": [
+        "4 Cổ Phong — Ngộ Không & Xayah",
+        "5 Phi Thường — Baron Nashor & Malzahar",
+        "7 Heartsteel — Aphelios & Yone"
+      ]
+    },
+    {
+      "apiName": "DA_Augment19_Manager_ManagementTrackPlus",
+      "name": "Tiến Trình Quản Lý+",
+      "description": "Nhận 1 Ấn Quản Lý và 1 Leona. Khi tướng nhận hiệu ứng thưởng từ Quản Lý, có 50% tỉ lệ nhận 1 vàng. Sau khi thu được 20 vàng từ tộc/hệ Quản Lý, nhận 1 Dr. Mundo và 1 Giáp Máu Warmog.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Augment19_Manager_ManagementTrackPlus.png",
+      "rarity": "gold",
+      "category": "trait",
+      "tier": "A",
+      "avgPlacement": 4.36,
+      "top4Rate": 51,
+      "winRate": 16.3,
+      "pickRate": 14.9,
+      "sampleCount": 3632,
+      "dataBasis": "live_trait_meta",
+      "associatedTraitName": "Quản Lý",
+      "bestCompIds": [
+        "DA_Heavenscale19__DA_Wukong19_DA_Xayah19",
+        "DA_Prodigy19__DA_BaronNashor19_DA_Malzahar19",
+        "DA_Heartsteel19__DA_Aphelios19_DA_Yone19"
+      ],
+      "bestCompNames": [
+        "4 Cổ Phong — Ngộ Không & Xayah",
+        "5 Phi Thường — Baron Nashor & Malzahar",
+        "7 Heartsteel — Aphelios & Yone"
+      ]
+    },
+    {
+      "apiName": "DA_Augment19_Manager_StakeholderMeeting",
+      "name": "Quản Lý Cổ Đông",
+      "description": "Nhận thêm 2 ô Quản Lý. Tướng Quản Lý đặt ở ô Quản Lý nhận thêm 10% Máu tối đa và thêm 50% hiệu ứng thưởng từ ô. Sau 4 vòng đấu, nhận 1 Leona và 2 tướng Phi Thường.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Augment19_Manager_StakeholderMeeting.png",
+      "rarity": "gold",
+      "category": "trait",
+      "tier": "A",
+      "avgPlacement": 4.36,
+      "top4Rate": 51,
+      "winRate": 16.3,
+      "pickRate": 14.9,
+      "sampleCount": 3632,
+      "dataBasis": "live_trait_meta",
+      "associatedTraitName": "Quản Lý",
+      "bestCompIds": [
+        "DA_Heavenscale19__DA_Wukong19_DA_Xayah19",
+        "DA_Prodigy19__DA_BaronNashor19_DA_Malzahar19",
+        "DA_Heartsteel19__DA_Aphelios19_DA_Yone19"
+      ],
+      "bestCompNames": [
+        "4 Cổ Phong — Ngộ Không & Xayah",
+        "5 Phi Thường — Baron Nashor & Malzahar",
+        "7 Heartsteel — Aphelios & Yone"
+      ]
+    },
+    {
+      "apiName": "DA_Augment19_Manager_StakeholderMeetingLate",
+      "name": "Quản Lý Cổ Đông+",
+      "description": "Nhận thêm 2 ô Quản Lý. Tướng Quản Lý đặt ở ô Quản Lý nhận thêm 10% Máu tối đa và thêm 50% hiệu ứng thưởng từ ô. Nhận 1 Leona và 2 tướng Phi Thường.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Augment19_Manager_StakeholderMeetingLate.png",
+      "rarity": "gold",
+      "category": "trait",
+      "tier": "A",
+      "avgPlacement": 4.36,
+      "top4Rate": 51,
+      "winRate": 16.3,
+      "pickRate": 14.9,
+      "sampleCount": 3632,
+      "dataBasis": "live_trait_meta",
+      "associatedTraitName": "Quản Lý",
+      "bestCompIds": [
+        "DA_Heavenscale19__DA_Wukong19_DA_Xayah19",
+        "DA_Prodigy19__DA_BaronNashor19_DA_Malzahar19",
+        "DA_Heartsteel19__DA_Aphelios19_DA_Yone19"
+      ],
+      "bestCompNames": [
+        "4 Cổ Phong — Ngộ Không & Xayah",
+        "5 Phi Thường — Baron Nashor & Malzahar",
+        "7 Heartsteel — Aphelios & Yone"
+      ]
+    },
+    {
+      "apiName": "DA_Heavenscale19_TheImmortalJourney",
+      "name": "Hành Trình Bất Tử",
+      "description": "Nhận 1 Xayah, 1 Ngọn Giáo Shojin và 10 vàng.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Heavenscale19_TheImmortalJourney.png",
+      "rarity": "gold",
+      "category": "trait",
+      "tier": "A",
+      "avgPlacement": 4.36,
+      "top4Rate": 51.3,
+      "winRate": 14.4,
+      "pickRate": 4.3,
+      "sampleCount": 1054,
+      "dataBasis": "live_trait_meta",
+      "associatedTraitName": "Cổ Phong",
+      "bestCompIds": [
+        "DA_Heavenscale19__DA_Wukong19_DA_Xayah19",
+        "DA_Heavenscale19__DA_Wukong19_DA_Xayah19__DA_Rell19_UniqueTrait"
+      ],
+      "bestCompNames": [
+        "4 Cổ Phong — Ngộ Không & Xayah",
+        "3 Cổ Phong — Xayah & Ngộ Không"
+      ]
+    },
+    {
+      "apiName": "DA_GoldenGamblePlus",
+      "name": "Ván Cược Hoàng Kim+",
+      "description": "Nhận 3 vàng và tung đồng xu. Nếu ra mặt ngửa, nhận 1 Rương Trang Bị Ánh Sáng May Mắn. Nếu ra mặt sấp, nhận 2 Gói Trang Bị Hoàn Chỉnh.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_GoldenGamblePlus.png",
+      "rarity": "prismatic",
+      "category": "item",
+      "tier": "A",
+      "avgPlacement": 4.36,
+      "top4Rate": 53,
+      "winRate": 13.8,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_GoldenGamble",
+      "name": "Ván Cược Hoàng Kim",
+      "description": "Nhận 2 vàng và tung đồng xu. Nếu ra mặt ngửa, nhận 1 Rương Trang Bị Ánh Sáng May Mắn. Nếu ra mặt sấp, nhận 2 Gói Trang Bị Hoàn Chỉnh.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_GoldenGamble.png",
+      "rarity": "prismatic",
+      "category": "item",
+      "tier": "A",
+      "avgPlacement": 4.36,
+      "top4Rate": 53,
+      "winRate": 13.8,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_BirthdayReunion",
+      "name": "Sinh Nhật Đoàn Tụ",
+      "description": "Nhận 1 tướng 2 vàng 2 sao ngẫu nhiên. Ở Cấp 6, nhận 1 trang bị thành phần ngẫu nhiên. Ở Cấp 9, nhận 1 tướng 5 vàng 2 sao ngẫu nhiên. Tactician's Crown Họa Thế Chi Linh, 2024",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_BirthdayReunion.png",
+      "rarity": "gold",
+      "category": "item",
+      "tier": "A",
+      "avgPlacement": 4.36,
+      "top4Rate": 53,
+      "winRate": 13.8,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_TradeSector",
+      "name": "Khu Giao Dịch",
+      "description": "Nhận 1 lượt đổi Cửa Hàng mỗi vòng đấu. Nhận 2 vàng.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_TradeSector.png",
+      "rarity": "gold",
+      "category": "reroll",
+      "tier": "A",
       "avgPlacement": 4.37,
       "top4Rate": 52.8,
       "winRate": 13.7,
@@ -13882,10 +14975,114 @@
       ]
     },
     {
-      "apiName": "DA_Omelas",
-      "name": "Hình Nhân Hiến Tế",
-      "description": "Nhận 1 Hình Nhân với 60% Chống Chịu. Khi nó còn sống, mọi sát thương các tướng của bạn phải gánh chịu sẽ được chuyển hướng sang hình nhân.",
-      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Omelas.png",
+      "apiName": "DA_WovenMagic",
+      "name": "Ma Thuật Đan Kết",
+      "description": "Nhận 1 trang bị thành phần ngẫu nhiên. Mỗi 2200 Năng Lượng tướng của bạn tiêu hao sẽ trao thêm 1 trang bị thành phần (tối đa: 0/3).",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_WovenMagic.png",
+      "rarity": "prismatic",
+      "category": "item",
+      "tier": "A",
+      "avgPlacement": 4.37,
+      "top4Rate": 52.8,
+      "winRate": 13.7,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_CalculatedLoss",
+      "name": "Thua Có Tính Toán",
+      "description": "Sau khi thua giao tranh, nhận 2 vàng và 1 lượt đổi Cửa Hàng miễn phí.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_CalculatedLoss.png",
+      "rarity": "gold",
+      "category": "reroll",
+      "tier": "A",
+      "avgPlacement": 4.37,
+      "top4Rate": 52.8,
+      "winRate": 13.7,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19",
+        "DA_Bodyguard19__DA_Jax19_DA_Seraphine19_Indie"
+      ],
+      "bestCompNames": [
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu",
+        "6 Vệ Sĩ — Jax & Seraphine"
+      ]
+    },
+    {
+      "apiName": "DA_LivingForge",
+      "name": "Chế Tạo Tại Chỗ",
+      "description": "Nhận 1 Gói Trang Bị Tạo Tác ngay lập tức và sau mỗi 10 giao tranh người chơi.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_LivingForge.png",
+      "rarity": "gold",
+      "category": "item",
+      "tier": "A",
+      "avgPlacement": 4.37,
+      "top4Rate": 52.8,
+      "winRate": 13.7,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_BandOfThieves",
+      "name": "Băng Trộm",
+      "description": "Nhận 1 Găng Đạo Tặc.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_BandOfThieves.png",
+      "rarity": "silver",
+      "category": "combat",
+      "tier": "A",
+      "avgPlacement": 4.37,
+      "top4Rate": 52.8,
+      "winRate": 13.7,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_GainGold",
+      "name": "Tải Xuống Tri Thức II",
+      "description": "Nhận 30 XP.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_GainGold.png",
       "rarity": "gold",
       "category": "combat",
       "tier": "A",
@@ -14539,8 +15736,8 @@
       "rarity": "prismatic",
       "category": "reroll",
       "tier": "B",
-      "avgPlacement": 4.43,
-      "top4Rate": 51.5,
+      "avgPlacement": 4.44,
+      "top4Rate": 51.3,
       "winRate": 13.1,
       "pickRate": 0,
       "sampleCount": 0,
@@ -15052,8 +16249,34 @@
       ]
     },
     {
-      "apiName": "DA_CheatCode",
-      "name": "Mã Gian Lận",
+      "apiName": "DA_AllThatShimmers",
+      "name": "Kim Long Lấp Lánh",
+      "description": "Chọn 1 Tạo Tác sinh vàng. Nhận 1 Nam Châm Ma Thuật.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_AllThatShimmers.png",
+      "rarity": "gold",
+      "category": "item",
+      "tier": "B",
+      "avgPlacement": 4.44,
+      "top4Rate": 51.3,
+      "winRate": 13.1,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_CheatCodePrismatic",
+      "name": "Mã Gian Lận III",
       "description": "Ngay bây giờ và khi bắt đầu mỗi vòng đấu, nhận được một mã gian lận mới. Lần đầu tiên bạn thực hiện chính xác chuỗi hành động đó, nhận một phần thưởng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_CheatCode.png",
       "rarity": "gold",
@@ -15257,6 +16480,214 @@
         "5 K/DA — Evelynn & Qiyana",
         "6 Vệ Sĩ — Jax & Seraphine",
         "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_JeweledLotus_I",
+      "name": "Khảm Bảo Thạch",
+      "description": "Đội của bạn nhận 15% Tỉ Lệ Chí Mạng và Chuẩn Xác. Chuẩn Xác: Sát thương kỹ năng có thể chí mạng. Chỉ số Chuẩn Xác cộng thêm tăng 10% Sát Thương Chí Mạng.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_JeweledLotus_I.png",
+      "rarity": "gold",
+      "category": "combat",
+      "tier": "B",
+      "avgPlacement": 4.48,
+      "top4Rate": 50.4,
+      "winRate": 12.7,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_CheatCode",
+      "name": "Mã Gian Lận",
+      "description": "Ngay bây giờ và khi bắt đầu mỗi vòng đấu, nhận được một mã gian lận mới. Lần đầu tiên bạn thực hiện chính xác chuỗi hành động đó, nhận một phần thưởng.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_CheatCode.png",
+      "rarity": "gold",
+      "category": "combat",
+      "tier": "B",
+      "avgPlacement": 4.48,
+      "top4Rate": 50.4,
+      "winRate": 12.7,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_CheatCodeGold",
+      "name": "Mã Gian Lận II",
+      "description": "Ngay bây giờ và khi bắt đầu mỗi vòng đấu, nhận được một mã gian lận mới. Lần đầu tiên bạn thực hiện chính xác chuỗi hành động đó, nhận một phần thưởng.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_CheatCodeGold.png",
+      "rarity": "gold",
+      "category": "combat",
+      "tier": "B",
+      "avgPlacement": 4.48,
+      "top4Rate": 50.4,
+      "winRate": 12.7,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_ZekesHeraldAugment",
+      "name": "Tụ Bão Zeke",
+      "description": "Nhận 1 Tụ Bão Zeke, trang bị cho chủ sở hữu và các đồng minh trong phạm vi 2 ô cùng hàng 33% Tốc Độ Đánh.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ZekesHeraldAugment.png",
+      "rarity": "gold",
+      "category": "item",
+      "tier": "B",
+      "avgPlacement": 4.48,
+      "top4Rate": 50.4,
+      "winRate": 12.7,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_ReunionShowII",
+      "name": "Chương Trình Đoàn Tụ II",
+      "description": "Nhận các tướng có tổng giá trị 16 vàng cùng chung 1 tộc/hệ.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ReunionShowII.png",
+      "rarity": "gold",
+      "category": "combat",
+      "tier": "B",
+      "avgPlacement": 4.49,
+      "top4Rate": 50.2,
+      "winRate": 12.6,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_TheDropGold",
+      "name": "Cực Bốc II",
+      "description": "Sau 12 giây giao tranh, đội của bạn hồi máu bằng 16% Máu tối đa và kẻ địch chịu sát thương chuẩn bằng 12% Máu tối đa.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_TheDropGold.png",
+      "rarity": "gold",
+      "category": "combat",
+      "tier": "B",
+      "avgPlacement": 4.49,
+      "top4Rate": 50.2,
+      "winRate": 12.6,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_IonicSpark19__DA_Jinx19_DA_Shyvana19",
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19"
+      ],
+      "bestCompNames": [
+        "6 Ionic Spark — Jinx & Shyvana",
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu"
+      ]
+    },
+    {
+      "apiName": "DA_19_HeartsteelCirclet",
+      "name": "Vòng Tròn Heartsteel",
+      "description": "Nhận 1 Ấn Heartsteel, 1 Găng Đấu Tập, 1 K'Sante và 1 Ezreal.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_HeartsteelCirclet.png",
+      "rarity": "silver",
+      "category": "trait",
+      "tier": "B",
+      "avgPlacement": 4.5,
+      "top4Rate": 50.9,
+      "winRate": 14.9,
+      "pickRate": 46.5,
+      "sampleCount": 11380,
+      "dataBasis": "live_trait_meta",
+      "associatedTraitName": "Heartsteel",
+      "bestCompIds": [
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19",
+        "DA_Bodyguard19__DA_Jax19_DA_Seraphine19_Indie"
+      ],
+      "bestCompNames": [
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu",
+        "6 Vệ Sĩ — Jax & Seraphine"
+      ]
+    },
+    {
+      "apiName": "DA_MissedConnections",
+      "name": "Kết Nối Gián Đoạn",
+      "description": "Nhận 1 bản sao của mỗi tướng 1 vàng.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_MissedConnections.png",
+      "rarity": "gold",
+      "category": "reroll",
+      "tier": "B",
+      "avgPlacement": 4.5,
+      "top4Rate": 50,
+      "winRate": 12.5,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_TrueDamage19__DA_Amumu19_DA_Senna19",
+        "DA_Bodyguard19__DA_Jax19_DA_Seraphine19_Indie"
+      ],
+      "bestCompNames": [
+        "6 K/DA — Evelynn & Qiyana",
+        "5 True Damage — Senna & Amumu",
+        "6 Vệ Sĩ — Jax & Seraphine"
       ]
     },
     {
@@ -17083,9 +18514,9 @@
       "rarity": "gold",
       "category": "econ",
       "tier": "C",
-      "avgPlacement": 4.6,
-      "top4Rate": 47.9,
-      "winRate": 11.6,
+      "avgPlacement": 4.61,
+      "top4Rate": 47.6,
+      "winRate": 11.5,
       "pickRate": 0,
       "sampleCount": 0,
       "dataBasis": "riot_api_hidden",
@@ -17291,9 +18722,9 @@
       "rarity": "gold",
       "category": "combat",
       "tier": "C",
-      "avgPlacement": 4.61,
-      "top4Rate": 47.6,
-      "winRate": 11.5,
+      "avgPlacement": 4.62,
+      "top4Rate": 47.4,
+      "winRate": 11.4,
       "pickRate": 0,
       "sampleCount": 0,
       "dataBasis": "riot_api_hidden",
@@ -17343,9 +18774,9 @@
       "rarity": "gold",
       "category": "combat",
       "tier": "C",
-      "avgPlacement": 4.61,
-      "top4Rate": 47.6,
-      "winRate": 11.5,
+      "avgPlacement": 4.62,
+      "top4Rate": 47.4,
+      "winRate": 11.4,
       "pickRate": 0,
       "sampleCount": 0,
       "dataBasis": "riot_api_hidden",
@@ -23482,10 +24913,10 @@
       ]
     },
     {
-      "apiName": "DA_Taric19",
-      "name": "Taric",
-      "cost": 1,
-      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Taric19.png",
+      "apiName": "DA_Swain19",
+      "name": "Swain",
+      "cost": 3,
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Swain19.png",
       "traits": [
         "Dũng Sĩ",
         "Beach Pop"
@@ -26043,7 +27474,278 @@
           "winRate": 8.9
         }
       ],
-      "bestItems": []
+      "bestItems": [
+        {
+          "apiName": "DA_ThiefsGloves",
+          "name": "Găng Đạo Tặc",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_ThiefsGloves.png",
+          "sampleCount": 18,
+          "avgPlacement": 4.78,
+          "delta": -0.14
+        },
+        {
+          "apiName": "DA_TitansResolve",
+          "name": "Quyền Năng Khổng Lồ",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_TitansResolve.png",
+          "sampleCount": 32,
+          "avgPlacement": 4.84,
+          "delta": -0.08
+        },
+        {
+          "apiName": "DA_HandOfJustice",
+          "name": "Bàn Tay Công Lý",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_HandOfJustice.png",
+          "sampleCount": 61,
+          "avgPlacement": 5.03,
+          "delta": 0.11
+        },
+        {
+          "apiName": "DA_InfinityEdge",
+          "name": "Vô Cực Kiếm",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_InfinityEdge.png",
+          "sampleCount": 32,
+          "avgPlacement": 5.03,
+          "delta": 0.11
+        },
+        {
+          "apiName": "DA_GargoyleStoneplate",
+          "name": "Thú Tượng Thạch Giáp",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_GargoyleStoneplate.png",
+          "sampleCount": 24,
+          "avgPlacement": 5.04,
+          "delta": 0.12
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Ezreal19",
+      "name": "Ezreal",
+      "cost": 2,
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ezreal19.png",
+      "traits": [
+        "Encore",
+        "Heartsteel"
+      ],
+      "tier": "F",
+      "sampleCount": 950,
+      "pickRate": 3.9,
+      "avgPlacement": 5.01,
+      "top4Rate": 39.1,
+      "winRate": 8.9,
+      "threeStarRate": 7.7,
+      "starBreakdown": [
+        {
+          "star": 1,
+          "sampleCount": 322,
+          "avgPlacement": 5.47,
+          "top4Rate": 32.3,
+          "winRate": 6.5
+        },
+        {
+          "star": 2,
+          "sampleCount": 555,
+          "avgPlacement": 4.8,
+          "top4Rate": 41.8,
+          "winRate": 10.3
+        },
+        {
+          "star": 3,
+          "sampleCount": 73,
+          "avgPlacement": 4.66,
+          "top4Rate": 47.9,
+          "winRate": 9.6
+        }
+      ],
+      "bestItems": [
+        {
+          "apiName": "DA_InfinityEdge",
+          "name": "Vô Cực Kiếm",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_InfinityEdge.png",
+          "sampleCount": 54,
+          "avgPlacement": 4.69,
+          "delta": -0.32
+        },
+        {
+          "apiName": "DA_SpearOfShojin",
+          "name": "Ngọn Giáo Shojin",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SpearOfShojin.png",
+          "sampleCount": 31,
+          "avgPlacement": 4.84,
+          "delta": -0.17
+        },
+        {
+          "apiName": "DA_LastWhisper",
+          "name": "Cung Xanh",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_LastWhisper.png",
+          "sampleCount": 37,
+          "avgPlacement": 5.19,
+          "delta": 0.18
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Kobuko19",
+      "name": "Kobuko",
+      "cost": 1,
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kobuko19.png",
+      "traits": [
+        "Hát Chính",
+        "Hyperpop"
+      ],
+      "tier": "F",
+      "sampleCount": 284,
+      "pickRate": 1.2,
+      "avgPlacement": 5.09,
+      "top4Rate": 39.1,
+      "winRate": 10.6,
+      "threeStarRate": 91.2,
+      "starBreakdown": [
+        {
+          "star": 1,
+          "sampleCount": 3,
+          "avgPlacement": 6,
+          "top4Rate": 33.3,
+          "winRate": 0
+        },
+        {
+          "star": 2,
+          "sampleCount": 21,
+          "avgPlacement": 6.71,
+          "top4Rate": 19,
+          "winRate": 0
+        },
+        {
+          "star": 3,
+          "sampleCount": 259,
+          "avgPlacement": 4.95,
+          "top4Rate": 40.5,
+          "winRate": 11.6
+        }
+      ],
+      "bestItems": [
+        {
+          "apiName": "DA_SteraksGage",
+          "name": "Móng Vuốt Sterak",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SteraksGage.png",
+          "sampleCount": 10,
+          "avgPlacement": 4.3,
+          "delta": -0.79
+        },
+        {
+          "apiName": "DA_Crownguard",
+          "name": "Vương Miện Hoàng Gia",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Crownguard.png",
+          "sampleCount": 64,
+          "avgPlacement": 4.44,
+          "delta": -0.65
+        },
+        {
+          "apiName": "DA_GargoyleStoneplate",
+          "name": "Thú Tượng Thạch Giáp",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_GargoyleStoneplate.png",
+          "sampleCount": 243,
+          "avgPlacement": 4.97,
+          "delta": -0.12
+        },
+        {
+          "apiName": "DA_SpiritVisage",
+          "name": "Giáp Tâm Linh",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SpiritVisage.png",
+          "sampleCount": 147,
+          "avgPlacement": 5.02,
+          "delta": -0.07
+        },
+        {
+          "apiName": "DA_BrambleVest",
+          "name": "Áo Choàng Gai",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_BrambleVest.png",
+          "sampleCount": 17,
+          "avgPlacement": 4.88,
+          "delta": -0.21
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Tristana19",
+      "name": "Tristana",
+      "cost": 2,
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Tristana19.png",
+      "traits": [
+        "Hyperpop",
+        "Hitmaker"
+      ],
+      "tier": "F",
+      "sampleCount": 308,
+      "pickRate": 1.3,
+      "avgPlacement": 5.16,
+      "top4Rate": 35.7,
+      "winRate": 10.1,
+      "threeStarRate": 47.7,
+      "starBreakdown": [
+        {
+          "star": 1,
+          "sampleCount": 24,
+          "avgPlacement": 5.58,
+          "top4Rate": 20.8,
+          "winRate": 12.5
+        },
+        {
+          "star": 2,
+          "sampleCount": 137,
+          "avgPlacement": 5.61,
+          "top4Rate": 27,
+          "winRate": 6.6
+        },
+        {
+          "star": 3,
+          "sampleCount": 147,
+          "avgPlacement": 4.68,
+          "top4Rate": 46.3,
+          "winRate": 12.9
+        }
+      ],
+      "bestItems": [
+        {
+          "apiName": "DA_Deathblade",
+          "name": "Kiếm Tử Thần",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Deathblade.png",
+          "sampleCount": 14,
+          "avgPlacement": 3.5,
+          "delta": -1.66
+        },
+        {
+          "apiName": "DA_Swiftstriker19_Emblem",
+          "name": "Ấn Tốc Kích",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Swiftstriker19_Emblem.png",
+          "sampleCount": 9,
+          "avgPlacement": 3.56,
+          "delta": -1.6
+        },
+        {
+          "apiName": "DA_RedBuff",
+          "name": "Bùa Đỏ",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_RedBuff.png",
+          "sampleCount": 9,
+          "avgPlacement": 4.44,
+          "delta": -0.72
+        },
+        {
+          "apiName": "DA_GuinsoosRageblade",
+          "name": "Cuồng Đao Guinsoo",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_GuinsoosRageblade.png",
+          "sampleCount": 9,
+          "avgPlacement": 5.22,
+          "delta": 0.06
+        },
+        {
+          "apiName": "DA_InfinityEdge",
+          "name": "Vô Cực Kiếm",
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_InfinityEdge.png",
+          "sampleCount": 19,
+          "avgPlacement": 5.89,
+          "delta": 0.73
+        }
+      ]
     },
     {
       "apiName": "DA_Ezreal19",
@@ -28368,6 +30070,59 @@
       ]
     },
     {
+      "apiName": "DA_Quicksilver",
+      "name": "Áo Choàng Thủy Ngân",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Quicksilver.png",
+      "composition": [
+        "DA_Component_NegatronCloak",
+        "DA_Component_SparringGloves"
+      ],
+      "tier": "S",
+      "sampleCount": 1993,
+      "pickRate": 8.2,
+      "avgPlacement": 4.04,
+      "top4Rate": 58.6,
+      "winRate": 15.9,
+      "bestHolders": [
+        {
+          "apiName": "DA_Graves19",
+          "name": "Graves",
+          "cost": 4,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Graves19.png",
+          "sampleCount": 302,
+          "avgPlacement": 3.87,
+          "delta": -0.22
+        },
+        {
+          "apiName": "DA_Mordekaiser19",
+          "name": "Mordekaiser",
+          "cost": 5,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mordekaiser19.png",
+          "sampleCount": 215,
+          "avgPlacement": 4.63,
+          "delta": 0.11
+        },
+        {
+          "apiName": "DA_Smeech19",
+          "name": "Smeech",
+          "cost": 7,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Smeech19.png",
+          "sampleCount": 157,
+          "avgPlacement": 2.99,
+          "delta": -0.11
+        },
+        {
+          "apiName": "DA_Pyke19",
+          "name": "Pyke",
+          "cost": 5,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Pyke19.png",
+          "sampleCount": 132,
+          "avgPlacement": 4.02,
+          "delta": -0.22
+        }
+      ]
+    },
+    {
       "apiName": "DA_GiantSlayer",
       "name": "Diệt Khổng Lồ",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_GiantSlayer.png",
@@ -28566,8 +30321,8 @@
           "delta": 0.02
         },
         {
-          "apiName": "DA_Zac19",
-          "name": "Zac",
+          "apiName": "DA_Aurora19",
+          "name": "Aurora",
           "cost": 4,
           "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zac19.png",
           "sampleCount": 194,
@@ -31729,8 +33484,120 @@
           "delta": 0.17
         },
         {
-          "apiName": "DA_Kaisa19",
-          "name": "Kai'Sa",
+          "apiName": "DA_Kayle19",
+          "name": "Kayle",
+          "cost": 4,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kayle19.png",
+          "sampleCount": 35,
+          "avgPlacement": 4.31,
+          "delta": -0.14
+        },
+        {
+          "apiName": "DA_Aurora19",
+          "name": "Aurora",
+          "cost": 4,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Aurora19.png",
+          "sampleCount": 35,
+          "avgPlacement": 4.31,
+          "delta": 0.07
+        },
+        {
+          "apiName": "DA_Yuumi19",
+          "name": "Yuumi",
+          "cost": 4,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yuumi19.png",
+          "sampleCount": 14,
+          "avgPlacement": 4.71,
+          "delta": 0.17
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Artifact_VoidGauntlet",
+      "name": "Găng Hư Không",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_VoidGauntlet.png",
+      "composition": [],
+      "tier": "B",
+      "sampleCount": 93,
+      "pickRate": 0.4,
+      "avgPlacement": 4.41,
+      "top4Rate": 51.6,
+      "winRate": 10.8,
+      "bestHolders": [
+        {
+          "apiName": "DA_Nasus19",
+          "name": "Nasus",
+          "cost": 2,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Nasus19.png",
+          "sampleCount": 11,
+          "avgPlacement": 4.73,
+          "delta": 0.28
+        },
+        {
+          "apiName": "DA_Yorick19",
+          "name": "Yorick",
+          "cost": 4,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yorick19.png",
+          "sampleCount": 11,
+          "avgPlacement": 4.45,
+          "delta": 0.07
+        },
+        {
+          "apiName": "DA_Garen19",
+          "name": "Garen",
+          "cost": 4,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Garen19.png",
+          "sampleCount": 8,
+          "avgPlacement": 5.38,
+          "delta": 0.82
+        },
+        {
+          "apiName": "DA_Zac19",
+          "name": "Zac",
+          "cost": 4,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zac19.png",
+          "sampleCount": 8,
+          "avgPlacement": 3.75,
+          "delta": -0.62
+        }
+      ]
+    },
+    {
+      "apiName": "DA_TacticiansCape",
+      "name": "Áo Choàng Chiến Thuật",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_TacticiansCape.png",
+      "composition": [
+        "DA_Component_Spatula",
+        "DA_Component_FryingPan"
+      ],
+      "tier": "B",
+      "sampleCount": 360,
+      "pickRate": 1.5,
+      "avgPlacement": 4.42,
+      "top4Rate": 50.8,
+      "winRate": 14.4,
+      "bestHolders": [
+        {
+          "apiName": "DA_Lucian19",
+          "name": "Lucian",
+          "cost": 2,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lucian19.png",
+          "sampleCount": 51,
+          "avgPlacement": 4.51,
+          "delta": -0.13
+        },
+        {
+          "apiName": "DA_Gnar19",
+          "name": "Gnar",
+          "cost": 1,
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Gnar19.png",
+          "sampleCount": 23,
+          "avgPlacement": 4.3,
+          "delta": -0.05
+        },
+        {
+          "apiName": "DA_Bard19",
+          "name": "Bard",
           "cost": 3,
           "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kaisa19.png",
           "sampleCount": 8,
@@ -33426,9 +35293,9 @@
       "winRate": 25.8
     },
     {
-      "apiName": "DA_Nunu19_UniqueTrait",
-      "name": "Disco",
-      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Nunu19_UniqueTrait.png",
+      "apiName": "DA_Nidalee19_UniqueTrait",
+      "name": "Mariachi",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Nidalee19_UniqueTrait.png",
       "numUnits": 1,
       "style": 3,
       "tier": "S",
@@ -33764,11 +35631,11 @@
       "winRate": 10.3
     },
     {
-      "apiName": "DA_Heartsteel19",
-      "name": "Heartsteel",
-      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Heartsteel19.png",
+      "apiName": "DA_Amumu19_UniqueTrait",
+      "name": "Emo",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Amumu19_UniqueTrait.png",
       "numUnits": 1,
-      "style": 1,
+      "style": 3,
       "tier": "A",
       "sampleCount": 9872,
       "pickRate": 37.7,
