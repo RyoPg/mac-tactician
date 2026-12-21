@@ -420,7 +420,7 @@ export class CDragonService {
       allSetsTraits[setNum][apiName] = {
         apiName,
         name,
-        iconUrl: `${base}/img/tft-trait/${imgFile}`,
+        iconUrl: `${base}/img/tft-trait/${encodeURIComponent(imgFile)}`,
         effects:
           existing?.effects?.length
             ? existing.effects
@@ -451,7 +451,7 @@ export class CDragonService {
         name,
         cost: cost >= 1 && cost <= 7 ? cost : 1,
         traits: existing?.traits || [],
-        iconUrl: `${base}/img/tft-champion/${imgFile}`,
+        iconUrl: `${base}/img/tft-champion/${encodeURIComponent(imgFile)}`,
         role: existing?.role || null,
         teamPlannerCode: existing?.teamPlannerCode || null,
       };
@@ -497,7 +497,7 @@ export class CDragonService {
       items[apiName] = {
         apiName,
         name,
-        iconUrl: `${base}/img/tft-item/${imgFile}`,
+        iconUrl: `${base}/img/tft-item/${encodeURIComponent(imgFile)}`,
         composition: recipe,
         isCraftable,
         isEmblem,
@@ -526,7 +526,7 @@ export class CDragonService {
             apiName,
             name,
             description: desc || existing?.description || '',
-            iconUrl: `${base}/img/tft-augment/${imgFile}`,
+            iconUrl: `${base}/img/tft-augment/${encodeURIComponent(imgFile)}`,
             rarity: existing?.rarity || this.detectAugmentRarity(apiName, name, desc),
             category: detected.category,
             associatedTraitApi: detected.associatedTraitApi,

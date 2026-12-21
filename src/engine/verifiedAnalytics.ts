@@ -244,6 +244,7 @@ export function enrichCDragonFromMatches(
     }
 
     const emblemApi = `${traitApi}_Emblem`;
+    const emblemBase = traitApi.toLowerCase().replace(/19$/, '');
     const rows: Array<{ cols: number[]; y: number }> = [];
 
     for (const m of matches) {
@@ -256,7 +257,8 @@ export function enrichCDragonFromMatches(
           const idx = champIdx.get(u.character_id);
           if (idx !== undefined) uSet.add(idx);
           for (const it of u.itemNames || []) {
-            if (it === emblemApi || it.toLowerCase().includes('emblem')) {
+            const il = it.toLowerCase();
+            if (it === emblemApi || (il.includes('emblem') && il.includes(emblemBase))) {
               hasEmblem = true;
             }
           }
@@ -274,7 +276,8 @@ export function enrichCDragonFromMatches(
         for (const c of r.cols) colToRows[c].push(ri);
       });
 
-      for (let iter = 0; iter < 28; iter++) {
+      for (let iter = 0; iter < 120; iter++) {
+        let maxDelta = 0;
         for (let j = 0; j < N; j++) {
           const rList = colToRows[j];
           if (rList.length < 3) continue;
@@ -284,9 +287,11 @@ export function enrichCDragonFromMatches(
           const delta = nextVal - x[j];
           if (Math.abs(delta) > 1e-6) {
             x[j] = nextVal;
+            maxDelta = Math.max(maxDelta, Math.abs(delta));
             for (const ri of rList) residuals[ri] -= delta;
           }
         }
+        if (maxDelta < 1e-4) break;
       }
 
       for (let j = 0; j < N; j++) {

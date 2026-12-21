@@ -542,15 +542,16 @@ export const TeamBuilderView: React.FC<Props> = ({
               {copiedShare ? 'Đã Chép!' : 'Sao Chép Liên Kết'}
             </button>
 
-            <button
-              type="button"
-              disabled={!teamPlannerCode}
-              onClick={copyPlanner}
-              className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#1B1D21] hover:bg-[#2A2E35] border border-[#30343B] text-[#E6E8EB] text-xs font-medium disabled:opacity-40 transition cursor-pointer"
-            >
-              {copiedPlanner ? <Check className="w-3.5 h-3.5 text-[#4ADE80]" /> : <Copy className="w-3.5 h-3.5 text-[#9AA0A8]" />}
-              {copiedPlanner ? 'Đã Chép Mã!' : 'Chép Mã Team Planner'}
-            </button>
+            {teamPlannerCode && (
+              <button
+                type="button"
+                onClick={copyPlanner}
+                className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#1B1D21] hover:bg-[#2A2E35] border border-[#30343B] text-[#E6E8EB] text-xs font-medium transition cursor-pointer"
+              >
+                {copiedPlanner ? <Check className="w-3.5 h-3.5 text-[#4ADE80]" /> : <Copy className="w-3.5 h-3.5 text-[#9AA0A8]" />}
+                {copiedPlanner ? 'Đã Chép Mã!' : 'Chép Mã Team Planner'}
+              </button>
+            )}
           </div>
         </div>
 
