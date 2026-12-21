@@ -39,22 +39,22 @@ interface Props {
 }
 
 const COST_BORDER: Record<number, string> = {
-  1: 'border-slate-400',
-  2: 'border-emerald-400',
-  3: 'border-sky-400',
-  4: 'border-fuchsia-500',
-  5: 'border-amber-400 shadow-sm shadow-amber-500/30',
-  7: 'border-cyan-300 shadow-sm shadow-cyan-400/30',
+  1: 'border-slate-400/80',
+  2: 'border-[#34D399]/90',
+  3: 'border-[#38BDF8]/90',
+  4: 'border-fuchsia-400/90',
+  5: 'border-[#F5B942] shadow-sm shadow-[#F5B942]/25',
+  7: 'border-cyan-300 shadow-sm shadow-cyan-400/25',
 };
 
 const TRAIT_BADGE_STYLE: Record<number, string> = {
-  0: 'bg-slate-900/80 border-slate-800 text-slate-500',
-  1: 'bg-amber-950/60 border-amber-700/70 text-amber-200',
-  2: 'bg-slate-700/70 border-slate-400/60 text-slate-100',
-  3: 'bg-orange-500/20 border-orange-400/70 text-orange-200',
-  4: 'bg-amber-500/20 border-amber-400/80 text-amber-300',
-  5: 'bg-fuchsia-500/25 border-cyan-300/80 text-cyan-200',
-  6: 'bg-fuchsia-500/25 border-cyan-300/80 text-cyan-200',
+  0: 'bg-[#0B0F17]/80 border-[#1F293B] text-slate-500',
+  1: 'bg-amber-950/55 border-amber-700/50 text-amber-200',
+  2: 'bg-slate-700/60 border-slate-500/45 text-slate-100',
+  3: 'bg-orange-500/15 border-orange-400/50 text-orange-200',
+  4: 'bg-[#F5B942]/15 border-[#F5B942]/50 text-[#F5B942]',
+  5: 'bg-fuchsia-500/20 border-cyan-300/60 text-cyan-200',
+  6: 'bg-fuchsia-500/20 border-cyan-300/60 text-cyan-200',
 };
 
 function encodeBuildParam(board: Record<number, BuilderSlot>): string {
@@ -429,11 +429,11 @@ export const TeamBuilderView: React.FC<Props> = ({
   return (
     <div className="space-y-4">
       {/* Head-to-Head Combat Win% Simulator Banner */}
-      <section className="bg-gradient-to-br from-[#131b2a] via-[#121722] to-[#1d1424] border border-amber-500/35 rounded-xl p-4 shadow-xl space-y-3">
+      <section className="obsidian-card rounded-xl p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Swords className="w-4 h-4 text-amber-400" />
-            <h2 className="text-sm font-extrabold text-white">
+            <Swords className="w-4 h-4 text-[#F5B942]" />
+            <h2 className="text-sm font-bold text-slate-50 tracking-tight">
               Mô Phỏng Đối Đầu
             </h2>
           </div>
@@ -441,60 +441,60 @@ export const TeamBuilderView: React.FC<Props> = ({
           <button
             type="button"
             onClick={() => setVsMode((v) => !v)}
-            className="px-2.5 py-1 rounded-lg bg-[#0b0e14] border border-slate-700 text-xs text-slate-300 hover:text-white cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-[#0B0F17] border border-[#1F293B] text-xs text-slate-300 hover:text-slate-100 hover:border-slate-600 transition cursor-pointer"
           >
-            {vsMode ? 'Thu gọn bảng đối đầu' : 'Mở bảng đối đầu Đội Tôi vs Địch'}
+            {vsMode ? 'Thu gọn bảng đối đầu' : 'Mở bảng đối đầu'}
           </button>
         </div>
 
         {vsMode && (
           <div className="space-y-3">
             {/* Win Probability Bar */}
-            <div className="bg-[#0b0e14] border border-slate-800 rounded-xl p-3 space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold">
+            <div className="bg-[#0B0F17] border border-[#1F293B] rounded-xl p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-semibold flex-wrap gap-2 tabular-nums">
                 <div className="flex items-center gap-2">
-                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                  <span className="text-emerald-300">ĐỘI HÌNH TÔI ({myCount} tướng)</span>
-                  <span className="text-lg font-black text-white">{headToHead.winRate.toFixed(1)}%</span>
+                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#34D399]" />
+                  <span className="text-[#34D399]">ĐỘI HÌNH TÔI ({myCount} tướng)</span>
+                  <span className="text-lg font-extrabold text-slate-50">{headToHead.winRate.toFixed(1)}%</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-lg font-black text-white">{enemyWinRate.toFixed(1)}%</span>
-                  <span className="text-rose-300">ĐỘI HÌNH ĐỊCH ({enemyCount} tướng)</span>
-                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-rose-500" />
+                  <span className="text-lg font-extrabold text-slate-50">{enemyWinRate.toFixed(1)}%</span>
+                  <span className="text-[#FB7185]">ĐỘI HÌNH ĐỊCH ({enemyCount} tướng)</span>
+                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#FB7185]" />
                 </div>
               </div>
 
-              <div className="w-full h-3.5 rounded-full bg-rose-500/80 overflow-hidden flex">
+              <div className="w-full h-3 rounded-full bg-[#FB7185]/70 overflow-hidden flex">
                 <div
                   style={{ width: `${headToHead.winRate}%` }}
-                  className="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-300"
+                  className="h-full bg-gradient-to-r from-[#34D399] to-teal-300 transition-all duration-300"
                 />
               </div>
 
               {/* Factor Breakdown: Units+Stars, Items, Traits */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px]">
-                <div className="bg-[#121722] border border-slate-800/80 rounded-lg px-3 py-1.5 flex items-center justify-between">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px] tabular-nums">
+                <div className="bg-[#131926] border border-[#1F293B] rounded-lg px-3 py-1.5 flex items-center justify-between">
                   <span className="text-slate-400">Tướng & Cấp Sao:</span>
                   <span>
-                    <strong className="text-emerald-300">{headToHead.breakdown.myUnitsPower}</strong>
+                    <strong className="text-[#34D399]">{headToHead.breakdown.myUnitsPower}</strong>
                     <span className="text-slate-500 mx-1">vs</span>
-                    <strong className="text-rose-300">{headToHead.breakdown.enemyUnitsPower}</strong>
+                    <strong className="text-[#FB7185]">{headToHead.breakdown.enemyUnitsPower}</strong>
                   </span>
                 </div>
-                <div className="bg-[#121722] border border-slate-800/80 rounded-lg px-3 py-1.5 flex items-center justify-between">
+                <div className="bg-[#131926] border border-[#1F293B] rounded-lg px-3 py-1.5 flex items-center justify-between">
                   <span className="text-slate-400">Trang bị mang:</span>
                   <span>
-                    <strong className="text-emerald-300">{headToHead.breakdown.myItemsPower}</strong>
+                    <strong className="text-[#34D399]">{headToHead.breakdown.myItemsPower}</strong>
                     <span className="text-slate-500 mx-1">vs</span>
-                    <strong className="text-rose-300">{headToHead.breakdown.enemyItemsPower}</strong>
+                    <strong className="text-[#FB7185]">{headToHead.breakdown.enemyItemsPower}</strong>
                   </span>
                 </div>
-                <div className="bg-[#121722] border border-slate-800/80 rounded-lg px-3 py-1.5 flex items-center justify-between">
+                <div className="bg-[#131926] border border-[#1F293B] rounded-lg px-3 py-1.5 flex items-center justify-between">
                   <span className="text-slate-400">Tộc / Hệ kích hoạt:</span>
                   <span>
-                    <strong className="text-emerald-300">{headToHead.breakdown.myTraitsPower}</strong>
+                    <strong className="text-[#34D399]">{headToHead.breakdown.myTraitsPower}</strong>
                     <span className="text-slate-500 mx-1">vs</span>
-                    <strong className="text-rose-300">{headToHead.breakdown.enemyTraitsPower}</strong>
+                    <strong className="text-[#FB7185]">{headToHead.breakdown.enemyTraitsPower}</strong>
                   </span>
                 </div>
               </div>
@@ -507,17 +507,17 @@ export const TeamBuilderView: React.FC<Props> = ({
                   setEditingSide('my');
                   setSelectedCell(null);
                 }}
-                className={`p-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 cursor-pointer transition ${
+                className={`p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 cursor-pointer transition ${
                   editingSide === 'my'
-                    ? 'bg-emerald-950/30 border-emerald-400/70 ring-1 ring-emerald-400/30'
-                    : 'bg-[#0b0e14]/80 border-slate-800 hover:border-slate-700'
+                    ? 'bg-[#0C241E]/55 border-[#34D399]/60 ring-1 ring-[#34D399]/25'
+                    : 'bg-[#0B0F17] border-[#1F293B] hover:border-slate-600'
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-emerald-500 text-slate-950 text-[11px] font-black">
+                  <span className="px-2 py-0.5 rounded bg-[#34D399] text-[#0B0F17] text-[11px] font-bold">
                     ĐỘI TÔI
                   </span>
-                  <span className="text-xs text-slate-200 font-semibold">
+                  <span className="text-xs text-slate-200 font-medium">
                     {editingSide === 'my' ? 'Đang chỉnh sửa sân này' : 'Bấm để chỉnh Đội Tôi'}
                   </span>
                 </div>
@@ -528,7 +528,7 @@ export const TeamBuilderView: React.FC<Props> = ({
                     const found = comps.find((c) => c.id === e.target.value);
                     if (found) loadMetaCompToSide(found, 'my');
                   }}
-                  className="bg-[#121722] border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-emerald-300 outline-none max-w-[210px]"
+                  className="bg-[#131926] border border-[#1F293B] rounded-lg px-2 py-1 text-[11px] text-[#34D399] outline-none max-w-[210px]"
                 >
                   <option value="">+ Nạp bài Meta cho Đội Tôi...</option>
                   {comps.map((c) => (
@@ -544,17 +544,17 @@ export const TeamBuilderView: React.FC<Props> = ({
                   setEditingSide('enemy');
                   setSelectedCell(null);
                 }}
-                className={`p-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 cursor-pointer transition ${
+                className={`p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 cursor-pointer transition ${
                   editingSide === 'enemy'
-                    ? 'bg-rose-950/35 border-rose-400/70 ring-1 ring-rose-400/30'
-                    : 'bg-[#0b0e14]/80 border-slate-800 hover:border-slate-700'
+                    ? 'bg-[#2B141C]/55 border-[#FB7185]/60 ring-1 ring-[#FB7185]/25'
+                    : 'bg-[#0B0F17] border-[#1F293B] hover:border-slate-600'
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-rose-500 text-white text-[11px] font-black">
+                  <span className="px-2 py-0.5 rounded bg-[#FB7185] text-[#0B0F17] text-[11px] font-bold">
                     ĐỘI ĐỊCH
                   </span>
-                  <span className="text-xs text-slate-200 font-semibold">
+                  <span className="text-xs text-slate-200 font-medium">
                     {editingSide === 'enemy' ? 'Đang chỉnh sửa sân Địch' : 'Bấm để chỉnh Đội Địch'}
                   </span>
                 </div>
@@ -565,7 +565,7 @@ export const TeamBuilderView: React.FC<Props> = ({
                     const found = comps.find((c) => c.id === e.target.value);
                     if (found) loadMetaCompToSide(found, 'enemy');
                   }}
-                  className="bg-[#121722] border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-rose-300 outline-none max-w-[210px]"
+                  className="bg-[#131926] border border-[#1F293B] rounded-lg px-2 py-1 text-[11px] text-[#FB7185] outline-none max-w-[210px]"
                 >
                   <option value="">+ Nạp bài Meta cho Đội Địch...</option>
                   {comps.map((c) => (
@@ -581,19 +581,19 @@ export const TeamBuilderView: React.FC<Props> = ({
       </section>
 
       {/* Top Toolbar for Currently Selected Board */}
-      <div className="bg-[#121722] border border-slate-800/80 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div className="obsidian-card rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5 flex-wrap">
           <span
-            className={`px-2 py-0.5 rounded text-xs font-black ${
+            className={`px-2 py-0.5 rounded text-xs font-bold ${
               editingSide === 'my'
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                ? 'bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/35'
+                : 'bg-[#FB7185]/15 text-[#FB7185] border border-[#FB7185]/35'
             }`}
           >
             {editingSide === 'my' ? 'SÂN ĐỘI TÔI' : 'SÂN ĐỘI ĐỊCH'}
           </span>
-          <span className="text-sm font-extrabold text-white">
-            {placedEntries.length}/10 tướng • Giá trị bàn cờ: {totalGoldCost} vàng
+          <span className="text-sm font-bold text-slate-50 tabular-nums">
+            {placedEntries.length}/10 tướng • {totalGoldCost} vàng
           </span>
         </div>
 
@@ -602,7 +602,7 @@ export const TeamBuilderView: React.FC<Props> = ({
             <button
               type="button"
               onClick={copyPlanner}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-300 text-xs font-semibold cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold transition cursor-pointer"
             >
               {copiedPlanner ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               {copiedPlanner ? 'Đã chép mã!' : 'Chép Mã Team Planner'}
@@ -613,7 +613,7 @@ export const TeamBuilderView: React.FC<Props> = ({
             type="button"
             disabled={Object.keys(myBoard).length === 0}
             onClick={copyShareBuild}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold disabled:opacity-40 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#34D399]/15 hover:bg-[#34D399]/25 border border-[#34D399]/30 text-[#34D399] text-xs font-semibold disabled:opacity-40 transition cursor-pointer"
           >
             {copiedShare ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5" />}
             {copiedShare ? 'Đã chép link chia sẻ!' : 'Chia sẻ link Đội Tôi'}
@@ -626,7 +626,7 @@ export const TeamBuilderView: React.FC<Props> = ({
               setBoard({});
               setSelectedCell(null);
             }}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold disabled:opacity-40 cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FB7185]/15 hover:bg-[#FB7185]/25 text-[#FB7185] text-xs font-semibold disabled:opacity-40 transition cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
             Xóa sân này
@@ -637,14 +637,14 @@ export const TeamBuilderView: React.FC<Props> = ({
       {/* Main Builder Grid: Synergies + 4x7 Arena + Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Left 3 cols: Live Trait Synergies */}
-        <div className="lg:col-span-3 bg-[#121722] border border-slate-800/80 rounded-xl p-3.5 space-y-2">
-          <div className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            Tộc / Hệ Kích Hoạt ({activeSynergies.filter((s) => s.style > 0).length})
+        <div className="lg:col-span-3 obsidian-card rounded-xl p-3.5 space-y-2.5">
+          <div className="text-xs font-semibold text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-[#F5B942]" />
+            Tộc / Hệ ({activeSynergies.filter((s) => s.style > 0).length})
           </div>
 
           {activeSynergies.length === 0 ? (
-            <div className="text-xs text-slate-500 py-6 text-center">
+            <div className="text-xs text-slate-500 py-6 text-center leading-relaxed">
               Chọn tướng bên dưới để đặt lên bàn cờ và tính mốc Tộc/Hệ tự động.
             </div>
           ) : (
@@ -668,9 +668,9 @@ export const TeamBuilderView: React.FC<Props> = ({
                         }`}
                       />
                     )}
-                    <span className="font-semibold truncate">{syn.name}</span>
+                    <span className="font-medium truncate">{syn.name}</span>
                   </div>
-                  <span className="font-bold shrink-0 ml-2">
+                  <span className="font-bold shrink-0 ml-2 tabular-nums">
                     {syn.count}
                     {syn.nextBp ? `/${syn.nextBp}` : ''}
                   </span>
@@ -682,8 +682,8 @@ export const TeamBuilderView: React.FC<Props> = ({
 
         {/* Center 6 cols: Interactive 4x7 Hex Arena */}
         <div
-          className={`lg:col-span-6 bg-[#121722] border rounded-xl p-4 flex flex-col items-center justify-center ${
-            editingSide === 'my' ? 'border-emerald-500/35' : 'border-rose-500/35'
+          className={`lg:col-span-6 obsidian-card rounded-xl p-4 flex flex-col items-center justify-center ${
+            editingSide === 'my' ? 'border-[#34D399]/35' : 'border-[#FB7185]/35'
           }`}
         >
           <div className="space-y-2 overflow-x-auto max-w-full py-1">
@@ -712,20 +712,20 @@ export const TeamBuilderView: React.FC<Props> = ({
                       }
                       className={`relative w-11 h-11 sm:w-13 sm:h-13 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer transition ${
                         isSelected
-                          ? 'ring-2 ring-amber-400 scale-105 z-10'
+                          ? 'ring-2 ring-[#F5B942] scale-105 z-10'
                           : ''
                       } ${
                         ch
                           ? `border-2 bg-slate-900 ${COST_BORDER[ch.cost] || COST_BORDER[1]}`
-                          : 'border border-slate-800 bg-[#0b0e14]/90 hover:border-slate-600'
+                          : 'border border-[#1F293B] bg-[#0B0F17]/90 hover:border-slate-600'
                       }`}
                     >
                       {ch && slot && (
                         <>
                           <span
-                            className={`absolute -top-2 left-1/2 -translate-x-1/2 px-1 rounded bg-slate-950 text-[9px] font-black z-10 ${
+                            className={`absolute -top-2 left-1/2 -translate-x-1/2 px-1 rounded bg-[#0B0F17] text-[9px] font-bold z-10 ${
                               slot.star === 3
-                                ? 'text-amber-400'
+                                ? 'text-[#F5B942]'
                                 : slot.star === 2
                                   ? 'text-slate-200'
                                   : 'text-amber-700'
@@ -753,7 +753,7 @@ export const TeamBuilderView: React.FC<Props> = ({
                                     key={`${itApi}_${i}`}
                                     src={im.iconUrl}
                                     alt={im.name}
-                                    className="w-3.5 h-3.5 rounded-[2px] border border-slate-950 bg-slate-900"
+                                    className="w-3.5 h-3.5 rounded-[2px] border border-[#0B0F17] bg-slate-900"
                                   />
                                 ) : null;
                               })}
@@ -770,7 +770,7 @@ export const TeamBuilderView: React.FC<Props> = ({
         </div>
 
         {/* Right 3 cols: Selected Unit Inspector */}
-        <div className="lg:col-span-3 bg-[#121722] border border-slate-800/80 rounded-xl p-3.5 flex flex-col justify-between">
+        <div className="lg:col-span-3 obsidian-card rounded-xl p-3.5 flex flex-col justify-between">
           {activeSlot && activeChamp && selectedCell !== null ? (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
@@ -779,18 +779,18 @@ export const TeamBuilderView: React.FC<Props> = ({
                     <img
                       src={activeChamp.iconUrl}
                       alt={activeChamp.name}
-                      className="w-10 h-10 rounded-lg border border-slate-700 object-cover"
+                      className="w-10 h-10 rounded-lg border border-[#1F293B] object-cover"
                     />
                   )}
                   <div>
-                    <div className="font-bold text-sm text-white">{activeChamp.name}</div>
-                    <div className="text-[11px] text-amber-300">{activeChamp.cost} vàng</div>
+                    <div className="font-semibold text-sm text-white">{activeChamp.name}</div>
+                    <div className="text-[11px] text-[#F5B942] tabular-nums">{activeChamp.cost} vàng</div>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => removeSlot(selectedCell)}
-                  className="p-1.5 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 cursor-pointer"
+                  className="p-1.5 rounded-lg bg-[#FB7185]/15 text-[#FB7185] hover:bg-[#FB7185]/25 cursor-pointer"
                   title="Gỡ tướng khỏi bàn cờ"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -800,7 +800,7 @@ export const TeamBuilderView: React.FC<Props> = ({
               {/* 1★ / 2★ / 3★ Selector */}
               <div className="space-y-1">
                 <div className="text-[11px] text-slate-400 flex items-center gap-1">
-                  <Star className="w-3 h-3 text-amber-400" />
+                  <Star className="w-3 h-3 text-[#F5B942]" />
                   Cấp bậc Sao của tướng:
                 </div>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -817,10 +817,10 @@ export const TeamBuilderView: React.FC<Props> = ({
                           },
                         }))
                       }
-                      className={`py-1.5 rounded-lg border text-xs font-black transition cursor-pointer ${
+                      className={`py-1.5 rounded-lg border text-xs font-bold transition cursor-pointer ${
                         activeSlot.star === st
-                          ? 'bg-amber-500 text-slate-950 border-amber-400'
-                          : 'bg-[#0b0e14] border-slate-700 text-slate-300 hover:border-slate-500'
+                          ? 'bg-[#F5B942] text-[#0B0F17] border-[#F5B942]'
+                          : 'bg-[#0B0F17] border-[#1F293B] text-slate-300 hover:border-slate-500'
                       }`}
                     >
                       {`${st}★`}
@@ -835,7 +835,7 @@ export const TeamBuilderView: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => setPickerTab('items')}
-                    className="text-amber-300 hover:underline cursor-pointer"
+                    className="text-[#F5B942] hover:underline cursor-pointer"
                   >
                     + Chọn đồ bên dưới
                   </button>
@@ -846,7 +846,7 @@ export const TeamBuilderView: React.FC<Props> = ({
                     return (
                       <div
                         key={`${itApi}_${idx}`}
-                        className="flex items-center justify-between bg-[#0b0e14] border border-slate-800 rounded-lg px-2 py-1 text-xs"
+                        className="flex items-center justify-between bg-[#0B0F17] border border-[#1F293B] rounded-lg px-2 py-1.5 text-xs"
                       >
                         <div className="flex items-center gap-1.5 truncate">
                           {im?.iconUrl && (
@@ -865,7 +865,7 @@ export const TeamBuilderView: React.FC<Props> = ({
                               },
                             }))
                           }
-                          className="text-slate-400 hover:text-rose-300 cursor-pointer"
+                          className="text-slate-400 hover:text-[#FB7185] cursor-pointer"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
@@ -876,7 +876,7 @@ export const TeamBuilderView: React.FC<Props> = ({
               </div>
             </div>
           ) : (
-            <div className="text-xs text-slate-500 py-8 text-center my-auto">
+            <div className="text-xs text-slate-500 py-8 text-center my-auto leading-relaxed">
               Bấm vào một tướng trên sân <strong>{editingSide === 'my' ? 'Đội Tôi' : 'Đội Địch'}</strong> để chỉnh{' '}
               <strong>1★ / 2★ / 3★</strong> và gắn <strong>Trang bị</strong>.
             </div>
@@ -885,15 +885,15 @@ export const TeamBuilderView: React.FC<Props> = ({
       </div>
 
       {/* Champion & Item Pool Picker */}
-      <div className="bg-[#121722] border border-slate-800/80 rounded-xl p-3.5 space-y-3">
+      <div className="obsidian-card rounded-xl p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex bg-[#0b0e14] p-1 rounded-lg border border-slate-800">
+          <div className="inline-flex bg-[#0B0F17] p-1 rounded-lg border border-[#1F293B] gap-0.5">
             <button
               type="button"
               onClick={() => setPickerTab('champions')}
-              className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
                 pickerTab === 'champions'
-                  ? 'bg-amber-500 text-slate-950'
+                  ? 'bg-[#F5B942] text-[#0B0F17]'
                   : 'text-slate-400 hover:text-slate-100'
               }`}
             >
@@ -902,9 +902,9 @@ export const TeamBuilderView: React.FC<Props> = ({
             <button
               type="button"
               onClick={() => setPickerTab('items')}
-              className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
                 pickerTab === 'items'
-                  ? 'bg-amber-500 text-slate-950'
+                  ? 'bg-[#F5B942] text-[#0B0F17]'
                   : 'text-slate-400 hover:text-slate-100'
               }`}
             >
@@ -921,22 +921,22 @@ export const TeamBuilderView: React.FC<Props> = ({
               placeholder={
                 pickerTab === 'champions' ? 'Tìm tướng hoặc tộc/hệ...' : 'Tìm trang bị để gắn...'
               }
-              className="w-full bg-[#0b0e14] border border-slate-800 focus:border-amber-500/70 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-100 outline-none"
+              className="w-full bg-[#0B0F17] border border-[#1F293B] focus:border-[#F5B942]/60 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-100 outline-none transition"
             />
           </div>
 
           {pickerTab === 'champions' && (
-            <div className="flex items-center gap-1 bg-[#0b0e14] p-1 rounded-lg border border-slate-800 flex-wrap">
+            <div className="flex items-center gap-1 bg-[#0B0F17] p-1 rounded-lg border border-[#1F293B] flex-wrap">
               {[0, 1, 2, 3, 4, 5, 7].map((c) => (
                 <button
                   key={c}
                   type="button"
                   onClick={() => setCostFilter(c)}
-                  className={`px-2 py-0.5 rounded text-xs font-semibold cursor-pointer ${
-                    costFilter === c ? 'bg-slate-700 text-white' : 'text-slate-400'
+                  className={`px-2 py-0.5 rounded text-xs font-semibold tabular-nums cursor-pointer transition ${
+                    costFilter === c ? 'bg-[#1F293B] text-slate-50' : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  {c === 0 ? 'Tất cả' : `${c} vàng`}
+                  {c === 0 ? 'Tất cả' : `${c}v`}
                 </button>
               ))}
             </div>
@@ -989,7 +989,7 @@ export const TeamBuilderView: React.FC<Props> = ({
                   src={it.iconUrl}
                   alt={it.name}
                   loading="lazy"
-                  className="w-10 h-10 rounded-lg border border-slate-700 bg-slate-900 group-hover:border-amber-400 transition"
+                  className="w-10 h-10 rounded-lg border border-[#1F293B] bg-slate-900 group-hover:border-[#F5B942] transition"
                 />
                 <span className="text-[9px] text-slate-300 truncate w-full text-center mt-0.5">
                   {it.name}

@@ -78,22 +78,22 @@ export const SyncStatusModal: React.FC<Props> = ({
     progress.status === 'clustering';
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#121722] border border-slate-700/80 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-[#131926] border border-[#1F293B] rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#1F293B]">
           <div>
-            <h2 className="text-base font-bold text-slate-100">
-              Trung tâm Dữ liệu Đội hình Liên tục (Riot API & Auto-Sync)
+            <h2 className="text-base font-bold text-slate-50">
+              Cấu hình Riot API & Đồng bộ
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              Tự động quét trận Thách Đấu / Cao Thủ mới nhất và gom cụm thành bảng Meta
+              Tự động quét trận Thách Đấu / Cao Thủ mới nhất và cập nhật Meta
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-slate-200 cursor-pointer"
+            className="p-1.5 rounded-lg hover:bg-[#192132] text-slate-400 hover:text-slate-200 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -102,19 +102,19 @@ export const SyncStatusModal: React.FC<Props> = ({
         {/* Body */}
         <div className="p-5 space-y-4 text-xs max-h-[78vh] overflow-y-auto">
           {/* Live Status Box */}
-          <div className="bg-[#0b0e14] border border-slate-800 rounded-xl p-3.5 space-y-2">
+          <div className="bg-[#0B0F17] border border-[#1F293B] rounded-xl p-3.5 space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-semibold text-slate-200 flex items-center gap-1.5">
                 {progress.status === 'error' ? (
-                  <AlertTriangle className="w-4 h-4 text-rose-400" />
+                  <AlertTriangle className="w-4 h-4 text-[#FB7185]" />
                 ) : isBusy ? (
-                  <RefreshCw className="w-4 h-4 text-amber-400 animate-spin" />
+                  <RefreshCw className="w-4 h-4 text-[#F5B942] animate-spin" />
                 ) : (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <CheckCircle2 className="w-4 h-4 text-[#34D399]" />
                 )}
                 Trạng thái Engine
               </span>
-              <span className="text-slate-400">
+              <span className="text-slate-400 tabular-nums">
                 Kho SQLite: <strong className="text-slate-200">{progress.totalMatchesInDb}</strong> trận đã lưu
               </span>
             </div>
@@ -122,9 +122,9 @@ export const SyncStatusModal: React.FC<Props> = ({
             <div className="text-slate-300 leading-relaxed">{progress.message}</div>
 
             {isBusy && progress.targetMatchesThisRun > 0 && (
-              <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div className="w-full bg-[#1F293B] h-2 rounded-full overflow-hidden">
                 <div
-                  className="bg-gradient-to-r from-amber-500 to-emerald-400 h-full transition-all"
+                  className="bg-gradient-to-r from-[#F5B942] to-[#34D399] h-full transition-all"
                   style={{
                     width: `${Math.min(
                       100,
@@ -142,15 +142,15 @@ export const SyncStatusModal: React.FC<Props> = ({
           <div className="space-y-1.5">
             <label className="font-semibold text-slate-200 flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <KeyRound className="w-3.5 h-3.5 text-amber-400" />
+                <KeyRound className="w-3.5 h-3.5 text-[#F5B942]" />
                 Riot Games API Key (Miễn phí)
               </span>
               {config?.hasApiKey ? (
-                <span className="text-emerald-400 font-medium">
+                <span className="text-[#34D399] font-medium">
                   Đã lưu: {config.maskedApiKey}
                 </span>
               ) : (
-                <span className="text-amber-300">Chưa nhập Key (Đang chạy chế độ Demo)</span>
+                <span className="text-[#F5B942]">Chưa nhập Key (Chế độ Demo)</span>
               )}
             </label>
             <input
@@ -162,7 +162,7 @@ export const SyncStatusModal: React.FC<Props> = ({
                   ? 'Nhập Key mới nếu muốn thay đổi (RGAPI-...)'
                   : 'Dán mã RGAPI-... lấy từ developer.riotgames.com'
               }
-              className="w-full bg-[#0b0e14] border border-slate-700 focus:border-amber-500 rounded-lg px-3 py-2 text-slate-100 outline-none"
+              className="w-full bg-[#0B0F17] border border-[#1F293B] focus:border-[#F5B942]/60 rounded-lg px-3 py-2 text-slate-100 outline-none"
             />
             <p className="text-[11px] text-slate-400">
               Đăng nhập <strong>developer.riotgames.com</strong> để lấy Development Key (test ngay) hoặc xin{' '}
@@ -186,8 +186,8 @@ export const SyncStatusModal: React.FC<Props> = ({
                     onClick={() => toggleRegion(r.id)}
                     className={`text-left p-2.5 rounded-lg border transition cursor-pointer ${
                       checked
-                        ? 'bg-amber-500/15 border-amber-500/70 text-slate-100'
-                        : 'bg-[#0b0e14] border-slate-800 text-slate-400 hover:border-slate-700'
+                        ? 'bg-[#F5B942]/10 border-[#F5B942]/60 text-slate-100'
+                        : 'bg-[#0B0F17] border-[#1F293B] text-slate-400 hover:border-slate-600'
                     }`}
                   >
                     <div className="font-semibold">{r.label}</div>
@@ -202,13 +202,13 @@ export const SyncStatusModal: React.FC<Props> = ({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <label className="font-semibold text-slate-200 flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-emerald-400" />
+                <Clock className="w-3.5 h-3.5 text-[#34D399]" />
                 Chu kỳ tự động cập nhật
               </label>
               <select
                 value={intervalMin}
                 onChange={(e) => setIntervalMin(Number(e.target.value))}
-                className="w-full bg-[#0b0e14] border border-slate-700 rounded-lg px-3 py-2 text-slate-100 outline-none"
+                className="w-full bg-[#0B0F17] border border-[#1F293B] rounded-lg px-3 py-2 text-slate-100 outline-none"
               >
                 <option value={15}>Mỗi 15 phút</option>
                 <option value={30}>Mỗi 30 phút (Khuyên dùng)</option>
@@ -225,7 +225,7 @@ export const SyncStatusModal: React.FC<Props> = ({
               <select
                 value={matchesPerCycle}
                 onChange={(e) => setMatchesPerCycle(Number(e.target.value))}
-                className="w-full bg-[#0b0e14] border border-slate-700 rounded-lg px-3 py-2 text-slate-100 outline-none"
+                className="w-full bg-[#0B0F17] border border-[#1F293B] rounded-lg px-3 py-2 text-slate-100 outline-none"
               >
                 <option value={25}>25 trận (~30 giây)</option>
                 <option value={45}>45 trận (~1 phút - Cân bằng)</option>
@@ -246,18 +246,18 @@ export const SyncStatusModal: React.FC<Props> = ({
               value={remoteUrl}
               onChange={(e) => setRemoteUrl(e.target.value)}
               placeholder="https://raw.githubusercontent.com/<user>/<repo>/main/data/comps.json"
-              className="w-full bg-[#0b0e14] border border-slate-700 rounded-lg px-3 py-2 text-slate-100 outline-none"
+              className="w-full bg-[#0B0F17] border border-[#1F293B] rounded-lg px-3 py-2 text-slate-100 outline-none"
             />
           </div>
         </div>
 
         {/* Footer Actions */}
-        <div className="px-5 py-3.5 bg-[#0d111a] border-t border-slate-800 flex items-center justify-between gap-2">
+        <div className="px-5 py-3.5 bg-[#0E131D] border-t border-[#1F293B] flex items-center justify-between gap-2 flex-wrap">
           <button
             type="button"
             disabled={isBusy}
             onClick={() => triggerSyncNow(true)}
-            className="px-3 py-2 rounded-lg border border-slate-700 text-xs text-slate-300 hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
+            className="px-3 py-2 rounded-lg border border-[#1F293B] text-xs text-slate-300 hover:bg-[#192132] disabled:opacity-50 cursor-pointer"
           >
             Làm mới ảnh & tướng CDragon
           </button>
@@ -267,7 +267,7 @@ export const SyncStatusModal: React.FC<Props> = ({
               type="button"
               disabled={saving}
               onClick={() => handleSaveAndSync(false)}
-              className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-medium cursor-pointer"
+              className="px-3.5 py-2 rounded-lg bg-[#192132] hover:bg-[#1F293B] border border-[#1F293B] text-xs text-slate-200 font-medium cursor-pointer"
             >
               Lưu cài đặt
             </button>
@@ -275,7 +275,7 @@ export const SyncStatusModal: React.FC<Props> = ({
               type="button"
               disabled={saving || isBusy}
               onClick={() => handleSaveAndSync(true)}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs font-bold disabled:opacity-50 cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#F5B942] hover:bg-[#F7C55F] text-[#0B0F17] text-xs font-semibold disabled:opacity-50 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isBusy ? 'animate-spin' : ''}`} />
               Lưu & Kéo dữ liệu ngay
