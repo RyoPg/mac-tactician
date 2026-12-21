@@ -4,7 +4,6 @@ import { ExplorerDataset } from '../../engine/verifiedAnalytics';
 import { CatalogResponse, fetchExplorerDataset } from '../apiClient';
 import {
   Database,
-  Filter,
   Plus,
   RotateCcw,
   Trash2,
@@ -30,17 +29,17 @@ interface Props {
 }
 
 function placeColor(avg: number): string {
-  if (avg <= 4.1) return 'text-[#34D399]';
-  if (avg <= 4.35) return 'text-teal-300';
-  if (avg <= 4.55) return 'text-[#F5B942]';
-  return 'text-[#FB7185]';
+  if (avg <= 4.1) return 'text-[#4ADE80]';
+  if (avg <= 4.35) return 'text-[#86EFAC]';
+  if (avg <= 4.55) return 'text-[#F0C65E]';
+  return 'text-[#E06C75]';
 }
 
 function deltaColor(delta: number): string {
-  if (delta <= -0.25) return 'text-[#34D399]';
-  if (delta < 0) return 'text-teal-300';
-  if (delta <= 0.15) return 'text-[#F5B942]';
-  return 'text-[#FB7185]';
+  if (delta <= -0.25) return 'text-[#4ADE80]';
+  if (delta < 0) return 'text-[#86EFAC]';
+  if (delta <= 0.15) return 'text-[#F0C65E]';
+  return 'text-[#E06C75]';
 }
 
 export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
@@ -57,7 +56,6 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
       .then((d) => {
         if (!alive) return;
         setDataset(d);
-        // Seed first unit condition with top Meta carry if none set
         if (d && d.champions.length > 0 && snapshot?.unitStats?.length) {
           const topCarry =
             snapshot.unitStats.find((u) => u.cost >= 4 && d.champions.includes(u.apiName)) ||
@@ -155,7 +153,6 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
     ]);
   };
 
-  // Real-time empirical board scan across all 16,000+ boards!
   const result = useMemo(() => {
     if (!dataset || !dataset.boards.length) return null;
 
@@ -187,7 +184,7 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
     let placeSum = 0;
     let top4Count = 0;
     let winCount = 0;
-    const placeHist = [0, 0, 0, 0, 0, 0, 0, 0]; // #1..#8
+    const placeHist = [0, 0, 0, 0, 0, 0, 0, 0];
 
     const coUnits = new Map<number, { n: number; placeSum: number }>();
     const coItems = new Map<number, { n: number; placeSum: number }>();
@@ -321,42 +318,39 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
 
   if (loading) {
     return (
-      <div className="obsidian-card rounded-xl p-10 text-center text-sm text-slate-400">
-        Đang tải kho bàn đấu cho Data Explorer...
+      <div className="bg-[#22252A] border border-[#30343B] rounded-md p-8 text-center text-xs text-[#9AA0A8]">
+        Đang tải dữ liệu Data Explorer...
       </div>
     );
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {/* Query Builder Card */}
-      <section className="obsidian-card rounded-xl p-4 sm:p-5 space-y-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Filter className="w-4 h-4 text-[#F5B942]" />
-            <h2 className="text-sm font-bold text-slate-50 tracking-tight">
-              Data Explorer
-            </h2>
-          </div>
+      <section className="bg-[#22252A] border border-[#30343B] rounded-md p-3 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#30343B]">
+          <h2 className="text-sm font-bold text-[#E6E8EB] tracking-tight">
+            Data Explorer
+          </h2>
 
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-1.5 flex-wrap">
             <button
               type="button"
               onClick={addUnitCondition}
               disabled={unitConds.length >= 4}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F5B942]/15 hover:bg-[#F5B942]/25 border border-[#F5B942]/35 text-[#F5B942] text-xs font-semibold disabled:opacity-40 transition cursor-pointer"
+              className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#1B1D21] hover:bg-[#2A2E35] border border-[#30343B] text-[#F0C65E] text-xs font-semibold disabled:opacity-40 transition cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
-              Thêm điều kiện Tướng
+              Thêm Tướng
             </button>
             <button
               type="button"
               onClick={addTraitCondition}
               disabled={traitConds.length >= 3}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#38BDF8]/10 hover:bg-[#38BDF8]/20 border border-[#38BDF8]/30 text-[#38BDF8] text-xs font-semibold disabled:opacity-40 transition cursor-pointer"
+              className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#1B1D21] hover:bg-[#2A2E35] border border-[#30343B] text-[#E6E8EB] text-xs font-semibold disabled:opacity-40 transition cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
-              Thêm điều kiện Tộc/Hệ
+              Thêm Tộc/Hệ
             </button>
             <button
               type="button"
@@ -365,7 +359,7 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
                 setTraitConds([]);
                 setLevelFilter(0);
               }}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FB7185]/15 hover:bg-[#FB7185]/25 text-[#FB7185] text-xs font-medium transition cursor-pointer"
+              className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#1B1D21] hover:bg-[#2A2E35] border border-[#30343B] text-[#E06C75] text-xs font-medium transition cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Xóa lọc
@@ -374,13 +368,13 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
         </div>
 
         {/* Active Filter Conditions */}
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           {unitConds.map((uc) => {
             const ch = champById.get(uc.championApi);
             return (
               <div
                 key={uc.id}
-                className="flex flex-wrap items-center gap-2 bg-[#0B0F17] border border-[#1F293B] rounded-xl p-2.5 text-xs"
+                className="flex flex-wrap items-center gap-2 bg-[#1B1D21] border border-[#30343B] rounded px-2.5 py-1.5 text-xs"
               >
                 <select
                   value={uc.mode}
@@ -391,18 +385,16 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
                       )
                     )
                   }
-                  className={`rounded-lg px-2.5 py-1.5 font-semibold outline-none border ${
-                    uc.mode === 'include'
-                      ? 'bg-[#34D399]/10 border-[#34D399]/35 text-[#34D399]'
-                      : 'bg-[#FB7185]/10 border-[#FB7185]/35 text-[#FB7185]'
+                  className={`rounded-sm px-2 py-1 font-semibold outline-none border bg-[#22252A] border-[#30343B] cursor-pointer ${
+                    uc.mode === 'include' ? 'text-[#4ADE80]' : 'text-[#E06C75]'
                   }`}
                 >
-                  <option value="include" className="bg-[#131926]">CÓ TƯỚNG</option>
-                  <option value="exclude" className="bg-[#131926]">KHÔNG CÓ TƯỚNG</option>
+                  <option value="include" className="bg-[#22252A]">CÓ TƯỚNG</option>
+                  <option value="exclude" className="bg-[#22252A]">KHÔNG CÓ</option>
                 </select>
 
                 {ch?.iconUrl && (
-                  <img src={ch.iconUrl} alt={ch.name} className="w-7 h-7 rounded-lg border border-[#1F293B]" />
+                  <img src={ch.iconUrl} alt={ch.name} className="w-6 h-6 rounded-sm border border-[#30343B]" />
                 )}
 
                 <select
@@ -412,11 +404,11 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
                       prev.map((x) => (x.id === uc.id ? { ...x, championApi: e.target.value } : x))
                     )
                   }
-                  className="bg-[#131926] border border-[#1F293B] rounded-lg px-2.5 py-1.5 text-slate-100 font-semibold outline-none focus:border-[#F5B942]/60"
+                  className="bg-[#22252A] border border-[#30343B] rounded-sm px-2 py-1 text-[#E6E8EB] font-semibold outline-none cursor-pointer"
                 >
                   {availableChampions.map((c) => (
                     <option key={c.apiName} value={c.apiName}>
-                      [{c.cost} vàng] {c.name}
+                      [{c.cost}v] {c.name}
                     </option>
                   ))}
                 </select>
@@ -430,12 +422,12 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
                       )
                     )
                   }
-                  className="bg-[#131926] border border-[#1F293B] rounded-lg px-2.5 py-1.5 text-[#F5B942] font-semibold outline-none"
+                  className="bg-[#22252A] border border-[#30343B] rounded-sm px-2 py-1 text-[#F0C65E] font-semibold outline-none cursor-pointer"
                 >
-                  <option value={0}>Mọi cấp sao (1★–3★)</option>
-                  <option value={1}>Đúng 1 Sao (1★)</option>
-                  <option value={2}>Đúng 2 Sao (2★)</option>
-                  <option value={3}>Đúng 3 Sao (3★)</option>
+                  <option value={0}>Mọi sao</option>
+                  <option value={1}>1★</option>
+                  <option value={2}>2★</option>
+                  <option value={3}>3★</option>
                 </select>
 
                 {uc.mode === 'include' && (
@@ -446,12 +438,12 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
                         prev.map((x) => (x.id === uc.id ? { ...x, itemApi: e.target.value } : x))
                       )
                     }
-                    className="bg-[#131926] border border-[#1F293B] rounded-lg px-2.5 py-1.5 text-slate-200 outline-none max-w-[230px]"
+                    className="bg-[#22252A] border border-[#30343B] rounded-sm px-2 py-1 text-[#E6E8EB] outline-none max-w-[210px] cursor-pointer"
                   >
-                    <option value="">Mọi trang bị (Không bắt buộc)</option>
+                    <option value="">Mọi trang bị</option>
                     {availableItems.map((it) => (
                       <option key={it.apiName} value={it.apiName}>
-                        Đang cầm: {it.name}
+                        Cầm: {it.name}
                       </option>
                     ))}
                   </select>
@@ -460,10 +452,10 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
                 <button
                   type="button"
                   onClick={() => setUnitConds((prev) => prev.filter((x) => x.id !== uc.id))}
-                  className="ml-auto p-1.5 rounded-lg text-slate-400 hover:text-[#FB7185] hover:bg-[#192132] cursor-pointer"
-                  title="Xóa điều kiện này"
+                  className="ml-auto p-1 rounded-sm text-[#9AA0A8] hover:text-[#E06C75] hover:bg-[#2A2E35] cursor-pointer"
+                  title="Xóa điều kiện"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
             );
@@ -474,10 +466,10 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
             return (
               <div
                 key={tc.id}
-                className="flex flex-wrap items-center gap-2 bg-[#0B0F17] border border-[#1F293B] rounded-xl p-2.5 text-xs"
+                className="flex flex-wrap items-center gap-2 bg-[#1B1D21] border border-[#30343B] rounded px-2.5 py-1.5 text-xs"
               >
-                <span className="px-2.5 py-1.5 rounded-lg bg-[#38BDF8]/10 border border-[#38BDF8]/30 text-[#38BDF8] font-semibold">
-                  KÍCH HOẠT TỘC / HỆ
+                <span className="px-2 py-1 rounded-sm bg-[#22252A] border border-[#30343B] text-[#E6E8EB] font-semibold">
+                  TỘC / HỆ
                 </span>
 
                 <select
@@ -487,7 +479,7 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
                       prev.map((x) => (x.id === tc.id ? { ...x, traitApi: e.target.value } : x))
                     )
                   }
-                  className="bg-[#131926] border border-[#1F293B] rounded-lg px-2.5 py-1.5 text-slate-100 font-semibold outline-none"
+                  className="bg-[#22252A] border border-[#30343B] rounded-sm px-2 py-1 text-[#E6E8EB] font-semibold outline-none cursor-pointer"
                 >
                   {availableTraits.map((t) => (
                     <option key={t.apiName} value={t.apiName}>
@@ -505,14 +497,14 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
                       )
                     )
                   }
-                  className="bg-[#131926] border border-[#1F293B] rounded-lg px-2.5 py-1.5 text-[#F5B942] font-semibold outline-none"
+                  className="bg-[#22252A] border border-[#30343B] rounded-sm px-2 py-1 text-[#F0C65E] font-semibold outline-none cursor-pointer"
                 >
                   {(tr?.effects?.length
                     ? tr.effects.map((ef) => ef.minUnits)
                     : [1, 2, 3, 4, 5, 6]
                   ).map((m) => (
                     <option key={m} value={m}>
-                      Từ mốc ≥ {m} tướng
+                      Mốc ≥ {m}
                     </option>
                   ))}
                 </select>
@@ -520,27 +512,29 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
                 <button
                   type="button"
                   onClick={() => setTraitConds((prev) => prev.filter((x) => x.id !== tc.id))}
-                  className="ml-auto p-1.5 rounded-lg text-slate-400 hover:text-[#FB7185] hover:bg-[#192132] cursor-pointer"
+                  className="ml-auto p-1 rounded-sm text-[#9AA0A8] hover:text-[#E06C75] hover:bg-[#2A2E35] cursor-pointer"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
             );
           })}
 
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-            <span className="text-slate-400">Lọc theo Cấp độ kết thúc trận:</span>
-            <div className="inline-flex bg-[#0B0F17] p-1 rounded-lg border border-[#1F293B]">
+            <span className="text-[#9AA0A8]">Cấp độ:</span>
+            <div className="inline-flex bg-[#1B1D21] p-0.5 rounded border border-[#30343B]">
               {[0, 6, 7, 8, 9, 10].map((lv) => (
                 <button
                   key={lv}
                   type="button"
                   onClick={() => setLevelFilter(lv)}
-                  className={`px-2.5 py-1 rounded-md text-xs font-semibold tabular-nums cursor-pointer transition ${
-                    levelFilter === lv ? 'bg-[#1F293B] text-slate-50' : 'text-slate-400 hover:text-slate-200'
+                  className={`px-2 py-0.5 rounded-sm text-xs font-semibold tabular-nums cursor-pointer transition ${
+                    levelFilter === lv
+                      ? 'bg-[#2A2E35] text-[#F0C65E]'
+                      : 'text-[#9AA0A8] hover:text-[#E6E8EB]'
                   }`}
                 >
-                  {lv === 0 ? 'Mọi Cấp' : `Lv${lv}`}
+                  {lv === 0 ? 'Tất cả' : `Lv${lv}`}
                 </button>
               ))}
             </div>
@@ -550,82 +544,82 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
 
       {/* Empirical Query Results */}
       {!result ? (
-        <div className="obsidian-card rounded-xl p-8 text-center text-xs text-slate-400">
+        <div className="bg-[#22252A] border border-[#30343B] rounded-md p-6 text-center text-xs text-[#9AA0A8]">
           Chưa có dữ liệu bàn đấu để truy vấn.
         </div>
       ) : result.matchedCount === 0 ? (
-        <div className="obsidian-card rounded-xl p-10 text-center space-y-2">
-          <Database className="w-6 h-6 text-slate-500 mx-auto" />
-          <div className="text-sm font-semibold text-slate-200 tabular-nums">
-            0 / {result.totalBoards.toLocaleString('vi-VN')} bàn khớp với tổ hợp điều kiện này
+        <div className="bg-[#22252A] border border-[#30343B] rounded-md p-8 text-center space-y-1.5">
+          <Database className="w-5 h-5 text-[#74849A] mx-auto" />
+          <div className="text-xs font-semibold text-[#E6E8EB] tabular-nums">
+            0 / {result.totalBoards.toLocaleString('vi-VN')} bàn khớp với điều kiện lọc
           </div>
-          <div className="text-xs text-slate-400">
-            Hãy nới lỏng điều kiện cấp sao hoặc trang bị để có kích thước mẫu đủ lớn.
+          <div className="text-[11px] text-[#9AA0A8]">
+            Nới lỏng cấp sao hoặc trang bị để mở rộng mẫu.
           </div>
         </div>
       ) : (
         <>
-          {/* Summary KPI Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 tabular-nums">
-            <div className="obsidian-card rounded-xl p-4">
-              <div className="text-[11px] text-slate-400">Tỉ lệ xuất hiện</div>
-              <div className="text-xl font-extrabold text-slate-50 mt-0.5">
+          {/* Summary KPI Strip */}
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-2 tabular-nums">
+            <div className="bg-[#22252A] border border-[#30343B] rounded-md p-3">
+              <div className="text-[10px] text-[#9AA0A8] uppercase tracking-wider font-semibold">Xuất Hiện</div>
+              <div className="text-lg font-bold text-[#E6E8EB] mt-0.5">
                 {result.pickRate}%
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">
-                {result.matchedCount.toLocaleString('vi-VN')} trận khớp
+              <div className="text-[10px] text-[#74849A]">
+                {result.matchedCount.toLocaleString('vi-VN')} trận
               </div>
             </div>
 
-            <div className="obsidian-card rounded-xl p-4">
-              <div className="text-[11px] text-slate-400">Hạng Trung Bình</div>
-              <div className={`text-xl font-extrabold mt-0.5 ${placeColor(result.avgPlacement)}`}>
+            <div className="bg-[#22252A] border border-[#30343B] rounded-md p-3">
+              <div className="text-[10px] text-[#9AA0A8] uppercase tracking-wider font-semibold">Hạng TB</div>
+              <div className={`text-lg font-bold mt-0.5 ${placeColor(result.avgPlacement)}`}>
                 #{result.avgPlacement.toFixed(2)}
               </div>
-              <div className={`text-[11px] font-semibold mt-0.5 ${deltaColor(result.delta)}`}>
-                Delta: {result.delta > 0 ? `+${result.delta.toFixed(2)}` : result.delta.toFixed(2)} vs #4.50
+              <div className={`text-[10px] font-semibold ${deltaColor(result.delta)}`}>
+                {result.delta > 0 ? `+${result.delta.toFixed(2)}` : result.delta.toFixed(2)} vs #4.50
               </div>
             </div>
 
-            <div className="obsidian-card rounded-xl p-4">
-              <div className="text-[11px] text-slate-400">Tỉ lệ Thắng (Top 1)</div>
-              <div className="text-xl font-extrabold text-[#F5B942] mt-0.5">
+            <div className="bg-[#22252A] border border-[#30343B] rounded-md p-3">
+              <div className="text-[10px] text-[#9AA0A8] uppercase tracking-wider font-semibold">Thắng %</div>
+              <div className="text-lg font-bold text-[#F0C65E] mt-0.5">
                 {result.winRate.toFixed(1)}%
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">Chuẩn: 12.5%</div>
+              <div className="text-[10px] text-[#74849A]">Chuẩn 12.5%</div>
             </div>
 
-            <div className="obsidian-card rounded-xl p-4">
-              <div className="text-[11px] text-slate-400">Tỉ lệ vào Top 4</div>
-              <div className="text-xl font-extrabold text-[#34D399] mt-0.5">
+            <div className="bg-[#22252A] border border-[#30343B] rounded-md p-3">
+              <div className="text-[10px] text-[#9AA0A8] uppercase tracking-wider font-semibold">Top 4%</div>
+              <div className="text-lg font-bold text-[#4ADE80] mt-0.5">
                 {result.top4Rate.toFixed(1)}%
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">Chuẩn: 50.0%</div>
+              <div className="text-[10px] text-[#74849A]">Chuẩn 50.0%</div>
             </div>
 
-            {/* Placement Distribution Mini Histogram #1..#8 */}
-            <div className="col-span-2 md:col-span-1 obsidian-card rounded-xl p-4 flex flex-col justify-between">
-              <div className="text-[11px] text-slate-400">Phân bố #1 → #8</div>
-              <div className="grid grid-cols-8 gap-1 items-end h-12 pt-1.5">
+            {/* Placement Distribution #1..#8 */}
+            <div className="col-span-2 md:col-span-1 bg-[#22252A] border border-[#30343B] rounded-md p-3 flex flex-col justify-between">
+              <div className="text-[10px] text-[#9AA0A8] uppercase tracking-wider font-semibold">Phân Bố #1–#8</div>
+              <div className="grid grid-cols-8 gap-0.5 items-end h-10 pt-1">
                 {result.placeHist.map((cnt, i) => {
                   const maxCnt = Math.max(1, ...result.placeHist);
                   const hPct = Math.max(8, Math.round((cnt / maxCnt) * 100));
                   return (
                     <div key={i} className="flex flex-col items-center gap-0.5 h-full justify-end">
-                      <div className="w-full h-8 bg-[#0B0F17] rounded-t flex items-end overflow-hidden">
+                      <div className="w-full h-7 bg-[#1B1D21] flex items-end overflow-hidden">
                         <div
                           style={{ height: `${hPct}%` }}
-                          title={`Hạng #${i + 1}: ${cnt} bàn`}
-                          className={`w-full rounded-t ${
+                          title={`#${i + 1}: ${cnt} bàn`}
+                          className={`w-full ${
                             i === 0
-                              ? 'bg-[#F5B942]'
+                              ? 'bg-[#F0C65E]'
                               : i < 4
-                                ? 'bg-[#34D399]/80'
-                                : 'bg-slate-600/80'
+                                ? 'bg-[#4ADE80]'
+                                : 'bg-[#74849A]'
                           }`}
                         />
                       </div>
-                      <span className="text-[9px] text-slate-500 leading-none">{i + 1}</span>
+                      <span className="text-[9px] text-[#74849A] leading-none">{i + 1}</span>
                     </div>
                   );
                 })}
@@ -634,34 +628,34 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
           </div>
 
           {/* Co-occurring Best Units & Best Items Tables */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="obsidian-card rounded-xl overflow-hidden">
-              <div className="px-4 py-3 bg-[#0E131D] border-b border-[#1F293B] text-xs font-semibold text-slate-200">
-                Tướng Đi Kèm Hiệu Quả
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div className="bg-[#22252A] border border-[#30343B] rounded-md overflow-hidden">
+              <div className="px-3 py-2 bg-[#1B1D21] border-b border-[#30343B] text-[11px] font-bold text-[#E6E8EB] uppercase tracking-wider">
+                Tướng Đi Kèm
               </div>
-              <div className="divide-y divide-[#1F293B]/70">
+              <div className="divide-y divide-[#30343B]">
                 {result.topCoUnits.map((u) => (
-                  <div key={u.apiName} className="px-4 py-2.5 flex items-center justify-between text-xs hover:bg-[#192132]/60 transition">
-                    <div className="flex items-center gap-2.5 min-w-0">
+                  <div key={u.apiName} className="px-3 py-1.5 flex items-center justify-between text-xs hover:bg-[#2A2E35] transition-colors">
+                    <div className="flex items-center gap-2 min-w-0">
                       {u.iconUrl && (
                         <img
                           src={u.iconUrl}
                           alt={u.name}
-                          className="w-8 h-8 rounded-lg border border-[#1F293B] object-cover"
+                          className="w-7 h-7 rounded-sm border border-[#30343B] object-cover"
                         />
                       )}
                       <div className="truncate">
-                        <div className="font-semibold text-slate-100 truncate">{u.name}</div>
-                        <div className="text-[11px] text-slate-500 tabular-nums">
-                          Đi cùng {u.sampleCount} bàn ({u.freqPct}%)
+                        <div className="font-semibold text-[#E6E8EB] truncate">{u.name}</div>
+                        <div className="text-[10px] text-[#9AA0A8] tabular-nums">
+                          {u.sampleCount} bàn ({u.freqPct}%)
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-4 shrink-0 tabular-nums">
-                      <span className={`font-semibold ${deltaColor(u.delta)}`}>
+                    <div className="flex items-center gap-3 shrink-0 tabular-nums">
+                      <span className={`font-semibold text-[11px] ${deltaColor(u.delta)}`}>
                         {u.delta > 0 ? `+${u.delta.toFixed(2)}` : u.delta.toFixed(2)} Δ
                       </span>
-                      <span className={`font-bold text-sm ${placeColor(u.avgPlacement)}`}>
+                      <span className={`font-bold text-xs ${placeColor(u.avgPlacement)}`}>
                         #{u.avgPlacement.toFixed(2)}
                       </span>
                     </div>
@@ -670,33 +664,33 @@ export const DataExplorerView: React.FC<Props> = ({ snapshot, catalog }) => {
               </div>
             </div>
 
-            <div className="obsidian-card rounded-xl overflow-hidden">
-              <div className="px-4 py-3 bg-[#0E131D] border-b border-[#1F293B] text-xs font-semibold text-slate-200">
+            <div className="bg-[#22252A] border border-[#30343B] rounded-md overflow-hidden">
+              <div className="px-3 py-2 bg-[#1B1D21] border-b border-[#30343B] text-[11px] font-bold text-[#E6E8EB] uppercase tracking-wider">
                 Trang Bị Hiệu Quả
               </div>
-              <div className="divide-y divide-[#1F293B]/70">
+              <div className="divide-y divide-[#30343B]">
                 {result.topCoItems.map((it) => (
-                  <div key={it.apiName} className="px-4 py-2.5 flex items-center justify-between text-xs hover:bg-[#192132]/60 transition">
-                    <div className="flex items-center gap-2.5 min-w-0">
+                  <div key={it.apiName} className="px-3 py-1.5 flex items-center justify-between text-xs hover:bg-[#2A2E35] transition-colors">
+                    <div className="flex items-center gap-2 min-w-0">
                       {it.iconUrl && (
                         <img
                           src={it.iconUrl}
                           alt={it.name}
-                          className="w-8 h-8 rounded-lg border border-[#1F293B] object-cover"
+                          className="w-7 h-7 rounded-sm border border-[#30343B] object-cover"
                         />
                       )}
                       <div className="truncate">
-                        <div className="font-semibold text-slate-100 truncate">{it.name}</div>
-                        <div className="text-[11px] text-slate-500 tabular-nums">
-                          Có mặt {it.sampleCount} bàn ({it.freqPct}%)
+                        <div className="font-semibold text-[#E6E8EB] truncate">{it.name}</div>
+                        <div className="text-[10px] text-[#9AA0A8] tabular-nums">
+                          {it.sampleCount} bàn ({it.freqPct}%)
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-4 shrink-0 tabular-nums">
-                      <span className={`font-semibold ${deltaColor(it.delta)}`}>
+                    <div className="flex items-center gap-3 shrink-0 tabular-nums">
+                      <span className={`font-semibold text-[11px] ${deltaColor(it.delta)}`}>
                         {it.delta > 0 ? `+${it.delta.toFixed(2)}` : it.delta.toFixed(2)} Δ
                       </span>
-                      <span className={`font-bold text-sm ${placeColor(it.avgPlacement)}`}>
+                      <span className={`font-bold text-xs ${placeColor(it.avgPlacement)}`}>
                         #{it.avgPlacement.toFixed(2)}
                       </span>
                     </div>

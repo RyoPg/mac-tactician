@@ -18,9 +18,6 @@ import {
   Share2,
   Trash2,
   Search,
-  Star,
-  Sparkles,
-  Swords,
   X,
 } from 'lucide-react';
 
@@ -38,23 +35,34 @@ interface Props {
   onConsumedSeed?: () => void;
 }
 
-const COST_BORDER: Record<number, string> = {
-  1: 'border-slate-400/80',
-  2: 'border-[#34D399]/90',
-  3: 'border-[#38BDF8]/90',
-  4: 'border-fuchsia-400/90',
-  5: 'border-[#F5B942] shadow-sm shadow-[#F5B942]/25',
-  7: 'border-cyan-300 shadow-sm shadow-cyan-400/25',
+const HEX_CLIP = 'polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%)';
+
+const COST_BORDER_COLOR: Record<number, string> = {
+  1: 'border-[#74849A]',
+  2: 'border-[#4ADE80]',
+  3: 'border-[#38BDF8]',
+  4: 'border-[#C084FC]',
+  5: 'border-[#F0C65E]',
+  7: 'border-[#F0A44E]',
 };
 
-const TRAIT_BADGE_STYLE: Record<number, string> = {
-  0: 'bg-[#0B0F17]/80 border-[#1F293B] text-slate-500',
-  1: 'bg-amber-950/55 border-amber-700/50 text-amber-200',
-  2: 'bg-slate-700/60 border-slate-500/45 text-slate-100',
-  3: 'bg-orange-500/15 border-orange-400/50 text-orange-200',
-  4: 'bg-[#F5B942]/15 border-[#F5B942]/50 text-[#F5B942]',
-  5: 'bg-fuchsia-500/20 border-cyan-300/60 text-cyan-200',
-  6: 'bg-fuchsia-500/20 border-cyan-300/60 text-cyan-200',
+const COST_HEX_BG: Record<number, string> = {
+  1: '#74849A',
+  2: '#4ADE80',
+  3: '#38BDF8',
+  4: '#C084FC',
+  5: '#F0C65E',
+  7: '#F0A44E',
+};
+
+const TRAIT_CHIP_STYLE: Record<number, string> = {
+  0: 'bg-[#1B1D21] border-[#30343B] text-[#9AA0A8]',
+  1: 'bg-[#2A221C] border-[#785335] text-[#D7A981]',
+  2: 'bg-[#26292E] border-[#66707C] text-[#D1D5DB]',
+  3: 'bg-[#2E2318] border-[#B46E2F] text-[#F0A44E]',
+  4: 'bg-[#2D2819] border-[#B89435] text-[#F0C65E]',
+  5: 'bg-[#2A2030] border-[#9B6FB0] text-[#E9D5FF]',
+  6: 'bg-[#2A2030] border-[#9B6FB0] text-[#E9D5FF]',
 };
 
 function encodeBuildParam(board: Record<number, BuilderSlot>): string {
@@ -165,12 +173,11 @@ export const TeamBuilderView: React.FC<Props> = ({
     return {};
   });
   const [enemyBoard, setEnemyBoard] = useState<Record<number, BuilderSlot>>({});
-  const [vsMode, setVsMode] = useState<boolean>(true);
   const [editingSide, setEditingSide] = useState<'my' | 'enemy'>('my');
 
   const [selectedCell, setSelectedCell] = useState<number | null>(null);
-  const [pickerTab, setPickerTab] = useState<'champions' | 'items'>('champions');
-  const [search, setSearch] = useState('');
+  const [champSearch, setChampSearch] = useState('');
+  const [itemSearch, setItemSearch] = useState('');
   const [costFilter, setCostFilter] = useState<number>(0);
   const [copiedShare, setCopiedShare] = useState(false);
   const [copiedPlanner, setCopiedPlanner] = useState(false);
@@ -178,7 +185,7 @@ export const TeamBuilderView: React.FC<Props> = ({
   const board = editingSide === 'my' ? myBoard : enemyBoard;
   const setBoard = editingSide === 'my' ? setMyBoard : setEnemyBoard;
 
-  // Auto-seed enemy board with #2 Meta Comp the first time comps arrive if enemyBoard is empty
+  // Auto-seed enemy board with #2 Meta Comp and my board with #1 if empty
   useEffect(() => {
     if (comps.length >= 2 && Object.keys(enemyBoard).length === 0) {
       setEnemyBoard(buildBoardFromComp(comps[1]));
@@ -267,7 +274,6 @@ export const TeamBuilderView: React.FC<Props> = ({
   );
   const activeSynergies = editingSide === 'my' ? mySynergies : enemySynergies;
 
-  // Head-to-Head Verified Bradley-Terry Prediction
   const headToHead = useMemo(() => {
     const toStructured = (
       b: Record<number, BuilderSlot>,
@@ -400,7 +406,7 @@ export const TeamBuilderView: React.FC<Props> = ({
   };
 
   const filteredChampions = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = champSearch.trim().toLowerCase();
     return [...champById.values()]
       .filter((c) => {
         if (costFilter > 0 && c.cost !== costFilter) return false;
@@ -412,12 +418,12 @@ export const TeamBuilderView: React.FC<Props> = ({
         return true;
       })
       .sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name));
-  }, [champById, costFilter, search]);
+  }, [champById, costFilter, champSearch]);
 
   const filteredItems = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = itemSearch.trim().toLowerCase();
     return (catalog?.items || []).filter((it) => !q || it.name.toLowerCase().includes(q));
-  }, [catalog, search]);
+  }, [catalog, itemSearch]);
 
   const activeSlot = selectedCell !== null ? board[selectedCell] : null;
   const activeChamp = activeSlot ? champById.get(activeSlot.championApi) : null;
@@ -427,241 +433,201 @@ export const TeamBuilderView: React.FC<Props> = ({
   const enemyWinRate = Number((100 - headToHead.winRate).toFixed(1));
 
   return (
-    <div className="space-y-4">
-      {/* Head-to-Head Combat Win% Simulator Banner */}
-      <section className="obsidian-card rounded-xl p-4 sm:p-5 space-y-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Swords className="w-4 h-4 text-[#F5B942]" />
-            <h2 className="text-sm font-bold text-slate-50 tracking-tight">
-              Mô Phỏng Đối Đầu
+    <div className="space-y-3">
+      {/* Compact Flat Top Toolbar + Matchup Bar */}
+      <div className="bg-[#22252A] border border-[#30343B] rounded-md overflow-hidden">
+        {/* Toolbar row */}
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-[#30343B]">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h2 className="text-sm font-bold text-[#E6E8EB] tracking-tight mr-1">
+              Trình Tạo Đội Hình
             </h2>
-          </div>
 
-          <button
-            type="button"
-            onClick={() => setVsMode((v) => !v)}
-            className="px-2.5 py-1 rounded-lg bg-[#0B0F17] border border-[#1F293B] text-xs text-slate-300 hover:text-slate-100 hover:border-slate-600 transition cursor-pointer"
-          >
-            {vsMode ? 'Thu gọn bảng đối đầu' : 'Mở bảng đối đầu'}
-          </button>
-        </div>
-
-        {vsMode && (
-          <div className="space-y-3">
-            {/* Win Probability Bar */}
-            <div className="bg-[#0B0F17] border border-[#1F293B] rounded-xl p-3.5 space-y-2.5">
-              <div className="flex items-center justify-between text-xs font-semibold flex-wrap gap-2 tabular-nums">
-                <div className="flex items-center gap-2">
-                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#34D399]" />
-                  <span className="text-[#34D399]">ĐỘI HÌNH TÔI ({myCount} tướng)</span>
-                  <span className="text-lg font-extrabold text-slate-50">{headToHead.winRate.toFixed(1)}%</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-lg font-extrabold text-slate-50">{enemyWinRate.toFixed(1)}%</span>
-                  <span className="text-[#FB7185]">ĐỘI HÌNH ĐỊCH ({enemyCount} tướng)</span>
-                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#FB7185]" />
-                </div>
-              </div>
-
-              <div className="w-full h-3 rounded-full bg-[#FB7185]/70 overflow-hidden flex">
-                <div
-                  style={{ width: `${headToHead.winRate}%` }}
-                  className="h-full bg-gradient-to-r from-[#34D399] to-teal-300 transition-all duration-300"
-                />
-              </div>
-
-              {/* Factor Breakdown: Units+Stars, Items, Traits */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px] tabular-nums">
-                <div className="bg-[#131926] border border-[#1F293B] rounded-lg px-3 py-1.5 flex items-center justify-between">
-                  <span className="text-slate-400">Tướng & Cấp Sao:</span>
-                  <span>
-                    <strong className="text-[#34D399]">{headToHead.breakdown.myUnitsPower}</strong>
-                    <span className="text-slate-500 mx-1">vs</span>
-                    <strong className="text-[#FB7185]">{headToHead.breakdown.enemyUnitsPower}</strong>
-                  </span>
-                </div>
-                <div className="bg-[#131926] border border-[#1F293B] rounded-lg px-3 py-1.5 flex items-center justify-between">
-                  <span className="text-slate-400">Trang bị mang:</span>
-                  <span>
-                    <strong className="text-[#34D399]">{headToHead.breakdown.myItemsPower}</strong>
-                    <span className="text-slate-500 mx-1">vs</span>
-                    <strong className="text-[#FB7185]">{headToHead.breakdown.enemyItemsPower}</strong>
-                  </span>
-                </div>
-                <div className="bg-[#131926] border border-[#1F293B] rounded-lg px-3 py-1.5 flex items-center justify-between">
-                  <span className="text-slate-400">Tộc / Hệ kích hoạt:</span>
-                  <span>
-                    <strong className="text-[#34D399]">{headToHead.breakdown.myTraitsPower}</strong>
-                    <span className="text-slate-500 mx-1">vs</span>
-                    <strong className="text-[#FB7185]">{headToHead.breakdown.enemyTraitsPower}</strong>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Side Switcher + Quick Meta Comp Loader for Both Sides */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-              <div
+            {/* Inline Side Switcher */}
+            <div className="inline-flex bg-[#1B1D21] border border-[#30343B] rounded p-0.5 text-xs">
+              <button
+                type="button"
                 onClick={() => {
                   setEditingSide('my');
                   setSelectedCell(null);
                 }}
-                className={`p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 cursor-pointer transition ${
+                className={`px-2.5 py-1 rounded font-semibold transition cursor-pointer tabular-nums ${
                   editingSide === 'my'
-                    ? 'bg-[#0C241E]/55 border-[#34D399]/60 ring-1 ring-[#34D399]/25'
-                    : 'bg-[#0B0F17] border-[#1F293B] hover:border-slate-600'
+                    ? 'bg-[#2A2E35] text-[#4ADE80] border border-[#30343B]'
+                    : 'text-[#9AA0A8] hover:text-[#E6E8EB] border border-transparent'
                 }`}
               >
-                <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-[#34D399] text-[#0B0F17] text-[11px] font-bold">
-                    ĐỘI TÔI
-                  </span>
-                  <span className="text-xs text-slate-200 font-medium">
-                    {editingSide === 'my' ? 'Đang chỉnh sửa sân này' : 'Bấm để chỉnh Đội Tôi'}
-                  </span>
-                </div>
-                <select
-                  value=""
-                  onClick={(e) => e.stopPropagation()}
-                  onChange={(e) => {
-                    const found = comps.find((c) => c.id === e.target.value);
-                    if (found) loadMetaCompToSide(found, 'my');
-                  }}
-                  className="bg-[#131926] border border-[#1F293B] rounded-lg px-2 py-1 text-[11px] text-[#34D399] outline-none max-w-[210px]"
-                >
-                  <option value="">+ Nạp bài Meta cho Đội Tôi...</option>
-                  {comps.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      [Tier {c.tier}] {c.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div
+                ĐỘI TÔI ({myCount})
+              </button>
+              <button
+                type="button"
                 onClick={() => {
                   setEditingSide('enemy');
                   setSelectedCell(null);
                 }}
-                className={`p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 cursor-pointer transition ${
+                className={`px-2.5 py-1 rounded font-semibold transition cursor-pointer tabular-nums ${
                   editingSide === 'enemy'
-                    ? 'bg-[#2B141C]/55 border-[#FB7185]/60 ring-1 ring-[#FB7185]/25'
-                    : 'bg-[#0B0F17] border-[#1F293B] hover:border-slate-600'
+                    ? 'bg-[#2A2E35] text-[#E06C75] border border-[#30343B]'
+                    : 'text-[#9AA0A8] hover:text-[#E6E8EB] border border-transparent'
                 }`}
               >
-                <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-[#FB7185] text-[#0B0F17] text-[11px] font-bold">
-                    ĐỘI ĐỊCH
-                  </span>
-                  <span className="text-xs text-slate-200 font-medium">
-                    {editingSide === 'enemy' ? 'Đang chỉnh sửa sân Địch' : 'Bấm để chỉnh Đội Địch'}
-                  </span>
-                </div>
-                <select
-                  value=""
-                  onClick={(e) => e.stopPropagation()}
-                  onChange={(e) => {
-                    const found = comps.find((c) => c.id === e.target.value);
-                    if (found) loadMetaCompToSide(found, 'enemy');
-                  }}
-                  className="bg-[#131926] border border-[#1F293B] rounded-lg px-2 py-1 text-[11px] text-[#FB7185] outline-none max-w-[210px]"
-                >
-                  <option value="">+ Nạp bài Meta cho Đội Địch...</option>
-                  {comps.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      [Tier {c.tier}] {c.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+                ĐỘI ĐỊCH ({enemyCount})
+              </button>
             </div>
+
+            {/* Compact Quick-Load Comp Dropdowns */}
+            <select
+              value=""
+              onChange={(e) => {
+                const found = comps.find((c) => c.id === e.target.value);
+                if (found) loadMetaCompToSide(found, editingSide);
+              }}
+              className="bg-[#1B1D21] border border-[#30343B] rounded px-2 py-1 text-[11px] text-[#E6E8EB] outline-none max-w-[180px] cursor-pointer"
+            >
+              <option value="">
+                Nạp comp ({editingSide === 'my' ? 'Đội Tôi' : 'Đội Địch'})...
+              </option>
+              {comps.map((c) => (
+                <option key={c.id} value={c.id}>
+                  [{c.tier}] {c.name}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value=""
+              onChange={(e) => {
+                const found = comps.find((c) => c.id === e.target.value);
+                if (found) loadMetaCompToSide(found, editingSide === 'my' ? 'enemy' : 'my');
+              }}
+              className="bg-[#1B1D21] border border-[#30343B] rounded px-2 py-1 text-[11px] text-[#9AA0A8] outline-none max-w-[170px] cursor-pointer"
+            >
+              <option value="">
+                Nạp {editingSide === 'my' ? 'Đội Địch' : 'Đội Tôi'}...
+              </option>
+              {comps.map((c) => (
+                <option key={c.id} value={c.id}>
+                  [{c.tier}] {c.name}
+                </option>
+              ))}
+            </select>
+
+            <span className="text-[11px] text-[#9AA0A8] tabular-nums ml-1">
+              {placedEntries.length}/10 tướng · <span className="text-[#F0C65E]">{totalGoldCost}v</span>
+            </span>
           </div>
-        )}
-      </section>
 
-      {/* Top Toolbar for Currently Selected Board */}
-      <div className="obsidian-card rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <span
-            className={`px-2 py-0.5 rounded text-xs font-bold ${
-              editingSide === 'my'
-                ? 'bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/35'
-                : 'bg-[#FB7185]/15 text-[#FB7185] border border-[#FB7185]/35'
-            }`}
-          >
-            {editingSide === 'my' ? 'SÂN ĐỘI TÔI' : 'SÂN ĐỘI ĐỊCH'}
-          </span>
-          <span className="text-sm font-bold text-slate-50 tabular-nums">
-            {placedEntries.length}/10 tướng • {totalGoldCost} vàng
-          </span>
-        </div>
-
-        <div className="flex items-center gap-2 flex-wrap">
-          {teamPlannerCode && (
+          {/* Right Actions */}
+          <div className="flex items-center gap-1.5 flex-wrap">
             <button
               type="button"
-              onClick={copyPlanner}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold transition cursor-pointer"
+              disabled={placedEntries.length === 0}
+              onClick={() => {
+                setBoard({});
+                setSelectedCell(null);
+              }}
+              className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#1B1D21] hover:bg-[#2A2E35] border border-[#30343B] text-[#E06C75] text-xs font-medium disabled:opacity-40 transition cursor-pointer"
             >
-              {copiedPlanner ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              {copiedPlanner ? 'Đã chép mã!' : 'Chép Mã Team Planner'}
+              <Trash2 className="w-3.5 h-3.5" />
+              Xóa Bàn Đấu
             </button>
-          )}
 
-          <button
-            type="button"
-            disabled={Object.keys(myBoard).length === 0}
-            onClick={copyShareBuild}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#34D399]/15 hover:bg-[#34D399]/25 border border-[#34D399]/30 text-[#34D399] text-xs font-semibold disabled:opacity-40 transition cursor-pointer"
-          >
-            {copiedShare ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5" />}
-            {copiedShare ? 'Đã chép link chia sẻ!' : 'Chia sẻ link Đội Tôi'}
-          </button>
+            <button
+              type="button"
+              disabled={Object.keys(myBoard).length === 0}
+              onClick={copyShareBuild}
+              className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#1B1D21] hover:bg-[#2A2E35] border border-[#30343B] text-[#E6E8EB] text-xs font-medium disabled:opacity-40 transition cursor-pointer"
+            >
+              {copiedShare ? <Check className="w-3.5 h-3.5 text-[#4ADE80]" /> : <Share2 className="w-3.5 h-3.5 text-[#9AA0A8]" />}
+              {copiedShare ? 'Đã Chép!' : 'Sao Chép Liên Kết'}
+            </button>
 
-          <button
-            type="button"
-            disabled={placedEntries.length === 0}
-            onClick={() => {
-              setBoard({});
-              setSelectedCell(null);
-            }}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FB7185]/15 hover:bg-[#FB7185]/25 text-[#FB7185] text-xs font-semibold disabled:opacity-40 transition cursor-pointer"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            Xóa sân này
-          </button>
+            <button
+              type="button"
+              disabled={!teamPlannerCode}
+              onClick={copyPlanner}
+              className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#1B1D21] hover:bg-[#2A2E35] border border-[#30343B] text-[#E6E8EB] text-xs font-medium disabled:opacity-40 transition cursor-pointer"
+            >
+              {copiedPlanner ? <Check className="w-3.5 h-3.5 text-[#4ADE80]" /> : <Copy className="w-3.5 h-3.5 text-[#9AA0A8]" />}
+              {copiedPlanner ? 'Đã Chép Mã!' : 'Chép Mã Team Planner'}
+            </button>
+          </div>
+        </div>
+
+        {/* Sleek Compact Win% Matchup Bar */}
+        <div className="px-3 py-2 bg-[#1B1D21] space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] tabular-nums">
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-[#4ADE80]">{headToHead.winRate.toFixed(1)}%</span>
+              <span className="text-[#9AA0A8]">Đội Tôi</span>
+            </div>
+
+            <div className="flex items-center gap-3 sm:gap-5 text-[#9AA0A8]">
+              <span>
+                Tướng & Sao:{' '}
+                <strong className="text-[#4ADE80]">{headToHead.breakdown.myUnitsPower}</strong>
+                <span className="mx-1 text-[#74849A]">/</span>
+                <strong className="text-[#E06C75]">{headToHead.breakdown.enemyUnitsPower}</strong>
+              </span>
+              <span>
+                Trang bị:{' '}
+                <strong className="text-[#4ADE80]">{headToHead.breakdown.myItemsPower}</strong>
+                <span className="mx-1 text-[#74849A]">/</span>
+                <strong className="text-[#E06C75]">{headToHead.breakdown.enemyItemsPower}</strong>
+              </span>
+              <span>
+                Tộc / Hệ:{' '}
+                <strong className="text-[#4ADE80]">{headToHead.breakdown.myTraitsPower}</strong>
+                <span className="mx-1 text-[#74849A]">/</span>
+                <strong className="text-[#E06C75]">{headToHead.breakdown.enemyTraitsPower}</strong>
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-[#9AA0A8]">Đội Địch</span>
+              <span className="font-bold text-[#E06C75]">{enemyWinRate.toFixed(1)}%</span>
+            </div>
+          </div>
+
+          <div className="w-full h-1.5 rounded-sm bg-[#E06C75] overflow-hidden flex">
+            <div
+              style={{ width: `${headToHead.winRate}%` }}
+              className="h-full bg-[#4ADE80] transition-all duration-200"
+            />
+          </div>
         </div>
       </div>
 
-      {/* Main Builder Grid: Synergies + 4x7 Arena + Inspector */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* Left 3 cols: Live Trait Synergies */}
-        <div className="lg:col-span-3 obsidian-card rounded-xl p-3.5 space-y-2.5">
-          <div className="text-xs font-semibold text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#F5B942]" />
-            Tộc / Hệ ({activeSynergies.filter((s) => s.style > 0).length})
+      {/* 3-Column Flat Workspace: Tộc/Hệ | Hex Board | Inspector */}
+      <div className="flex flex-col lg:flex-row gap-3">
+        {/* Left: Compact Tộc/Hệ list */}
+        <div className="w-full lg:w-[200px] shrink-0 bg-[#22252A] border border-[#30343B] rounded-md p-2.5 flex flex-col">
+          <div className="flex items-center justify-between text-[11px] font-bold text-[#E6E8EB] uppercase tracking-wider pb-2 mb-2 border-b border-[#30343B]">
+            <span>Tộc / Hệ</span>
+            <span className="text-[#9AA0A8] tabular-nums">
+              {activeSynergies.filter((s) => s.style > 0).length}
+            </span>
           </div>
 
           {activeSynergies.length === 0 ? (
-            <div className="text-xs text-slate-500 py-6 text-center leading-relaxed">
-              Chọn tướng bên dưới để đặt lên bàn cờ và tính mốc Tộc/Hệ tự động.
+            <div className="text-[11px] text-[#9AA0A8] py-6 text-center leading-relaxed">
+              Chọn tướng bên dưới để đặt lên bàn cờ.
             </div>
           ) : (
-            <div className="space-y-1.5 max-h-[300px] overflow-y-auto pr-1">
+            <div className="space-y-1 max-h-[290px] overflow-y-auto pr-0.5">
               {activeSynergies.map((syn) => (
                 <div
                   key={syn.name}
-                  className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg border text-xs ${
-                    TRAIT_BADGE_STYLE[syn.style] || TRAIT_BADGE_STYLE[0]
+                  className={`flex items-center justify-between px-2 py-1 rounded border text-[11px] ${
+                    TRAIT_CHIP_STYLE[syn.style] || TRAIT_CHIP_STYLE[0]
                   }`}
                 >
-                  <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex items-center gap-1.5 min-w-0">
                     {syn.iconUrl && (
                       <img
                         src={syn.iconUrl}
                         alt={syn.name}
-                        className={`w-4 h-4 opacity-95 shrink-0 ${
+                        className={`w-3.5 h-3.5 shrink-0 ${
                           syn.iconUrl.includes('communitydragon')
                             ? 'invert brightness-200'
                             : 'brightness-110'
@@ -670,7 +636,7 @@ export const TeamBuilderView: React.FC<Props> = ({
                     )}
                     <span className="font-medium truncate">{syn.name}</span>
                   </div>
-                  <span className="font-bold shrink-0 ml-2 tabular-nums">
+                  <span className="font-bold shrink-0 ml-1.5 tabular-nums">
                     {syn.count}
                     {syn.nextBp ? `/${syn.nextBp}` : ''}
                   </span>
@@ -680,23 +646,27 @@ export const TeamBuilderView: React.FC<Props> = ({
           )}
         </div>
 
-        {/* Center 6 cols: Interactive 4x7 Hex Arena */}
-        <div
-          className={`lg:col-span-6 obsidian-card rounded-xl p-4 flex flex-col items-center justify-center ${
-            editingSide === 'my' ? 'border-[#34D399]/35' : 'border-[#FB7185]/35'
-          }`}
-        >
-          <div className="space-y-2 overflow-x-auto max-w-full py-1">
+        {/* Center: TRUE Hexagonal 4x7 Board */}
+        <div className="flex-1 min-w-0 bg-[#22252A] border border-[#30343B] rounded-md p-3 sm:p-4 flex flex-col items-center justify-center overflow-x-auto">
+          <div className="flex flex-col items-start py-2">
             {[0, 1, 2, 3].map((row) => (
               <div
                 key={row}
-                className={`flex items-center gap-2 ${row % 2 === 1 ? 'pl-6' : 'pl-0'}`}
+                className={`flex items-center gap-1 sm:gap-1.5 ${
+                  row > 0 ? '-mt-2 sm:-mt-2.5' : ''
+                } ${row % 2 === 1 ? 'ml-[27px] sm:ml-[33px]' : ''}`}
               >
                 {[0, 1, 2, 3, 4, 5, 6].map((col) => {
                   const idx = row * 7 + col;
                   const slot = board[idx];
                   const ch = slot ? champById.get(slot.championApi) : null;
                   const isSelected = selectedCell === idx;
+
+                  const outerBg = isSelected
+                    ? '#F0C65E'
+                    : ch
+                      ? COST_HEX_BG[ch.cost] || '#74849A'
+                      : '#30343B';
 
                   return (
                     <div
@@ -707,59 +677,70 @@ export const TeamBuilderView: React.FC<Props> = ({
                       }}
                       title={
                         ch && slot
-                          ? `${ch.name} (${slot.star}★) — Bấm để chỉnh sao/đồ, nhấp đúp để gỡ`
-                          : `Ô (${row + 1}, ${col + 1}) — Bấm để chọn vị trí đặt tướng`
+                          ? `${ch.name} (${slot.star}★) — Bấm để chỉnh, nhấp đúp để gỡ`
+                          : `Ô (${row + 1}, ${col + 1})`
                       }
-                      className={`relative w-11 h-11 sm:w-13 sm:h-13 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer transition ${
-                        isSelected
-                          ? 'ring-2 ring-[#F5B942] scale-105 z-10'
-                          : ''
-                      } ${
-                        ch
-                          ? `border-2 bg-slate-900 ${COST_BORDER[ch.cost] || COST_BORDER[1]}`
-                          : 'border border-[#1F293B] bg-[#0B0F17]/90 hover:border-slate-600'
-                      }`}
+                      className="relative w-[50px] h-[56px] sm:w-[60px] sm:h-[68px] shrink-0 cursor-pointer select-none group"
                     >
+                      {/* Outer Hex Border */}
+                      <div
+                        className="w-full h-full flex items-center justify-center transition-colors"
+                        style={{
+                          clipPath: HEX_CLIP,
+                          backgroundColor: outerBg,
+                        }}
+                      >
+                        {/* Inner Hex Cell */}
+                        <div
+                          className="w-[calc(100%-3px)] h-[calc(100%-3px)] bg-[#181A1F] group-hover:bg-[#22252A] flex items-center justify-center overflow-hidden transition-colors"
+                          style={{ clipPath: HEX_CLIP }}
+                        >
+                          {ch && slot && (
+                            ch.iconUrl ? (
+                              <img
+                                src={ch.iconUrl}
+                                alt={ch.name}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <span className="text-[9px] text-[#E6E8EB] text-center px-1 leading-tight">
+                                {ch.name}
+                              </span>
+                            )
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Star Indicator (outside clip-path so never clipped) */}
                       {ch && slot && (
-                        <>
-                          <span
-                            className={`absolute -top-2 left-1/2 -translate-x-1/2 px-1 rounded bg-[#0B0F17] text-[9px] font-bold z-10 ${
-                              slot.star === 3
-                                ? 'text-[#F5B942]'
-                                : slot.star === 2
-                                  ? 'text-slate-200'
-                                  : 'text-amber-700'
-                            }`}
-                          >
-                            {'★'.repeat(slot.star)}
-                          </span>
-                          {ch.iconUrl ? (
-                            <img
-                              src={ch.iconUrl}
-                              alt={ch.name}
-                              className="w-full h-full object-cover rounded-[14px]"
-                            />
-                          ) : (
-                            <span className="text-[9px] text-slate-200 text-center px-0.5">
-                              {ch.name}
-                            </span>
-                          )}
-                          {slot.items.length > 0 && (
-                            <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 flex items-center gap-0.5 z-10">
-                              {slot.items.map((itApi, i) => {
-                                const im = itemById.get(itApi);
-                                return im?.iconUrl ? (
-                                  <img
-                                    key={`${itApi}_${i}`}
-                                    src={im.iconUrl}
-                                    alt={im.name}
-                                    className="w-3.5 h-3.5 rounded-[2px] border border-[#0B0F17] bg-slate-900"
-                                  />
-                                ) : null;
-                              })}
-                            </div>
-                          )}
-                        </>
+                        <span
+                          className={`absolute -top-0.5 left-1/2 -translate-x-1/2 px-1 rounded-sm bg-[#111317] border border-[#30343B] text-[9px] leading-tight font-bold z-10 tabular-nums ${
+                            slot.star === 3
+                              ? 'text-[#F0C65E]'
+                              : slot.star === 2
+                                ? 'text-[#E6E8EB]'
+                                : 'text-[#9AA0A8]'
+                          }`}
+                        >
+                          {'★'.repeat(slot.star)}
+                        </span>
+                      )}
+
+                      {/* Equipped Item Icons (outside clip-path) */}
+                      {ch && slot && slot.items.length > 0 && (
+                        <div className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 flex items-center gap-[1px] z-10">
+                          {slot.items.map((itApi, i) => {
+                            const im = itemById.get(itApi);
+                            return im?.iconUrl ? (
+                              <img
+                                key={`${itApi}_${i}`}
+                                src={im.iconUrl}
+                                alt={im.name}
+                                className="w-3.5 h-3.5 rounded-[2px] border border-[#111317] bg-[#18191D]"
+                              />
+                            ) : null;
+                          })}
+                        </div>
                       )}
                     </div>
                   );
@@ -767,43 +748,61 @@ export const TeamBuilderView: React.FC<Props> = ({
               </div>
             ))}
           </div>
+          <div className="text-[10px] text-[#9AA0A8] mt-1">
+            Bấm ô để chọn/di chuyển · Nhấp đúp tướng để gỡ · Đang sửa:{' '}
+            <span className={editingSide === 'my' ? 'text-[#4ADE80] font-semibold' : 'text-[#E06C75] font-semibold'}>
+              {editingSide === 'my' ? 'ĐỘI TÔI' : 'ĐỘI ĐỊCH'}
+            </span>
+          </div>
         </div>
 
-        {/* Right 3 cols: Selected Unit Inspector */}
-        <div className="lg:col-span-3 obsidian-card rounded-xl p-3.5 flex flex-col justify-between">
+        {/* Right: Compact Selected Unit Inspector */}
+        <div className="w-full lg:w-[240px] shrink-0 bg-[#22252A] border border-[#30343B] rounded-md p-2.5 flex flex-col">
+          <div className="flex items-center justify-between text-[11px] font-bold text-[#E6E8EB] uppercase tracking-wider pb-2 mb-2 border-b border-[#30343B]">
+            <span>Chi Tiết Tướng</span>
+            {activeSlot && selectedCell !== null && (
+              <button
+                type="button"
+                onClick={() => removeSlot(selectedCell)}
+                className="text-[#E06C75] hover:underline text-[10px] font-semibold normal-case cursor-pointer"
+              >
+                Gỡ
+              </button>
+            )}
+          </div>
+
           {activeSlot && activeChamp && selectedCell !== null ? (
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2">
+                <div
+                  className={`w-10 h-10 rounded border-2 overflow-hidden bg-[#18191D] shrink-0 ${
+                    COST_BORDER_COLOR[activeChamp.cost] || COST_BORDER_COLOR[1]
+                  }`}
+                >
                   {activeChamp.iconUrl && (
                     <img
                       src={activeChamp.iconUrl}
                       alt={activeChamp.name}
-                      className="w-10 h-10 rounded-lg border border-[#1F293B] object-cover"
+                      className="w-full h-full object-cover"
                     />
                   )}
-                  <div>
-                    <div className="font-semibold text-sm text-white">{activeChamp.name}</div>
-                    <div className="text-[11px] text-[#F5B942] tabular-nums">{activeChamp.cost} vàng</div>
+                </div>
+                <div className="min-w-0">
+                  <div className="font-bold text-xs text-[#E6E8EB] truncate">
+                    {activeChamp.name}
+                  </div>
+                  <div className="text-[11px] text-[#F0C65E] tabular-nums">
+                    {activeChamp.cost} vàng
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => removeSlot(selectedCell)}
-                  className="p-1.5 rounded-lg bg-[#FB7185]/15 text-[#FB7185] hover:bg-[#FB7185]/25 cursor-pointer"
-                  title="Gỡ tướng khỏi bàn cờ"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
               </div>
 
-              {/* 1★ / 2★ / 3★ Selector */}
+              {/* 1★ / 2★ / 3★ flat toggle buttons */}
               <div className="space-y-1">
-                <div className="text-[11px] text-slate-400 flex items-center gap-1">
-                  <Star className="w-3 h-3 text-[#F5B942]" />
-                  Cấp bậc Sao của tướng:
+                <div className="text-[10px] text-[#9AA0A8] uppercase tracking-wider font-semibold">
+                  Cấp Sao
                 </div>
-                <div className="grid grid-cols-3 gap-1.5">
+                <div className="grid grid-cols-3 gap-1">
                   {([1, 2, 3] as const).map((st) => (
                     <button
                       key={st}
@@ -817,10 +816,10 @@ export const TeamBuilderView: React.FC<Props> = ({
                           },
                         }))
                       }
-                      className={`py-1.5 rounded-lg border text-xs font-bold transition cursor-pointer ${
+                      className={`py-1 rounded border text-xs font-bold tabular-nums transition cursor-pointer ${
                         activeSlot.star === st
-                          ? 'bg-[#F5B942] text-[#0B0F17] border-[#F5B942]'
-                          : 'bg-[#0B0F17] border-[#1F293B] text-slate-300 hover:border-slate-500'
+                          ? 'bg-[#F0C65E] text-[#111317] border-[#F0C65E]'
+                          : 'bg-[#1B1D21] border-[#30343B] text-[#9AA0A8] hover:text-[#E6E8EB] hover:bg-[#2A2E35]'
                       }`}
                     >
                       {`${st}★`}
@@ -829,46 +828,57 @@ export const TeamBuilderView: React.FC<Props> = ({
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] text-slate-400">
-                  <span>Trang bị đang gắn ({activeSlot.items.length}/3):</span>
-                  <button
-                    type="button"
-                    onClick={() => setPickerTab('items')}
-                    className="text-[#F5B942] hover:underline cursor-pointer"
-                  >
-                    + Chọn đồ bên dưới
-                  </button>
+              {/* 3 Equipped Item Slots */}
+              <div className="space-y-1">
+                <div className="text-[10px] text-[#9AA0A8] uppercase tracking-wider font-semibold tabular-nums">
+                  Trang Bị ({activeSlot.items.length}/3)
                 </div>
                 <div className="space-y-1">
-                  {activeSlot.items.map((itApi, idx) => {
-                    const im = itemById.get(itApi);
+                  {[0, 1, 2].map((slotIdx) => {
+                    const itApi = activeSlot.items[slotIdx];
+                    const im = itApi ? itemById.get(itApi) : null;
                     return (
                       <div
-                        key={`${itApi}_${idx}`}
-                        className="flex items-center justify-between bg-[#0B0F17] border border-[#1F293B] rounded-lg px-2 py-1.5 text-xs"
+                        key={slotIdx}
+                        className="flex items-center justify-between bg-[#1B1D21] border border-[#30343B] rounded px-2 py-1 min-h-[30px] text-[11px]"
                       >
-                        <div className="flex items-center gap-1.5 truncate">
-                          {im?.iconUrl && (
-                            <img src={im.iconUrl} alt={im.name} className="w-5 h-5 rounded" />
-                          )}
-                          <span className="text-slate-200 truncate">{im?.name || itApi}</span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setBoard((prev) => ({
-                              ...prev,
-                              [selectedCell]: {
-                                ...prev[selectedCell],
-                                items: prev[selectedCell].items.filter((_, i) => i !== idx),
-                              },
-                            }))
-                          }
-                          className="text-slate-400 hover:text-[#FB7185] cursor-pointer"
-                        >
-                          <X className="w-3.5 h-3.5" />
-                        </button>
+                        {itApi ? (
+                          <>
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              {im?.iconUrl && (
+                                <img
+                                  src={im.iconUrl}
+                                  alt={im.name}
+                                  className="w-4 h-4 rounded-sm shrink-0"
+                                />
+                              )}
+                              <span className="text-[#E6E8EB] truncate">
+                                {im?.name || itApi}
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setBoard((prev) => ({
+                                  ...prev,
+                                  [selectedCell]: {
+                                    ...prev[selectedCell],
+                                    items: prev[selectedCell].items.filter(
+                                      (_, i) => i !== slotIdx
+                                    ),
+                                  },
+                                }))
+                              }
+                              className="text-[#9AA0A8] hover:text-[#E06C75] shrink-0 ml-1 cursor-pointer"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          </>
+                        ) : (
+                          <span className="text-[#74849A] text-[10px]">
+                            Ô trống — chọn đồ bên dưới
+                          </span>
+                        )}
                       </div>
                     );
                   })}
@@ -876,86 +886,70 @@ export const TeamBuilderView: React.FC<Props> = ({
               </div>
             </div>
           ) : (
-            <div className="text-xs text-slate-500 py-8 text-center my-auto leading-relaxed">
-              Bấm vào một tướng trên sân <strong>{editingSide === 'my' ? 'Đội Tôi' : 'Đội Địch'}</strong> để chỉnh{' '}
-              <strong>1★ / 2★ / 3★</strong> và gắn <strong>Trang bị</strong>.
+            <div className="text-[11px] text-[#9AA0A8] py-8 text-center my-auto leading-relaxed">
+              Chọn 1 tướng trên sân để chỉnh <strong className="text-[#E6E8EB]">1★/2★/3★</strong> và gắn <strong className="text-[#E6E8EB]">trang bị</strong>.
             </div>
           )}
         </div>
       </div>
 
-      {/* Champion & Item Pool Picker */}
-      <div className="obsidian-card rounded-xl p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex bg-[#0B0F17] p-1 rounded-lg border border-[#1F293B] gap-0.5">
-            <button
-              type="button"
-              onClick={() => setPickerTab('champions')}
-              className={`px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
-                pickerTab === 'champions'
-                  ? 'bg-[#F5B942] text-[#0B0F17]'
-                  : 'text-slate-400 hover:text-slate-100'
-              }`}
-            >
-              Kho Tướng ({filteredChampions.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setPickerTab('items')}
-              className={`px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
-                pickerTab === 'items'
-                  ? 'bg-[#F5B942] text-[#0B0F17]'
-                  : 'text-slate-400 hover:text-slate-100'
-              }`}
-            >
-              Kho Trang Bị ({filteredItems.length})
-            </button>
-          </div>
-
-          <div className="relative flex-1 min-w-[200px] max-w-sm">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={
-                pickerTab === 'champions' ? 'Tìm tướng hoặc tộc/hệ...' : 'Tìm trang bị để gắn...'
-              }
-              className="w-full bg-[#0B0F17] border border-[#1F293B] focus:border-[#F5B942]/60 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-100 outline-none transition"
-            />
-          </div>
-
-          {pickerTab === 'champions' && (
-            <div className="flex items-center gap-1 bg-[#0B0F17] p-1 rounded-lg border border-[#1F293B] flex-wrap">
-              {[0, 1, 2, 3, 4, 5, 7].map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => setCostFilter(c)}
-                  className={`px-2 py-0.5 rounded text-xs font-semibold tabular-nums cursor-pointer transition ${
-                    costFilter === c ? 'bg-[#1F293B] text-slate-50' : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  {c === 0 ? 'Tất cả' : `${c}v`}
-                </button>
-              ))}
+      {/* Bottom Side-by-Side Split Picker: Left ~62% Tướng | Right ~38% Trang Bị */}
+      <div className="flex flex-col lg:flex-row gap-3">
+        {/* Left ~62%: Tướng */}
+        <div className="w-full lg:w-[62%] bg-[#22252A] border border-[#30343B] rounded-md p-2.5 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#30343B]">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-[#E6E8EB] uppercase tracking-wider">
+                Tướng
+              </span>
+              <span className="text-[11px] text-[#9AA0A8] tabular-nums">
+                ({filteredChampions.length})
+              </span>
             </div>
-          )}
-        </div>
 
-        {pickerTab === 'champions' ? (
-          <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-11 lg:grid-cols-14 gap-2 max-h-[240px] overflow-y-auto p-1">
+            <div className="flex flex-wrap items-center gap-1.5 flex-1 justify-end">
+              <div className="relative min-w-[140px] flex-1 max-w-[210px]">
+                <Search className="w-3.5 h-3.5 text-[#9AA0A8] absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={champSearch}
+                  onChange={(e) => setChampSearch(e.target.value)}
+                  placeholder="Tìm tướng, tộc/hệ..."
+                  className="w-full bg-[#1B1D21] border border-[#30343B] focus:border-[#9AA0A8] rounded pl-7 pr-2 py-1 text-[11px] text-[#E6E8EB] placeholder:text-[#74849A] outline-none"
+                />
+              </div>
+
+              <div className="inline-flex bg-[#1B1D21] border border-[#30343B] rounded p-0.5 gap-0.5">
+                {[0, 1, 2, 3, 4, 5, 7].map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => setCostFilter(c)}
+                    className={`px-1.5 py-0.5 rounded-sm text-[11px] font-semibold tabular-nums cursor-pointer transition ${
+                      costFilter === c
+                        ? 'bg-[#2A2E35] text-[#F0C65E]'
+                        : 'text-[#9AA0A8] hover:text-[#E6E8EB]'
+                    }`}
+                  >
+                    {c === 0 ? 'Tất cả' : c}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 max-h-[240px] overflow-y-auto pr-0.5">
             {filteredChampions.map((c) => (
               <button
                 key={c.apiName}
                 type="button"
                 onClick={() => placeChampion(c.apiName)}
                 title={`${c.name} (${c.cost} vàng) — ${c.traits.join(', ')}`}
-                className="flex flex-col items-center group cursor-pointer"
+                className="w-[52px] flex flex-col items-center group cursor-pointer"
               >
                 <div
-                  className={`w-11 h-11 rounded-lg border-2 overflow-hidden bg-slate-900 group-hover:scale-105 transition ${
-                    COST_BORDER[c.cost] || COST_BORDER[1]
+                  className={`w-[44px] h-[44px] rounded border-2 overflow-hidden bg-[#18191D] ${
+                    COST_BORDER_COLOR[c.cost] || COST_BORDER_COLOR[1]
                   }`}
                 >
                   {c.iconUrl && (
@@ -963,41 +957,68 @@ export const TeamBuilderView: React.FC<Props> = ({
                       src={c.iconUrl}
                       alt={c.name}
                       loading="lazy"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover group-hover:brightness-110 transition"
                     />
                   )}
                 </div>
-                <span className="text-[10px] text-slate-300 truncate w-full text-center mt-0.5">
+                <span className="text-[10px] text-[#9AA0A8] group-hover:text-[#E6E8EB] truncate w-full text-center mt-0.5 leading-tight">
                   {c.name}
                 </span>
               </button>
             ))}
           </div>
-        ) : (
-          <div className="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-14 gap-2 max-h-[220px] overflow-y-auto p-1">
+        </div>
+
+        {/* Right ~38%: Trang Bị */}
+        <div className="w-full lg:w-[38%] bg-[#22252A] border border-[#30343B] rounded-md p-2.5 space-y-2">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#30343B]">
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="text-xs font-bold text-[#E6E8EB] uppercase tracking-wider">
+                Trang Bị
+              </span>
+              <span className="text-[11px] text-[#9AA0A8] tabular-nums">
+                ({filteredItems.length})
+              </span>
+            </div>
+
+            <div className="relative flex-1 max-w-[190px]">
+              <Search className="w-3.5 h-3.5 text-[#9AA0A8] absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={itemSearch}
+                onChange={(e) => setItemSearch(e.target.value)}
+                placeholder="Tìm trang bị..."
+                className="w-full bg-[#1B1D21] border border-[#30343B] focus:border-[#9AA0A8] rounded pl-7 pr-2 py-1 text-[11px] text-[#E6E8EB] placeholder:text-[#74849A] outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 max-h-[240px] overflow-y-auto pr-0.5">
             {filteredItems.map((it) => (
               <button
                 key={it.apiName}
                 type="button"
                 onClick={() => equipItemOnSelected(it.apiName)}
                 title={`${it.name}${
-                  activeChamp ? ` — Bấm để gắn cho ${activeChamp.name}` : ' — Hãy chọn 1 tướng trên bàn trước'
+                  activeChamp
+                    ? ` — Gắn cho ${activeChamp.name}`
+                    : ' — Chọn 1 tướng trên bàn trước'
                 }`}
-                className="flex flex-col items-center group cursor-pointer"
+                className="w-[50px] flex flex-col items-center group cursor-pointer"
               >
                 <img
                   src={it.iconUrl}
                   alt={it.name}
                   loading="lazy"
-                  className="w-10 h-10 rounded-lg border border-[#1F293B] bg-slate-900 group-hover:border-[#F5B942] transition"
+                  className="w-[36px] h-[36px] rounded border border-[#30343B] bg-[#18191D] group-hover:border-[#F0C65E] transition"
                 />
-                <span className="text-[9px] text-slate-300 truncate w-full text-center mt-0.5">
+                <span className="text-[9px] text-[#9AA0A8] group-hover:text-[#E6E8EB] truncate w-full text-center mt-0.5 leading-tight">
                   {it.name}
                 </span>
               </button>
             ))}
           </div>
-        )}
+        </div>
       </div>
     </div>
   );
