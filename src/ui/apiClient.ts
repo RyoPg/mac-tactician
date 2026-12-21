@@ -82,13 +82,21 @@ async function fetchWithCloudFallback<T>(
   localApiPath: string,
   cloudFileName: string
 ): Promise<T> {
-  // 1. In Electron or localhost dev, prefer the local Node/SQLite backend first
+  // 1. In Electron or localhost dev/preview, prefer local Node/SQLite backend,
+  //    then local bundled ./data/ BEFORE falling back to remote GitHub raw JSON.
   if (isLocalBackendEnvironment()) {
     try {
       const res = await fetch(`${API_BASE}${localApiPath}`);
       if (res.ok) return (await res.json()) as T;
     } catch {
-      // Fallback to cloud/static below if local server isn't running
+      // Fallback to local bundled asset below
+    }
+
+    try {
+      const bundledRes = await fetch(`./data/${cloudFileName}`);
+      if (bundledRes.ok) return (await bundledRes.json()) as T;
+    } catch {
+      // Fallback to cloud raw JSON below
     }
   }
 
@@ -165,8 +173,32 @@ function synthesizeCatalogFromSnapshot(snap: MetaSnapshot): CatalogResponse {
   };
 }
 
+function dedupeByKey<T>(items: T[] | undefined, getKey: (item: T) => string): T[] {
+  if (!Array.isArray(items)) return [];
+  const map = new Map<string, T>();
+  for (const item of items) {
+    const key = getKey(item);
+    if (!map.has(key)) {
+      map.set(key, item);
+    }
+  }
+  return [...map.values()];
+}
+
+function normalizeSnapshot(snap: MetaSnapshot): MetaSnapshot {
+  return {
+    ...snap,
+    comps: dedupeByKey(snap.comps, (c) => c.id),
+    unitStats: dedupeByKey(snap.unitStats, (u) => u.apiName),
+    itemStats: dedupeByKey(snap.itemStats, (it) => it.apiName),
+    traitStats: dedupeByKey(snap.traitStats, (t) => `${t.apiName}:${t.numUnits}:${t.style}`),
+    augments: dedupeByKey(snap.augments, (a) => a.apiName),
+  };
+}
+
 export async function fetchMetaSnapshot(): Promise<MetaSnapshot> {
-  return await fetchWithCloudFallback<MetaSnapshot>('/api/comps', 'comps.json');
+  const snap = await fetchWithCloudFallback<MetaSnapshot>('/api/comps', 'comps.json');
+  return normalizeSnapshot(snap);
 }
 
 export async function fetchCatalog(fallbackSnap?: MetaSnapshot | null): Promise<CatalogResponse> {
@@ -240,7 +272,7 @@ export function subscribeLiveEvents(handlers: {
   es.addEventListener('snapshot', (ev) => {
     try {
       const data = JSON.parse((ev as MessageEvent).data) as MetaSnapshot;
-      handlers.onSnapshot?.(data);
+      handlers.onSnapshot?.(normalizeSnapshot(data));
     } catch {}
   });
 
