@@ -2,12 +2,16 @@ name: Continuous TFT Meta Sync
 
 on:
   schedule:
-    # Tự động kéo thêm hàng trăm trận mỗi 2 giờ & gộp vào kho nghìn trận 48h (Set 19 live patch)
+    # Tự động kéo thêm hàng trăm trận mỗi 2 giờ & gộp vào kho nghìn trận 48h (tự động nhận Patch & Set mới)
     - cron: '15 */2 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: sync-meta-comps
+  cancel-in-progress: false
 
 jobs:
   sync-meta-comps:
@@ -15,6 +19,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node.js 24+
         uses: actions/setup-node@v4
@@ -46,8 +52,19 @@ jobs:
           if [[ -f data/comps.json ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add -f data/comps.json data/catalog.json data/explorer_boards.json data/matches_pool.json.gz 2>/dev/null || git add -f data/comps.json
-            PATCH_VER=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('data/comps.json','utf8')).patchVersion||'live')}catch{console.log('live')}")
-            git diff --staged --quiet || git commit -m "chore(meta): update live ${PATCH_VER} high-elo meta snapshot"
-            git push
+            for f in data/comps.json data/catalog.json data/explorer_boards.json data/matches_pool.json.gz; do
+              [[ -f "$f" ]] && git add -f "$f"
+            done
+            if ! git diff --staged --quiet; then
+              PATCH_VER=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('data/comps.json','utf8')).patchVersion||'live')}catch{console.log('live')}")
+              git commit -m "chore(meta): update live ${PATCH_VER} high-elo meta snapshot"
+              git pull --rebase origin main || {
+                git checkout --theirs data/comps.json data/catalog.json data/explorer_boards.json data/matches_pool.json.gz 2>/dev/null || true
+                for f in data/comps.json data/catalog.json data/explorer_boards.json data/matches_pool.json.gz; do
+                  [[ -f "$f" ]] && git add -f "$f"
+                done
+                GIT_EDITOR=true git rebase --continue
+              }
+              git push origin HEAD:main
+            fi
           fi

@@ -81,6 +81,7 @@ export interface CDragonDatabase {
   activeSetNumber: number;
   activeSetName: string;
   activeMutator: string;
+  ddragonVersion?: string;
   fetchedAt: string;
   // Active set dictionaries
   champions: Record<string, ChampionMeta>;

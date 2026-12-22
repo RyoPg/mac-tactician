@@ -265,6 +265,7 @@ export async function startLocalApiServer(options: {
         }
         sseClients.clear();
         server.close(() => {
+          orchestrator.stopSchedule();
           orchestrator.getStorage().close();
           resolve();
         });
