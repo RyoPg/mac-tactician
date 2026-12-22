@@ -29,7 +29,47 @@ export function mapDDragonVersionToSet19Patch(ddragonVersion?: string | null): s
   if (major === 16 && minor >= 23) {
     return `19.${minor - 22}`;
   }
+  // Year rollover: Riot DDragon rolls 16.24 -> 17.1 (Patch 19.3), 17.2 (19.4), etc.
+  if (major === 17 && minor >= 1 && minor <= 10) {
+    return `19.${minor + 2}`;
+  }
   return null;
+}
+
+export function mapDDragonVersionToPatch(
+  ddragonVersion?: string | null,
+  setNumber?: number
+): string | null {
+  if (!ddragonVersion) return null;
+  const m = ddragonVersion.trim().match(/^(\d+)\.(\d+)/);
+  if (!m) return null;
+  const major = Number(m[1]);
+  const minor = Number(m[2]);
+
+  if (setNumber === 19) {
+    return mapDDragonVersionToSet19Patch(ddragonVersion);
+  }
+  if (setNumber && setNumber >= 20) {
+    // If DDragon major matches the live TFT Set number (e.g. 20.2.1 -> 20.2)
+    if (major === setNumber) {
+      return `${major}.${minor}`;
+    }
+    return `${setNumber}.1`;
+  }
+  return mapDDragonVersionToSet19Patch(ddragonVersion);
+}
+
+export function comparePatchVersions(a?: string | null, b?: string | null): number {
+  const parse = (v?: string | null): [number, number, string] => {
+    const m = (v || '').trim().match(/^(\d+)\.(\d+)([a-z]?)/i);
+    if (!m) return [0, 0, ''];
+    return [Number(m[1]), Number(m[2]), (m[3] || '').toLowerCase()];
+  };
+  const [aMaj, aMin, aHot] = parse(a);
+  const [bMaj, bMin, bHot] = parse(b);
+  if (aMaj !== bMaj) return aMaj - bMaj;
+  if (aMin !== bMin) return aMin - bMin;
+  return aHot.localeCompare(bHot);
 }
 
 export function resolveSet19PatchFromDate(gameDatetimeMs?: number): string {
@@ -43,9 +83,16 @@ export function resolveSet19PatchFromDate(gameDatetimeMs?: number): string {
   return `19.${Math.max(1, patchIndex)}`;
 }
 
-function getExplicitPatchOverride(): string | null {
+function getExplicitPatchOverride(setNumber?: number): string | null {
   const val = process.env.TFT_PATCH_LABEL?.trim();
-  return val ? val : null;
+  if (!val) return null;
+  if (setNumber) {
+    const m = val.match(/^(\d+)\./);
+    if (m && Number(m[1]) !== setNumber) {
+      return null;
+    }
+  }
+  return val;
 }
 
 export function extractPatchVersion(
@@ -53,7 +100,7 @@ export function extractPatchVersion(
   setNumber?: number,
   gameDatetimeMs?: number
 ): string {
-  const explicitOverride = getExplicitPatchOverride();
+  const explicitOverride = getExplicitPatchOverride(setNumber);
   const isMissingOrMasked = !gameVersion || !gameVersion.trim() || gameVersion.includes('?.?');
 
   if (!isMissingOrMasked) {
@@ -74,6 +121,13 @@ export function extractPatchVersion(
   }
 
   if (explicitOverride && isMissingOrMasked) return explicitOverride;
+
+  if (setNumber && setNumber >= 20) {
+    const fromDDragon = mapDDragonVersionToPatch(liveDDragonVersionHint, setNumber);
+    if (fromDDragon) return fromDDragon;
+    return `${setNumber}.1`;
+  }
+
   return setNumber ? `${setNumber}.1` : 'Unknown';
 }
 
