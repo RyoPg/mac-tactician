@@ -1,9 +1,47 @@
-import { AugmentStat, CombatModelWeights, MetaComp, TraitMeta } from './types';
-import { predictHeadToHeadWinChance } from './verifiedAnalytics';
+import {
+  AugmentStat,
+  CombatModelWeights,
+  ItemMeta,
+  MetaComp,
+  TraitMeta,
+  VerifiedItemStat,
+  VerifiedTraitStat,
+} from './types';
+import { ExplorerDataset } from './verifiedAnalytics';
+import {
+  AugmentBoardContext,
+  createIdleTelemetry,
+  evaluateLiveCombat,
+  inferClosestMetaComp,
+  LiveCombatEvaluation,
+  LiveMatchTelemetry,
+  mergeDetectedTraits,
+  parseStageAndLevelFromOcr,
+  parseStageTuple,
+  rankContextualAugments,
+} from './liveCombatEngine';
+
+export type { AugmentBoardContext, LiveCombatEvaluation, LiveMatchTelemetry };
+export {
+  createIdleTelemetry,
+  evaluateLiveCombat,
+  inferClosestMetaComp,
+  mergeDetectedTraits,
+  parseStageAndLevelFromOcr,
+  parseStageTuple,
+  rankContextualAugments,
+};
 
 export interface CvUnitObservation {
   star: number;
   itemCount: number;
+  itemApis?: string[];
+}
+
+export interface CvDetectedTrait {
+  apiName: string;
+  style: number;
+  count?: number;
 }
 
 export interface OcrTextBox {
@@ -132,6 +170,9 @@ export interface DetectedAugmentHit {
   x: number;
   y: number;
   slotIndex: number; // 0 = left (28%), 1 = middle (50%), 2 = right (72%)
+  isRecommended?: boolean;
+  contextualScore?: number;
+  fitReason?: string;
 }
 
 const SLOT_CENTER_X = [0.28, 0.50, 0.72] as const;
@@ -275,102 +316,42 @@ export interface LiveBoardWinRateEstimate {
 
 /**
  * Computes live Head-to-Head Combat Win % between YOUR board and the ENEMY board
- * using real detected units, star levels (1★/2★/3★), equipped items on BOTH sides,
- * plus active trait breakpoints, evaluated by the empirically trained Bradley-Terry model!
+ * using real detected units, star levels (1★/2★/3★), exact CV-matched items,
+ * merged OCR + CV trait breakpoints, Meta Comp archetype synergy, and empirical weights.
  */
 export function estimateLiveCombatWinChance(params: {
   boxes: OcrTextBox[];
   friendlyUnits: CvUnitObservation[];
   enemyUnits: CvUnitObservation[];
+  detectedTraits?: CvDetectedTrait[];
   comps: MetaComp[];
   traitsCatalog?: TraitMeta[];
+  itemsCatalog?: ItemMeta[];
+  itemStats?: VerifiedItemStat[];
+  traitStats?: VerifiedTraitStat[];
   combatModel?: CombatModelWeights | null;
+  explorerDataset?: ExplorerDataset | null;
+  fallbackTraits?: Array<{ apiName: string; name: string; numUnits: number; style: number }>;
+  fallbackStage?: string | null;
+  fallbackLevel?: number | null;
 }): LiveBoardWinRateEstimate | null {
-  const { boxes, friendlyUnits, enemyUnits, comps, traitsCatalog = [], combatModel } = params;
-  if (friendlyUnits.length === 0 || enemyUnits.length === 0) return null;
+  if (params.friendlyUnits.length === 0 || params.enemyUnits.length === 0) return null;
 
-  // Build normalized trait lookup -> TraitMeta (with breakpoints)
-  const traitMetaByNorm = new Map<string, { name: string; apiName: string; effects: Array<{ minUnits: number; style: number }> }>();
-  for (const t of traitsCatalog) {
-    const norm = normalizeVietnamese(t.name);
-    if (norm.length >= 3) traitMetaByNorm.set(norm, t);
-  }
-  for (const c of comps) {
-    for (const tr of c.traits) {
-      const norm = normalizeVietnamese(tr.name);
-      if (norm.length >= 3 && !traitMetaByNorm.has(norm)) {
-        traitMetaByNorm.set(norm, {
-          name: tr.name,
-          apiName: tr.apiName,
-          effects: [{ minUnits: Math.max(1, tr.numUnits), style: tr.style || 3 }],
-        });
-      }
-    }
-  }
+  const evaluation = evaluateLiveCombat(params);
+  if (evaluation.winRate === null) return null;
 
-  // Parse active traits & unit counts from left sidebar (e.g. "3 Rock", "2 Jazz", "Pentakill")
-  const leftBoxes = boxes.filter((b) => b.x < 0.18 && b.y >= 0.18 && b.y <= 0.76);
-  const myActiveTraits: Array<{ apiName: string; name: string; style: number }> = [];
-  const seenTraits = new Set<string>();
-
-  for (const b of leftBoxes) {
-    const norm = normalizeVietnamese(b.text);
-    if (norm.length < 3 || isOwnOverlayText(norm)) continue;
-    const countMatch = norm.match(/^(\d+)\s+(.+)$/);
-    const parsedCount = countMatch ? Number(countMatch[1]) : 2;
-    const cleaned = countMatch ? countMatch[2] : norm;
-
-    for (const [trNorm, tMeta] of traitMetaByNorm.entries()) {
-      if (seenTraits.has(tMeta.apiName)) continue;
-      if (
-        cleaned === trNorm ||
-        cleaned.includes(trNorm) ||
-        (trNorm.length >= 4 && bigramDice(compactAlnum(cleaned), compactAlnum(trNorm)) >= 0.74)
-      ) {
-        let style = 1;
-        for (const eff of tMeta.effects || []) {
-          if (parsedCount >= eff.minUnits) style = Math.max(style, eff.style);
-        }
-        seenTraits.add(tMeta.apiName);
-        myActiveTraits.push({ apiName: tMeta.apiName, name: tMeta.name, style });
-      }
-    }
-  }
-
-  // Estimate average active trait power for enemy proportional to enemy board size (since TFT only displays our own trait sidebar)
-  const enemyEstimatedTraitStyles: Array<{ style: number }> =
-    enemyUnits.length >= 8
-      ? [{ style: 5 }, { style: 3 }, { style: 1 }, { style: 1 }]
-      : enemyUnits.length >= 6
-        ? [{ style: 3 }, { style: 3 }, { style: 1 }]
-        : enemyUnits.length >= 4
-          ? [{ style: 3 }, { style: 1 }]
-          : [{ style: 1 }];
-
-  const pred = predictHeadToHeadWinChance(
-    {
-      units: friendlyUnits.map((u) => ({ star: u.star, itemCount: u.itemCount })),
-      traits: myActiveTraits,
-    },
-    {
-      units: enemyUnits.map((u) => ({ star: u.star, itemCount: u.itemCount })),
-      traits: enemyEstimatedTraitStyles,
-    },
-    combatModel
-  );
-
-  const myStarsTotal = friendlyUnits.reduce((s, u) => s + u.star, 0);
-  const enemyStarsTotal = enemyUnits.reduce((s, u) => s + u.star, 0);
-  const myItemsTotal = friendlyUnits.reduce((s, u) => s + u.itemCount, 0);
-  const enemyItemsTotal = enemyUnits.reduce((s, u) => s + u.itemCount, 0);
+  const myStarsTotal = evaluation.friendlyUnits.reduce((s, u) => s + u.star, 0);
+  const enemyStarsTotal = evaluation.enemyUnits.reduce((s, u) => s + u.star, 0);
+  const myItemsTotal = evaluation.friendlyUnits.reduce((s, u) => s + u.itemCount, 0);
+  const enemyItemsTotal = evaluation.enemyUnits.reduce((s, u) => s + u.itemCount, 0);
 
   return {
-    winRate: pred.winRate,
-    matchedCompName: null,
-    matchedTraits: myActiveTraits.map((t) => t.name),
-    summaryLabel: `Tôi ${friendlyUnits.length} tướng (${myStarsTotal}★ • ${myItemsTotal} đồ) ⚔ Địch ${enemyUnits.length} tướng (${enemyStarsTotal}★ • ${enemyItemsTotal} đồ)`,
-    myUnitsCount: friendlyUnits.length,
-    enemyUnitsCount: enemyUnits.length,
+    winRate: evaluation.winRate,
+    matchedCompName: evaluation.inferredComp?.comp.name ?? null,
+    matchedTraits: evaluation.activeTraits.map((t) => t.name),
+    summaryLabel: evaluation.summaryLabel,
+    myUnitsCount: evaluation.friendlyUnits.length,
+    enemyUnitsCount: evaluation.enemyUnits.length,
     myStarsTotal,
     enemyStarsTotal,
     myItemsTotal,
@@ -382,12 +363,17 @@ export function estimateLiveCombatWinChance(params: {
 /**
  * Detects whether the TFT screen is currently in an active combat round (NOT Lobby, NOT Planning, NOT Augment Select, NOT Post-Game).
  * - Requires bottom Shop HUD to be visible (proves we are on the live board, not Lobby/Carousel/Augment/Post-Game).
- * - Requires hasPlanningBar === false (cyan planning countdown bar disappears the instant combat starts!)
- *   OR explicit "Giao Tranh" / "VS" banner on screen.
+ * - Does NOT fail when left-sidebar traits are collapsed (`hasMatchedTraits === false`) as long as
+ *   `friendlyUnitsCount >= 1 && enemyUnitsCount >= 2` are observed on the live arena.
  */
 export function detectCombatPhaseFromOcr(
   boxes: OcrTextBox[],
-  options?: { hasMatchedTraits?: boolean; enemyHpStripes?: number }
+  options?: {
+    hasMatchedTraits?: boolean;
+    enemyHpStripes?: number;
+    friendlyUnitsCount?: number;
+    enemyUnitsCount?: number;
+  }
 ): boolean {
   if (!boxes.length) return false;
 
@@ -398,7 +384,10 @@ export function detectCombatPhaseFromOcr(
     }
   }
 
-  const onActiveBoard = hasBottomShopHud(boxes) && Boolean(options?.hasMatchedTraits);
+  const hasArenaClash =
+    (options?.friendlyUnitsCount ?? 0) >= 1 && (options?.enemyUnitsCount ?? 0) >= 2;
+  const hasBoardPresence = Boolean(options?.hasMatchedTraits) || hasArenaClash;
+  const onActiveBoard = hasBottomShopHud(boxes) && hasBoardPresence;
   if (!onActiveBoard) return false;
 
   // Explicit "Giao Tranh" / "VS" banner while on an active PvP board
