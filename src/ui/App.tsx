@@ -17,7 +17,6 @@ import { AugmentTierView } from './components/AugmentTierView';
 import { ItemsUnitsTierView } from './components/ItemsUnitsTierView';
 import { TeamBuilderView } from './components/TeamBuilderView';
 import { DataExplorerView } from './components/DataExplorerView';
-import { RerollCalculatorView } from './components/RerollCalculatorView';
 import { OverlayPinView } from './components/OverlayPinView';
 import { SyncStatusModal } from './components/SyncStatusModal';
 import {
@@ -30,11 +29,10 @@ import {
   Swords,
   Hammer,
   Filter,
-  Dices,
   Download,
 } from 'lucide-react';
 
-type ActiveTab = 'comps' | 'items' | 'builder' | 'explorer' | 'reroll' | 'augments';
+type ActiveTab = 'comps' | 'items' | 'builder' | 'explorer' | 'augments';
 
 function getInitialTab(): ActiveTab {
   if (typeof window === 'undefined') return 'comps';
@@ -45,8 +43,7 @@ function getInitialTab(): ActiveTab {
     t === 'augments' ||
     t === 'items' ||
     t === 'builder' ||
-    t === 'explorer' ||
-    t === 'reroll'
+    t === 'explorer'
   ) {
     return t;
   }
@@ -272,12 +269,6 @@ export const App: React.FC = () => {
       icon: <Filter className="w-3.5 h-3.5" />,
     },
     {
-      id: 'reroll',
-      label: 'Máy Tính Roll',
-      shortLabel: 'Roll %',
-      icon: <Dices className="w-3.5 h-3.5" />,
-    },
-    {
       id: 'augments',
       label: 'Lõi Công Nghệ',
       shortLabel: 'Lõi',
@@ -418,8 +409,6 @@ export const App: React.FC = () => {
           />
         ) : activeTab === 'explorer' ? (
           <DataExplorerView snapshot={snapshot} catalog={catalog} />
-        ) : activeTab === 'reroll' ? (
-          <RerollCalculatorView catalog={catalog} />
         ) : (
           <>
             <FilterBar
@@ -463,7 +452,7 @@ export const App: React.FC = () => {
       <footer className="max-w-[1320px] w-full mx-auto px-3 sm:px-5 pt-10 pb-3 text-[11px] text-[#9AA0A8]">
         <div className="border-t border-[#30343B] pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <p>
-            <strong className="text-[#E6E8EB] font-semibold">Mac Tactician</strong> — Đội hình Meta, Tướng/Trang bị, Xếp bài, Data Explorer & Máy tính Roll TFT.
+            <strong className="text-[#E6E8EB] font-semibold">Mac Tactician</strong> — Đội hình Meta, Tướng/Trang bị, Xếp bài & Data Explorer TFT.
           </p>
           <a
             href="https://github.com/RyoPg/mac-tactician"
@@ -480,7 +469,7 @@ export const App: React.FC = () => {
       </footer>
 
       {/* Mobile Sticky Bottom Tab Navigation */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#1F2227] border-t border-[#30343B] grid grid-cols-6 px-1 py-1">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#1F2227] border-t border-[#30343B] grid grid-cols-5 px-1 py-1">
         {navItems.map((tab) => (
           <button
             key={tab.id}

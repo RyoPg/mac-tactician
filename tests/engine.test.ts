@@ -9,16 +9,19 @@ import {
   estimateLiveCombatWinChance,
   matchAugmentsFromOcr,
 } from '../src/engine/augmentMatcher';
-import { resolveCDragonAssetUrl } from '../src/engine/cdragonService';
+import { CDragonService, resolveCDragonAssetUrl } from '../src/engine/cdragonService';
 import { CompClusterer } from '../src/engine/compClusterer';
+import { isCloudSnapshotNewer, MetaSyncOrchestrator } from '../src/engine/scheduler';
 import {
+  comparePatchVersions,
   extractPatchVersion,
+  mapDDragonVersionToPatch,
   mapDDragonVersionToSet19Patch,
   MetaStorage,
   resolveSet19PatchFromDate,
   setLiveDDragonVersion,
 } from '../src/engine/storage';
-import { CDragonDatabase, RiotMatchDto } from '../src/engine/types';
+import { CDragonDatabase, MetaSnapshot, RiotMatchDto } from '../src/engine/types';
 import {
   buildExplorerDataset,
   buildVerifiedAnalytics,
@@ -619,6 +622,23 @@ test('Set 19 dynamic patch detection resolves live patches without hardcoded 19.
     );
     // Non-Set-19 real game_version is untouched
     assert.equal(extractPatchVersion('Linux Version 17.4.651.8912 (Dec 2026)', 17), '17.4');
+
+    // Future Set 19 patches across DDragon year rollover (16.24 -> 17.1 = 19.3, 17.2 = 19.4)
+    assert.equal(mapDDragonVersionToSet19Patch('17.1.1'), '19.3');
+    assert.equal(mapDDragonVersionToSet19Patch('17.2.1'), '19.4');
+    assert.equal(resolveSet19PatchFromDate(Date.UTC(2027, 0, 13)), '19.4');
+    assert.equal(comparePatchVersions('19.3', '19.2'), 1);
+    assert.equal(comparePatchVersions('20.1', '19.9'), 1);
+
+    // Future Set 20+ detection works seamlessly without locking to Set 19 (even if a stale Set 19 TFT_PATCH_LABEL is set)
+    assert.equal(extractPatchVersion('Version 20.1.500', 20, Date.UTC(2027, 3, 1)), '20.1');
+    assert.equal(extractPatchVersion('Version 20.3b.100', 20), '20.3b');
+    setLiveDDragonVersion('20.2.1');
+    assert.equal(mapDDragonVersionToPatch('20.2.1', 20), '20.2');
+    assert.equal(extractPatchVersion('TFT Unreal Version ?.?.?.?', 20), '20.2');
+    setLiveDDragonVersion(null);
+    delete process.env.TFT_PATCH_LABEL;
+    assert.equal(extractPatchVersion('TFT Unreal Version ?.?.?.?', 20), '20.1');
   } finally {
     if (prevOverride === undefined) {
       delete process.env.TFT_PATCH_LABEL;
@@ -626,5 +646,228 @@ test('Set 19 dynamic patch detection resolves live patches without hardcoded 19.
       process.env.TFT_PATCH_LABEL = prevOverride;
     }
     setLiveDDragonVersion(null);
+  }
+});
+
+test('syncFromCloudMirror upgrades stale local snapshot, writes companion files, updates SQLite and emits snapshot', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'metatft-cloud-sync-'));
+  const origFetch = globalThis.fetch;
+
+  const makeSnap = (overrides: Partial<MetaSnapshot>): MetaSnapshot => ({
+    generatedAt: '2026-12-20T00:00:00.000Z',
+    dataSource: 'riot_live',
+    patchVersion: '19.2',
+    setNumber: 19,
+    setName: 'Mùa 19',
+    totalMatchesAnalyzed: 500,
+    totalBoardsAnalyzed: 4000,
+    regions: ['vn2', 'kr'],
+    comps: [
+      {
+        id: 'comp-1',
+        name: 'Test Comp',
+        tier: 'S',
+        playstyle: 'Fast 8',
+        avgPlacement: 3.5,
+        bayesianScore: 3.6,
+        top4Rate: 62,
+        winRate: 18,
+        pickRate: 1.2,
+        sampleCount: 120,
+        avgLevel: 8.5,
+        placementDistribution: [20, 20, 20, 20, 10, 10, 10, 10],
+        units: [],
+        traits: [],
+        carries: [],
+      },
+    ],
+    ...overrides,
+  });
+
+  const staleLocal = makeSnap({
+    generatedAt: '2026-12-20T00:00:00.000Z',
+    patchVersion: '19.2',
+    setNumber: 19,
+  });
+  const newerCloud = makeSnap({
+    generatedAt: '2026-12-30T12:00:00.000Z',
+    patchVersion: '19.3',
+    setNumber: 19,
+    totalMatchesAnalyzed: 900,
+  });
+  const set20Cloud = makeSnap({
+    generatedAt: '2027-04-01T00:00:00.000Z',
+    patchVersion: '20.1',
+    setNumber: 20,
+    setName: 'Mùa 20',
+  });
+
+  assert.equal(isCloudSnapshotNewer(newerCloud, staleLocal), true);
+  assert.equal(isCloudSnapshotNewer(staleLocal, newerCloud), false);
+  assert.equal(isCloudSnapshotNewer(set20Cloud, newerCloud), true);
+
+  const orchestrator = new MetaSyncOrchestrator(tmpDir);
+  orchestrator.getStorage().saveSnapshot(staleLocal);
+
+  let emittedSnap: MetaSnapshot | null = null;
+  orchestrator.on('snapshot', (s: MetaSnapshot) => {
+    emittedSnap = s;
+  });
+
+  let currentCloudSnap = newerCloud;
+  globalThis.fetch = (async (input: string | URL | Request) => {
+    const url = String(input);
+    if (url.includes('comps.json')) {
+      return new Response(JSON.stringify(currentCloudSnap), { status: 200 });
+    }
+    if (url.includes('catalog.json')) {
+      return new Response(
+        JSON.stringify({ setNumber: currentCloudSnap.setNumber, setName: currentCloudSnap.setName, champions: [{ apiName: 'DA_19_Ahri', name: 'Ahri' }], traits: [], items: [] }),
+        { status: 200 }
+      );
+    }
+    if (url.includes('explorer_boards.json')) {
+      return new Response(
+        JSON.stringify({ patchVersion: currentCloudSnap.patchVersion, totalBoards: 123, boards: [] }),
+        { status: 200 }
+      );
+    }
+    return new Response('Not Found', { status: 404 });
+  }) as typeof fetch;
+
+  try {
+    const res = await orchestrator.syncFromCloudMirror({
+      remoteUrl: 'https://raw.githubusercontent.com/RyoPg/mac-tactician/main/data/comps.json',
+    });
+    assert.equal(res.updated, true);
+    assert.equal(res.snapshot?.patchVersion, '19.3');
+    assert.equal(emittedSnap?.patchVersion, '19.3');
+
+    // Verify atomic files & SQLite snapshot updated
+    const savedComps = JSON.parse(fs.readFileSync(path.join(tmpDir, 'comps.json'), 'utf-8')) as MetaSnapshot;
+    assert.equal(savedComps.patchVersion, '19.3');
+    assert.equal(savedComps.totalMatchesAnalyzed, 900);
+
+    const savedCatalog = JSON.parse(fs.readFileSync(path.join(tmpDir, 'catalog.json'), 'utf-8'));
+    assert.equal(savedCatalog.champions.length, 1);
+
+    const savedExplorer = JSON.parse(fs.readFileSync(path.join(tmpDir, 'explorer_boards.json'), 'utf-8'));
+    assert.equal(savedExplorer.patchVersion, '19.3');
+
+    // Second sync with same cloud snapshot is a no-op
+    emittedSnap = null;
+    const res2 = await orchestrator.syncFromCloudMirror({
+      remoteUrl: 'https://raw.githubusercontent.com/RyoPg/mac-tactician/main/data/comps.json',
+    });
+    assert.equal(res2.updated, false);
+    assert.equal(emittedSnap, null);
+
+    // Cloud upgrades to Set 20 -> triggers immediate upgrade
+    currentCloudSnap = set20Cloud;
+    const res3 = await orchestrator.syncFromCloudMirror({
+      remoteUrl: 'https://raw.githubusercontent.com/RyoPg/mac-tactician/main/data/comps.json',
+    });
+    assert.equal(res3.updated, true);
+    assert.equal(res3.snapshot?.setNumber, 20);
+    assert.equal(emittedSnap?.setNumber, 20);
+  } finally {
+    globalThis.fetch = origFetch;
+    orchestrator.stopSchedule();
+    orchestrator.getStorage().close();
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('CDragonService force-refreshes cached database immediately when live DDragon version changes', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'metatft-cdragon-ver-'));
+  const origFetch = globalThis.fetch;
+
+  // Seed a fresh (within TTL) cache file pinned to old DDragon version 16.24.1
+  const oldChamps: Record<string, any> = {};
+  for (let i = 0; i < 25; i++) {
+    oldChamps[`DA_19_Champ${i}`] = {
+      apiName: `DA_19_Champ${i}`,
+      name: `Champ ${i}`,
+      cost: 1,
+      traits: [],
+      iconUrl: 'https://example.com/c.png',
+      role: null,
+      teamPlannerCode: null,
+    };
+  }
+  const oldCache: CDragonDatabase = {
+    activeSetNumber: 19,
+    activeSetName: 'Mùa 19',
+    activeMutator: 'TFTSet19',
+    ddragonVersion: '16.24.1',
+    fetchedAt: new Date().toISOString(),
+    champions: oldChamps,
+    traits: {},
+    traitsByName: {},
+    items: {},
+    allSetsChampions: { 19: oldChamps },
+    allSetsTraits: { 19: {} },
+  };
+  fs.writeFileSync(
+    path.join(tmpDir, 'cdragon_cache_parsed_v3.json'),
+    JSON.stringify(oldCache),
+    'utf-8'
+  );
+
+  let fetchedNewData = false;
+  const newChampsData: Record<string, any> = {};
+  for (let i = 0; i < 32; i++) {
+    newChampsData[`DA_20_Unit${i}`] = {
+      id: `DA_20_Unit${i}`,
+      name: `Set20 Unit ${i}`,
+      tier: 1,
+      image: { full: `DA_20_Unit${i}.png` },
+    };
+  }
+  const newItemsData: Record<string, any> = {};
+  for (let i = 0; i < 20; i++) {
+    newItemsData[`DA_Item${i}`] = {
+      id: `DA_Item${i}`,
+      name: `Item ${i}`,
+      image: { full: `DA_Item${i}.png` },
+    };
+  }
+
+  globalThis.fetch = (async (input: string | URL | Request) => {
+    const url = String(input);
+    if (url.includes('api/versions.json')) {
+      return new Response(JSON.stringify(['17.1.1', '16.24.1']), { status: 200 });
+    }
+    if (url.includes('/cdn/17.1.1/data/vi_VN/tft-champion.json')) {
+      fetchedNewData = true;
+      return new Response(JSON.stringify({ data: newChampsData }), { status: 200 });
+    }
+    if (url.includes('/cdn/17.1.1/data/vi_VN/tft-trait.json')) {
+      return new Response(
+        JSON.stringify({ data: { DA_20_Trait: { id: 'DA_20_Trait', name: 'Tộc 20', image: { full: 't.png' } } } }),
+        { status: 200 }
+      );
+    }
+    if (url.includes('/cdn/17.1.1/data/vi_VN/tft-item.json')) {
+      return new Response(JSON.stringify({ data: newItemsData }), { status: 200 });
+    }
+    if (url.includes('/cdn/17.1.1/data/vi_VN/tft-augments.json')) {
+      return new Response(JSON.stringify({ data: {} }), { status: 200 });
+    }
+    // Fail CDragon so only DDragon path is exercised quickly
+    return new Response('Offline', { status: 503 });
+  }) as typeof fetch;
+
+  try {
+    const service = new CDragonService(tmpDir);
+    const db = await service.getDatabase(false);
+    assert.equal(fetchedNewData, true, 'Should immediately force-refresh when DDragon version changes');
+    assert.equal(db.ddragonVersion, '17.1.1');
+    assert.equal(db.activeSetNumber, 20);
+    assert.equal(db.activeSetName, 'Mùa 20');
+  } finally {
+    globalThis.fetch = origFetch;
+    setLiveDDragonVersion(null);
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });

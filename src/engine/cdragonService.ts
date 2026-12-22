@@ -113,6 +113,22 @@ function detectSetNumberFromDDragonIds(ids: string[]): number {
   return bestSet;
 }
 
+export async function checkLatestDDragonVersion(timeoutMs = 5_000): Promise<string | null> {
+  try {
+    const res = await fetch(DDRAGON_VERSIONS_URL, {
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok) return null;
+    const versions = (await res.json()) as string[];
+    const latest = Array.isArray(versions) ? String(versions[0] || '').trim() : '';
+    if (!latest) return null;
+    setLiveDDragonVersion(latest);
+    return latest;
+  } catch {
+    return null;
+  }
+}
+
 export class CDragonService {
   private dataDir: string;
   private cachedDb: CDragonDatabase | null = null;
@@ -126,13 +142,23 @@ export class CDragonService {
     return path.join(this.dataDir, 'cdragon_cache_parsed_v3.json');
   }
 
+  public async checkLatestDDragonVersion(timeoutMs = 5_000): Promise<string | null> {
+    return checkLatestDDragonVersion(timeoutMs);
+  }
+
   public async getDatabase(
     forceRefresh = false,
     preferredSetNumber?: number
   ): Promise<CDragonDatabase> {
+    const liveDDragonVersion = await this.checkLatestDDragonVersion();
+    const versionMismatch = (db?: CDragonDatabase | null): boolean =>
+      Boolean(liveDDragonVersion && db?.ddragonVersion !== liveDDragonVersion);
+
+    const needsRefresh = forceRefresh || versionMismatch(this.cachedDb);
+
     if (
       this.cachedDb &&
-      !forceRefresh &&
+      !needsRefresh &&
       (!preferredSetNumber || this.cachedDb.activeSetNumber === preferredSetNumber)
     ) {
       return this.cachedDb;
@@ -146,7 +172,8 @@ export class CDragonService {
         const parsed = JSON.parse(fs.readFileSync(cacheFile, 'utf-8')) as CDragonDatabase;
         if (Object.keys(parsed.champions || {}).length >= 20) {
           staleCached = parsed;
-          if (!forceRefresh && Date.now() - stat.mtimeMs < CACHE_TTL_MS) {
+          const fileVersionMatches = !versionMismatch(parsed);
+          if (!forceRefresh && fileVersionMatches && Date.now() - stat.mtimeMs < CACHE_TTL_MS) {
             if (preferredSetNumber && parsed.allSetsChampions[preferredSetNumber]) {
               this.switchActiveSet(parsed, preferredSetNumber);
             }
@@ -159,7 +186,7 @@ export class CDragonService {
       }
     }
 
-    const db = await this.fetchAndMergeStaticData(preferredSetNumber);
+    const db = await this.fetchAndMergeStaticData(preferredSetNumber, liveDDragonVersion);
     if (Object.keys(db.champions || {}).length < 20 || Object.keys(db.items || {}).length < 15) {
       if (staleCached) {
         if (preferredSetNumber && staleCached.allSetsChampions[preferredSetNumber]) {
@@ -170,7 +197,9 @@ export class CDragonService {
       }
     } else {
       try {
-        fs.writeFileSync(cacheFile, JSON.stringify(db), 'utf-8');
+        const tmpPath = `${cacheFile}.tmp`;
+        fs.writeFileSync(tmpPath, JSON.stringify(db), 'utf-8');
+        fs.renameSync(tmpPath, cacheFile);
       } catch {
         // Non-fatal
       }
@@ -197,7 +226,10 @@ export class CDragonService {
     return db;
   }
 
-  private async fetchAndMergeStaticData(preferredSetNumber?: number): Promise<CDragonDatabase> {
+  private async fetchAndMergeStaticData(
+    preferredSetNumber?: number,
+    knownDDragonVersion?: string | null
+  ): Promise<CDragonDatabase> {
     const allSetsChampions: Record<number, Record<string, ChampionMeta>> = {};
     const allSetsTraits: Record<number, Record<string, TraitMeta>> = {};
     const items: Record<string, ItemMeta> = {};
@@ -211,15 +243,21 @@ export class CDragonService {
       // Continue with Riot Data Dragon even if CDragon is slow/unavailable
     }
 
-    // 2. Load Riot Official Data Dragon (ALWAYS up-to-date on Day 1 of live Set 19 / Patch 19.1+)
+    // 2. Load Riot Official Data Dragon (ALWAYS up-to-date on Day 1 of live Set 19 / Patch 19.1+ / Set 20+)
     let ddragonSetNumber = 0;
+    let resolvedDDragonVersion = knownDDragonVersion || undefined;
     try {
-      ddragonSetNumber = await this.mergeDDragonLiveSet(
+      const ddResult = await this.mergeDDragonLiveSet(
         allSetsChampions,
         allSetsTraits,
         items,
-        augments
+        augments,
+        knownDDragonVersion
       );
+      ddragonSetNumber = ddResult.setNumber;
+      if (ddResult.ddragonVersion) {
+        resolvedDDragonVersion = ddResult.ddragonVersion;
+      }
     } catch {
       // Fallback to CDragon sets if DDragon unreachable
     }
@@ -245,6 +283,7 @@ export class CDragonService {
       activeSetNumber,
       activeSetName: `Mùa ${activeSetNumber}`,
       activeMutator: `TFTSet${activeSetNumber}`,
+      ...(resolvedDDragonVersion ? { ddragonVersion: resolvedDDragonVersion } : {}),
       fetchedAt: new Date().toISOString(),
       champions: activeChamps,
       traits: activeTraits,
@@ -375,13 +414,17 @@ export class CDragonService {
     allSetsChampions: Record<number, Record<string, ChampionMeta>>,
     allSetsTraits: Record<number, Record<string, TraitMeta>>,
     items: Record<string, ItemMeta>,
-    augments: Record<string, AugmentMeta>
-  ): Promise<number> {
-    const vRes = await fetch(DDRAGON_VERSIONS_URL, { signal: AbortSignal.timeout(12_000) });
-    if (!vRes.ok) throw new Error(`DDragon versions HTTP ${vRes.status}`);
-    const versions = (await vRes.json()) as string[];
-    const latestVersion = versions[0];
-    if (!latestVersion) return 0;
+    augments: Record<string, AugmentMeta>,
+    knownLatestVersion?: string | null
+  ): Promise<{ setNumber: number; ddragonVersion: string | null }> {
+    let latestVersion = knownLatestVersion?.trim() || '';
+    if (!latestVersion) {
+      const vRes = await fetch(DDRAGON_VERSIONS_URL, { signal: AbortSignal.timeout(12_000) });
+      if (!vRes.ok) throw new Error(`DDragon versions HTTP ${vRes.status}`);
+      const versions = (await vRes.json()) as string[];
+      latestVersion = versions[0] || '';
+    }
+    if (!latestVersion) return { setNumber: 0, ddragonVersion: null };
     setLiveDDragonVersion(latestVersion);
 
     const base = `https://ddragon.leagueoflegends.com/cdn/${latestVersion}`;
@@ -404,7 +447,7 @@ export class CDragonService {
 
     const champEntries = Object.entries(champJson.data || {});
     const setNum = detectSetNumberFromDDragonIds(champEntries.map(([k, v]) => String(v?.id || k)));
-    if (setNum <= 0) return 0;
+    if (setNum <= 0) return { setNumber: 0, ddragonVersion: latestVersion };
 
     if (!allSetsChampions[setNum]) allSetsChampions[setNum] = {};
     if (!allSetsTraits[setNum]) allSetsTraits[setNum] = {};
@@ -457,23 +500,29 @@ export class CDragonService {
       };
     }
 
-    // When live DDragon Set 19+ (`DA_*`) is active, purge stale historical set items (`TFT3_`..`TFT17_`, `DA_18_`, untranslated `tft_item_name_*`)
-    if (setNum >= 19) {
+    // When live DDragon Set 19+ (`DA_*`) is active, purge stale historical set items (`TFT3_`..`TFT17_`, older `DA_<prevSet>_`)
+    const ddragonItemIds = Object.entries(itemJson.data || {}).map(([k, v]) => String(v?.id || k));
+    const usesDaItems = ddragonItemIds.some((id) => id.startsWith('DA_'));
+    const isStaleDaSetItem = (key: string): boolean => {
+      const m = key.match(/^DA_(\d+)_/);
+      return Boolean(m && Number(m[1]) > 0 && Number(m[1]) < setNum);
+    };
+    if (setNum >= 19 && usesDaItems) {
       for (const existingKey of Object.keys(items)) {
-        if (!existingKey.startsWith('DA_') || existingKey.startsWith('DA_18_')) {
+        if (!existingKey.startsWith('DA_') || isStaleDaSetItem(existingKey)) {
           delete items[existingKey];
         }
       }
     }
 
-    // Items from DDragon (includes DA_* Set 19 items + DA_Component_* base components)
+    // Items from DDragon (includes DA_* Set 19+ items + DA_Component_* base components)
     for (const [key, ri] of Object.entries(itemJson.data || {})) {
       const apiName = String(ri?.id || key);
       const name = String(ri?.name || '').trim();
       if (!apiName || !name || name.startsWith('tft_item_name_')) continue;
       const lower = apiName.toLowerCase();
       if (lower.includes('consumable')) continue;
-      if (setNum >= 19 && (!apiName.startsWith('DA_') || apiName.startsWith('DA_18_'))) {
+      if (setNum >= 19 && usesDaItems && (!apiName.startsWith('DA_') || isStaleDaSetItem(apiName))) {
         continue;
       }
 
@@ -538,7 +587,7 @@ export class CDragonService {
       }
     }
 
-    return setNum;
+    return { setNumber: setNum, ddragonVersion: latestVersion };
   }
 
   private async fetchRawCDragonJson(): Promise<any> {
