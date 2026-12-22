@@ -8,7 +8,8 @@
       "cost": 1,
       "traits": [
         "Hát Chính",
-        "Ionic Spark"
+        "Ionic Spark",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Elise19.png",
       "role": null,
@@ -31,7 +32,6 @@
       "name": "Katarina",
       "cost": 1,
       "traits": [
-        "Collab",
         "Đồ Tể",
         "Cổ Điển"
       ],
@@ -57,7 +57,6 @@
       "cost": 1,
       "traits": [
         "Vệ Sĩ",
-        "Collab",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kennen19.png",
@@ -82,7 +81,6 @@
       "cost": 1,
       "traits": [
         "Vệ Sĩ",
-        "Collab",
         "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lillia19.png",
@@ -318,7 +316,6 @@
       "name": "Lux",
       "cost": 2,
       "traits": [
-        "Collab",
         "Ionic Spark",
         "Phi Thường"
       ],
@@ -343,6 +340,7 @@
       "name": "Qiyana",
       "cost": 2,
       "traits": [
+        "Collab",
         "K/DA",
         "Ngoại Đạo",
         "True Damage"
@@ -456,6 +454,7 @@
       "cost": 3,
       "traits": [
         "Ionic Spark",
+        "K/DA",
         "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Briar19.png",
@@ -542,6 +541,7 @@
       "name": "Malzahar",
       "cost": 3,
       "traits": [
+        "Collab",
         "Nhạc Sĩ",
         "Phi Thường"
       ],
@@ -628,7 +628,8 @@
       "name": "Alistar",
       "cost": 4,
       "traits": [
-        "Đồng Quê"
+        "Đồng Quê",
+        "Collab"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Alistar19.png",
       "role": null,
@@ -677,7 +678,6 @@
       "name": "Graves",
       "cost": 4,
       "traits": [
-        "K/DA",
         "Beach Pop",
         "Ngoại Đạo"
       ],
@@ -690,6 +690,7 @@
       "name": "Jhin",
       "cost": 4,
       "traits": [
+        "Collab",
         "Encore",
         "Cổ Điển"
       ],
@@ -979,6 +980,7 @@
       "name": "Mordekaiser",
       "cost": 5,
       "traits": [
+        "K/DA",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mordekaiser19.png",
@@ -1110,8 +1112,7 @@
       "name": "Baron Nashor",
       "cost": 7,
       "traits": [
-        "Quái Vật Solo",
-        "Collab"
+        "Quái Vật Solo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_BaronNashor19.png",
       "role": null,
@@ -1146,6 +1147,7 @@
       "name": "Sona",
       "cost": 7,
       "traits": [
+        "Heartsteel",
         "K/DA",
         "Nhà Sản Xuất"
       ],
