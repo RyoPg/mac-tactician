@@ -23,6 +23,9 @@ let embeddedServer: LocalApiServer | null = null;
 let gameWatcher: TftGameWatcher | null = null;
 let isClickThrough = true;
 let latestPinnedComp: unknown = null;
+let latestTelemetry: unknown = null;
+let latestAugmentHits: unknown[] = [];
+let latestCombat: unknown = null;
 let isQuitting = false;
 let hasActiveAugments = false;
 let hasActiveCombat = false;
@@ -73,8 +76,8 @@ function resolveWritableDataDir(projectRoot: string): string {
     }
   }
 
-  // Seed or upgrade bundled data files (comps.json, catalog.json, explorer_boards.json) when app bundle has newer snapshot
-  for (const fname of ['comps.json', 'catalog.json', 'explorer_boards.json']) {
+  // Seed or upgrade bundled data files (comps.json, catalog.json, explorer_boards.json, vision_templates.json) when app bundle has newer snapshot
+  for (const fname of ['comps.json', 'catalog.json', 'explorer_boards.json', 'vision_templates.json']) {
     const bundledFile = path.join(process.resourcesPath, 'data', fname);
     const targetFile = path.join(userDataDir, fname);
     if (!fs.existsSync(bundledFile)) continue;
@@ -147,7 +150,7 @@ function createMainWindow(): void {
     height: 860,
     minWidth: 960,
     minHeight: 620,
-    backgroundColor: '#0b0e14',
+    backgroundColor: '#18191D',
     title: 'Mac Tactician — Trợ lý Đấu Trường Chân Lý cho macOS',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -209,6 +212,15 @@ function ensureOverlayWindow(): BrowserWindow {
     }
     if (gameWatcher) {
       overlayWindow?.webContents.send('game:status-changed', gameWatcher.getStatus());
+    }
+    if (latestTelemetry) {
+      overlayWindow?.webContents.send('game:telemetry-changed', latestTelemetry);
+    }
+    if (latestCombat) {
+      overlayWindow?.webContents.send('game:combat-changed', latestCombat);
+    }
+    if (latestAugmentHits.length > 0) {
+      overlayWindow?.webContents.send('game:augments-detected', latestAugmentHits);
     }
   });
 
@@ -320,21 +332,37 @@ app.whenReady().then(async () => {
   gameWatcher.on('game-exited', () => {
     hasActiveAugments = false;
     hasActiveCombat = false;
+    latestAugmentHits = [];
+    latestCombat = { inCombat: false, winRate: null, matchedTraits: [] };
     syncOverlayVisibility();
   });
   gameWatcher.on('augments-detected', (hits: unknown[]) => {
-    hasActiveAugments = Array.isArray(hits) && hits.length > 0;
+    latestAugmentHits = Array.isArray(hits) ? hits : [];
+    hasActiveAugments = latestAugmentHits.length > 0;
     const win = ensureOverlayWindow();
-    win.webContents.send('game:augments-detected', hits);
-    mainWindow?.webContents.send('game:augments-detected', hits);
+    win.webContents.send('game:augments-detected', latestAugmentHits);
+    mainWindow?.webContents.send('game:augments-detected', latestAugmentHits);
     syncOverlayVisibility();
   });
-  gameWatcher.on('combat-changed', (combat: { inCombat: boolean; winRate: number | null; matchedTraits: string[] }) => {
+  gameWatcher.on('combat-changed', (combat: { inCombat: boolean; winRate: number | null; matchedTraits: string[]; telemetry?: unknown }) => {
+    latestCombat = combat;
+    if (combat?.telemetry) {
+      latestTelemetry = combat.telemetry;
+    }
     hasActiveCombat = Boolean(combat?.inCombat && typeof combat?.winRate === 'number');
     const win = ensureOverlayWindow();
     win.webContents.send('game:combat-changed', combat);
     mainWindow?.webContents.send('game:combat-changed', combat);
     syncOverlayVisibility();
+  });
+  (gameWatcher as any).on('telemetry-changed', (telemetry: unknown) => {
+    latestTelemetry = telemetry;
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('game:telemetry-changed', telemetry);
+    }
+    if (overlayWindow && !overlayWindow.isDestroyed()) {
+      overlayWindow.webContents.send('game:telemetry-changed', telemetry);
+    }
   });
   gameWatcher.start();
 
@@ -358,6 +386,10 @@ app.whenReady().then(async () => {
 
   ipcMain.handle('game:get-status', () => {
     return gameWatcher?.getStatus() || null;
+  });
+
+  ipcMain.handle('game:get-telemetry', () => {
+    return latestTelemetry ?? ((gameWatcher as any)?.getLatestTelemetry?.() ?? null);
   });
 
   ipcMain.handle('game:set-auto-scan', (_ev, enabled: boolean) => {

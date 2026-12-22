@@ -8,6 +8,8 @@ import {
   fetchSyncConfig,
   GameStatusInfo,
   isLocalBackendEnvironment,
+  LiveDetectedAugmentHit,
+  LiveMatchTelemetry,
   subscribeLiveEvents,
   triggerSyncNow,
 } from './apiClient';
@@ -17,6 +19,7 @@ import { AugmentTierView } from './components/AugmentTierView';
 import { ItemsUnitsTierView } from './components/ItemsUnitsTierView';
 import { TeamBuilderView } from './components/TeamBuilderView';
 import { DataExplorerView } from './components/DataExplorerView';
+import { LiveMatchView } from './components/LiveMatchView';
 import { OverlayPinView } from './components/OverlayPinView';
 import { SyncStatusModal } from './components/SyncStatusModal';
 import {
@@ -24,7 +27,7 @@ import {
   Settings2,
   Database,
   Sparkles,
-  MonitorSmartphone,
+  Activity,
   LayoutGrid,
   Swords,
   Hammer,
@@ -32,13 +35,16 @@ import {
   Download,
 } from 'lucide-react';
 
-type ActiveTab = 'comps' | 'items' | 'builder' | 'explorer' | 'augments';
+type ActiveTab = 'comps' | 'items' | 'builder' | 'explorer' | 'augments' | 'live';
 
 function getInitialTab(): ActiveTab {
   if (typeof window === 'undefined') return 'comps';
   const params = new URLSearchParams(window.location.search);
   if (params.get('build')) return 'builder';
   const t = params.get('tab');
+  if (t === 'live' && Boolean(window.macMetaTft?.isElectron)) {
+    return 'live';
+  }
   if (
     t === 'augments' ||
     t === 'items' ||
@@ -57,6 +63,7 @@ function getSharedCompId(): string | null {
 
 export const App: React.FC = () => {
   const isLocalBackend = isLocalBackendEnvironment();
+  const isElectronApp = typeof window !== 'undefined' && Boolean(window.macMetaTft?.isElectron);
   const [isOverlayRoute, setIsOverlayRoute] = useState(
     () => window.location.hash === '#overlay'
   );
@@ -80,6 +87,8 @@ export const App: React.FC = () => {
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<ActiveTab>(getInitialTab);
   const [gameStatus, setGameStatus] = useState<GameStatusInfo | null>(null);
+  const [liveTelemetry, setLiveTelemetry] = useState<LiveMatchTelemetry | null>(null);
+  const [liveAugmentHits, setLiveAugmentHits] = useState<LiveDetectedAugmentHit[]>([]);
   const sharedCompId = useMemo(getSharedCompId, []);
 
   const [filters, setFilters] = useState<FilterState>({
@@ -97,6 +106,16 @@ export const App: React.FC = () => {
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
+
+  useEffect(() => {
+    if (isOverlayRoute) {
+      document.documentElement.style.backgroundColor = 'transparent';
+      document.body.style.backgroundColor = 'transparent';
+    } else {
+      document.documentElement.style.backgroundColor = '';
+      document.body.style.backgroundColor = '';
+    }
+  }, [isOverlayRoute]);
 
   const loadAllData = async () => {
     try {
@@ -128,14 +147,29 @@ export const App: React.FC = () => {
     window.macMetaTft?.getGameStatus?.().then((st) => {
       if (st) setGameStatus(st);
     });
+    window.macMetaTft?.getLiveTelemetry?.().then((t) => {
+      if (t) setLiveTelemetry(t);
+    });
     const unsubGameStatus = window.macMetaTft?.onGameStatusChanged?.((st) => {
       setGameStatus(st);
+    });
+    const unsubLiveTelemetry = window.macMetaTft?.onLiveTelemetryChanged?.((t) => {
+      if (t) setLiveTelemetry(t);
+    });
+    const unsubAugments = window.macMetaTft?.onAugmentsDetected?.((hits) => {
+      setLiveAugmentHits(Array.isArray(hits) ? hits.slice(0, 3) : []);
+    });
+    const unsubCombat = window.macMetaTft?.onCombatChanged?.((c) => {
+      if (c?.telemetry) setLiveTelemetry(c.telemetry);
     });
 
     return () => {
       unsubEvents();
       unsubElectronPin?.();
       unsubGameStatus?.();
+      unsubLiveTelemetry?.();
+      unsubAugments?.();
+      unsubCombat?.();
     };
   }, []);
 
@@ -274,6 +308,23 @@ export const App: React.FC = () => {
       shortLabel: 'Lõi',
       icon: <Sparkles className="w-3.5 h-3.5" />,
     },
+    ...(isElectronApp
+      ? [
+          {
+            id: 'live' as ActiveTab,
+            label: 'Trận Đấu Live',
+            shortLabel: 'Live',
+            icon: (
+              <span className="relative inline-flex items-center">
+                <Activity className="w-3.5 h-3.5" />
+                {gameStatus?.inGame && (
+                  <span className="ml-1 w-1.5 h-1.5 rounded-full bg-[#4ADE80]" />
+                )}
+              </span>
+            ),
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -314,29 +365,14 @@ export const App: React.FC = () => {
             </button>
 
             {isLocalBackend ? (
-              <>
-                {window.macMetaTft?.isElectron && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (pinnedComp) handlePinComp(pinnedComp);
-                    }}
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#22252A] hover:bg-[#2A2E35] border border-[#30343B] text-xs font-medium text-[#E6E8EB] transition cursor-pointer"
-                  >
-                    <MonitorSmartphone className="w-3.5 h-3.5 text-[#F0A44E]" />
-                    <span className="hidden sm:inline">HUD</span>
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => setSyncModalOpen(true)}
-                  className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#F0A44E] hover:bg-[#F3B164] text-[#111317] text-xs font-semibold transition cursor-pointer"
-                >
-                  <Settings2 className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Riot API</span>
-                </button>
-              </>
+              <button
+                type="button"
+                onClick={() => setSyncModalOpen(true)}
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#F0A44E] hover:bg-[#F3B164] text-[#111317] text-xs font-semibold transition cursor-pointer"
+              >
+                <Settings2 className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Riot API</span>
+              </button>
             ) : (
               <a
                 href="https://github.com/RyoPg/mac-tactician/releases/latest"
@@ -395,7 +431,23 @@ export const App: React.FC = () => {
         )}
 
         {/* Active View */}
-        {activeTab === 'augments' ? (
+        {isElectronApp && activeTab === 'live' ? (
+          <LiveMatchView
+            snapshot={snapshot}
+            catalog={catalog}
+            gameStatus={gameStatus}
+            telemetry={liveTelemetry}
+            augmentHits={liveAugmentHits}
+            onToggleAutoScan={(enabled) => {
+              window.macMetaTft?.setAutoScan?.(enabled).then((st) => {
+                if (st) setGameStatus(st);
+              });
+            }}
+            onOpenScreenSettings={() => {
+              window.macMetaTft?.openScreenPermissionSettings?.();
+            }}
+          />
+        ) : activeTab === 'augments' ? (
           <AugmentTierView augments={snapshot?.augments || []} />
         ) : activeTab === 'items' ? (
           <ItemsUnitsTierView snapshot={snapshot} catalog={catalog} />
@@ -469,7 +521,11 @@ export const App: React.FC = () => {
       </footer>
 
       {/* Mobile Sticky Bottom Tab Navigation */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#1F2227] border-t border-[#30343B] grid grid-cols-5 px-1 py-1">
+      <nav
+        className={`md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#1F2227] border-t border-[#30343B] grid ${
+          isElectronApp ? 'grid-cols-6' : 'grid-cols-5'
+        } px-1 py-1`}
+      >
         {navItems.map((tab) => (
           <button
             key={tab.id}
