@@ -81,7 +81,6 @@
       "cost": 1,
       "traits": [
         "Vệ Sĩ",
-        "Collab",
         "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lillia19.png",
@@ -143,7 +142,6 @@
       "name": "Varus",
       "cost": 1,
       "traits": [
-        "Collab",
         "Rock",
         "Encore"
       ],
@@ -156,7 +154,6 @@
       "name": "Yunara",
       "cost": 1,
       "traits": [
-        "Collab",
         "Ionic Spark",
         "Tốc Kích"
       ],
@@ -343,6 +340,7 @@
       "name": "Qiyana",
       "cost": 2,
       "traits": [
+        "Collab",
         "K/DA",
         "Ngoại Đạo",
         "True Damage"
@@ -430,7 +428,6 @@
       "name": "Bard",
       "cost": 3,
       "traits": [
-        "Collab",
         "Jazz",
         "Tốc Kích"
       ],
@@ -681,7 +678,6 @@
       "name": "Graves",
       "cost": 4,
       "traits": [
-        "K/DA",
         "Beach Pop",
         "Ngoại Đạo"
       ],
@@ -768,7 +764,6 @@
       "name": "Ngộ Không",
       "cost": 4,
       "traits": [
-        "Collab",
         "Cổ Phong"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Wukong19.png",
@@ -985,6 +980,7 @@
       "name": "Mordekaiser",
       "cost": 5,
       "traits": [
+        "K/DA",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mordekaiser19.png",
@@ -1152,7 +1148,6 @@
       "cost": 7,
       "traits": [
         "Heartsteel",
-        "Ionic Spark",
         "K/DA",
         "Nhà Sản Xuất"
       ],
