@@ -32,7 +32,6 @@
       "name": "Katarina",
       "cost": 1,
       "traits": [
-        "Collab",
         "Đồ Tể",
         "Cổ Điển"
       ],
@@ -143,6 +142,7 @@
       "name": "Varus",
       "cost": 1,
       "traits": [
+        "Collab",
         "Rock",
         "Encore",
         "K/DA"
@@ -245,7 +245,6 @@
       "name": "Gragas",
       "cost": 2,
       "traits": [
-        "Collab",
         "Dũng Sĩ",
         "K/DA"
       ],
@@ -359,6 +358,7 @@
       "cost": 2,
       "traits": [
         "Biên Đạo",
+        "Collab",
         "Cổ Điển"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_RenataGlasc19.png",
@@ -421,6 +421,7 @@
       "cost": 3,
       "traits": [
         "Emo",
+        "Collab",
         "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Amumu19.png",
@@ -469,6 +470,7 @@
       "name": "Draven",
       "cost": 3,
       "traits": [
+        "Collab",
         "Illbeats",
         "K/DA",
         "Xạ Thuật Sư"
@@ -556,7 +558,6 @@
       "name": "Senna",
       "cost": 3,
       "traits": [
-        "Collab",
         "Hitmaker",
         "True Damage"
       ],
