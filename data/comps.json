@@ -10465,7 +10465,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Dũng Sĩ — Zac & Vayne",
         "3 Rock — Aurora & Alistar"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_ChoreographerCrown",
@@ -10491,7 +10492,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 Pentakill — Mordekaiser & Kayle",
         "3 K/DA — Ahri & Yuumi"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_JazzCrown",
@@ -10517,7 +10519,8 @@
         "3 Tốc Kích — Kayle & Yorick",
         "4 Cổ Điển — Thresh & Jhin",
         "3 Rock — Aurora & Alistar"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_IllBeatsCrown",
@@ -10543,7 +10546,8 @@
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "4 Xạ Thuật Sư — Vayne & Zac",
         "3 Cổ Phong — Xayah & Ngộ Không"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_CookingPot",
@@ -10569,7 +10573,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_EpicRolldown",
@@ -10595,14 +10600,15 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_InvestedPlus",
       "name": "Đầu Tư+",
       "description": "Nhận 26 vàng. Khi bắt đầu mỗi vòng đấu, nhận 1 lượt làm mới Cửa Hàng với mỗi 10 vàng vượt hơn 50 (tối đa 80 vàng).",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_InvestedPlus.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "reroll",
       "tier": "S",
       "avgPlacement": 3.89,
@@ -10621,7 +10627,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_MaxBuild",
@@ -10647,14 +10654,15 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_InvestedPlusPlus",
       "name": "Đầu Tư++",
       "description": "Nhận 45 vàng. Khi bắt đầu mỗi vòng đấu, nhận 1 lượt làm mới Cửa Hàng với mỗi 10 vàng vượt hơn 50 (tối đa 80 vàng).",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_InvestedPlusPlus.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "reroll",
       "tier": "S",
       "avgPlacement": 3.89,
@@ -10673,7 +10681,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_KDACrown",
@@ -10699,7 +10708,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_KDAPrismaticTour",
@@ -10725,7 +10735,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_KDAPrismaticTourPlus",
@@ -10751,7 +10762,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_SeraphimsStaff",
@@ -10777,7 +10789,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_19_SwiftstrikerCrown",
@@ -10803,7 +10816,8 @@
         "3 Tốc Kích — Kayle & Yorick",
         "2 EDM — Smeech & Zeri",
         "3 Rock — Aurora & Alistar"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_HundredPercentChanceOfSlay",
@@ -10829,7 +10843,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ArmedAndGenerous",
@@ -10855,7 +10870,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_CapitalGainsII",
@@ -10881,7 +10897,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Tốc Kích — Kayle & Yorick"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Pilfer",
@@ -10907,14 +10924,15 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_19_MosherCirclet",
       "name": "Vòng Tròn Đồ Tể",
       "description": "Nhận 1 Ấn Đồ Tể, 1 Giáp Lưới và 1 Briar.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_MosherCirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "S",
       "avgPlacement": 4.1,
@@ -10933,7 +10951,8 @@
         "5 True Damage — Senna & Amumu",
         "7 Heartsteel — Aphelios & Yone",
         "6 Đồ Tể — Viego & Amumu"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_TimeSkip",
@@ -10959,14 +10978,15 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Steamroll",
       "name": "Giữ Nhịp",
       "description": "Sau khi thắng giao tranh người chơi, nhận một lượt đổi Cửa Hàng miễn phí.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Steamroll.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "reroll",
       "tier": "S",
       "avgPlacement": 4.11,
@@ -10985,7 +11005,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_GoodFOURtune",
@@ -11011,14 +11032,15 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_19_TrueDamageCirclet",
       "name": "Vòng Tròn True Damage",
       "description": "Nhận 1 Ấn True Damage, 1 Đai Khổng Lồ, 1 Ekko và 1 Qiyana.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_TrueDamageCirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "S",
       "avgPlacement": 4.12,
@@ -11035,14 +11057,15 @@
       "bestCompNames": [
         "6 K/DA — Evelynn & Qiyana",
         "5 True Damage — Senna & Amumu"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_TrueDamage19_PainIntoPassion",
       "name": "Đau Thương Hóa Đam Mê",
       "description": "Ở Mặt A, tướng True Damage nhận 1% Tốc Độ Đánh và 10 Máu cho mỗi 30 Hào Nhoáng thu thập được. Ở Mặt B, nhận 3 Vàng sau khi thua giao tranh. Nhận 1 Kennen, 1 Qiyana và 1 Senna.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_TrueDamage19_PainIntoPassion.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "S",
       "avgPlacement": 4.12,
@@ -11059,7 +11082,8 @@
       "bestCompNames": [
         "6 K/DA — Evelynn & Qiyana",
         "5 True Damage — Senna & Amumu"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_PrismaticTicket",
@@ -11085,7 +11109,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_CapitalGainsI",
@@ -11111,7 +11136,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Tốc Kích — Kayle & Yorick"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_CommerceCore",
@@ -11137,7 +11163,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_HeartOfSteel",
@@ -11163,7 +11190,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_19_TrueDamageCrown",
@@ -11187,7 +11215,8 @@
       "bestCompNames": [
         "6 K/DA — Evelynn & Qiyana",
         "5 True Damage — Senna & Amumu"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_TrueDamagePrismaticTour",
@@ -11211,7 +11240,8 @@
       "bestCompNames": [
         "6 K/DA — Evelynn & Qiyana",
         "5 True Damage — Senna & Amumu"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_DoubleTrouble",
@@ -11237,7 +11267,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_GlassCannon_Gold",
@@ -11263,14 +11294,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_RollingForDays",
       "name": "Xúc Xắc Vô Tận",
       "description": "Nhận 10 lượt đổi Cửa Hàng miễn phí.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_RollingForDays.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "reroll",
       "tier": "S",
       "avgPlacement": 4.17,
@@ -11289,14 +11321,15 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_19_KDACirclet",
       "name": "Vòng Tròn K/DA",
       "description": "Nhận 1 Ấn K/DA, 1 Gậy Quá Khổ và 1 Kai'Sa.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_KDACirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "S",
       "avgPlacement": 4.18,
@@ -11315,7 +11348,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_KDA19_RunningWild",
@@ -11341,7 +11375,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_KDA19_StarPower",
@@ -11367,14 +11402,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_19_VirtuososCirclet",
       "name": "Vòng Tròn Cổ Điển",
       "description": "Nhận 1 Ấn Cổ Điển, 1 Nước Mắt Nữ Thần và 1 Renata 2 sao.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_VirtuososCirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "S",
       "avgPlacement": 4.19,
@@ -11389,7 +11425,8 @@
       ],
       "bestCompNames": [
         "4 Cổ Điển — Thresh & Jhin"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_TradeSectorPlus",
@@ -11415,7 +11452,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_GlassCannon_Silver",
@@ -11441,7 +11479,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_SpeedyDoubleKill",
@@ -11467,14 +11506,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ShoppingSpree",
       "name": "Tín Đồ Mua Sắm",
       "description": "Khi bạn thăng cấp, nhận số lượt đổi Cửa Hàng tương đương với cấp của bạn +1. Nhận 7 vàng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ShoppingSpree.png",
-      "rarity": "silver",
+      "rarity": "prismatic",
       "category": "reroll",
       "tier": "S",
       "avgPlacement": 4.22,
@@ -11493,7 +11533,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_BoxingLessons",
@@ -11519,7 +11560,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_CyberneticUplink_Gold",
@@ -11545,7 +11587,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_BandOfThievesII",
@@ -11571,7 +11614,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Warpath",
@@ -11597,7 +11641,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_MakeshiftArmorII",
@@ -11623,7 +11668,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_18_WeightTheWorth",
@@ -11649,7 +11695,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_BandOfThievesIIPlus",
@@ -11675,14 +11722,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_DuplicatorDeal",
       "name": "Ưu Đãi Nhân Bản",
       "description": "Nhận 3 Máy Sao Chép Tướng. Bạn không thể nâng tướng lên 3 sao nữa.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_DuplicatorDeal.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "reroll",
       "tier": "A",
       "avgPlacement": 4.23,
@@ -11701,14 +11749,15 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_ThreeStepsAhead",
       "name": "Đi Trước 3 Bước",
       "description": "Trong 3 lần thua giao tranh với người chơi tiếp theo, nhận 1 tướng 5 vàng và 2 trang bị thành phần. Tactician's Crown Thần Không Gian, 2026",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ThreeStepsAhead.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "item",
       "tier": "A",
       "avgPlacement": 4.23,
@@ -11727,7 +11776,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_PatienceIsAVirtue",
@@ -11753,7 +11803,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_BandOfThievesIIPlusPlus",
@@ -11779,14 +11830,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Heavenscale19_TheImmortalJourney",
       "name": "Hành Trình Bất Tử",
       "description": "Nhận 1 Xayah, 1 Ngọn Giáo Shojin và 10 vàng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Heavenscale19_TheImmortalJourney.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "A",
       "avgPlacement": 4.25,
@@ -11803,14 +11855,15 @@
       "bestCompNames": [
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Cổ Phong — Xayah & Ngộ Không"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_LuckyGloves",
       "name": "Đo Ni Đóng Giày",
       "description": "Găng Đạo Tặc sẽ luôn cho tướng của bạn những trang bị lý tưởng. Nhận 2 Găng Đấu Tập và 4 vàng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_LuckyGloves.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "item",
       "tier": "A",
       "avgPlacement": 4.25,
@@ -11829,14 +11882,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_LuckyGlovesPlus",
       "name": "Đo Ni Đóng Giày+",
       "description": "Găng Đạo Tặc sẽ luôn cho tướng của bạn những trang bị lý tưởng. Nhận ngay 2 Găng Đấu Tập, nhận thêm 1 găng sau 4 giao tranh người chơi.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_LuckyGlovesPlus.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "item",
       "tier": "A",
       "avgPlacement": 4.25,
@@ -11855,7 +11909,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_BeltOverflow",
@@ -11881,14 +11936,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_ElectrochargeI",
       "name": "Tụ Điện",
       "description": "Mỗi khi đồng minh nhận 4 đòn đánh, họ sẽ gây 25 - 80 (dựa trên Giai Đoạn hiện tại) sát thương phép lên kẻ địch gần đó (1 giây hồi chiêu).",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ElectrochargeI.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "A",
       "avgPlacement": 4.26,
@@ -11907,14 +11963,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_HealingOrbsI",
       "name": "Cầu Hồi Phục",
       "description": "Khi 1 kẻ địch bị hạ gục, 1 đồng minh gần đó sẽ được hồi 250 Máu.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_HealingOrbsI.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "A",
       "avgPlacement": 4.26,
@@ -11933,7 +11990,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_ForgedInStrength",
@@ -11959,7 +12017,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_ElectrochargeII",
@@ -11985,7 +12044,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ArcaneViktory",
@@ -12011,7 +12071,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_BodyguardTraining",
@@ -12037,7 +12098,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_HealingOrbsII",
@@ -12063,7 +12125,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Pinata",
@@ -12089,7 +12152,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_RanduinsOmenAugment",
@@ -12115,7 +12179,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_SweetTreats",
@@ -12141,7 +12206,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_ArmorStand",
@@ -12167,7 +12233,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_MakeshiftArmorI",
@@ -12193,7 +12260,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_18_FOURcing",
@@ -12219,7 +12287,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Expedition",
@@ -12245,7 +12314,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Tốc Kích — Kayle & Yorick"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_WeStickTogether",
@@ -12271,7 +12341,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_TheTraitTreePlus",
@@ -12297,14 +12368,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_HitmakerCirclet",
       "name": "Vòng Tròn Hitmaker",
       "description": "Nhận 1 Ấn Hitmaker, 1 Kiếm B.F., 1 Senna và 1 Lucian.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_HitmakerCirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "A",
       "avgPlacement": 4.3,
@@ -12323,14 +12395,15 @@
         "4 Cổ Phong — Xayah & Ngộ Không",
         "7 Ionic Spark — Shyvana & Jinx",
         "5 True Damage — Senna & Amumu"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_DemonVisionCirclet",
       "name": "Vòng Tròn Rock",
       "description": "Nhận 1 Ấn Rock, 1 Gậy Quá Khổ và 1 Swain.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_DemonVisionCirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "A",
       "avgPlacement": 4.3,
@@ -12349,14 +12422,15 @@
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "3 Tốc Kích — Kayle & Yorick",
         "4 Dũng Sĩ — Zac & Vayne"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_RenegadeCirclet",
       "name": "Vòng Tròn Ngoại Đạo",
       "description": "Nhận 1 Ấn Ngoại Đạo, 1 Găng Đấu Tập và 1 Qiyana 2 sao.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_RenegadeCirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "A",
       "avgPlacement": 4.3,
@@ -12375,7 +12449,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Dũng Sĩ — Zac & Vayne",
         "3 Rock — Aurora & Alistar"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_DemonVision19_Deathbringer",
@@ -12401,7 +12476,8 @@
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "3 Tốc Kích — Kayle & Yorick",
         "4 Dũng Sĩ — Zac & Vayne"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_DemonVision19_RockAllNite",
@@ -12427,7 +12503,8 @@
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "3 Tốc Kích — Kayle & Yorick",
         "4 Dũng Sĩ — Zac & Vayne"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Renegade19_HighRolling",
@@ -12453,14 +12530,15 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Dũng Sĩ — Zac & Vayne",
         "3 Rock — Aurora & Alistar"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_UrfsGrabBag",
       "name": "Túi Đồ Urf",
       "description": "Nhận 1 Xẻng Vàng, 3 trang bị thành phần ngẫu nhiên và 5 vàng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_UrfsGrabBag.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "item",
       "tier": "A",
       "avgPlacement": 4.31,
@@ -12479,7 +12557,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_ExtraBuckles",
@@ -12505,7 +12584,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_TwinGuardians",
@@ -12531,7 +12611,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_BackupBows",
@@ -12557,7 +12638,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_FlowingTears",
@@ -12583,7 +12665,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_CarveAPath",
@@ -12609,14 +12692,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_Cloning",
       "name": "Nhân Bản",
       "description": "Sau mỗi giao tranh người chơi, nhận 1 bản sao của một tướng ngẫu nhiên trên bàn đấu của bạn. Nếu bạn có ít hơn 3 tướng khác nhau, bạn có thể nhận vàng thay vì tướng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Cloning.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "reroll",
       "tier": "A",
       "avgPlacement": 4.32,
@@ -12635,7 +12719,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_HedgeFund",
@@ -12661,7 +12746,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Tốc Kích — Kayle & Yorick"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_BandOfThieves",
@@ -12687,7 +12773,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_InvestmentStrategy",
@@ -12713,7 +12800,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Tốc Kích — Kayle & Yorick"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_PlotArmor",
@@ -12739,14 +12827,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_BranchingOutPlus",
       "name": "Phân Nhánh+",
       "description": "Nhận 1 Ấn ngẫu nhiên và 1 Búa Rèn.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_BranchingOutPlus.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "item",
       "tier": "A",
       "avgPlacement": 4.34,
@@ -12765,7 +12854,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_Ascension",
@@ -12791,7 +12881,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_AdvancedLoanPlus",
@@ -12817,7 +12908,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_SlamminPlus",
@@ -12843,7 +12935,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Tốc Kích — Kayle & Yorick"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_LegionOfThrees",
@@ -12869,7 +12962,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_DuoQueue",
@@ -12895,14 +12989,15 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Augment19_Manager_ManagementTrack",
       "name": "Tiến Trình Quản Lý",
       "description": "Nhận 1 Ấn Quản Lý và 1 Leona. Khi tướng nhận hiệu ứng thưởng từ Quản Lý, có 50% tỉ lệ nhận 1 vàng. Sau khi thu được 35 vàng từ tộc/hệ Quản Lý, nhận 1 Dr. Mundo và 1 Giáp Máu Warmog.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Augment19_Manager_ManagementTrack.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "A",
       "avgPlacement": 4.36,
@@ -12921,14 +13016,15 @@
         "4 Cổ Phong — Xayah & Ngộ Không",
         "5 Phi Thường — Malzahar & Amumu",
         "7 Heartsteel — Aphelios & Yone"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Augment19_Manager_ManagementTrackPlus",
       "name": "Tiến Trình Quản Lý+",
       "description": "Nhận 1 Ấn Quản Lý và 1 Leona. Khi tướng nhận hiệu ứng thưởng từ Quản Lý, có 50% tỉ lệ nhận 1 vàng. Sau khi thu được 20 vàng từ tộc/hệ Quản Lý, nhận 1 Dr. Mundo và 1 Giáp Máu Warmog.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Augment19_Manager_ManagementTrackPlus.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "A",
       "avgPlacement": 4.36,
@@ -12947,7 +13043,8 @@
         "4 Cổ Phong — Xayah & Ngộ Không",
         "5 Phi Thường — Malzahar & Amumu",
         "7 Heartsteel — Aphelios & Yone"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Augment19_Manager_StakeholderMeeting",
@@ -12973,7 +13070,8 @@
         "4 Cổ Phong — Xayah & Ngộ Không",
         "5 Phi Thường — Malzahar & Amumu",
         "7 Heartsteel — Aphelios & Yone"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Augment19_Manager_StakeholderMeetingLate",
@@ -12999,7 +13097,8 @@
         "4 Cổ Phong — Xayah & Ngộ Không",
         "5 Phi Thường — Malzahar & Amumu",
         "7 Heartsteel — Aphelios & Yone"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_OneBuffTwoBuff",
@@ -13025,14 +13124,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_WovenMagic",
       "name": "Ma Thuật Đan Kết",
       "description": "Nhận 1 trang bị thành phần ngẫu nhiên. Mỗi 2200 Năng Lượng tướng của bạn tiêu hao sẽ trao thêm 1 trang bị thành phần (tối đa: 0/3).",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_WovenMagic.png",
-      "rarity": "prismatic",
+      "rarity": "gold",
       "category": "item",
       "tier": "A",
       "avgPlacement": 4.37,
@@ -13051,7 +13151,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_GainGold",
@@ -13077,7 +13178,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_BirthdayReunion",
@@ -13103,7 +13205,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_InvestmentStrategyI",
@@ -13129,7 +13232,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Tốc Kích — Kayle & Yorick"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_CognitiveOverload",
@@ -13155,7 +13259,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ItsMeBaby",
@@ -13181,14 +13286,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Tốc Kích — Kayle & Yorick"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_DeadlierCaps",
       "name": "Mũ Tử Thần",
       "description": "Nhận 1 Mũ Phù Thủy Rabadon. Mũ Phù Thủy Rabadon cho 1 Hồi Năng Lượng và vĩnh viễn tăng thêm 1% Sức Mạnh Phép Thuật mỗi khi chủ sở hữu tham gia hạ gục.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_DeadlierCaps.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "combat",
       "tier": "A",
       "avgPlacement": 4.38,
@@ -13207,7 +13313,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_GoldenGamblePlusPlus",
@@ -13233,7 +13340,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Omelas",
@@ -13259,14 +13367,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_DeadlierBlades",
       "name": "Kiếm Tử Thần",
       "description": "Nhận 1 Kiếm Tử Thần. Kiếm Tử Thần vĩnh viễn tăng thêm 1% Sức Mạnh Công Kích mỗi khi chủ sở hữu tham gia hạ gục.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_DeadlierBlades.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "combat",
       "tier": "A",
       "avgPlacement": 4.39,
@@ -13285,14 +13394,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_PentakillCirclet",
       "name": "Vòng Tròn Pentakill",
       "description": "Nhận 1 Ấn Pentakill, 1 Áo Choàng Bạc và 1 Karthus.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_PentakillCirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "A",
       "avgPlacement": 4.39,
@@ -13311,7 +13421,8 @@
         "3 Tốc Kích — Kayle & Yorick",
         "4 Dũng Sĩ — Zac & Vayne",
         "6 Pentakill — Mordekaiser & Kayle"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Pentakill19_GatheringStorm",
@@ -13337,14 +13448,15 @@
         "3 Tốc Kích — Kayle & Yorick",
         "4 Dũng Sĩ — Zac & Vayne",
         "6 Pentakill — Mordekaiser & Kayle"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_LivingForge",
       "name": "Chế Tạo Tại Chỗ",
       "description": "Nhận 1 Gói Trang Bị Tạo Tác ngay lập tức và sau mỗi 10 giao tranh người chơi.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_LivingForge.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "item",
       "tier": "A",
       "avgPlacement": 4.4,
@@ -13363,7 +13475,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_GoldenGamblePlus",
@@ -13389,14 +13502,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_ForgeAFriend",
       "name": "Chế Tạo Bằng Hữu",
       "description": "Tướng 1 vàng tiếp theo bạn mua được nâng lên 3 sao. Nhận 5 vàng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ForgeAFriend.png",
-      "rarity": "prismatic",
+      "rarity": "silver",
       "category": "reroll",
       "tier": "A",
       "avgPlacement": 4.4,
@@ -13415,14 +13529,15 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_LateGameSpecialist",
       "name": "Hướng Đến Hồi Kết",
       "description": "Khi bạn đạt Cấp 9, nhận 27 vàng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_LateGameSpecialist.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "A",
       "avgPlacement": 4.4,
@@ -13441,7 +13556,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_Hustler",
@@ -13467,7 +13583,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Tốc Kích — Kayle & Yorick"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_NestingAnvilsPlus",
@@ -13493,7 +13610,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_GoldenGamble",
@@ -13519,7 +13637,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_PromisedProtection",
@@ -13545,7 +13664,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_CelestialBlessingIII",
@@ -13571,7 +13691,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_FighterFlightII",
@@ -13597,7 +13718,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_TradeSector",
@@ -13623,14 +13745,15 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ConstructACompanion",
       "name": "Người Bạn Vàng",
       "description": "Tướng 1 vàng tiếp theo bạn mua được nâng lên 3 sao. Nhận 2 vàng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ConstructACompanion.png",
-      "rarity": "prismatic",
+      "rarity": "gold",
       "category": "reroll",
       "tier": "A",
       "avgPlacement": 4.41,
@@ -13649,7 +13772,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_CalculatedLoss",
@@ -13675,7 +13799,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ShimmerscaleEssence",
@@ -13701,7 +13826,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_NestingAnvils",
@@ -13727,7 +13853,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Dummify",
@@ -13753,14 +13880,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_RadiantRelic",
       "name": "Kho Thần Tích",
       "description": "Chọn 1 trong 5 Trang Bị Ánh Sáng. Nhận 1 Nam Châm Ma Thuật.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_RadiantRelic.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "item",
       "tier": "A",
       "avgPlacement": 4.41,
@@ -13779,14 +13907,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_FighterFlight",
       "name": "Phi Đội Đấu Sĩ",
       "description": "Tướng Đấu Sĩ và Sát Thủ của bạn di chuyển nhanh hơn và nhận 10% Tốc Độ Đánh. Các hiệu ứng thưởng này được nhân đôi khi còn dưới 50% Máu.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_FighterFlight.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "A",
       "avgPlacement": 4.41,
@@ -13805,14 +13934,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_19_SwiftstrikerCirclet",
       "name": "Vòng Tròn Tốc Kích",
       "description": "Nhận 1 Ấn Tốc Kích, 1 Cung Gỗ, 1 Bard và 1 Yunara 2 sao.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_SwiftstrikerCirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "B",
       "avgPlacement": 4.41,
@@ -13831,7 +13961,8 @@
         "3 Tốc Kích — Kayle & Yorick",
         "2 EDM — Smeech & Zeri",
         "3 Rock — Aurora & Alistar"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Swiftstriker19_DeathByAThousandCuts",
@@ -13857,7 +13988,8 @@
         "3 Tốc Kích — Kayle & Yorick",
         "2 EDM — Smeech & Zeri",
         "3 Rock — Aurora & Alistar"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_PartialAscension",
@@ -13883,7 +14015,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_UpwardMobility",
@@ -13909,14 +14042,15 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_LatentForge",
       "name": "Lò Rèn Tiềm Ẩn",
       "description": "Sau 8 giao tranh người chơi, nhận 1 Gói Trang Bị Tạo Tác.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_LatentForge.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "item",
       "tier": "B",
       "avgPlacement": 4.42,
@@ -13935,14 +14069,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_GoodForSomethingI",
       "name": "Được Cái Này Mất Cái Kia",
       "description": "Tướng không mang trang bị có 45% xác suất rơi ra 1 vàng khi hy sinh.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_GoodForSomethingI.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "item",
       "tier": "B",
       "avgPlacement": 4.42,
@@ -13961,7 +14096,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_AdvancedLoan",
@@ -13987,7 +14123,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_HardBargain",
@@ -14013,7 +14150,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Tốc Kích — Kayle & Yorick"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_FutureFocused",
@@ -14039,14 +14177,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_StarOfTheShow",
       "name": "Ngôi Sao Tâm Điểm",
       "description": "Nhận 1 tướng không phải Đỡ Đòn 1 vàng 2 sao và 1 Ấn của một trong các tộc/hệ của tướng đó. Tại Vòng 3-1, nhận thêm 6 bản sao của tướng đó.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_StarOfTheShow.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "reroll",
       "tier": "B",
       "avgPlacement": 4.42,
@@ -14065,7 +14204,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_HitmakerCrown",
@@ -14091,7 +14231,8 @@
         "4 Cổ Phong — Xayah & Ngộ Không",
         "7 Ionic Spark — Shyvana & Jinx",
         "5 True Damage — Senna & Amumu"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_CryMeARiver",
@@ -14117,7 +14258,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_CelestialBlessingII",
@@ -14143,7 +14285,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ThatsThatEspresso",
@@ -14169,14 +14312,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_JeweledLotus_II",
       "name": "Khảm Bảo Thạch II",
       "description": "Đội của bạn nhận 25% Tỉ Lệ Chí Mạng, 10% Sát Thương Chí Mạng và Chuẩn Xác . Chuẩn Xác: Sát thương kỹ năng có thể chí mạng. Chỉ số Chuẩn Xác cộng thêm tăng 10% Sát Thương Chí Mạng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_JeweledLotus_II.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "combat",
       "tier": "B",
       "avgPlacement": 4.44,
@@ -14195,14 +14339,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_BirthdayPresent",
       "name": "Quà Sinh Nhật",
       "description": "Nhận một tướng 2 sao và 1 vàng mỗi lần bạn lên cấp. Bậc của tướng sẽ là cấp của bạn trừ 4 (tối đa: 5 vàng).",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_BirthdayPresent.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "econ",
       "tier": "B",
       "avgPlacement": 4.44,
@@ -14221,7 +14366,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Tốc Kích — Kayle & Yorick"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_FindYourCenter",
@@ -14247,7 +14393,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_CheatCodePrismatic",
@@ -14273,7 +14420,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_PortableForge",
@@ -14299,7 +14447,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_FeelingLucky",
@@ -14325,14 +14474,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_RadiantRascal",
       "name": "Quang Lân Tiểu Yêu",
       "description": "Nhận 1 trang bị Găng Đạo Tặc Ánh Sáng. Vật phẩm này sẽ lắp 2 trang bị Ánh Sáng ngẫu nhiên mỗi vòng đấu.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_RadiantRascal.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "item",
       "tier": "B",
       "avgPlacement": 4.45,
@@ -14351,7 +14501,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_AllThatShimmers+",
@@ -14377,7 +14528,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_19_OceanSongCrown",
@@ -14403,14 +14555,15 @@
         "4 Dũng Sĩ — Zac & Vayne",
         "7 Beach Pop — Zac & Graves",
         "3 Dũng Sĩ — Ashe & Annie"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_ChoreographerCirclet",
       "name": "Vòng Tròn Biên Đạo",
       "description": "Nhận 1 Ấn Biên Đạo, 1 Đai Khổng Lồ và 1 Garen",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_ChoreographerCirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "B",
       "avgPlacement": 4.46,
@@ -14429,7 +14582,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 Pentakill — Mordekaiser & Kayle",
         "3 K/DA — Ahri & Yuumi"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Choreographer19_DanceParty",
@@ -14455,14 +14609,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 Pentakill — Mordekaiser & Kayle",
         "3 K/DA — Ahri & Yuumi"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_MissedConnections",
       "name": "Kết Nối Gián Đoạn",
       "description": "Nhận 1 bản sao của mỗi tướng 1 vàng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_MissedConnections.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "reroll",
       "tier": "B",
       "avgPlacement": 4.46,
@@ -14481,14 +14636,15 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_KnowledgeDownload",
       "name": "Tải Xuống Tri Thức",
       "description": "Nhận 20 XP.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_KnowledgeDownload.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "B",
       "avgPlacement": 4.46,
@@ -14507,7 +14663,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_Royalties",
@@ -14533,14 +14690,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Kennen19_HeroAugment",
       "name": "Anh Chàng Sấm Sét",
       "description": "Nhận 1 Kennen. Kennen mạnh nhất của bạn trở thành Sát Thủ Phép, vĩnh viễn cộng thêm Sát Thương Chuẩn vào Kỹ Năng của mình khi hạ gục kẻ địch.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Kennen19_HeroAugment.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "B",
       "avgPlacement": 4.47,
@@ -14559,14 +14717,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_19_IllBeatsCirclet",
       "name": "Vòng Tròn Illbeats",
       "description": "Nhận 1 Ấn Illbeats, 1 Nước Mắt Nữ Thần và 1 Draven.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_IllBeatsCirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "B",
       "avgPlacement": 4.48,
@@ -14585,7 +14744,8 @@
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "4 Xạ Thuật Sư — Vayne & Zac",
         "3 Cổ Phong — Xayah & Ngộ Không"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_CelestialBlessingI",
@@ -14611,7 +14771,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_AllThatShimmers",
@@ -14637,14 +14798,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_CheatCode",
       "name": "Mã Gian Lận",
       "description": "Ngay bây giờ và khi bắt đầu mỗi vòng đấu, nhận được một mã gian lận mới. Lần đầu tiên bạn thực hiện chính xác chuỗi hành động đó, nhận một phần thưởng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_CheatCode.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "B",
       "avgPlacement": 4.48,
@@ -14663,7 +14825,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_CheatCodeGold",
@@ -14689,7 +14852,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ZekesHeraldAugment",
@@ -14715,14 +14879,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_19_JazzCirclet",
       "name": "Vòng Tròn Jazz",
       "description": "Nhận 1 Ấn Jazz, 1 Cung Gỗ, 1 Bard và 1 Lucian 2 sao.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_JazzCirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "B",
       "avgPlacement": 4.48,
@@ -14741,7 +14906,8 @@
         "3 Tốc Kích — Kayle & Yorick",
         "4 Cổ Điển — Thresh & Jhin",
         "3 Rock — Aurora & Alistar"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Jazz19_DigOnThis",
@@ -14767,14 +14933,15 @@
         "3 Tốc Kích — Kayle & Yorick",
         "4 Cổ Điển — Thresh & Jhin",
         "3 Rock — Aurora & Alistar"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_19_PyramidScheme",
       "name": "Mô Hình Đa Cấp Độ",
       "description": "Sau khi giao đấu với một người chơi chưa nằm trong Mô Hình Đa Cấp Độ, đánh cắp 1 vàng từ họ và cho họ một bản sao yếu hơn của nâng cấp này. Bắt Đầu Vòng Đấu: Nhận 1 vàng với mỗi người chơi trong Mô Hình, hoặc 10 vàng nếu tất cả người chơi đều trong Mô Hình",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_PyramidScheme.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "reroll",
       "tier": "B",
       "avgPlacement": 4.49,
@@ -14793,7 +14960,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_ReunionShowII",
@@ -14819,7 +14987,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_TheDropGold",
@@ -14845,7 +15014,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_JeweledLotus_I",
@@ -14871,7 +15041,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_BattleOfTheBands",
@@ -14897,14 +15068,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_19_ArcanistCirclet",
       "name": "Vòng Tròn Pháp Sư",
       "description": "Nhận 1 Ấn Pháp Sư, 1 Nước Mắt Nữ Thần, 1 Swain và 1 Karthus.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_ArcanistCirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "B",
       "avgPlacement": 4.5,
@@ -14923,7 +15095,8 @@
         "3 Tốc Kích — Kayle & Yorick",
         "6 Pentakill — Mordekaiser & Kayle",
         "4 Cổ Điển — Thresh & Jhin"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_BonusGiftPlus",
@@ -14949,7 +15122,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_BonusGift",
@@ -14975,7 +15149,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_HeroicGrabBagPlusPlus",
@@ -15001,7 +15176,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_BuildABud",
@@ -15027,7 +15203,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_WorththeWaitII",
@@ -15053,7 +15230,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Slammin",
@@ -15079,7 +15257,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_MoneyHungryPlus",
@@ -15105,7 +15284,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_SoulAwakening",
@@ -15131,14 +15311,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Flexible",
       "name": "Linh Hoạt",
       "description": "Nhận 1 Ấn ngẫu nhiên. Khi bắt đầu mỗi Giai Đoạn, nhận 1 Ấn ngẫu nhiên. Đội của bạn nhận 18 Máu với mỗi Ấn mà họ đang mang.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Flexible.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "combat",
       "tier": "B",
       "avgPlacement": 4.52,
@@ -15157,7 +15338,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_InfinityProtection",
@@ -15183,7 +15365,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Tốc Kích — Kayle & Yorick"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_GiantAndMighty",
@@ -15209,7 +15392,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_SpiritOfRedemption",
@@ -15235,7 +15419,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ChaliceOfPowerAugment",
@@ -15261,7 +15446,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_DangerousDuetIII",
@@ -15287,14 +15473,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_TheDrop",
       "name": "Cực Bốc",
       "description": "Sau 12 giây giao tranh, đội của bạn hồi máu bằng 12% Máu tối đa và kẻ địch chịu sát thương chuẩn bằng 8% Máu tối đa.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_TheDrop.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "B",
       "avgPlacement": 4.52,
@@ -15313,14 +15500,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_19_HeartsteelCirclet",
       "name": "Vòng Tròn Heartsteel",
       "description": "Nhận 1 Ấn Heartsteel, 1 Găng Đấu Tập, 1 K'Sante và 1 Ezreal.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_HeartsteelCirclet.png",
-      "rarity": "silver",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "B",
       "avgPlacement": 4.53,
@@ -15339,7 +15527,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "6 Vệ Sĩ — Jax & Seraphine",
         "4 Cổ Điển — Thresh & Jhin"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_EarlyLearnings",
@@ -15365,7 +15554,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_AugmentedPower",
@@ -15391,7 +15581,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_CaretakersFavor",
@@ -15417,7 +15608,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ExclusiveCustomization",
@@ -15443,7 +15635,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_19_AimHigh",
@@ -15469,14 +15662,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_WorldTour",
       "name": "World Tour",
       "description": "Sau mỗi 7 giao tranh người chơi, nhận 1 gói trang bị hoàn chỉnh.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_WorldTour.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "item",
       "tier": "B",
       "avgPlacement": 4.53,
@@ -15495,7 +15689,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_LevelUp",
@@ -15521,7 +15716,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_GroupHugII",
@@ -15547,14 +15743,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Augment19_Heartsteel_SmallSquad",
       "name": "Biệt Đội Nhỏ",
       "description": "Khi triển khai ít hơn 3 tướng Heartsteel, tăng các chỉ số cộng thêm của họ thêm 140%. Nhận 1 Sett và 1 Ezreal.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Augment19_Heartsteel_SmallSquad.png",
-      "rarity": "silver",
+      "rarity": "gold",
       "category": "combat",
       "tier": "B",
       "avgPlacement": 4.54,
@@ -15573,7 +15770,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_SoloLeveling",
@@ -15599,7 +15797,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_SilverSpoon",
@@ -15625,7 +15824,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_MoneyMonsoon",
@@ -15651,7 +15851,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_PandorasItemsIII",
@@ -15677,7 +15878,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_ComebackStory",
@@ -15703,7 +15905,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_BoosterPackPlusPlus",
@@ -15729,14 +15932,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Augment19_Heartsteel_BigSolo",
       "name": "Màn Solo Đỉnh Cao",
       "description": "Các Bias Heartsteel của bạn nhận thêm 150% mọi hiệu ứng thưởng Heartsteel đang kích hoạt. Nhận 1 Sett, 1 Kayn và 1 Ezreal.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Augment19_Heartsteel_BigSolo.png",
-      "rarity": "silver",
+      "rarity": "gold",
       "category": "combat",
       "tier": "B",
       "avgPlacement": 4.55,
@@ -15755,7 +15959,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ChampionAirdrop",
@@ -15781,7 +15986,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Tốc Kích — Kayle & Yorick"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ReunionShowI",
@@ -15807,7 +16013,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_FocusedFire",
@@ -15833,7 +16040,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_HeroicGrabBagPlus",
@@ -15859,7 +16067,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_TonsOfStatsI",
@@ -15885,7 +16094,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_EpochPlus",
@@ -15911,7 +16121,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_LuxurySubscription",
@@ -15937,7 +16148,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_HeroicGrabBag",
@@ -15963,14 +16175,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_IronAssets",
       "name": "Kho Báu Sắt",
       "description": "Nhận 1 gói trang bị thành phần và 3 vàng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_IronAssets.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "item",
       "tier": "B",
       "avgPlacement": 4.57,
@@ -15989,7 +16202,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_MoneyHungry_NotBroken",
@@ -16015,7 +16229,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_CursedCrown",
@@ -16041,7 +16256,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_DangerousDuetII",
@@ -16067,14 +16283,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Lillia19_HeroAugment",
       "name": "Nhảy Múa Tung Tăng",
       "description": "Nhận 1 Lillia. Lillia mạnh nhất của bạn trở thành Đấu Sĩ Phép, tung tăng khắp bàn đấu và gây sát thương phép cộng dồn theo thời gian.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Lillia19_HeroAugment.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "B",
       "avgPlacement": 4.57,
@@ -16093,7 +16310,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_CyberneticImplants_Gold",
@@ -16119,14 +16337,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_YoungAndWildAndFree",
       "name": "Trẻ, Khỏe & Tự Do",
       "description": "Bạn sẽ luôn được di chuyển tự do trong Vòng Đi Chợ. Nhận 5 vàng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_YoungAndWildAndFree.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "B",
       "avgPlacement": 4.58,
@@ -16145,7 +16364,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_URF",
@@ -16171,7 +16391,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_19_RareCollection",
@@ -16197,14 +16418,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_DangerousDuet",
       "name": "Song Ca Kỳ Lạ",
       "description": "Đồng minh bắt đầu giao tranh tách biệt theo cặp nhận 3% Chống Chịu và 5% Khuếch Đại Sát Thương.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_DangerousDuet.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "B",
       "avgPlacement": 4.58,
@@ -16223,14 +16445,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_Olaf19_HeroAugment",
       "name": "Rìu Khúc Tột Đỉnh",
       "description": "Nhận 1 Olaf. Olaf mạnh nhất của bạn trở thành Xạ Thủ Vật Lý đánh xa với Kỹ Năng đơn mục tiêu và mạnh dần lên sau mỗi lần tung chiêu.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Olaf19_HeroAugment.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "B",
       "avgPlacement": 4.58,
@@ -16249,14 +16472,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_19_OceanSongCirclet",
       "name": "Vòng Tròn Beach Pop",
       "description": "Nhận 1 Ấn Beach Pop, 1 Găng Đấu Tập và 1 Renekton.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_OceanSongCirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "B",
       "avgPlacement": 4.58,
@@ -16275,14 +16499,15 @@
         "4 Dũng Sĩ — Zac & Vayne",
         "7 Beach Pop — Zac & Graves",
         "3 Dũng Sĩ — Ashe & Annie"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Oceansong19_EconAugment",
       "name": "Kho Báu Được Khai Quật",
       "description": "Sau giao tranh người chơi, mỗi tướng Beach Pop khác nhau được cường hóa bởi một nhạc cụ Beach Pop có tỉ lệ tìm thấy báu vật! Nhận 1 Taric, 1 Zoe và 1 Renekton.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Oceansong19_EconAugment.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "B",
       "avgPlacement": 4.58,
@@ -16301,7 +16526,8 @@
         "4 Dũng Sĩ — Zac & Vayne",
         "7 Beach Pop — Zac & Graves",
         "3 Dũng Sĩ — Ashe & Annie"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_GroupHugI",
@@ -16327,7 +16553,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_SoloPlate",
@@ -16353,7 +16580,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ClutteredMind",
@@ -16379,7 +16607,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Epoch",
@@ -16405,7 +16634,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_SilverDestinyPlusPlus",
@@ -16431,14 +16661,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_CritQuintessence",
       "name": "Ngọc Chí Mạng+",
       "description": "Nhận 14 vàng. Đội của bạn nhận 1% Tỉ Lệ Chí Mạng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_CritQuintessence.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "B",
       "avgPlacement": 4.59,
@@ -16457,7 +16688,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_Kingslayer",
@@ -16483,7 +16715,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_HoldTheLine",
@@ -16509,7 +16742,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_MagicRoll",
@@ -16535,7 +16769,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ClearMind",
@@ -16561,7 +16796,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_PatientStudy",
@@ -16587,14 +16823,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ExpectedUnexpectedness",
       "name": "Kỳ Vọng Bất Ngờ",
       "description": "Ngay bây giờ và khi bắt đầu 2 giai đoạn tiếp theo, đổ 3 xúc xắc. Nhận nhiều loại phần thưởng dựa trên tổng số đổ được.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ExpectedUnexpectedness.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "combat",
       "tier": "C",
       "avgPlacement": 4.6,
@@ -16613,7 +16850,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_LateGameScaling",
@@ -16639,7 +16877,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_BacklineBlueprint",
@@ -16665,7 +16904,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_WorththeWait",
@@ -16691,14 +16931,15 @@
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "6 Vệ Sĩ — Jax & Seraphine"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_CasterApprentice",
       "name": "Thuật Sư Tập Sự",
       "description": "Nhận 1 Nước Mắt Nữ Thần. Sau 3 giao tranh người chơi, nhận 1 Gậy Quá Khổ.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_CasterApprentice.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "C",
       "avgPlacement": 4.6,
@@ -16717,14 +16958,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_FighterApprentice",
       "name": "Đấu Sĩ Tập Sự",
       "description": "Nhận Găng Đấu Tập. Sau 3 giao tranh người chơi, nhận 1 Giáp Lưới.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_FighterApprentice.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "C",
       "avgPlacement": 4.6,
@@ -16743,14 +16985,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_MarksmanApprentice",
       "name": "Xạ Thủ Tập Sự",
       "description": "Nhận 1 Cung Gỗ. Sau 3 giao tranh người chơi, nhận 1 Kiếm B.F.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_MarksmanApprentice.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "C",
       "avgPlacement": 4.6,
@@ -16769,14 +17012,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_OneTwosThree",
       "name": "Một, Hai, Ba",
       "description": "Nhận 2 tướng 1 vàng, 2 tướng 2 vàng và 1 tướng 3 vàng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_OneTwosThree.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "C",
       "avgPlacement": 4.6,
@@ -16795,14 +17039,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_TankApprentice",
       "name": "Đỡ Đòn Tập Sự",
       "description": "Nhận 1 Đai Khổng Lồ. Sau 3 giao tranh người chơi, nhận 1 Áo Choàng Bạc.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_TankApprentice.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "C",
       "avgPlacement": 4.6,
@@ -16821,7 +17066,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_BoosterPackPlus",
@@ -16847,7 +17093,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_FrontlineFoundation",
@@ -16873,14 +17120,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_BoosterBox",
       "name": "Hộp Tăng Cường",
       "description": "Ngay bây giờ và vào thời điểm bắt đầu của 2 vòng tiếp theo, nhận 1 gói tướng. (Đảm bảo có ít nhất một tướng dạng ba chiều!)",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_BoosterBox.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "combat",
       "tier": "C",
       "avgPlacement": 4.61,
@@ -16899,14 +17147,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_CaretakersAlly",
       "name": "Đồng Minh Của Bụt",
       "description": "Nhận ngay 1 tướng 2 vàng ngẫu nhiên. Mỗi lần thăng cấp, nhận được tướng này một lần nữa.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_CaretakersAlly.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "econ",
       "tier": "C",
       "avgPlacement": 4.61,
@@ -16925,7 +17174,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "4 Cổ Phong — Xayah & Ngộ Không",
         "3 Tốc Kích — Kayle & Yorick"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_19_PentakillCrown",
@@ -16951,7 +17201,8 @@
         "3 Tốc Kích — Kayle & Yorick",
         "4 Dũng Sĩ — Zac & Vayne",
         "6 Pentakill — Mordekaiser & Kayle"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_PentakillPrismaticTour",
@@ -16977,7 +17228,8 @@
         "3 Tốc Kích — Kayle & Yorick",
         "4 Dũng Sĩ — Zac & Vayne",
         "6 Pentakill — Mordekaiser & Kayle"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_PentakillPrismaticTourPlus",
@@ -17003,7 +17255,8 @@
         "3 Tốc Kích — Kayle & Yorick",
         "4 Dũng Sĩ — Zac & Vayne",
         "6 Pentakill — Mordekaiser & Kayle"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_SilverDestinyPlus",
@@ -17029,7 +17282,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_CraftedCrafting",
@@ -17055,7 +17309,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_CalledShot",
@@ -17081,7 +17336,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_19_HeartsteelCrown",
@@ -17107,7 +17363,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "6 Vệ Sĩ — Jax & Seraphine",
         "4 Cổ Điển — Thresh & Jhin"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_HeartsteelPrismaticTour",
@@ -17133,7 +17390,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "6 Vệ Sĩ — Jax & Seraphine",
         "4 Cổ Điển — Thresh & Jhin"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_HeartsteelPrismaticTourPlus",
@@ -17159,7 +17417,8 @@
         "6 K/DA — Evelynn & Qiyana",
         "6 Vệ Sĩ — Jax & Seraphine",
         "4 Cổ Điển — Thresh & Jhin"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_SwordOverflow",
@@ -17185,7 +17444,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_VerticalityIII",
@@ -17211,7 +17471,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_WandOverflow",
@@ -17237,14 +17498,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_IonicSparkCirclet",
       "name": "Vòng Tròn Ionic Spark",
       "description": "Nhận 1 Ấn Ionic Spark, 1 Gậy Quá Khổ và 1 Briar.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_IonicSparkCirclet.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "trait",
       "tier": "C",
       "avgPlacement": 4.63,
@@ -17263,7 +17525,8 @@
         "7 Ionic Spark — Shyvana & Jinx",
         "6 Ionic Spark — Shyvana & Jinx",
         "3 Jazz — Jinx & Shyvana"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_IonicSpark19_ForeverBurningBrighter",
@@ -17289,7 +17552,8 @@
         "7 Ionic Spark — Shyvana & Jinx",
         "6 Ionic Spark — Shyvana & Jinx",
         "3 Jazz — Jinx & Shyvana"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_IonicSpark19_LightUpTheSky",
@@ -17315,7 +17579,8 @@
         "7 Ionic Spark — Shyvana & Jinx",
         "6 Ionic Spark — Shyvana & Jinx",
         "3 Jazz — Jinx & Shyvana"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Corrosion",
@@ -17341,7 +17606,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_GildedSteel",
@@ -17367,14 +17633,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_GoldenEgg",
       "name": "Rồng Đẻ Trứng Vàng",
       "description": "Nhận 1 trứng vàng nở ra sau 11 vòng đấu, cho lượng lớn báu vật. Chiến thắng vòng giao tranh người chơi sẽ đẩy nhanh thời gian nở trứng thêm 1 vòng đấu.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_GoldenEgg.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "combat",
       "tier": "C",
       "avgPlacement": 4.64,
@@ -17393,14 +17660,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_PandorasBox",
       "name": "Bất Ngờ Siêu Cấp",
       "description": "Tất cả tướng trên sân đấu của bạn sẽ vĩnh viễn chuyển thành tướng ngẫu nhiên với giá cao hơn 1 bậc (tối đa 5). Sau đó rèn lại tất cả trang bị của bạn, nhận 1 nâng cấp vàng ngẫu nhiên và nhận 1 trang bị hoàn chỉnh ngẫu nhiên.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_PandorasBox.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "item",
       "tier": "C",
       "avgPlacement": 4.64,
@@ -17419,7 +17687,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_SilverDestiny",
@@ -17445,7 +17714,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_ComponentQuest",
@@ -17471,7 +17741,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_BaronsLair",
@@ -17497,14 +17768,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_VIPAccessPlusPlus",
       "name": "Hộp Mù",
       "description": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên, nhưng mất 14 vàng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_VIPAccessPlusPlus.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "C",
       "avgPlacement": 4.65,
@@ -17523,7 +17795,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_BoosterPack",
@@ -17549,14 +17822,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_TeamBuilding",
       "name": "Xây Dựng Đội Hình",
       "description": "Nhận 1 Máy Sao Chép Tướng Cỡ Nhỏ. Nhận thêm 1 Máy Sao Chép Tướng Cỡ Nhỏ nữa sau 5 vòng giao tranh người chơi. Trang bị này cho phép bạn sao chép 1 tướng 3 vàng trở xuống.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_TeamBuilding.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "item",
       "tier": "C",
       "avgPlacement": 4.66,
@@ -17575,7 +17849,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_SlightlyMagicRoll",
@@ -17601,7 +17876,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_TheGoldenDragon",
@@ -17627,14 +17903,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_VIPAccessIIPlus",
       "name": "Hộp Mù II",
       "description": "Nhận 1 Nâng Cấp Kim Cương ngẫu nhiên, nhưng mất 12 vàng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_VIPAccessIIPlus.png",
-      "rarity": "prismatic",
+      "rarity": "gold",
       "category": "combat",
       "tier": "C",
       "avgPlacement": 4.66,
@@ -17653,7 +17930,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Min_Max",
@@ -17679,7 +17957,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_PandorasItemsIIPlusPlus",
@@ -17705,7 +17984,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_VerticalityII",
@@ -17731,14 +18011,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Recombobulator",
       "name": "Xoay Bài Tự Động",
       "description": "Tất cả tướng trên sân đấu của bạn sẽ vĩnh viễn chuyển thành tướng ngẫu nhiên với giá cao hơn 1 bậc (tối đa 5). Nhận 2 Nam Châm Ma Thuật và 3 lượt đổi miễn phí.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Recombobulator.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "C",
       "avgPlacement": 4.67,
@@ -17757,7 +18038,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_BundleOShrooms",
@@ -17783,7 +18065,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_SubmitToThePit",
@@ -17809,14 +18092,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_BuriedTreasuresIII",
       "name": "Kho Báu Chôn Giấu III",
       "description": "Nhận 1 trang bị thành phần ngẫu nhiên ngay bây giờ và khi bắt đầu 6 vòng tiếp theo.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_BuriedTreasuresIII.png",
-      "rarity": "gold",
+      "rarity": "prismatic",
       "category": "item",
       "tier": "C",
       "avgPlacement": 4.68,
@@ -17835,7 +18119,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_NoScoutNoPivot",
@@ -17861,7 +18146,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Annie19_HeroAugment",
@@ -17887,39 +18173,14 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_MadScience",
       "name": "Khoa Học Điên Rồ",
       "description": "Mỗi đồng minh ngẫu nhiên trở thành khổng lồ hoặc tí hon. Đồng minh khổng lồ nhận 12% Máu tối đa cũng như 16% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. Đồng minh tí hon nhận 11% Chống Chịu và 16% Tốc Độ Đánh",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_MadScience.png",
-      "rarity": "gold",
-      "category": "combat",
-      "tier": "C",
-      "avgPlacement": 4.68,
-      "top4Rate": 46.1,
-      "winRate": 10.8,
-      "pickRate": 0,
-      "sampleCount": 0,
-      "dataBasis": "riot_api_hidden",
-      "associatedTraitName": null,
-      "bestCompIds": [
-        "DA_Garen19_UniqueTrait__DA_Garen19_DA_Rakan19",
-        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
-        "DA_Trickshot19__DA_Draven19_DA_Kaisa19"
-      ],
-      "bestCompNames": [
-        "3 Biên Đạo — Rakan & Garen",
-        "6 K/DA — Evelynn & Qiyana",
-        "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
-    },
-    {
-      "apiName": "DA_VIPAccessII",
-      "name": "Túi Mù II",
-      "description": "Nhận 1 Nâng Cấp Kim Cương ngẫu nhiên, nhưng mất 8 vàng.",
-      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_VIPAccessII.png",
       "rarity": "prismatic",
       "category": "combat",
       "tier": "C",
@@ -17939,14 +18200,42 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
+    },
+    {
+      "apiName": "DA_VIPAccessII",
+      "name": "Túi Mù II",
+      "description": "Nhận 1 Nâng Cấp Kim Cương ngẫu nhiên, nhưng mất 8 vàng.",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_VIPAccessII.png",
+      "rarity": "gold",
+      "category": "combat",
+      "tier": "C",
+      "avgPlacement": 4.68,
+      "top4Rate": 46.1,
+      "winRate": 10.8,
+      "pickRate": 0,
+      "sampleCount": 0,
+      "dataBasis": "riot_api_hidden",
+      "associatedTraitName": null,
+      "bestCompIds": [
+        "DA_Garen19_UniqueTrait__DA_Garen19_DA_Rakan19",
+        "DA_KDA19__DA_Evelynn19_DA_Qiyana19",
+        "DA_Trickshot19__DA_Draven19_DA_Kaisa19"
+      ],
+      "bestCompNames": [
+        "3 Biên Đạo — Rakan & Garen",
+        "6 K/DA — Evelynn & Qiyana",
+        "4 Xạ Thuật Sư — Draven & Kai'Sa"
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_OneTwoFive",
       "name": "Một, Hai, Năm!",
       "description": "Nhận 1 trang bị thành phần ngẫu nhiên, 2 vàng và 1 tướng 5 vàng ngẫu nhiên",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_OneTwoFive.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "item",
       "tier": "C",
       "avgPlacement": 4.69,
@@ -17965,7 +18254,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_PrismaticDestinyPlus",
@@ -17991,14 +18281,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_StatsOnStats",
       "name": "Bội Thu Chỉ Số",
       "description": "Ngay lập tức và sau mỗi 5 vòng, nhận 2 vật phẩm tiêu thụ tăng chỉ số.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_StatsOnStats.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "C",
       "avgPlacement": 4.69,
@@ -18017,7 +18308,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_StatsOnStatsII",
@@ -18043,7 +18335,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_19_IonicSparkCrown",
@@ -18069,7 +18362,8 @@
         "7 Ionic Spark — Shyvana & Jinx",
         "6 Ionic Spark — Shyvana & Jinx",
         "3 Jazz — Jinx & Shyvana"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_IonicSparkPrismaticTour",
@@ -18095,7 +18389,8 @@
         "7 Ionic Spark — Shyvana & Jinx",
         "6 Ionic Spark — Shyvana & Jinx",
         "3 Jazz — Jinx & Shyvana"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_IonicSparkPrismaticTourPlus",
@@ -18121,7 +18416,8 @@
         "7 Ionic Spark — Shyvana & Jinx",
         "6 Ionic Spark — Shyvana & Jinx",
         "3 Jazz — Jinx & Shyvana"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_TheTower",
@@ -18147,7 +18443,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_PandorasItemsIIPlus",
@@ -18173,7 +18470,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ChampDeliveryPlusPlus",
@@ -18199,7 +18497,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_TheTraitTree",
@@ -18225,7 +18524,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_TraitLadder",
@@ -18251,7 +18551,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_ChampDelivery",
@@ -18277,7 +18578,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_BigGrabBag",
@@ -18303,7 +18605,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ChampDeliveryPlus",
@@ -18329,7 +18632,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_PrismaticDestiny",
@@ -18355,7 +18659,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_GoldDestinyPlus",
@@ -18381,7 +18686,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_VerticalityI",
@@ -18407,7 +18713,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_CallToChaos",
@@ -18433,7 +18740,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_PandorasItemsIIMinus",
@@ -18459,14 +18767,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_BeltSmith1",
       "name": "Thợ Rèn Đai",
       "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Đai Khổng Lồ.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_BeltSmith1.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "item",
       "tier": "F",
       "avgPlacement": 4.72,
@@ -18485,14 +18794,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_StaffSmith1",
       "name": "Thợ Rèn Gậy",
       "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Gậy Quá Khổ.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_StaffSmith1.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "item",
       "tier": "F",
       "avgPlacement": 4.72,
@@ -18511,14 +18821,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_SwordSmith1",
       "name": "Thợ Rèn Kiếm",
       "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Kiếm B.F.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_SwordSmith1.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "item",
       "tier": "F",
       "avgPlacement": 4.72,
@@ -18537,14 +18848,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_IonicSpark19_OurHeartsAligned",
       "name": "Trái Tim Hòa Nhịp",
       "description": "Mỗi khi các tướng Ionic Spark tiêu hao tổng cộng 650 Năng Lượng, họ nhận được Lá Chắn bằng 10% Máu tối đa trong 6 giây. Nhận 1 Elise, 1 Yunara và 1 Annie.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_IonicSpark19_OurHeartsAligned.png",
-      "rarity": "silver",
+      "rarity": "gold",
       "category": "trait",
       "tier": "F",
       "avgPlacement": 4.72,
@@ -18563,14 +18875,15 @@
         "7 Ionic Spark — Shyvana & Jinx",
         "6 Ionic Spark — Shyvana & Jinx",
         "3 Jazz — Jinx & Shyvana"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_FourFourTime",
       "name": "Nhịp 4/4",
       "description": "Nhận 4 vàng, 4 Máu Người Chơi, và 4 lượt đổi ngay bây giờ, cùng 1 tướng 4 vàng ngẫu nhiên trong 4 vòng đấu.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_FourFourTime.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "F",
       "avgPlacement": 4.73,
@@ -18589,14 +18902,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_ThreeFourTime",
       "name": "Nhịp 3/4",
       "description": "Nhận 3 vàng, 3 Máu Người Chơi, và 3 lượt đổi ngay bây giờ, cùng 1 tướng 3 vàng ngẫu nhiên trong 4 vòng đấu.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ThreeFourTime.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "F",
       "avgPlacement": 4.73,
@@ -18615,7 +18929,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_GoldDestiny",
@@ -18641,7 +18956,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_SpreadingRoots",
@@ -18667,14 +18983,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_PandorasBench",
       "name": "Hàng Chờ Pandora",
       "description": "Ở đầu mỗi vòng đấu, các tướng ở 3 ô ngoài cùng bên phải hàng chờ sẽ được chuyển đổi thành tướng ngẫu nhiên cùng giá tiền. Nhận 1 vàng.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_PandorasBench.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "F",
       "avgPlacement": 4.74,
@@ -18693,7 +19010,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_SpreadingRootsPlus",
@@ -18719,7 +19037,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_SliceOfLife",
@@ -18745,14 +19064,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_BranchingOut",
       "name": "Phân Nhánh",
       "description": "Nhận 1 Ấn ngẫu nhiên.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_BranchingOut.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "F",
       "avgPlacement": 4.76,
@@ -18771,7 +19091,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_SmallGrabBag",
@@ -18797,7 +19118,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_PandorasItemsI",
@@ -18823,7 +19145,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_ItemGrabBag",
@@ -18849,7 +19172,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_19_MosherCrown",
@@ -18875,7 +19199,8 @@
         "5 True Damage — Senna & Amumu",
         "7 Heartsteel — Aphelios & Yone",
         "6 Đồ Tể — Viego & Amumu"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_SalvageBin",
@@ -18901,7 +19226,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_ZZRotAugment",
@@ -18927,7 +19253,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_QuickStreaks",
@@ -18953,7 +19280,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_KickStart",
@@ -18979,7 +19307,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_Glitterbomb19_RerollExe",
@@ -19003,7 +19332,8 @@
       "bestCompNames": [
         "3 Dũng Sĩ — Ashe & Annie",
         "5 Hyperpop — Seraphine & Kobuko"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_SalvageBinPlus",
@@ -19029,14 +19359,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Sett19_HeroAugment",
       "name": "Cú Chốt",
       "description": "Nhận 1 Sett. Sett mạnh nhất của bạn trở thành Đấu Sĩ Vật Lý với một cú đấm có thể hành quyết kẻ địch, hất bay chúng đi.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Sett19_HeroAugment.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "F",
       "avgPlacement": 4.81,
@@ -19055,7 +19386,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_TacticiansKitchen",
@@ -19081,7 +19413,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_19_VirtuososCrown",
@@ -19103,7 +19436,8 @@
       ],
       "bestCompNames": [
         "4 Cổ Điển — Thresh & Jhin"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Swordsmith",
@@ -19129,7 +19463,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Staffsmith",
@@ -19155,7 +19490,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_BeltSmith2",
@@ -19181,7 +19517,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Renekton19_HeroAugment",
@@ -19207,14 +19544,15 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_Elise19_HeroAugment",
       "name": "Vết Cắn",
       "description": "Nhận 1 Elise. Elise mạnh nhất của bạn trở thành một Sát Thủ Phép với cú cắn có thể tái thi triển lên kẻ địch thấp Máu mỗi khi hạ gục mục tiêu.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Elise19_HeroAugment.png",
-      "rarity": "gold",
+      "rarity": "silver",
       "category": "combat",
       "tier": "F",
       "avgPlacement": 4.85,
@@ -19233,7 +19571,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "silver"
     },
     {
       "apiName": "DA_19_ArcanistCrown",
@@ -19259,7 +19598,8 @@
         "3 Tốc Kích — Kayle & Yorick",
         "6 Pentakill — Mordekaiser & Kayle",
         "4 Cổ Điển — Thresh & Jhin"
-      ]
+      ],
+      "rarityTag": "prismatic"
     },
     {
       "apiName": "DA_Classical19_CombatAugment",
@@ -19285,7 +19625,8 @@
         "3 Biên Đạo — Rakan & Garen",
         "6 K/DA — Evelynn & Qiyana",
         "4 Xạ Thuật Sư — Draven & Kai'Sa"
-      ]
+      ],
+      "rarityTag": "gold"
     },
     {
       "apiName": "DA_19_DemonVisionCrown",
@@ -19311,7 +19652,8 @@
         "4 Xạ Thuật Sư — Draven & Kai'Sa",
         "3 Tốc Kích — Kayle & Yorick",
         "4 Dũng Sĩ — Zac & Vayne"
-      ]
+      ],
+      "rarityTag": "prismatic"
     }
   ],
   "unitStats": [
