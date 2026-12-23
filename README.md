@@ -1,6 +1,6 @@
-# Mac Tactician — Trợ Lý Đấu Trường Chân Lý (TFT) Toàn Diện Cho macOS
+# Mac Tactician — TFT Meta, TFT Tactician & Trợ Lý Đấu Trường Chân Lý Cho macOS
 
-**Mac Tactician** là ứng dụng trợ lý **Đấu Trường Chân Lý (Teamfight Tactics)** mã nguồn mở dành riêng cho **macOS (Apple Silicon M1/M2/M3/M4)** — tự động cập nhật đội hình mạnh nhất từ dữ liệu trận đấu Thách Đấu / Cao Thủ thực tế, tra cứu & chấm bậc **`S / A / B / C / F`** cho hơn **345+ Lõi Công Nghệ**, kèm **HUD trong suốt tự động hiển thị ngay trong trận đấu**.
+**Mac Tactician** (**TFT Tactician / TFT Meta**) là ứng dụng trợ lý **Đấu Trường Chân Lý (Teamfight Tactics)** mã nguồn mở dành cho Web và **macOS (Apple Silicon M1/M2/M3/M4)** — tự động cập nhật đội hình **TFT Meta** mạnh nhất từ dữ liệu trận đấu Thách Đấu / Cao Thủ thực tế, tra cứu & chấm bậc **`S / A / B / C / F`** cho hơn **345+ Lõi Công Nghệ TFT**, kèm **HUD trong suốt tự động hiển thị ngay trong trận đấu**.
 
 > **Dùng ngay bản Web trực tuyến (PC / Mac / Điện thoại / iPad):** **[https://ryopg.github.io/mac-tactician/](https://ryopg.github.io/mac-tactician/)**
 >
