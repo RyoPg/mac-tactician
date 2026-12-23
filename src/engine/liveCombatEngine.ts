@@ -609,6 +609,10 @@ function extractEmblemTraitPrefix(itemApi: string): string | null {
   return m[1].toLowerCase();
 }
 
+function stripRadiantItemSuffix(itemApi: string): string {
+  return itemApi.replace(/_?Radiant$/i, '');
+}
+
 /**
  * Scores all `snapshot.comps` (`MetaComp[]`) against `(activeTraits + friendlyItemApis + unitCount + 3★ presence + level)`
  * to infer the player's closest Meta Comp archetype, expected carry cost, and empirical Meta strength.
@@ -734,9 +738,10 @@ export function inferClosestMetaComp(params: {
     for (const fu of friendlyUnits) {
       const unitMult = fu.star >= 2 || fu.itemCount >= 2 ? 1.25 : 1.0;
       for (const itApi of fu.itemApis) {
-        if (bisItemApis.has(itApi)) {
+        const baseApi = stripRadiantItemSuffix(itApi);
+        if (bisItemApis.has(itApi) || bisItemApis.has(baseApi)) {
           score += 1.05 * unitMult;
-        } else if (altItemApis.has(itApi)) {
+        } else if (altItemApis.has(itApi) || altItemApis.has(baseApi)) {
           score += 0.45 * unitMult;
         }
         const embPrefix = extractEmblemTraitPrefix(itApi);
@@ -994,8 +999,9 @@ function inferPosteriorUnitCost(params: {
       for (const ch of champProfiles.values()) {
         let itemHits = 0;
         for (const api of unit.itemApis) {
-          if (ch.bisApis.has(api)) itemHits += 2.6;
-          else if (ch.altApis.has(api)) itemHits += 0.9;
+          const baseApi = stripRadiantItemSuffix(api);
+          if (ch.bisApis.has(api) || ch.bisApis.has(baseApi)) itemHits += 2.6;
+          else if (ch.altApis.has(api) || ch.altApis.has(baseApi)) itemHits += 0.9;
         }
         if (itemHits <= 0) continue;
         const p3 = priorThreeStarWeightByCost(ch.cost, effectiveLevel);
@@ -1041,8 +1047,9 @@ function inferPosteriorUnitCost(params: {
           if (effectiveLevel === 8 && ch.cost > 5) continue;
           let hits = 0;
           for (const api of unit.itemApis) {
-            if (ch.bisApis.has(api)) hits += 2.4;
-            else if (ch.altApis.has(api)) hits += 0.8;
+            const baseApi = stripRadiantItemSuffix(api);
+            if (ch.bisApis.has(api) || ch.bisApis.has(baseApi)) hits += 2.4;
+            else if (ch.altApis.has(api) || ch.altApis.has(baseApi)) hits += 0.8;
           }
           if (hits <= 0) continue;
           const lvPrior =
@@ -1161,7 +1168,11 @@ function resolveSideUnitSlots(params: {
       const cuIdx = compUnits.findIndex((cu, idx) => {
         if (usedCompIdxs.has(idx) || cu.cost !== Math.round(u.cost!)) return false;
         if (totalItems >= 2 && !cu.isCarry && !cu.isMainTank) {
-          const hasItemOverlap = (cu.bisItems || []).some((b) => u.itemApis.includes(b.apiName));
+          const hasItemOverlap = (cu.bisItems || []).some((b) =>
+            u.itemApis.some(
+              (it) => it === b.apiName || stripRadiantItemSuffix(it) === b.apiName
+            )
+          );
           return hasItemOverlap;
         }
         return true;
@@ -1218,8 +1229,9 @@ function resolveSideUnitSlots(params: {
         let bisHits = 0;
         let altHits = 0;
         for (const api of u.itemApis) {
-          if (bisSet.has(api)) bisHits++;
-          else if (altSet.has(api)) altHits++;
+          const baseApi = stripRadiantItemSuffix(api);
+          if (bisSet.has(api) || bisSet.has(baseApi)) bisHits++;
+          else if (altSet.has(api) || altSet.has(baseApi)) altHits++;
         }
 
         // STRICT 3★ RULE: 99.25% of 3★ units are 1v/2v/3v. Never match 3★ to 4v/5v/7v unless all <=3v slots
@@ -1402,11 +1414,22 @@ function scoreSideUnitsAndItems(params: {
         ? new Set((slot.matchedCompUnit.bisItems || []).map((b) => b.apiName))
         : null;
 
+      const lookupEmpDeltaForApi = (targetApi: string): number => {
+        const mDelta = combatModel?.itemDelta?.[targetApi];
+        const sMeta = itemStatsByApi.get(targetApi);
+        const sDelta = sMeta ? 4.5 - sMeta.avgPlacement : undefined;
+        if (mDelta !== undefined && sDelta !== undefined) {
+          return mDelta * 0.65 + sDelta * 0.35;
+        }
+        if (mDelta !== undefined) return mDelta;
+        if (sDelta !== undefined) return sDelta;
+        return 0;
+      };
+
       for (const api of matchedApis) {
         const apiLower = api.toLowerCase();
+        const baseNormalApi = stripRadiantItemSuffix(api);
         const catMeta = itemsCatalogByApi.get(api);
-        const statMeta = itemStatsByApi.get(api);
-
         const isComponent = apiLower.includes('component_');
         const isRadiant = Boolean(catMeta?.isRadiant || apiLower.includes('radiant'));
         const isArtifact = Boolean(
@@ -1419,35 +1442,45 @@ function scoreSideUnitsAndItems(params: {
 
         let itemBase = 0.70;
         if (isComponent) itemBase = 0.32;
-        else if (isRadiant) itemBase = 1.10;
+        else if (isRadiant) itemBase = 1.14;
         else if (isArtifact) itemBase = 0.92;
         else if (isEmblem) itemBase = 0.82;
 
-        const modelDelta = combatModel?.itemDelta?.[api];
-        const statDelta = statMeta ? 4.5 - statMeta.avgPlacement : undefined;
-        let empDelta = 0;
-        if (modelDelta !== undefined && statDelta !== undefined) {
-          empDelta = modelDelta * 0.65 + statDelta * 0.35;
-        } else if (modelDelta !== undefined) {
-          empDelta = modelDelta;
-        } else if (statDelta !== undefined) {
-          empDelta = statDelta;
+        let empDelta = lookupEmpDeltaForApi(api);
+        if (isRadiant) {
+          const baseNormalEmpDelta =
+            baseNormalApi !== api ? lookupEmpDeltaForApi(baseNormalApi) : 0;
+          // Radiant items strictly dominate their normal craftable counterpart (never penalized by small-sample noise)
+          empDelta = Math.max(0, empDelta, baseNormalEmpDelta);
         }
 
         const empBonus = isComponent
           ? clamp(empDelta * 0.15, -0.06, 0.10)
           : clamp(empDelta * 0.48, -0.18, 0.52);
 
+        const matchesSlotBis = Boolean(
+          slotBisSet?.has(api) || slotBisSet?.has(baseNormalApi)
+        );
+        const matchesCompBis = Boolean(
+          inferredComp &&
+            (inferredComp.bisItemApis.has(api) || inferredComp.bisItemApis.has(baseNormalApi))
+        );
+        const matchesCompAlt = Boolean(
+          inferredComp &&
+            (inferredComp.altItemApis.has(api) || inferredComp.altItemApis.has(baseNormalApi))
+        );
+
         let bisBonus = 0;
         if (!isComponent) {
-          if (inferredComp && (slotBisSet?.has(api) || inferredComp.bisItemApis.has(api))) {
-            bisBonus = slotBisSet?.has(api) ? 0.16 : 0.12;
-          } else if (inferredComp && inferredComp.altItemApis.has(api)) {
+          if (inferredComp && (matchesSlotBis || matchesCompBis)) {
+            bisBonus = matchesSlotBis ? 0.16 : 0.12;
+          } else if (matchesCompAlt) {
             bisBonus = 0.05;
           } else if (totalItemsOnUnit >= 2 && champProfiles.size > 0) {
-            // Unbiased carry BIS recognition when item is BIS for a carry/tank matching slot.cost
             const nearCostBis = [...champProfiles.values()].some(
-              (cp) => Math.abs(cp.cost - slot.cost) <= 1.0 && cp.bisApis.has(api)
+              (cp) =>
+                Math.abs(cp.cost - slot.cost) <= 1.0 &&
+                (cp.bisApis.has(api) || cp.bisApis.has(baseNormalApi))
             );
             if (nearCostBis) bisBonus = 0.11;
           }
