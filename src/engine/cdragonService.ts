@@ -19,6 +19,36 @@ const CDRAGON_ASSET_BASE = 'https://raw.communitydragon.org/latest/game/';
 
 const CACHE_TTL_MS = 4 * 60 * 60 * 1000; // Refresh static game data every 4 hours
 
+function isAugmentRarity(val: unknown): val is AugmentRarity {
+  return val === 'silver' || val === 'gold' || val === 'prismatic';
+}
+
+export function loadAugmentRarityTags(dataDir?: string): Record<string, AugmentRarity> {
+  const candidates = [
+    dataDir ? path.join(dataDir, 'augment_rarity_tags.json') : null,
+    path.resolve(__dirname, '../../data/augment_rarity_tags.json'),
+    path.resolve(__dirname, '../../../data/augment_rarity_tags.json'),
+    path.resolve(process.cwd(), 'data/augment_rarity_tags.json'),
+  ].filter((p): p is string => Boolean(p));
+
+  for (const filePath of candidates) {
+    try {
+      if (!fs.existsSync(filePath)) continue;
+      const raw = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as Record<string, unknown>;
+      const valid: Record<string, AugmentRarity> = {};
+      for (const [k, v] of Object.entries(raw || {})) {
+        if (isAugmentRarity(v)) valid[k] = v;
+      }
+      if (Object.keys(valid).length > 0) {
+        return valid;
+      }
+    } catch {
+      // Try next candidate path
+    }
+  }
+  return {};
+}
+
 const DA_CRAFTABLE_RECIPES: Record<string, [string, string]> = {
   DA_Deathblade: ['DA_Component_BFSword', 'DA_Component_BFSword'],
   DA_GiantSlayer: ['DA_Component_BFSword', 'DA_Component_RecurveBow'],
@@ -132,10 +162,12 @@ export async function checkLatestDDragonVersion(timeoutMs = 5_000): Promise<stri
 export class CDragonService {
   private dataDir: string;
   private cachedDb: CDragonDatabase | null = null;
+  private augmentRarityTags: Record<string, AugmentRarity>;
 
   constructor(dataDir: string) {
     this.dataDir = dataDir;
     fs.mkdirSync(this.dataDir, { recursive: true });
+    this.augmentRarityTags = loadAugmentRarityTags(this.dataDir);
   }
 
   private getCacheFilePath(): string {
@@ -296,16 +328,21 @@ export class CDragonService {
   }
 
   private detectAugmentRarity(apiName: string, name: string, desc: string): AugmentRarity {
+    const tagged = this.augmentRarityTags[apiName];
+    if (tagged) return tagged;
+
     const id = apiName.toLowerCase();
     const nm = name.toLowerCase();
     const ds = desc.toLowerCase();
     if (
-      id.includes('crown') ||
+      id.endsWith('_prismatic') ||
       id.includes('prismatic') ||
+      id.includes('crown') ||
+      id.includes('circlet') ||
       id.includes('soul') ||
       id.includes('radiant') ||
-      id.includes('iii') ||
-      id.endsWith('3') ||
+      /[_-]iii(\b|_|$)/.test(id) ||
+      id.endsWith('_3') ||
       nm.includes('vương miện') ||
       nm.includes('kim cương') ||
       nm.includes('linh hồn') ||
@@ -317,14 +354,14 @@ export class CDragonService {
       return 'prismatic';
     }
     if (
+      id.endsWith('_silver') ||
       id.includes('heart') ||
       id.includes('silver') ||
       id.includes('minor') ||
       id.endsWith('_1') ||
-      id.endsWith('i') && !id.endsWith('ii') && !id.endsWith('iii') && id.includes('_') ||
+      /[_-]i(\b|$)/.test(id) ||
       nm.includes('trái tim') ||
-      nm.includes('cỡ nhỏ') ||
-      nm.includes('nhỏ')
+      nm.includes('cỡ nhỏ')
     ) {
       return 'silver';
     }
@@ -571,12 +608,16 @@ export class CDragonService {
           const imgFile = ra?.image?.full || `${apiName}.png`;
           const existing = augments[apiName];
           const detected = this.detectAugmentCategory(apiName, name, desc, activeTraits);
+          const canonicalRarity =
+            this.augmentRarityTags[apiName] ||
+            existing?.rarity ||
+            this.detectAugmentRarity(apiName, name, desc);
           augments[apiName] = {
             apiName,
             name,
             description: desc || existing?.description || '',
             iconUrl: `${base}/img/tft-augment/${encodeURIComponent(imgFile)}`,
-            rarity: existing?.rarity || this.detectAugmentRarity(apiName, name, desc),
+            rarity: canonicalRarity,
             category: detected.category,
             associatedTraitApi: detected.associatedTraitApi,
             associatedTraitName: detected.associatedTraitName,
@@ -669,11 +710,26 @@ export class CDragonService {
       if (ri?.isAugment || apiName.toLowerCase().includes('augment')) {
         const iconUrl = resolveCDragonAssetUrl(ri.icon);
         const iconLower = String(ri.icon || '').toLowerCase();
-        let rarity: AugmentRarity = 'gold';
-        if (iconLower.includes('_iii') || iconLower.includes('3.tex') || iconLower.includes('prismatic')) {
-          rarity = 'prismatic';
-        } else if (iconLower.includes('_i.') || iconLower.includes('1.tex') || iconLower.includes('silver')) {
-          rarity = 'silver';
+        let rarity: AugmentRarity = this.augmentRarityTags[apiName] || 'gold';
+        if (!this.augmentRarityTags[apiName]) {
+          if (
+            /[_-]iii(\.|_|-|$)/.test(iconLower) ||
+            /3\.(tex|png|dds)$/.test(iconLower) ||
+            iconLower.includes('prismatic')
+          ) {
+            rarity = 'prismatic';
+          } else if (
+            /[_-]ii(\.|_|-|$)/.test(iconLower) ||
+            /2\.(tex|png|dds)$/.test(iconLower)
+          ) {
+            rarity = 'gold';
+          } else if (
+            /[_-]i(\.|_|-|$)/.test(iconLower) ||
+            /1\.(tex|png|dds)$/.test(iconLower) ||
+            iconLower.includes('silver')
+          ) {
+            rarity = 'silver';
+          }
         }
         augments[apiName] = {
           apiName,

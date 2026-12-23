@@ -7,9 +7,9 @@
       "name": "Elise",
       "cost": 1,
       "traits": [
+        "Collab",
         "Hát Chính",
-        "Ionic Spark",
-        "K/DA"
+        "Ionic Spark"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Elise19.png",
       "role": null,
@@ -32,6 +32,7 @@
       "name": "Katarina",
       "cost": 1,
       "traits": [
+        "Collab",
         "Đồ Tể",
         "Cổ Điển"
       ],
@@ -143,7 +144,8 @@
       "cost": 1,
       "traits": [
         "Rock",
-        "Encore"
+        "Encore",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Varus19.png",
       "role": null,
@@ -217,6 +219,7 @@
       "name": "Camille",
       "cost": 2,
       "traits": [
+        "Collab",
         "Rock",
         "Đồ Tể"
       ],
@@ -230,7 +233,8 @@
       "cost": 2,
       "traits": [
         "Encore",
-        "Heartsteel"
+        "Heartsteel",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ezreal19.png",
       "role": null,
@@ -241,6 +245,7 @@
       "name": "Gragas",
       "cost": 2,
       "traits": [
+        "Collab",
         "Dũng Sĩ",
         "K/DA"
       ],
@@ -279,7 +284,6 @@
       "cost": 2,
       "traits": [
         "Pháp Sư",
-        "Collab",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
@@ -417,7 +421,7 @@
       "cost": 3,
       "traits": [
         "Emo",
-        "Collab"
+        "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Amumu19.png",
       "role": null,
@@ -454,7 +458,6 @@
       "cost": 3,
       "traits": [
         "Ionic Spark",
-        "K/DA",
         "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Briar19.png",
@@ -541,7 +544,6 @@
       "name": "Malzahar",
       "cost": 3,
       "traits": [
-        "Collab",
         "Nhạc Sĩ",
         "Phi Thường"
       ],
@@ -554,6 +556,7 @@
       "name": "Senna",
       "cost": 3,
       "traits": [
+        "Collab",
         "Hitmaker",
         "True Damage"
       ],
@@ -592,6 +595,7 @@
       "cost": 3,
       "traits": [
         "Vệ Sĩ",
+        "Collab",
         "Ionic Spark"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Tibbers19.png",
@@ -628,8 +632,7 @@
       "name": "Alistar",
       "cost": 4,
       "traits": [
-        "Đồng Quê",
-        "Collab"
+        "Đồng Quê"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Alistar19.png",
       "role": null,
@@ -667,7 +670,8 @@
       "cost": 4,
       "traits": [
         "Biên Đạo",
-        "Synthwave"
+        "Synthwave",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Garen19.png",
       "role": null,
@@ -678,6 +682,7 @@
       "name": "Graves",
       "cost": 4,
       "traits": [
+        "K/DA",
         "Beach Pop",
         "Ngoại Đạo"
       ],
@@ -716,6 +721,7 @@
       "cost": 4,
       "traits": [
         "Pentakill",
+        "Phi Thường",
         "Tốc Kích"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kayle19.png",
@@ -764,7 +770,8 @@
       "name": "Ngộ Không",
       "cost": 4,
       "traits": [
-        "Cổ Phong"
+        "Cổ Phong",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Wukong19.png",
       "role": null,
@@ -944,8 +951,7 @@
       "cost": 5,
       "traits": [
         "Cổ Phong",
-        "Ân Phong",
-        "Phi Thường"
+        "Ân Phong"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Janna19.png",
       "role": null,
@@ -956,8 +962,7 @@
       "name": "Lee Sin",
       "cost": 5,
       "traits": [
-        "Cổ Phong",
-        "K/DA"
+        "Cổ Phong"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_LeeSin19.png",
       "role": null,
@@ -980,7 +985,6 @@
       "name": "Mordekaiser",
       "cost": 5,
       "traits": [
-        "K/DA",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mordekaiser19.png",
@@ -1041,6 +1045,7 @@
       "cost": 5,
       "traits": [
         "Encore",
+        "K/DA",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Taliyah19.png",

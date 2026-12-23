@@ -185,14 +185,31 @@ function dedupeByKey<T>(items: T[] | undefined, getKey: (item: T) => string): T[
   return [...map.values()];
 }
 
-function normalizeSnapshot(snap: MetaSnapshot): MetaSnapshot {
+function isValidAugmentRarity(val: unknown): val is 'silver' | 'gold' | 'prismatic' {
+  return val === 'silver' || val === 'gold' || val === 'prismatic';
+}
+
+export function normalizeSnapshot(snap: MetaSnapshot): MetaSnapshot {
+  const dedupedAugments = dedupeByKey(snap.augments, (a) => a.apiName).map((a) => {
+    const canonicalRarity = isValidAugmentRarity(a.rarityTag)
+      ? a.rarityTag
+      : isValidAugmentRarity(a.rarity)
+        ? a.rarity
+        : 'gold';
+    return {
+      ...a,
+      rarity: canonicalRarity,
+      rarityTag: canonicalRarity,
+    };
+  });
+
   return {
     ...snap,
     comps: dedupeByKey(snap.comps, (c) => c.id),
     unitStats: dedupeByKey(snap.unitStats, (u) => u.apiName),
     itemStats: dedupeByKey(snap.itemStats, (it) => it.apiName),
     traitStats: dedupeByKey(snap.traitStats, (t) => `${t.apiName}:${t.numUnits}:${t.style}`),
-    augments: dedupeByKey(snap.augments, (a) => a.apiName),
+    augments: dedupedAugments,
   };
 }
 

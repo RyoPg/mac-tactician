@@ -20,6 +20,8 @@ export interface AugmentStat {
   description: string;
   iconUrl: string;
   rarity: AugmentRarity;
+  /** Hidden canonical rarity tag used strictly for filtering; never rendered as text on screen. */
+  rarityTag?: AugmentRarity;
   category: AugmentCategory;
   tier: TierGrade;
   avgPlacement: number;
