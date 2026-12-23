@@ -73,9 +73,13 @@ function placeColor(avg: number): string {
   return '#E06C75';
 }
 
+function getCanonicalRarity(aug: AugmentStat): AugmentRarity {
+  return aug.rarityTag ?? aug.rarity;
+}
+
 function formatTooltip(aug: AugmentStat): string {
   const parts = [
-    `${aug.name} (${RARITY_META[aug.rarity].label} • Bậc ${aug.tier})`,
+    `${aug.name} (${RARITY_META[getCanonicalRarity(aug)].label} • Bậc ${aug.tier})`,
     `Thắng: ${aug.winRate.toFixed(1)}% | Top 4: ${aug.top4Rate.toFixed(1)}% | Hạng TB: #${aug.avgPlacement.toFixed(2)}`,
   ];
   if (aug.description) {
@@ -96,7 +100,7 @@ const AugmentIcon: React.FC<{
 }> = ({ aug, sizeClass, textClass = 'text-[10px]' }) => {
   const safeUrl = getSafeAugmentIconUrl(aug.iconUrl);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
-  const rarity = RARITY_META[aug.rarity];
+  const rarity = RARITY_META[getCanonicalRarity(aug)];
 
   if (!safeUrl || failedUrl === safeUrl) {
     return (
@@ -183,7 +187,7 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = augments.filter((a) => {
-      if (rarityFilter !== 'ALL' && a.rarity !== rarityFilter) return false;
+      if (rarityFilter !== 'ALL' && getCanonicalRarity(a) !== rarityFilter) return false;
       if (categoryFilter !== 'ALL' && a.category !== categoryFilter) return false;
       if (q) {
         const hit =
@@ -420,7 +424,7 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
               }
 
               const isBest = bestSelectedId === aug.apiName;
-              const rarity = RARITY_META[aug.rarity];
+              const rarity = RARITY_META[getCanonicalRarity(aug)];
 
               return (
                 <div
@@ -609,7 +613,7 @@ export const AugmentTierView: React.FC<Props> = ({ augments }) => {
             <div className="divide-y divide-[#30343B] max-h-[680px] overflow-y-auto">
               {filtered.map((aug) => {
                 const isPicked = selectedIds.includes(aug.apiName);
-                const rarity = RARITY_META[aug.rarity];
+                const rarity = RARITY_META[getCanonicalRarity(aug)];
 
                 return (
                   <div
