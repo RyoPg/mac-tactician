@@ -13,6 +13,7 @@
     "sync:public": "mkdir -p public/data && cp -f data/comps.json public/data/comps.json && (test -f data/catalog.json && cp -f data/catalog.json public/data/catalog.json || true) && (test -f data/explorer_boards.json && cp -f data/explorer_boards.json public/data/explorer_boards.json || true)",
     "build:ui": "npm run sync:public && vite build",
     "build:electron": "tsc -p tsconfig.electron.json",
+    "build:templates": "tsx scripts/build_vision_templates.ts",
     "build:ocr": "mkdir -p bin && swiftc -O scripts/tft_ocr.swift -o bin/tft-ocr",
     "build": "npm run build:ui && npm run build:electron",
     "build:app": "npm run build:ocr && npm run build && electron-builder --mac --dir",
@@ -45,6 +46,10 @@
       {
         "from": "data/explorer_boards.json",
         "to": "data/explorer_boards.json"
+      },
+      {
+        "from": "data/vision_templates.json",
+        "to": "data/vision_templates.json"
       },
       {
         "from": "bin/tft-ocr",
