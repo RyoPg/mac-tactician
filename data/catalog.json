@@ -142,10 +142,8 @@
       "name": "Varus",
       "cost": 1,
       "traits": [
-        "Collab",
         "Rock",
-        "Encore",
-        "K/DA"
+        "Encore"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Varus19.png",
       "role": null,
@@ -283,6 +281,7 @@
       "cost": 2,
       "traits": [
         "Pháp Sư",
+        "Collab",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
@@ -358,7 +357,6 @@
       "cost": 2,
       "traits": [
         "Biên Đạo",
-        "Collab",
         "Cổ Điển"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_RenataGlasc19.png",
@@ -396,6 +394,7 @@
       "name": "Seraphine",
       "cost": 2,
       "traits": [
+        "Collab",
         "K/DA",
         "Indie"
       ],
@@ -446,8 +445,7 @@
       "cost": 3,
       "traits": [
         "Illbeats",
-        "Dũng Sĩ",
-        "K/DA"
+        "Dũng Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Braum19.png",
       "role": null,
@@ -470,7 +468,6 @@
       "name": "Draven",
       "cost": 3,
       "traits": [
-        "Collab",
         "Illbeats",
         "K/DA",
         "Xạ Thuật Sư"
@@ -546,6 +543,7 @@
       "name": "Malzahar",
       "cost": 3,
       "traits": [
+        "Collab",
         "Nhạc Sĩ",
         "Phi Thường"
       ],
@@ -696,7 +694,6 @@
       "name": "Jhin",
       "cost": 4,
       "traits": [
-        "Collab",
         "Encore",
         "Cổ Điển"
       ],
@@ -904,7 +901,6 @@
       "cost": 5,
       "traits": [
         "Freestyle",
-        "K/DA",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Akali_TrueDamage19.png",
@@ -1595,13 +1591,8 @@
         },
         {
           "minUnits": 7,
-          "maxUnits": 9,
-          "style": 4
-        },
-        {
-          "minUnits": 10,
           "maxUnits": 99,
-          "style": 5
+          "style": 4
         }
       ]
     },
