@@ -9,8 +9,7 @@
       "traits": [
         "Collab",
         "Hát Chính",
-        "Ionic Spark",
-        "K/DA"
+        "Ionic Spark"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Elise19.png",
       "role": null,
@@ -46,7 +45,6 @@
       "name": "Kayn",
       "cost": 1,
       "traits": [
-        "Collab",
         "Heartsteel",
         "Đồ Tể"
       ],
@@ -84,7 +82,6 @@
       "cost": 1,
       "traits": [
         "Vệ Sĩ",
-        "Collab",
         "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lillia19.png",
@@ -236,7 +233,8 @@
       "cost": 2,
       "traits": [
         "Encore",
-        "Heartsteel"
+        "Heartsteel",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ezreal19.png",
       "role": null,
