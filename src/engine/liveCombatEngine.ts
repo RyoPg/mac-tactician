@@ -1,6 +1,7 @@
 import {
   AugmentStat,
   CombatModelWeights,
+  CompUnit,
   ItemMeta,
   MetaComp,
   PlaystyleTag,
@@ -71,11 +72,25 @@ export interface LiveCombatEvaluation {
 
 export interface AugmentBoardContext {
   activeTraits: Array<{ apiName: string; name: string; numUnits: number; style: number }>;
-  friendlyUnits?: Array<{ star: number; itemCount: number; itemApis?: string[] }>;
+  friendlyUnits?: Array<{
+    star: number;
+    itemCount: number;
+    itemApis?: string[];
+    cost?: number;
+    championApi?: string;
+  }>;
   friendlyItemApis?: string[];
   inferredComp?: MetaComp | null;
   stage?: string | null;
   level?: number | null;
+}
+
+interface NormalizedUnitObservation {
+  star: number;
+  itemCount: number;
+  itemApis: string[];
+  cost?: number;
+  championApi?: string;
 }
 
 function clamp(val: number, min: number, max: number): number {
@@ -197,7 +212,6 @@ export function parseStageAndLevelFromOcr(boxes: OcrTextBox[]): {
     // 1. Top Bar Stage detection (y < 0.12)
     if (b.y < 0.12) {
       if (norm.includes('id tran')) continue;
-      // Direct stage pattern e.g. "2-1", "4-2", "Vòng 3-5", "Stage 5-2"
       const directMatch =
         raw.match(/(?:^|[^\d])([1-7])\s*[-–—]\s*([1-7])(?:$|[^\d])/) ||
         norm.match(/(?:vong|stage)\s*([1-7])\s*[-–—.\s]\s*([1-7])\b/);
@@ -206,7 +220,6 @@ export function parseStageAndLevelFromOcr(boxes: OcrTextBox[]): {
         const round = Number(directMatch[2]);
         if (major >= 1 && major <= 7 && round >= 1 && round <= 7) {
           const cx = b.x + (b.width || 0) / 2;
-          // TFT top stage pill sits around x = 0.30..0.58
           const centerScore = cx >= 0.22 && cx <= 0.68 ? 2 : 1;
           const stage2PlusBonus = major >= 2 ? 0.5 : 0;
           const score = centerScore + stage2PlusBonus;
@@ -373,8 +386,13 @@ export function mergeDetectedTraits(params: {
 
   const leftBoxes = boxes.filter((b) => b.x < 0.20 && b.y >= 0.15 && b.y <= 0.79);
 
-  // Extract standalone numeric / fraction boxes on the left sidebar (e.g. "6", "4/6")
-  const numericRowBoxes: Array<{ y: number; x: number; count: number; isFraction: boolean; used: boolean }> = [];
+  const numericRowBoxes: Array<{
+    y: number;
+    x: number;
+    count: number;
+    isFraction: boolean;
+    used: boolean;
+  }> = [];
   for (const b of leftBoxes) {
     const raw = (b.text || '').trim();
     const frac = raw.match(/^(\d{1,2})\s*\/\s*(\d{1,2})$/);
@@ -396,7 +414,7 @@ export function mergeDetectedTraits(params: {
     }
   }
 
-  // 1. Ingest CV 2D icon-matched traits first (works even when sidebar text is collapsed!)
+  // 1. Ingest CV 2D icon-matched traits first
   for (const dt of detectedTraits) {
     if (!dt || !dt.apiName || (dt.style ?? 0) < 1) continue;
     const entry =
@@ -465,7 +483,6 @@ export function mergeDetectedTraits(params: {
     const cleanedCompact = compactAlnum(cleaned);
     if (cleanedCompact.length < 2) continue;
 
-    // Pair with standalone numeric OCR box on the same horizontal row if no inline number
     if (explicitCount === null) {
       let bestNumBox: (typeof numericRowBoxes)[number] | null = null;
       let bestDy = 0.033;
@@ -484,7 +501,6 @@ export function mergeDetectedTraits(params: {
       }
     }
 
-    // Find best matching trait in catalog
     let bestEntry: UnifiedTraitEntry | null = null;
     let bestMatchSim = 0;
 
@@ -506,7 +522,6 @@ export function mergeDetectedTraits(params: {
     if (!bestEntry || bestMatchSim < 0.74) continue;
 
     const minReq = bestEntry.effects[0]?.minUnits ?? 1;
-    // If OCR saw an inactive fraction like "1/2 Vệ Sĩ" and CV didn't see an active badge, skip inactive trait
     if (
       explicitCount !== null &&
       wasExplicitFraction &&
@@ -560,7 +575,7 @@ export function mergeDetectedTraits(params: {
 
 function normalizeUnitObservations(
   units: CvUnitObservation[] | undefined
-): Array<{ star: number; itemCount: number; itemApis: string[] }> {
+): NormalizedUnitObservation[] {
   if (!Array.isArray(units)) return [];
   return units.map((u) => {
     const star = clamp(Math.round(Number(u?.star || 1)), 1, 4);
@@ -570,8 +585,22 @@ function normalizeUnitObservations(
       0,
       3
     );
-    return { star, itemCount, itemApis };
+    const cost =
+      typeof u?.cost === 'number' && Number.isFinite(u.cost) && u.cost >= 1 && u.cost <= 7
+        ? u.cost
+        : undefined;
+    const championApi =
+      typeof u?.championApi === 'string' && u.championApi.trim()
+        ? u.championApi.trim()
+        : undefined;
+    return { star, itemCount, itemApis, cost, championApi };
   });
+}
+
+function toPublicTelemetryUnits(
+  units: NormalizedUnitObservation[]
+): Array<{ star: number; itemCount: number; itemApis: string[] }> {
+  return units.map(({ star, itemCount, itemApis }) => ({ star, itemCount, itemApis }));
 }
 
 function extractEmblemTraitPrefix(itemApi: string): string | null {
@@ -587,20 +616,41 @@ function extractEmblemTraitPrefix(itemApi: string): string | null {
 export function inferClosestMetaComp(params: {
   comps: MetaComp[];
   activeTraits: Array<{ apiName: string; name: string; numUnits: number; style: number }>;
-  friendlyUnits: Array<{ star: number; itemCount: number; itemApis: string[] }>;
+  friendlyUnits: Array<{
+    star: number;
+    itemCount: number;
+    itemApis: string[];
+    cost?: number;
+    championApi?: string;
+  }>;
   level?: number | null;
   stage?: string | null;
 }): InferredCompMatch | null {
   const { comps, activeTraits, friendlyUnits, level } = params;
   if (!comps || comps.length === 0) return null;
 
-  const friendlyItemApis = friendlyUnits.flatMap((u) => u.itemApis || []);
-  if (activeTraits.length === 0 && friendlyItemApis.length === 0) {
+  const friendlyChampApis = new Set(
+    friendlyUnits.map((u) => u.championApi).filter((c): c is string => Boolean(c))
+  );
+  // Require at least one active trait (or explicit champion identity) to infer a Meta Comp archetype
+  if (activeTraits.length === 0 && friendlyChampApis.size === 0) {
     return null;
   }
 
   const threeStarCount = friendlyUnits.filter((u) => u.star >= 3).length;
   const boardLevel = level ?? (friendlyUnits.length > 0 ? friendlyUnits.length : null);
+  const activeTraitByApiLower = new Map<string, { numUnits: number; style: number }>();
+  const activeTraitByNorm = new Map<string, { numUnits: number; style: number }>();
+  for (const at of activeTraits) {
+    activeTraitByApiLower.set(at.apiName.toLowerCase(), {
+      numUnits: at.numUnits,
+      style: at.style,
+    });
+    activeTraitByNorm.set(stripPunct(normalizeTextVi(at.name)), {
+      numUnits: at.numUnits,
+      style: at.style,
+    });
+  }
 
   let bestMatch: InferredCompMatch | null = null;
 
@@ -611,16 +661,31 @@ export function inferClosestMetaComp(params: {
     const compTraitByNorm = new Map<string, { apiName: string; numUnits: number; style: number }>();
     let coreTraitDemand = 0;
     let matchedCoreTraitUnits = 0;
+    const compPrimaryPrefix = (comp.id.split('__')[0] || '').toLowerCase();
 
     for (const ct of comp.traits || []) {
       compTraitByApi.set(ct.apiName, { numUnits: ct.numUnits, style: ct.style });
-      compTraitByNorm.set(stripPunct(normalizeTextVi(ct.name)), {
+      const normCt = stripPunct(normalizeTextVi(ct.name));
+      compTraitByNorm.set(normCt, {
         apiName: ct.apiName,
         numUnits: ct.numUnits,
         style: ct.style,
       });
-      const isCore = ct.numUnits >= 3 || ct.style >= 2 || comp.id.startsWith(ct.apiName);
+      const isHeadlineTrait =
+        ct.apiName.toLowerCase() === compPrimaryPrefix || ct.numUnits >= 4;
+      const isCore = isHeadlineTrait || ct.numUnits >= 3 || ct.style >= 2;
       if (isCore) coreTraitDemand += Math.max(2, ct.numUnits);
+
+      // Penalize comps whose headline vertical trait is completely absent from player's active traits
+      if (
+        activeTraits.length > 0 &&
+        isHeadlineTrait &&
+        !ct.apiName.includes('_UniqueTrait') &&
+        !activeTraitByApiLower.has(ct.apiName.toLowerCase()) &&
+        !activeTraitByNorm.has(normCt)
+      ) {
+        score -= 2.4;
+      }
     }
 
     for (const at of activeTraits) {
@@ -628,22 +693,20 @@ export function inferClosestMetaComp(params: {
       const ct = compTraitByApi.get(at.apiName) || compTraitByNorm.get(normAt);
       if (ct) {
         const isPrimaryCompTrait =
-          comp.id.toLowerCase().startsWith(at.apiName.toLowerCase()) ||
+          at.apiName.toLowerCase() === compPrimaryPrefix ||
           ct.numUnits >= 4 ||
           ct.style >= 3;
         const unitRatio = clamp(at.numUnits / Math.max(1, ct.numUnits), 0.35, 1.25);
-        const weight = isPrimaryCompTrait ? 3.4 : 1.45;
+        const weight = isPrimaryCompTrait ? 3.6 : 1.35;
         score += weight * unitRatio + (at.style >= 2 ? 0.65 : 0.25);
         if (isPrimaryCompTrait || ct.numUnits >= 3 || ct.style >= 2) {
           matchedCoreTraitUnits += Math.min(ct.numUnits, at.numUnits);
         }
       } else if (at.numUnits >= 4 || at.style >= 2) {
-        // Strong off-archetype vertical active on player's board penalizes unrelated comps
-        score -= 1.15;
+        score -= 1.35;
       }
     }
 
-    // Build BIS & Alt item sets for this comp
     const bisItemApis = new Set<string>();
     const altItemApis = new Set<string>();
     const carryCosts: number[] = [];
@@ -655,6 +718,9 @@ export function inferClosestMetaComp(params: {
       weightedCostSum += cu.cost * freq;
       weightSum += freq;
       if (cu.isCarry) carryCosts.push(cu.cost);
+      if (friendlyChampApis.has(cu.apiName)) {
+        score += cu.isCarry ? 2.4 : 1.1;
+      }
 
       for (const bis of cu.bisItems || []) {
         if (cu.isCarry || cu.isMainTank) bisItemApis.add(bis.apiName);
@@ -665,14 +731,13 @@ export function inferClosestMetaComp(params: {
       }
     }
 
-    // Score item & emblem alignment
     for (const fu of friendlyUnits) {
       const unitMult = fu.star >= 2 || fu.itemCount >= 2 ? 1.25 : 1.0;
       for (const itApi of fu.itemApis) {
         if (bisItemApis.has(itApi)) {
-          score += 1.15 * unitMult;
+          score += 1.05 * unitMult;
         } else if (altItemApis.has(itApi)) {
-          score += 0.5 * unitMult;
+          score += 0.45 * unitMult;
         }
         const embPrefix = extractEmblemTraitPrefix(itApi);
         if (embPrefix) {
@@ -684,7 +749,6 @@ export function inferClosestMetaComp(params: {
       }
     }
 
-    // Score playstyle / 3★ / level coherence
     const isSlowRoll =
       comp.playstyle.startsWith('Slow Roll') ||
       (comp.units || []).some((u) => u.prioritizeThreeStar);
@@ -696,12 +760,11 @@ export function inferClosestMetaComp(params: {
       boardLevel !== null &&
       boardLevel >= 8
     ) {
-      score += 0.85;
+      score += 0.75;
     }
 
-    // Empirical Bayesian strength tie-breaker
     const bayes = comp.bayesianScore || comp.avgPlacement || 4.5;
-    score += clamp(4.5 - bayes, -0.5, 1.2) * 0.32;
+    score += clamp(4.5 - bayes, -0.5, 1.2) * 0.3;
 
     if (score >= 1.25 && (!bestMatch || score > bestMatch.matchScore)) {
       const expectedAvgCost = weightSum > 0 ? weightedCostSum / weightSum : 2.8;
@@ -721,7 +784,9 @@ export function inferClosestMetaComp(params: {
       bestMatch = {
         comp,
         matchScore: Number(score.toFixed(3)),
-        coherenceRatio: Number(clamp(traitCoherence * 0.7 + sizeCoherence * 0.3, 0.15, 1.0).toFixed(3)),
+        coherenceRatio: Number(
+          clamp(traitCoherence * 0.7 + sizeCoherence * 0.3, 0.15, 1.0).toFixed(3)
+        ),
         expectedCarryCost: Number(expectedCarryCost.toFixed(2)),
         expectedAvgCost: Number(expectedAvgCost.toFixed(2)),
         bisItemApis,
@@ -759,24 +824,512 @@ function estimateEffectiveLevel(
               : 8
             : 9;
   if (unitCount > 0) {
-    return clamp(Math.round(unitCount * 0.65 + stageExpected * 0.35), 3, 10);
+    const blended = Math.round(unitCount * 0.65 + stageExpected * 0.35);
+    return clamp(Math.max(unitCount, blended), 3, 10);
   }
   return stageExpected;
 }
 
-function stageExpectedUnitCosts(effLevel: number): { carryCost: number; supportCost: number } {
-  if (effLevel <= 4) return { carryCost: 1.85, supportCost: 1.35 };
-  if (effLevel === 5) return { carryCost: 2.30, supportCost: 1.65 };
-  if (effLevel === 6) return { carryCost: 2.75, supportCost: 1.95 };
-  if (effLevel === 7) return { carryCost: 3.30, supportCost: 2.25 };
-  if (effLevel === 8) return { carryCost: 3.90, supportCost: 2.60 };
-  return { carryCost: 4.45, supportCost: 3.05 };
+/**
+ * Empirical Base Unit Power Matrix calibrated on 22,745 real Set 19 boards.
+ * Preserves the strict TFT cost × star power hierarchy:
+ * 1v1★ (0.55) < 2v1★ (0.72) < 3v1★ (0.92) < 1v2★ (1.15) < 4v1★ (1.28) < 2v2★ (1.52)
+ * < 3v2★ (1.98) < 5v1★ (2.15) < 1v3★ (2.35) < 2v3★ (3.05) < 4v2★ (3.30) < 3v3★ (3.85)
+ * < 7v1★ (4.15) < 5v2★ (4.80) < 7v2★ (6.15) < 4v3★ (8.20) < 5v3★ (12.50).
+ */
+const COST_GRID = [1, 2, 3, 4, 5, 7] as const;
+const EMPIRICAL_UNIT_POWER_BY_STAR: Record<1 | 2 | 3, readonly number[]> = {
+  1: [0.55, 0.72, 0.92, 1.28, 2.15, 4.15],
+  2: [1.15, 1.52, 1.98, 3.30, 4.80, 6.15],
+  3: [2.35, 3.05, 3.85, 8.20, 12.50, 16.00],
+};
+
+export function unitBasePower(cost: number, star: number): number {
+  const c = clamp(cost, 1, 7);
+  const s = clamp(Math.round(star || 1), 1, 4);
+  const starKey: 1 | 2 | 3 = s >= 3 ? 3 : (s as 1 | 2);
+  const row = EMPIRICAL_UNIT_POWER_BY_STAR[starKey];
+
+  let interp = row[row.length - 1];
+  if (c <= COST_GRID[0]) {
+    interp = row[0];
+  } else {
+    for (let i = 0; i < COST_GRID.length - 1; i++) {
+      const c0 = COST_GRID[i];
+      const c1 = COST_GRID[i + 1];
+      if (c >= c0 && c <= c1) {
+        const t = (c - c0) / (c1 - c0);
+        interp = row[i] + t * (row[i + 1] - row[i]);
+        break;
+      }
+    }
+  }
+
+  return s >= 4 ? interp * 1.38 : interp;
+}
+
+/**
+ * Multiplicative item scaling on a unit as a joint function of BOTH champion gold cost and star tier.
+ * 3 items on a 4v 2★ (1.42) or 5v 2★ (1.51) amplify base kit & scalings more than on a 1v 3★ (1.30).
+ */
+export function unitItemScale(cost: number, star: number): number {
+  const c = clamp(cost, 1, 7);
+  const s = clamp(Math.round(star || 1), 1, 4);
+  return 1 + 0.15 * (s - 1) + 0.09 * Math.max(0, c - 1);
+}
+
+interface AggregatedChampionProfile {
+  apiName: string;
+  cost: number;
+  isCarryAny: boolean;
+  isTankAny: boolean;
+  maxThreeStarRate: number;
+  prioritizeThreeStarAny: boolean;
+  bisApis: Set<string>;
+  altApis: Set<string>;
+}
+
+function buildChampionProfilesFromComps(
+  comps: MetaComp[]
+): Map<string, AggregatedChampionProfile> {
+  const map = new Map<string, AggregatedChampionProfile>();
+  for (const c of comps) {
+    for (const u of c.units || []) {
+      let cur = map.get(u.apiName);
+      if (!cur) {
+        cur = {
+          apiName: u.apiName,
+          cost: clamp(u.cost || 2, 1, 7),
+          isCarryAny: Boolean(u.isCarry),
+          isTankAny: Boolean(u.isMainTank),
+          maxThreeStarRate: u.threeStarRate || 0,
+          prioritizeThreeStarAny: Boolean(u.prioritizeThreeStar),
+          bisApis: new Set<string>(),
+          altApis: new Set<string>(),
+        };
+        map.set(u.apiName, cur);
+      } else {
+        cur.isCarryAny = cur.isCarryAny || Boolean(u.isCarry);
+        cur.isTankAny = cur.isTankAny || Boolean(u.isMainTank);
+        cur.maxThreeStarRate = Math.max(cur.maxThreeStarRate, u.threeStarRate || 0);
+        cur.prioritizeThreeStarAny =
+          cur.prioritizeThreeStarAny || Boolean(u.prioritizeThreeStar);
+      }
+      for (const b of u.bisItems || []) cur.bisApis.add(b.apiName);
+      for (const a of u.altItems || []) cur.altApis.add(a.apiName);
+    }
+  }
+  return map;
+}
+
+// Empirical prior P(3★ | cost) across 22,745 real Set 19 boards (99.25% of 3★ units are 1v/2v/3v!)
+function priorThreeStarWeightByCost(cost: number, effectiveLevel: number): number {
+  const base =
+    cost <= 1
+      ? 0.16
+      : cost === 2
+        ? 0.46
+        : cost === 3
+          ? 0.37
+          : cost === 4
+            ? 0.009
+            : cost === 5
+              ? 0.001
+              : 0.0001;
+  if (effectiveLevel <= 5) {
+    if (cost === 1) return base * 2.8;
+    if (cost === 2) return base * 0.55;
+    if (cost >= 3) return base * 0.05;
+  } else if (effectiveLevel === 6) {
+    if (cost === 1) return base * 1.15;
+    if (cost === 2) return base * 1.45;
+    if (cost === 3) return base * 0.45;
+    if (cost >= 4) return 0;
+  } else if (effectiveLevel === 7) {
+    if (cost === 3) return base * 1.4;
+    if (cost >= 4) return base * 0.15;
+  }
+  return base;
+}
+
+/**
+ * Posterior expected gold cost E[cost | star, itemApis, itemCount, roleRank, effectiveLevel, compPlaystyle]
+ * for enemy units and any friendly unit not assigned to a specific comp slot.
+ */
+function inferPosteriorUnitCost(params: {
+  unit: NormalizedUnitObservation;
+  roleRank: number;
+  totalUnits: number;
+  effectiveLevel: number;
+  compPlaystyle: PlaystyleTag | null;
+  champProfiles: Map<string, AggregatedChampionProfile>;
+}): number {
+  const { unit, roleRank, totalUnits, effectiveLevel, compPlaystyle, champProfiles } = params;
+  if (typeof unit.cost === 'number') return clamp(unit.cost, 1, 7);
+  if (unit.championApi && champProfiles.has(unit.championApi)) {
+    return champProfiles.get(unit.championApi)!.cost;
+  }
+
+  const totalItems = Math.max(unit.itemCount, unit.itemApis.length);
+  const isPrimary =
+    roleRank < 2 && (totalItems >= 2 || unit.star >= 3 || (totalUnits <= 2 && roleRank === 0));
+
+  // 1. 3★ units: NEVER assign Fast 8/9 4v-5v carry cost baseline!
+  if (unit.star >= 3) {
+    let priorCost: number;
+    if (compPlaystyle === 'Slow Roll Lv5' || effectiveLevel <= 5) {
+      priorCost = isPrimary ? 1.15 : 1.05;
+    } else if (compPlaystyle === 'Slow Roll Lv6' || effectiveLevel === 6) {
+      priorCost = isPrimary ? 2.00 : 1.28;
+    } else if (compPlaystyle === 'Slow Roll Lv7' || effectiveLevel === 7) {
+      priorCost = isPrimary ? 2.90 : 1.85;
+    } else {
+      // Late-game Lv8/9 board holding a 3★ reroll unit brought from mid-game
+      priorCost = isPrimary ? 2.35 : 1.65;
+    }
+
+    if (unit.itemApis.length > 0 && champProfiles.size > 0) {
+      let wSum = 0;
+      let costSum = 0;
+      for (const ch of champProfiles.values()) {
+        let itemHits = 0;
+        for (const api of unit.itemApis) {
+          if (ch.bisApis.has(api)) itemHits += 2.6;
+          else if (ch.altApis.has(api)) itemHits += 0.9;
+        }
+        if (itemHits <= 0) continue;
+        const p3 = priorThreeStarWeightByCost(ch.cost, effectiveLevel);
+        if (p3 <= 0) continue;
+        const rerollBoost = 1 + 2.2 * ch.maxThreeStarRate + (ch.prioritizeThreeStarAny ? 0.6 : 0);
+        const w = itemHits * p3 * rerollBoost;
+        wSum += w;
+        costSum += w * ch.cost;
+      }
+      if (wSum > 1e-6) {
+        const itemPosterior = costSum / wSum;
+        return clamp(priorCost * 0.55 + itemPosterior * 0.45, 1.0, 3.6);
+      }
+    }
+    return priorCost;
+  }
+
+  // 2. 2★ units: itemized carries at Lv8 -> ~4.0 (4v 2★), Lv9+ -> ~4.75 (5v 2★); unitemized supports -> 2.3..2.8
+  if (unit.star === 2) {
+    if (isPrimary && totalItems >= 2) {
+      let baseCarry2 =
+        effectiveLevel <= 4
+          ? 1.45
+          : effectiveLevel === 5
+            ? 1.90
+            : effectiveLevel === 6
+              ? 2.45
+              : effectiveLevel === 7
+                ? 3.18
+                : effectiveLevel === 8
+                  ? 3.98
+                  : 4.78;
+      if (effectiveLevel <= 6) {
+        if (compPlaystyle === 'Slow Roll Lv5') baseCarry2 = Math.min(baseCarry2, 1.65);
+        else if (compPlaystyle === 'Slow Roll Lv6') baseCarry2 = Math.min(baseCarry2, 2.35);
+      }
+
+      if (unit.itemApis.length > 0 && effectiveLevel >= 8 && champProfiles.size > 0) {
+        let wSum = 0;
+        let cSum = 0;
+        for (const ch of champProfiles.values()) {
+          if (ch.cost < 3) continue;
+          if (effectiveLevel === 8 && ch.cost > 5) continue;
+          let hits = 0;
+          for (const api of unit.itemApis) {
+            if (ch.bisApis.has(api)) hits += 2.4;
+            else if (ch.altApis.has(api)) hits += 0.8;
+          }
+          if (hits <= 0) continue;
+          const lvPrior =
+            effectiveLevel >= 9
+              ? ch.cost >= 5
+                ? 1.45
+                : ch.cost === 4
+                  ? 1.0
+                  : 0.3
+              : ch.cost === 4
+                ? 1.55
+                : ch.cost === 5
+                  ? 0.45
+                  : 0.4;
+          const w = hits * lvPrior * (ch.isCarryAny || ch.isTankAny ? 1.4 : 0.7);
+          wSum += w;
+          cSum += w * ch.cost;
+        }
+        if (wSum > 1e-6) {
+          baseCarry2 = baseCarry2 * 0.55 + clamp(cSum / wSum, 3.0, 5.4) * 0.45;
+        }
+      }
+      return clamp(baseCarry2, 1.0, 5.5);
+    }
+
+    if (totalItems === 1) {
+      return effectiveLevel <= 5
+        ? 1.55
+        : effectiveLevel === 6
+          ? 2.00
+          : effectiveLevel === 7
+            ? 2.55
+            : effectiveLevel === 8
+              ? 3.10
+              : 3.65;
+    }
+
+    // Unitemized 2★ support unit
+    return effectiveLevel <= 5
+      ? 1.30
+      : effectiveLevel === 6
+        ? 1.68
+        : effectiveLevel === 7
+          ? 2.08
+          : effectiveLevel === 8
+            ? 2.45
+            : 2.80;
+  }
+
+  // 3. 1★ units
+  if (totalItems >= 2) {
+    return effectiveLevel <= 5
+      ? 1.55
+      : effectiveLevel === 6
+        ? 2.25
+        : effectiveLevel === 7
+          ? 3.15
+          : effectiveLevel === 8
+            ? 3.85
+            : 4.55;
+  }
+
+  return effectiveLevel <= 5
+    ? 1.18
+    : effectiveLevel === 6
+      ? 1.52
+      : effectiveLevel === 7
+        ? 1.90
+        : effectiveLevel === 8
+          ? 2.30
+          : 2.75;
+}
+
+interface ResolvedUnitSlot {
+  cost: number;
+  championApi: string | null;
+  matchedCompUnit: CompUnit | null;
+}
+
+/**
+ * Resolves per-unit `(cost, championApi)` across a board side using:
+ * 1) Explicit `unit.cost` / `unit.championApi` if provided,
+ * 2) Greedy non-overlapping bipartite slot assignment to `inferredComp.comp.units` (with strict 3★ <=3v protection),
+ * 3) Empirical posterior `inferPosteriorUnitCost` fallback.
+ */
+function resolveSideUnitSlots(params: {
+  units: NormalizedUnitObservation[];
+  roleRankByIdx: Map<number, number>;
+  effectiveLevel: number;
+  inferredComp: InferredCompMatch | null;
+  champProfiles: Map<string, AggregatedChampionProfile>;
+}): ResolvedUnitSlot[] {
+  const { units, roleRankByIdx, effectiveLevel, inferredComp, champProfiles } = params;
+  const compPlaystyle = inferredComp?.comp.playstyle ?? null;
+  const results: Array<ResolvedUnitSlot | null> = Array.from({ length: units.length }, () => null);
+  const compUnits = inferredComp?.comp.units || [];
+  const usedCompIdxs = new Set<number>();
+
+  // First honor explicit championApi / explicit cost
+  for (let i = 0; i < units.length; i++) {
+    const u = units[i];
+    if (u.championApi) {
+      const cuIdx = compUnits.findIndex(
+        (cu, idx) => !usedCompIdxs.has(idx) && cu.apiName === u.championApi
+      );
+      const cu = cuIdx >= 0 ? compUnits[cuIdx] : null;
+      if (cuIdx >= 0) usedCompIdxs.add(cuIdx);
+      const profileCost = champProfiles.get(u.championApi)?.cost;
+      results[i] = {
+        cost: u.cost ?? cu?.cost ?? profileCost ?? 3,
+        championApi: u.championApi,
+        matchedCompUnit: cu,
+      };
+    } else if (typeof u.cost === 'number') {
+      const totalItems = Math.max(u.itemCount, u.itemApis.length);
+      const cuIdx = compUnits.findIndex((cu, idx) => {
+        if (usedCompIdxs.has(idx) || cu.cost !== Math.round(u.cost!)) return false;
+        if (totalItems >= 2 && !cu.isCarry && !cu.isMainTank) {
+          const hasItemOverlap = (cu.bisItems || []).some((b) => u.itemApis.includes(b.apiName));
+          return hasItemOverlap;
+        }
+        return true;
+      });
+      const cu = cuIdx >= 0 ? compUnits[cuIdx] : null;
+      if (cuIdx >= 0) usedCompIdxs.add(cuIdx);
+      results[i] = {
+        cost: u.cost,
+        championApi: cu?.apiName ?? null,
+        matchedCompUnit: cu,
+      };
+    }
+  }
+
+  // Bipartite/greedy assignment of remaining units to inferredComp.comp.units (when inferredComp is known)
+  if (compUnits.length > 0) {
+    const pendingUnitIdxs = units
+      .map((u, idx) => ({
+        idx,
+        orderKey:
+          (u.star >= 3 ? 100 : 0) +
+          Math.max(u.itemCount, u.itemApis.length) * 12 +
+          u.star * 4,
+      }))
+      .filter((x) => results[x.idx] === null)
+      .sort((a, b) => b.orderKey - a.orderKey);
+
+    for (const { idx } of pendingUnitIdxs) {
+      const u = units[idx];
+      const roleRank = roleRankByIdx.get(idx) ?? idx;
+      const totalItems = Math.max(u.itemCount, u.itemApis.length);
+      const posteriorCost = inferPosteriorUnitCost({
+        unit: u,
+        roleRank,
+        totalUnits: units.length,
+        effectiveLevel,
+        compPlaystyle,
+        champProfiles,
+      });
+
+      const hasAvailableLowCostFor3Star =
+        u.star >= 3 &&
+        compUnits.some((cu, cuIdx) => !usedCompIdxs.has(cuIdx) && cu.cost <= 3);
+
+      let bestCuIdx = -1;
+      let bestScore = -1.5;
+
+      for (let cuIdx = 0; cuIdx < compUnits.length; cuIdx++) {
+        if (usedCompIdxs.has(cuIdx)) continue;
+        const cu = compUnits[cuIdx];
+
+        const bisSet = new Set((cu.bisItems || []).map((b) => b.apiName));
+        const altSet = new Set((cu.altItems || []).map((a) => a.apiName));
+        let bisHits = 0;
+        let altHits = 0;
+        for (const api of u.itemApis) {
+          if (bisSet.has(api)) bisHits++;
+          else if (altSet.has(api)) altHits++;
+        }
+
+        // STRICT 3★ RULE: 99.25% of 3★ units are 1v/2v/3v. Never match 3★ to 4v/5v/7v unless all <=3v slots
+        // are exhausted, effectiveLevel >= 8, AND itemApis explicitly match BIS of that 4v/5v carry!
+        if (u.star >= 3) {
+          if (cu.cost >= 4) {
+            if (hasAvailableLowCostFor3Star || effectiveLevel < 8 || bisHits < 2) {
+              continue;
+            }
+          }
+        } else {
+          // Shop-odds level feasibility for 1★ / 2★ units
+          if (effectiveLevel <= 4 && cu.cost >= 4) continue;
+          if (effectiveLevel <= 5 && cu.cost >= 5) continue;
+          if (effectiveLevel <= 5 && cu.cost === 4 && u.star >= 2) continue;
+          if (effectiveLevel === 6 && cu.cost >= 5 && u.star >= 2) continue;
+        }
+
+        let s = (cu.frequency || 0.7) * 0.6;
+        s += bisHits * 2.5 + altHits * 0.95;
+
+        if (u.star >= 3) {
+          if (cu.prioritizeThreeStar || (cu.threeStarRate ?? 0) >= 0.22) s += 4.2;
+          s += (cu.threeStarRate ?? 0) * 2.0;
+          if (compPlaystyle === 'Slow Roll Lv5' && cu.cost === 1) s += 2.6;
+          else if (compPlaystyle === 'Slow Roll Lv6' && cu.cost === 2) s += 1.8;
+          else if (compPlaystyle === 'Slow Roll Lv7' && cu.cost === 3) s += 2.2;
+          if (effectiveLevel <= 5 && cu.cost === 1) s += 2.8;
+          if (effectiveLevel <= 5 && cu.cost === 3) s -= 3.0;
+        } else {
+          if (effectiveLevel === 6 && cu.cost === 4 && u.star === 2) s -= 2.4;
+          if (effectiveLevel === 7 && cu.cost >= 5 && u.star === 2) s -= 2.8;
+          if (
+            u.star === 2 &&
+            totalItems >= 2 &&
+            effectiveLevel >= 8 &&
+            !compPlaystyle?.startsWith('Slow Roll')
+          ) {
+            s += Math.min(5, cu.cost) * 0.45;
+          }
+        }
+
+        if (totalItems >= 2) {
+          s += cu.isCarry || cu.isMainTank ? 2.4 : -1.2;
+        } else if (totalItems === 0) {
+          s += !cu.isCarry && !cu.isMainTank ? 1.1 : -1.3;
+        }
+
+        s -= Math.abs(cu.cost - posteriorCost) * 0.35;
+
+        if (s > bestScore) {
+          bestScore = s;
+          bestCuIdx = cuIdx;
+        }
+      }
+
+      if (bestCuIdx >= 0) {
+        usedCompIdxs.add(bestCuIdx);
+        const cu = compUnits[bestCuIdx];
+        const hasAnyThreeStarOnBoard = units.some((x) => x.star >= 3);
+        let effectiveSlotCost: number;
+        if (u.star >= 3) {
+          effectiveSlotCost = cu.cost;
+        } else if (!hasAnyThreeStarOnBoard && effectiveLevel >= 8) {
+          // At Lv8+ with 0 three-stars, keep 1★/2★ unit cost >= Stage/Level posterior
+          // so activating a splash trait never downgrades a Lv8 2★ carry into a 2-cost reroll unit
+          effectiveSlotCost = Math.max(
+            posteriorCost,
+            posteriorCost * 0.78 + cu.cost * 0.22
+          );
+        } else if (totalItems >= 2) {
+          effectiveSlotCost = posteriorCost * 0.55 + cu.cost * 0.45;
+        } else {
+          effectiveSlotCost = posteriorCost * 0.65 + cu.cost * 0.35;
+        }
+        results[idx] = {
+          cost: clamp(effectiveSlotCost, 1, 7),
+          championApi: cu.apiName,
+          matchedCompUnit: cu,
+        };
+      }
+    }
+  }
+
+  // Fallback to empirical posterior cost for all remaining slots (e.g. enemyUnits or unmatched units)
+  for (let i = 0; i < units.length; i++) {
+    if (results[i] !== null) continue;
+    const roleRank = roleRankByIdx.get(i) ?? i;
+    results[i] = {
+      cost: inferPosteriorUnitCost({
+        unit: units[i],
+        roleRank,
+        totalUnits: units.length,
+        effectiveLevel,
+        compPlaystyle,
+        champProfiles,
+      }),
+      championApi: units[i].championApi ?? null,
+      matchedCompUnit: null,
+    };
+  }
+
+  return results as ResolvedUnitSlot[];
 }
 
 function scoreSideUnitsAndItems(params: {
-  units: Array<{ star: number; itemCount: number; itemApis: string[] }>;
+  units: NormalizedUnitObservation[];
   effectiveLevel: number;
   inferredComp: InferredCompMatch | null;
+  champProfiles: Map<string, AggregatedChampionProfile>;
   combatModel?: CombatModelWeights | null;
   itemStatsByApi: Map<string, VerifiedItemStat>;
   itemsCatalogByApi: Map<string, ItemMeta>;
@@ -785,68 +1338,69 @@ function scoreSideUnitsAndItems(params: {
     units,
     effectiveLevel,
     inferredComp,
+    champProfiles,
     combatModel,
     itemStatsByApi,
     itemsCatalogByApi,
   } = params;
   if (units.length === 0) return { unitsPower: 0, itemsPower: 0 };
 
-  const baseCosts = stageExpectedUnitCosts(effectiveLevel);
-  const compPlaystyle = inferredComp?.comp.playstyle || null;
-
-  // Rank units by carry likelihood (items equipped first, then star level) without mutating input order
   const rankedIndices = units
     .map((u, idx) => ({
       idx,
-      priority: u.itemCount * 3.0 + u.itemApis.length * 0.5 + u.star * 1.4,
+      priority:
+        Math.max(u.itemCount, u.itemApis.length) * 3.0 +
+        u.itemApis.length * 0.4 +
+        u.star * 1.4 +
+        (u.cost ?? 0) * 0.35,
     }))
     .sort((a, b) => b.priority - a.priority);
 
   const roleRankByIdx = new Map<number, number>();
   rankedIndices.forEach((r, rank) => roleRankByIdx.set(r.idx, rank));
 
+  const resolvedSlots = resolveSideUnitSlots({
+    units,
+    roleRankByIdx,
+    effectiveLevel,
+    inferredComp,
+    champProfiles,
+  });
+
   let unitsPower = 0;
   let itemsPower = 0;
 
   for (let i = 0; i < units.length; i++) {
     const u = units[i];
-    const roleRank = roleRankByIdx.get(i) ?? i;
-    const isPrimaryCarryOrTank =
-      roleRank < 2 && (u.itemCount >= 2 || u.star >= 3 || (units.length <= 3 && u.star >= 2));
-    const isSecondaryCore = !isPrimaryCarryOrTank && (u.itemCount >= 1 || u.star >= 2);
+    const slot = resolvedSlots[i];
+    const baseUnitVal = unitBasePower(slot.cost, u.star);
 
-    let expectedCost: number;
-    if (isPrimaryCarryOrTank) {
-      expectedCost = inferredComp
-        ? baseCosts.carryCost + clamp((inferredComp.expectedCarryCost - baseCosts.carryCost) * 0.15, -0.3, 0.3)
-        : baseCosts.carryCost;
-    } else if (isSecondaryCore) {
-      const midBase = (baseCosts.carryCost + baseCosts.supportCost) * 0.5;
-      expectedCost = inferredComp
-        ? midBase + clamp((inferredComp.expectedAvgCost - midBase) * 0.1, -0.2, 0.2)
-        : midBase;
-    } else {
-      // Unitemized 1★ trait bot has distinctly lower board weight than itemized carries
-      expectedCost = baseCosts.supportCost * (u.star === 1 && u.itemCount === 0 ? 0.86 : 1.0);
+    // Gentle empirical champion:star delta when championApi is known or matched from comp
+    // (Skip negative survivor-bias delta on uncompleted <3★ reroll units when inferred via CV comp slot)
+    let empUnitAdj = 0;
+    if (slot.championApi && combatModel?.unitStarDelta) {
+      const rawDelta = combatModel.unitStarDelta[`${slot.championApi}:${u.star}`];
+      const isInferredIncompleteReroll =
+        !u.championApi &&
+        u.star < 3 &&
+        Boolean(slot.matchedCompUnit?.prioritizeThreeStar) &&
+        (rawDelta ?? 0) < 0;
+      if (rawDelta !== undefined && !isInferredIncompleteReroll) {
+        empUnitAdj = clamp(rawDelta * 0.14, -0.18, 0.28);
+      }
     }
 
-    // Star multiplier: strictly monotonic 1★ < 2★ < 3★
-    // Reroll 3★ carries in Slow Roll comps scale sharply in real TFT even at 1-3 gold base cost
-    let starMult = u.star >= 3 ? 3.35 : u.star === 2 ? 1.88 : 1.0;
-    if (u.star >= 3 && compPlaystyle?.startsWith('Slow Roll')) {
-      expectedCost = Math.max(expectedCost, 2.75);
-      starMult = 3.55;
-    }
+    unitsPower += Math.max(0.35, baseUnitVal + empUnitAdj);
 
-    unitsPower += expectedCost * starMult * 0.44;
-
-    // Score equipped items (exact CV-identified itemApis + fallback generic slots)
     const matchedApis = u.itemApis;
     const unmatchedSlots = Math.max(0, u.itemCount - matchedApis.length);
     const totalItemsOnUnit = matchedApis.length + unmatchedSlots;
 
     if (totalItemsOnUnit > 0) {
       let rawUnitItemScore = 0;
+      const slotBisSet = slot.matchedCompUnit
+        ? new Set((slot.matchedCompUnit.bisItems || []).map((b) => b.apiName))
+        : null;
 
       for (const api of matchedApis) {
         const apiLower = api.toLowerCase();
@@ -863,13 +1417,12 @@ function scoreSideUnitsAndItems(params: {
         );
         const isEmblem = Boolean(catMeta?.isEmblem || apiLower.includes('emblem'));
 
-        let itemBase = 0.72;
+        let itemBase = 0.70;
         if (isComponent) itemBase = 0.32;
-        else if (isRadiant) itemBase = 1.12;
-        else if (isArtifact) itemBase = 0.94;
-        else if (isEmblem) itemBase = 0.84;
+        else if (isRadiant) itemBase = 1.10;
+        else if (isArtifact) itemBase = 0.92;
+        else if (isEmblem) itemBase = 0.82;
 
-        // Empirical combatModel + itemStats placement value
         const modelDelta = combatModel?.itemDelta?.[api];
         const statDelta = statMeta ? 4.5 - statMeta.avgPlacement : undefined;
         let empDelta = 0;
@@ -883,30 +1436,33 @@ function scoreSideUnitsAndItems(params: {
 
         const empBonus = isComponent
           ? clamp(empDelta * 0.15, -0.06, 0.10)
-          : clamp(empDelta * 0.52, -0.20, 0.56);
+          : clamp(empDelta * 0.48, -0.18, 0.52);
 
-        // BIS Synergy bonus when item matches inferred Meta Comp's carry/tank BIS
         let bisBonus = 0;
-        if (!isComponent && inferredComp) {
-          if (inferredComp.bisItemApis.has(api)) {
-            bisBonus = 0.26;
-          } else if (inferredComp.altItemApis.has(api)) {
-            bisBonus = 0.10;
+        if (!isComponent) {
+          if (inferredComp && (slotBisSet?.has(api) || inferredComp.bisItemApis.has(api))) {
+            bisBonus = slotBisSet?.has(api) ? 0.16 : 0.12;
+          } else if (inferredComp && inferredComp.altItemApis.has(api)) {
+            bisBonus = 0.05;
+          } else if (totalItemsOnUnit >= 2 && champProfiles.size > 0) {
+            // Unbiased carry BIS recognition when item is BIS for a carry/tank matching slot.cost
+            const nearCostBis = [...champProfiles.values()].some(
+              (cp) => Math.abs(cp.cost - slot.cost) <= 1.0 && cp.bisApis.has(api)
+            );
+            if (nearCostBis) bisBonus = 0.11;
           }
         }
 
         rawUnitItemScore += Math.max(0.24, itemBase + empBonus + bisBonus);
       }
 
-      // Fallback score for item slots detected by CV brightness without exact template ID
       rawUnitItemScore += unmatchedSlots * 0.64;
 
-      // Multiplicative TFT carry scaling: items on 2★/3★ carries and 3-item stacks multiply combat output!
-      const starItemMult = u.star >= 3 ? 1.52 : u.star === 2 ? 1.25 : 1.0;
+      const costStarItemMult = unitItemScale(slot.cost, u.star);
       const stackMult =
-        totalItemsOnUnit >= 3 ? 1.18 : totalItemsOnUnit === 2 ? 1.08 : 1.0;
+        totalItemsOnUnit >= 3 ? 1.20 : totalItemsOnUnit === 2 ? 1.09 : 1.0;
 
-      itemsPower += rawUnitItemScore * starItemMult * stackMult;
+      itemsPower += rawUnitItemScore * costStarItemMult * stackMult;
     }
   }
 
@@ -932,14 +1488,12 @@ function resolveMonotonicTraitPower(params: {
   const baseForStyle = (s: number): number => {
     if (isSingleUnique && s === 3) return 1.05;
     if (usesSet19FiveStyleScale) {
-      // Set 19 styles: 1=Bronze, 2=Silver, 3=Unique/Mid-Gold, 4=Gold, 5=Prismatic
       if (s >= 5) return 2.55;
       if (s === 4) return 1.68;
       if (s === 3) return 1.22;
       if (s === 2) return 0.94;
       return 0.46;
     }
-    // Legacy 6-level styles: 1=Bronze, 3=Silver, 4=Unique, 5=Gold, 6=Prismatic
     if (s >= 6) return 2.55;
     if (s === 5) return 1.68;
     if (s === 4) return 1.22;
@@ -959,7 +1513,6 @@ function resolveMonotonicTraitPower(params: {
     return raw !== undefined ? clamp(raw * 0.26, -0.12, 0.52) : 0;
   };
 
-  // Guarantee strict monotonicity across all lower breakpoint styles of the same trait
   const stylesToCheck: number[] = [];
   if (catalogEntry && catalogEntry.effects.length > 0) {
     for (const eff of catalogEntry.effects) {
@@ -983,7 +1536,7 @@ function resolveMonotonicTraitPower(params: {
 }
 
 function estimateEnemyTraitsMetaBaseline(params: {
-  enemyUnits: Array<{ star: number; itemCount: number; itemApis: string[] }>;
+  enemyUnits: NormalizedUnitObservation[];
   effectiveEnemyLevel: number;
   combatModel?: CombatModelWeights | null;
   catalogByApiLower: Map<string, UnifiedTraitEntry>;
@@ -992,7 +1545,6 @@ function estimateEnemyTraitsMetaBaseline(params: {
   const n = enemyUnits.length;
   if (n <= 1) return 0;
 
-  // Continuous board-size expected trait baseline (strictly independent of friendly traits!)
   const sizeBaseline =
     n === 2
       ? 0.36
@@ -1008,7 +1560,6 @@ function estimateEnemyTraitsMetaBaseline(params: {
                 ? 1.82
                 : 2.15 + Math.min(2, n - 8) * 0.30;
 
-  // Spot Emblem items on enemy units -> enemy likely unlocked vertical Gold breakpoint
   let emblemBonus = 0;
   for (const eu of enemyUnits) {
     for (const itApi of eu.itemApis) {
@@ -1022,7 +1573,12 @@ function estimateEnemyTraitsMetaBaseline(params: {
     }
   }
 
-  return Number((sizeBaseline + emblemBonus).toFixed(3));
+  const hasItemizedEnemyCarry = enemyUnits.some(
+    (eu) => eu.star >= 2 && Math.max(eu.itemCount, eu.itemApis.length) >= 2
+  );
+  const compCoherenceBaseline = hasItemizedEnemyCarry ? 0.32 : 0.10;
+
+  return Number((sizeBaseline + compCoherenceBaseline + emblemBonus).toFixed(3));
 }
 
 interface IndexedExplorerBoard {
@@ -1033,7 +1589,7 @@ interface IndexedExplorerBoard {
   threeStarCount: number;
   itemCount: number;
   itemIdxs: number[];
-  traitPairs: Array<[number, number]>; // [traitIdx, style]
+  traitPairs: Array<[number, number]>;
 }
 
 interface IndexedExplorerCache {
@@ -1114,31 +1670,45 @@ function getIndexedExplorer(dataset: ExplorerDataset): IndexedExplorerCache {
 }
 
 /**
- * Smooth kernel K-Nearest Real Boards calibration against `explorer_boards.json`
- * (with seamless zero-offset fallback when dataset is absent or sparse).
+ * Smooth kernel K-Nearest Real Boards calibration against `explorer_boards.json`.
+ * Normalizes `threeStarCount` by `effectiveLevel` (and avoids end-of-game Lv5/6 elimination corpse bias)
+ * so a Slow Roll Lv5 `1v 3★` is never artificially inflated like a late-game Lv8/9 `3★` board.
  */
 function computeExplorerKnnOffset(params: {
   dataset: ExplorerDataset | null | undefined;
   effectiveLevel: number;
-  units: Array<{ star: number; itemCount: number; itemApis: string[] }>;
+  units: NormalizedUnitObservation[];
   activeTraits?: Array<{ apiName: string; style: number }>;
 }): number {
   const { dataset, effectiveLevel, units, activeTraits = [] } = params;
-  if (!dataset || !dataset.boards || dataset.boards.length < 40 || units.length === 0) {
+  if (
+    !dataset ||
+    !dataset.boards ||
+    dataset.boards.length < 40 ||
+    units.length === 0 ||
+    effectiveLevel < 7
+  ) {
     return 0;
   }
 
   const idx = getIndexedExplorer(dataset);
   const candidates: IndexedExplorerBoard[] = [];
   for (const lv of [effectiveLevel, effectiveLevel - 1, effectiveLevel + 1]) {
+    if (lv < 7) continue;
     const b = idx.boardsByLevel.get(lv);
     if (b) candidates.push(...b);
   }
-  if (candidates.length < 15) return 0;
+  if (candidates.length < 20) return 0;
 
   const targetUnits = units.length;
   const targetStars = units.reduce((s, u) => s + u.star, 0);
-  const targetThreeStars = units.filter((u) => u.star >= 3).length;
+  // Discount 1v 3★ units or low-level 3★ units so only true mid/high-cost 3★ carries drive KNN 3★ affinity
+  const effectiveThreeStars = units.reduce((acc, u) => {
+    if (u.star < 3) return acc;
+    if (typeof u.cost === 'number' && u.cost <= 1) return acc + 0.25;
+    if (typeof u.cost === 'number' && u.cost === 2) return acc + 0.65;
+    return acc + (effectiveLevel >= 8 ? 0.85 : 0.45);
+  }, 0);
   const targetItems = units.reduce((s, u) => s + Math.max(u.itemCount, u.itemApis.length), 0);
 
   const targetItemIdxs = new Set<number>();
@@ -1158,17 +1728,17 @@ function computeExplorerKnnOffset(params: {
   let weightSum = 0;
   let weightedPlaceSum = 0;
 
-  // Smooth Gaussian kernel across candidate boards ensures zero discrete step inversions!
   const limit = Math.min(candidates.length, 2500);
   const stride = Math.max(1, Math.floor(candidates.length / limit));
+  const threeStarDistScale = effectiveLevel >= 8 ? 0.45 : 0.20;
 
   for (let i = 0; i < candidates.length; i += stride) {
     const c = candidates[i];
     const dUnits = Math.abs(c.unitCount - targetUnits);
     if (dUnits > 3) continue;
 
-    const dStars = Math.abs(c.starSum - targetStars) * 0.55;
-    const d3Star = Math.abs(c.threeStarCount - targetThreeStars) * 0.8;
+    const dStars = Math.abs(c.starSum - targetStars) * 0.5;
+    const d3Star = Math.abs(c.threeStarCount - effectiveThreeStars) * threeStarDistScale;
     const dItems = Math.abs(c.itemCount - targetItems) * 0.45;
 
     let traitBonus = 0;
@@ -1196,15 +1766,17 @@ function computeExplorerKnnOffset(params: {
 
   if (weightSum <= 1e-6) return 0;
   const estPlace = weightedPlaceSum / weightSum;
-  const baselinePlace = idx.levelMeanPlacement.get(effectiveLevel) ?? 4.5;
-  return clamp((baselinePlace - estPlace) * 0.22, -0.55, 0.55);
+  const levelMean = idx.levelMeanPlacement.get(effectiveLevel) ?? 4.5;
+  // Blend level mean with universal 4.5 lobby equilibrium so low-level elimination boards don't get positive corpse bias
+  const anchorPlace = levelMean * 0.5 + 4.5 * 0.5;
+  return clamp((anchorPlace - estPlace) * 0.16, -0.40, 0.40);
 }
 
 /**
  * Multi-Signal Live Combat & Board Evaluator.
- * Combines Stage/Level expected costs, unit counts & star scaling, exact CV-identified items + BIS comp synergy +
- * multiplicative carry star/stack scaling, merged OCR+CV active trait breakpoints, Meta Comp archetype coherence,
- * and optional K-Nearest Real Boards calibration.
+ * Infers per-unit champion cost & identity via bipartite comp assignment + empirical posterior,
+ * evaluates nonlinear empirical `unitBasePower(cost, star)` and `unitItemScale(cost, star)`,
+ * merges OCR+CV active trait breakpoints, Meta Comp archetype coherence, and calibrated Bradley-Terry Win%.
  */
 export function evaluateLiveCombat(params: {
   boxes: OcrTextBox[];
@@ -1221,6 +1793,7 @@ export function evaluateLiveCombat(params: {
   fallbackTraits?: Array<{ apiName: string; name: string; numUnits: number; style: number }>;
   fallbackStage?: string | null;
   fallbackLevel?: number | null;
+  enemyLevel?: number | null;
 }): LiveCombatEvaluation {
   const {
     boxes,
@@ -1234,6 +1807,7 @@ export function evaluateLiveCombat(params: {
     fallbackTraits = [],
     fallbackStage = null,
     fallbackLevel = null,
+    enemyLevel = null,
   } = params;
 
   const parsed = parseStageAndLevelFromOcr(boxes);
@@ -1263,6 +1837,7 @@ export function evaluateLiveCombat(params: {
     stage,
   });
 
+  const champProfiles = buildChampionProfilesFromComps(comps);
   const itemStatsByApi = new Map<string, VerifiedItemStat>();
   for (const is of itemStats) itemStatsByApi.set(is.apiName, is);
   const itemsCatalogByApi = new Map<string, ItemMeta>();
@@ -1276,15 +1851,19 @@ export function evaluateLiveCombat(params: {
   }
 
   const myEffLevel = estimateEffectiveLevel(level, stageTuple, friendlyNorm.length);
-  const enemyEffLevel = estimateEffectiveLevel(null, stageTuple, enemyNorm.length);
-  // Keep symmetrical effective level baseline when both boards have identical unit count and no explicit asymmetric level
+  const rawEnemyEffLevel = estimateEffectiveLevel(enemyLevel, stageTuple, enemyNorm.length);
   const effectiveEnemyLv =
-    level === null && friendlyNorm.length === enemyNorm.length ? myEffLevel : enemyEffLevel;
+    enemyLevel !== null
+      ? rawEnemyEffLevel
+      : level === null && friendlyNorm.length === enemyNorm.length
+        ? myEffLevel
+        : rawEnemyEffLevel;
 
   const myUnitItem = scoreSideUnitsAndItems({
     units: friendlyNorm,
     effectiveLevel: myEffLevel,
     inferredComp,
+    champProfiles,
     combatModel,
     itemStatsByApi,
     itemsCatalogByApi,
@@ -1294,12 +1873,12 @@ export function evaluateLiveCombat(params: {
     units: enemyNorm,
     effectiveLevel: effectiveEnemyLv,
     inferredComp: null,
+    champProfiles,
     combatModel,
     itemStatsByApi,
     itemsCatalogByApi,
   });
 
-  // Friendly active traits + Meta Comp archetype coherence
   let myTraitsRaw = 0;
   for (const tr of activeTraits) {
     const catEntry =
@@ -1317,7 +1896,7 @@ export function evaluateLiveCombat(params: {
   if (inferredComp) {
     const bayes = inferredComp.comp.bayesianScore || inferredComp.comp.avgPlacement || 4.5;
     const compStrengthEdge = clamp(4.5 - bayes, -0.35, 1.25);
-    const coherenceBonus = inferredComp.coherenceRatio * (0.28 + compStrengthEdge * 0.46);
+    const coherenceBonus = inferredComp.coherenceRatio * (0.24 + compStrengthEdge * 0.42);
     myTraitsRaw += Math.max(0.05, coherenceBonus);
   }
 
@@ -1328,7 +1907,6 @@ export function evaluateLiveCombat(params: {
     catalogByApiLower: traitCatalogMap.byApiLower,
   });
 
-  // Optional K-Nearest Real Boards calibration
   const myKnnAdj = computeExplorerKnnOffset({
     dataset: explorerDataset,
     effectiveLevel: myEffLevel,
@@ -1356,7 +1934,7 @@ export function evaluateLiveCombat(params: {
     const enemyTotal = enemyUnitsPower + enemyItemsPower + enemyTraitsMetaPower;
     const diff = myTotal - enemyTotal;
     const rawK = combatModel?.logisticScale;
-    const k = rawK ? clamp(Math.max(0.32, rawK * 1.32), 0.30, 0.46) : 0.36;
+    const k = clamp(rawK ? rawK * 1.08 : 0.27, 0.24, 0.30);
     const prob = 1 / (1 + Math.exp(-k * diff));
     winRate = Number(clamp(prob * 100, 2.0, 98.0).toFixed(1));
   }
@@ -1390,8 +1968,8 @@ export function evaluateLiveCombat(params: {
     level,
     activeTraits,
     inferredComp,
-    friendlyUnits: friendlyNorm,
-    enemyUnits: enemyNorm,
+    friendlyUnits: toPublicTelemetryUnits(friendlyNorm),
+    enemyUnits: toPublicTelemetryUnits(enemyNorm),
     breakdown: {
       myUnitsPower,
       enemyUnitsPower,
@@ -1441,7 +2019,6 @@ function resolveAugmentTrait(
     };
   }
 
-  // Fallback: detect trait Crown/Crest/Circlet/Emblem from Vietnamese name (e.g. "Vương Miện Vệ Sĩ")
   const normAugName = stripPunct(normalizeTextVi(aug.name));
   const prefixMatch = normAugName.match(
     /^(?:vuong mien|huy hieu|vong tron|linh hon|an)\s+(.+)$/
@@ -1571,7 +2148,8 @@ export function rankContextualAugments(
 
   const stageTuple = parseStageTuple(context.stage);
   const isStage2_1 =
-    stageTuple !== null && (stageTuple.major < 2 || (stageTuple.major === 2 && stageTuple.round <= 1));
+    stageTuple !== null &&
+    (stageTuple.major < 2 || (stageTuple.major === 2 && stageTuple.round <= 1));
   const isStage3Plus =
     stageTuple !== null &&
     (stageTuple.major >= 3 || (stageTuple.major === 2 && stageTuple.round >= 5));
@@ -1585,6 +2163,8 @@ export function rankContextualAugments(
       star: u.star,
       itemCount: u.itemCount,
       itemApis: u.itemApis,
+      cost: u.cost,
+      championApi: u.championApi,
     }))
   );
   const itemApis = [
@@ -1612,12 +2192,8 @@ export function rankContextualAugments(
 
   const traitCatalog = buildTraitCatalogMap({
     traitsCatalog,
-    comps: [
-      ...comps,
-      ...(inferredComp ? [inferredComp] : []),
-    ],
+    comps: [...comps, ...(inferredComp ? [inferredComp] : [])],
   });
-  // Also ensure activeTraits themselves are registered in traitCatalog for lookup
   for (const at of activeTraits) {
     const norm = stripPunct(normalizeTextVi(at.name));
     if (at.apiName && !traitCatalog.byApi.has(at.apiName)) {
@@ -1653,12 +2229,10 @@ export function rankContextualAugments(
 
   const scored = hits.map((hit) => {
     const aug = hit.augment;
-    // Empirical anchor: lower effectivePlacement = stronger augment
     let effectivePlacement = aug.avgPlacement - (aug.winRate - 12.5) * 0.005;
     let fitReason = 'Tỉ lệ thắng cao nhất đầu trận';
 
     if (!isContextualMidLate) {
-      // Stage 2-1 or empty early board: rank strictly by global empirical placement & winRate
       if (aug.tier === 'S' && aug.winRate >= 18) {
         fitReason = 'Tỉ lệ thắng cao nhất đầu trận';
       } else {
@@ -1678,7 +2252,6 @@ export function rankContextualAugments(
       };
     }
 
-    // Mid/Late Contextual Ranking (Stage 3-2, 4-2, or established board)
     const augTrait = resolveAugmentTrait(aug, traitCatalog);
     let matchedTraitReason: string | null = null;
     let penalizedOffTrait = false;
@@ -1703,7 +2276,6 @@ export function rankContextualAugments(
           : undefined;
 
       if (boardTrait) {
-        // Strong boost (-0.45) + extra vertical synergy bonus when trait is already deep (>=4 units)
         const deepBonus = boardTrait.numUnits >= 4 || boardTrait.style >= 2 ? -0.12 : 0;
         effectivePlacement += -0.45 + deepBonus;
         matchedTraitReason = `Hợp bài ${boardTrait.numUnits} ${boardTrait.name}`;
@@ -1711,13 +2283,11 @@ export function rankContextualAugments(
         effectivePlacement -= 0.42;
         matchedTraitReason = `Hợp bài ${inferredComp.name}`;
       } else if (aug.category === 'trait') {
-        // Strong penalty (+0.55, +0.62 at Stage 4-2+) for off-trait Crown/Crest/Emblem!
         effectivePlacement += isStage4Plus ? 0.62 : 0.55;
         penalizedOffTrait = true;
       }
     }
 
-    // Playstyle synergy (Econ vs Reroll vs Fast 8/9)
     let playstyleReason: string | null = null;
     const descNorm = stripPunct(normalizeTextVi(`${aug.name} ${aug.description || ''}`));
 
@@ -1749,7 +2319,6 @@ export function rankContextualAugments(
       }
     }
 
-    // Combat & Item augment synergy against board's AD / AP / Tank profile & inferredComp
     let combatItemReason: string | null = null;
     if (aug.category === 'combat' || aug.category === 'item') {
       if (

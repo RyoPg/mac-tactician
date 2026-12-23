@@ -12,6 +12,8 @@ import {
   OcrTextBox,
   parseStageAndLevelFromOcr,
   rankContextualAugments,
+  unitBasePower,
+  unitItemScale,
 } from '../src/engine/augmentMatcher';
 import { AugmentStat, ItemMeta, MetaSnapshot, TraitMeta } from '../src/engine/types';
 import { ExplorerDataset } from '../src/engine/verifiedAnalytics';
@@ -553,4 +555,163 @@ test('Contextual Augment Ranker picks best global augment at 2-1, but recommends
   assert.equal(rankedForFast9[0].augment.apiName, 'DA_19_LevelUp');
   assert.equal(rankedForFast9[0].isRecommended, true);
   assert.equal(rankedForFast9[0].fitReason, 'Chuẩn lối chơi Fast 9');
+});
+
+test('Empirical (cost, star) power matrix & cost inference: 1v 3★ < 4v 2★ < 3v 3★ < 5v 2★, and 2v 3★ BIS rivals 4v 2★ without fake 96% spikes', () => {
+  // 1. Verify exact 17-rung TFT invariant ordering on unitBasePower(cost, star)
+  const rungs: Array<[string, number, number]> = [
+    ['1v 1★', 1, 1],
+    ['2v 1★', 2, 1],
+    ['3v 1★', 3, 1],
+    ['1v 2★', 1, 2],
+    ['4v 1★', 4, 1],
+    ['2v 2★', 2, 2],
+    ['3v 2★', 3, 2],
+    ['5v 1★', 5, 1],
+    ['1v 3★', 1, 3],
+    ['2v 3★', 2, 3],
+    ['4v 2★', 4, 2],
+    ['3v 3★', 3, 3],
+    ['7v 1★', 7, 1],
+    ['5v 2★', 5, 2],
+    ['7v 2★', 7, 2],
+    ['4v 3★', 4, 3],
+    ['5v 3★', 5, 3],
+  ];
+  for (let i = 0; i < rungs.length - 1; i++) {
+    const [labelA, cA, sA] = rungs[i];
+    const [labelB, cB, sB] = rungs[i + 1];
+    const pA = unitBasePower(cA, sA);
+    const pB = unitBasePower(cB, sB);
+    assert.ok(
+      pA < pB,
+      `Expected empirical rung ${labelA} (${pA}) < ${labelB} (${pB})`
+    );
+  }
+
+  // 2. Verify item multiplier scales jointly with cost AND star: 4v 2★ & 5v 2★ amplify 3 items more than 1v 3★
+  assert.ok(unitItemScale(4, 2) > unitItemScale(1, 3));
+  assert.ok(unitItemScale(5, 2) > unitItemScale(3, 3));
+
+  const carryItems = ['DA_InfinityEdge', 'DA_SpearOfShojin', 'DA_LastWhisper'];
+  const balancedSupport = [
+    { star: 2, cost: 2, itemCount: 1, itemApis: ['DA_WarmogsArmor'] },
+    { star: 2, cost: 2, itemCount: 0, itemApis: [] },
+    { star: 2, cost: 1, itemCount: 0, itemApis: [] },
+    { star: 1, cost: 3, itemCount: 0, itemApis: [] },
+    { star: 1, cost: 2, itemCount: 0, itemApis: [] },
+  ];
+
+  // Test across both Explorer KNN and pure Bradley-Terry modes
+  for (const explorer of [null, realExplorer]) {
+    const runMatchup = (params: {
+      myCarry: { star: number; cost?: number; itemCount: number; itemApis: string[] };
+      enemyCarry: { star: number; cost?: number; itemCount: number; itemApis: string[] };
+      myLevel?: number;
+      enemyLevel?: number;
+      detectedTraits?: Array<{ apiName: string; style: number; count?: number }>;
+    }) =>
+      evaluateLiveCombat({
+        boxes: [
+          { text: '4-2', x: 0.44, y: 0.03, width: 0.04, height: 0.02 },
+          { text: `Cấp ${params.myLevel ?? 8}`, x: 0.12, y: 0.88, width: 0.06, height: 0.03 },
+        ],
+        friendlyUnits: [params.myCarry, ...balancedSupport],
+        enemyUnits: [params.enemyCarry, ...balancedSupport],
+        detectedTraits: params.detectedTraits ?? [
+          { apiName: 'DA_Bodyguard19', style: 2, count: 4 },
+          { apiName: 'DA_Hitmaker19', style: 1, count: 2 },
+        ],
+        comps: realSnapshot.comps,
+        traitsCatalog: realCatalog.traits,
+        itemsCatalog: allCatalogItems,
+        itemStats: realSnapshot.itemStats,
+        traitStats: realSnapshot.traitStats,
+        combatModel: realSnapshot.combatModel,
+        explorerDataset: explorer,
+        enemyLevel: params.enemyLevel ?? 8,
+      });
+
+    // A) 1v 3★ (3 items, Slow Roll Lv5 / cost 1) vs 4v 2★ (3 items, Fast 8 / cost 4): 1v 3★ MUST lose (< 50%, ~35%-46%)
+    const oneCost3VsFourCost2 = runMatchup({
+      myLevel: 5,
+      enemyLevel: 8,
+      myCarry: { star: 3, cost: 1, itemCount: 3, itemApis: carryItems },
+      enemyCarry: { star: 2, cost: 4, itemCount: 3, itemApis: carryItems },
+    });
+    assert.ok(
+      oneCost3VsFourCost2.winRate! >= 32 && oneCost3VsFourCost2.winRate! < 48,
+      `Expected 1v 3★ vs 4v 2★ Win% in [32, 48), got ${oneCost3VsFourCost2.winRate}%`
+    );
+
+    // Also verify pure CV cost-inference (NO explicit cost passed!) for Slow Roll Lv5 3★ vs Lv8 2★ carry!
+    const cvInferredLv5VsLv8 = runMatchup({
+      myLevel: 5,
+      enemyLevel: 8,
+      detectedTraits: [{ apiName: 'DA_GlitterBomb19', style: 4, count: 5 }], // Slow Roll Lv5 Hyperpop
+      myCarry: { star: 3, itemCount: 3, itemApis: ['DA_GargoyleStoneplate', 'DA_WarmogsArmor', 'DA_BrambleVest'] },
+      enemyCarry: { star: 2, itemCount: 3, itemApis: carryItems },
+    });
+    assert.ok(
+      cvInferredLv5VsLv8.winRate! < 50,
+      `Expected CV-inferred Slow Roll Lv5 3★ vs Lv8 4v 2★ Win% < 50%, got ${cvInferredLv5VsLv8.winRate}%`
+    );
+
+    // B) 1v 3★ (3 items) vs 5v 2★ (3 items): 1v 3★ MUST be < 35%!
+    const oneCost3VsFiveCost2 = runMatchup({
+      myLevel: 6,
+      enemyLevel: 9,
+      myCarry: { star: 3, cost: 1, itemCount: 3, itemApis: carryItems },
+      enemyCarry: { star: 2, cost: 5, itemCount: 3, itemApis: carryItems },
+    });
+    assert.ok(
+      oneCost3VsFiveCost2.winRate! < 35,
+      `Expected 1v 3★ vs 5v 2★ Win% < 35%, got ${oneCost3VsFiveCost2.winRate}%`
+    );
+
+    // C) 2v 3★ (3 BIS items) vs 4v 2★ (3 items): competitive / even (~43%–55%)
+    const twoCost3VsFourCost2 = runMatchup({
+      myLevel: 7,
+      enemyLevel: 8,
+      myCarry: {
+        star: 3,
+        cost: 2,
+        itemCount: 3,
+        itemApis: ['DA_TitansResolve', 'DA_SpearOfShojin', 'DA_Bloodthirster'],
+      },
+      enemyCarry: { star: 2, cost: 4, itemCount: 3, itemApis: carryItems },
+    });
+    assert.ok(
+      twoCost3VsFourCost2.winRate! >= 43 && twoCost3VsFourCost2.winRate! <= 55,
+      `Expected 2v 3★ BIS vs 4v 2★ Win% in [43, 55], got ${twoCost3VsFourCost2.winRate}%`
+    );
+
+    // D) 3v 3★ (3 items) > 4v 2★ (3 items), while 3v 3★ (3 items) < 5v 2★ (3 items)
+    const threeCost3VsFourCost2 = runMatchup({
+      myLevel: 7,
+      enemyLevel: 8,
+      myCarry: { star: 3, cost: 3, itemCount: 3, itemApis: carryItems },
+      enemyCarry: { star: 2, cost: 4, itemCount: 3, itemApis: carryItems },
+    });
+    const threeCost3VsFiveCost2 = runMatchup({
+      myLevel: 8,
+      enemyLevel: 9,
+      myCarry: { star: 3, cost: 3, itemCount: 3, itemApis: carryItems },
+      enemyCarry: { star: 2, cost: 5, itemCount: 3, itemApis: carryItems },
+    });
+
+    assert.ok(
+      threeCost3VsFourCost2.winRate! > 50,
+      `Expected 3v 3★ > 4v 2★ (> 50%), got ${threeCost3VsFourCost2.winRate}%`
+    );
+    assert.ok(
+      threeCost3VsFiveCost2.winRate! < 50,
+      `Expected 3v 3★ < 5v 2★ (< 50%), got ${threeCost3VsFiveCost2.winRate}%`
+    );
+    assert.ok(
+      oneCost3VsFourCost2.winRate! < twoCost3VsFourCost2.winRate! &&
+        twoCost3VsFourCost2.winRate! < threeCost3VsFourCost2.winRate!,
+      `Expected monotonic 3★ carry cost Win%: 1v3★(${oneCost3VsFourCost2.winRate}) < 2v3★(${twoCost3VsFourCost2.winRate}) < 3v3★(${threeCost3VsFourCost2.winRate})`
+    );
+  }
 });

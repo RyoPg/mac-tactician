@@ -19,6 +19,8 @@ import {
   parseStageAndLevelFromOcr,
   parseStageTuple,
   rankContextualAugments,
+  unitBasePower,
+  unitItemScale,
 } from './liveCombatEngine';
 
 export type { AugmentBoardContext, LiveCombatEvaluation, LiveMatchTelemetry };
@@ -30,12 +32,16 @@ export {
   parseStageAndLevelFromOcr,
   parseStageTuple,
   rankContextualAugments,
+  unitBasePower,
+  unitItemScale,
 };
 
 export interface CvUnitObservation {
   star: number;
   itemCount: number;
   itemApis?: string[];
+  cost?: number;
+  championApi?: string;
 }
 
 export interface CvDetectedTrait {
@@ -334,6 +340,7 @@ export function estimateLiveCombatWinChance(params: {
   fallbackTraits?: Array<{ apiName: string; name: string; numUnits: number; style: number }>;
   fallbackStage?: string | null;
   fallbackLevel?: number | null;
+  enemyLevel?: number | null;
 }): LiveBoardWinRateEstimate | null {
   if (params.friendlyUnits.length === 0 || params.enemyUnits.length === 0) return null;
 
