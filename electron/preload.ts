@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('macMetaTft', {
   toggleClickThrough: () => ipcRenderer.invoke('overlay:toggle-click-through'),
   scanAugmentsNow: () => ipcRenderer.invoke('game:scan-augments'),
   getGameStatus: () => ipcRenderer.invoke('game:get-status'),
+  getLiveTelemetry: () => ipcRenderer.invoke('game:get-telemetry'),
   setAutoScan: (enabled: boolean) => ipcRenderer.invoke('game:set-auto-scan', enabled),
   openScreenPermissionSettings: () => ipcRenderer.invoke('game:open-screen-settings'),
   onPinnedCompUpdated: (callback: (comp: any) => void) => {
@@ -34,5 +35,10 @@ contextBridge.exposeInMainWorld('macMetaTft', {
     const listener = (_event: unknown, combat: any) => callback(combat);
     ipcRenderer.on('game:combat-changed', listener);
     return () => ipcRenderer.removeListener('game:combat-changed', listener);
+  },
+  onLiveTelemetryChanged: (callback: (telemetry: any) => void) => {
+    const listener = (_event: unknown, telemetry: any) => callback(telemetry);
+    ipcRenderer.on('game:telemetry-changed', listener);
+    return () => ipcRenderer.removeListener('game:telemetry-changed', listener);
   },
 });

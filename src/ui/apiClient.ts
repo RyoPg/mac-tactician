@@ -1,4 +1,5 @@
 import {
+  AugmentStat,
   ChampionMeta,
   ItemMeta,
   MetaComp,
@@ -32,6 +33,40 @@ export interface GameStatusInfo {
   lastDetectedCount: number;
 }
 
+export interface LiveDetectedAugmentHit {
+  augment: AugmentStat;
+  score: number;
+  x: number;
+  y: number;
+  slotIndex: number;
+  isRecommended?: boolean;
+  contextualScore?: number;
+  fitReason?: string;
+}
+
+export interface LiveMatchTelemetry {
+  phase: 'idle' | 'planning' | 'combat' | 'augments';
+  stage: string | null;
+  level: number | null;
+  winRate: number | null;
+  confidence: number;
+  inferredCompId: string | null;
+  inferredCompName: string | null;
+  inferredPlaystyle: string | null;
+  activeTraits: Array<{ apiName: string; name: string; numUnits: number; style: number }>;
+  friendlyUnits: Array<{ star: number; itemCount: number; itemApis: string[] }>;
+  enemyUnits: Array<{ star: number; itemCount: number; itemApis: string[] }>;
+  breakdown: {
+    myUnitsPower: number;
+    enemyUnitsPower: number;
+    myItemsPower: number;
+    enemyItemsPower: number;
+    myTraitsMetaPower: number;
+    enemyTraitsMetaPower: number;
+  };
+  updatedAt: string;
+}
+
 declare global {
   interface Window {
     macMetaTft?: {
@@ -41,25 +76,29 @@ declare global {
       setOverlayExpanded?: (expanded: boolean) => Promise<void>;
       toggleClickThrough: () => Promise<boolean>;
       scanAugmentsNow?: () => Promise<{
-        detected: any[];
+        detected: AugmentStat[];
+        hits?: LiveDetectedAugmentHit[];
         permissionDenied?: boolean;
         error?: string;
       }>;
       getGameStatus?: () => Promise<GameStatusInfo>;
+      getLiveTelemetry?: () => Promise<LiveMatchTelemetry | null>;
       setAutoScan?: (enabled: boolean) => Promise<GameStatusInfo>;
       openScreenPermissionSettings?: () => Promise<void>;
       onPinnedCompUpdated: (cb: (comp: MetaComp) => void) => () => void;
       onClickThroughChanged: (cb: (enabled: boolean) => void) => () => void;
       onGameStatusChanged?: (cb: (status: GameStatusInfo) => void) => () => void;
-      onAugmentsDetected?: (cb: (augments: any[]) => void) => () => void;
+      onAugmentsDetected?: (cb: (augments: LiveDetectedAugmentHit[]) => void) => () => void;
       onCombatChanged?: (
         cb: (combat: {
           inCombat: boolean;
           winRate: number | null;
           summaryLabel?: string;
           matchedTraits: string[];
+          telemetry?: LiveMatchTelemetry | null;
         }) => void
       ) => () => void;
+      onLiveTelemetryChanged?: (cb: (telemetry: LiveMatchTelemetry) => void) => () => void;
     };
   }
 }
