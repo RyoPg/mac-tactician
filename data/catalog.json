@@ -7,7 +7,6 @@
       "name": "Elise",
       "cost": 1,
       "traits": [
-        "Collab",
         "Hát Chính",
         "Ionic Spark"
       ],
@@ -246,7 +245,6 @@
       "name": "Gragas",
       "cost": 2,
       "traits": [
-        "Collab",
         "Dũng Sĩ",
         "K/DA"
       ],
@@ -424,6 +422,7 @@
       "cost": 3,
       "traits": [
         "Emo",
+        "Collab",
         "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Amumu19.png",
@@ -546,6 +545,7 @@
       "name": "Malzahar",
       "cost": 3,
       "traits": [
+        "Collab",
         "Nhạc Sĩ",
         "Phi Thường"
       ],
@@ -558,7 +558,6 @@
       "name": "Senna",
       "cost": 3,
       "traits": [
-        "Collab",
         "Hitmaker",
         "True Damage"
       ],
