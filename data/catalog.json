@@ -19,6 +19,7 @@
       "name": "Gnar",
       "cost": 1,
       "traits": [
+        "Collab",
         "Pentakill",
         "Xạ Thuật Sư"
       ],
@@ -156,7 +157,6 @@
       "name": "Yunara",
       "cost": 1,
       "traits": [
-        "Collab",
         "Ionic Spark",
         "Tốc Kích"
       ],
@@ -234,8 +234,7 @@
       "cost": 2,
       "traits": [
         "Encore",
-        "Heartsteel",
-        "K/DA"
+        "Heartsteel"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ezreal19.png",
       "role": null,
@@ -397,7 +396,6 @@
       "name": "Seraphine",
       "cost": 2,
       "traits": [
-        "Collab",
         "K/DA",
         "Indie"
       ],
@@ -423,7 +421,6 @@
       "cost": 3,
       "traits": [
         "Emo",
-        "Collab",
         "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Amumu19.png",
@@ -696,6 +693,7 @@
       "name": "Jhin",
       "cost": 4,
       "traits": [
+        "Collab",
         "Encore",
         "Cổ Điển"
       ],
@@ -769,8 +767,7 @@
       "name": "Ngộ Không",
       "cost": 4,
       "traits": [
-        "Cổ Phong",
-        "K/DA"
+        "Cổ Phong"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Wukong19.png",
       "role": null,
@@ -949,7 +946,8 @@
       "cost": 5,
       "traits": [
         "Cổ Phong",
-        "Ân Phong"
+        "Ân Phong",
+        "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Janna19.png",
       "role": null,
