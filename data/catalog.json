@@ -7,6 +7,7 @@
       "name": "Elise",
       "cost": 1,
       "traits": [
+        "Collab",
         "Hát Chính",
         "Ionic Spark"
       ],
@@ -171,7 +172,6 @@
       "traits": [
         "Pháp Sư",
         "Hyperpop",
-        "Phi Thường",
         "Tốc Kích"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ziggs19.png",
@@ -234,7 +234,8 @@
       "cost": 2,
       "traits": [
         "Encore",
-        "Heartsteel"
+        "Heartsteel",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ezreal19.png",
       "role": null,
@@ -245,6 +246,7 @@
       "name": "Gragas",
       "cost": 2,
       "traits": [
+        "Collab",
         "Dũng Sĩ",
         "K/DA"
       ],
@@ -320,6 +322,7 @@
       "name": "Lux",
       "cost": 2,
       "traits": [
+        "Collab",
         "Ionic Spark",
         "Phi Thường"
       ],
@@ -344,7 +347,6 @@
       "name": "Qiyana",
       "cost": 2,
       "traits": [
-        "Collab",
         "K/DA",
         "Ngoại Đạo",
         "True Damage"
@@ -396,6 +398,7 @@
       "name": "Seraphine",
       "cost": 2,
       "traits": [
+        "Collab",
         "K/DA",
         "Indie"
       ],
@@ -543,7 +546,6 @@
       "name": "Malzahar",
       "cost": 3,
       "traits": [
-        "Collab",
         "Nhạc Sĩ",
         "Phi Thường"
       ],
@@ -556,6 +558,7 @@
       "name": "Senna",
       "cost": 3,
       "traits": [
+        "Collab",
         "Hitmaker",
         "True Damage"
       ],
@@ -693,7 +696,6 @@
       "name": "Jhin",
       "cost": 4,
       "traits": [
-        "Collab",
         "Encore",
         "Cổ Điển"
       ],
@@ -946,8 +948,7 @@
       "cost": 5,
       "traits": [
         "Cổ Phong",
-        "Ân Phong",
-        "Phi Thường"
+        "Ân Phong"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Janna19.png",
       "role": null,
