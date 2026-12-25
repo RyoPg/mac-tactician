@@ -157,7 +157,6 @@
       "name": "Yunara",
       "cost": 1,
       "traits": [
-        "Collab",
         "Ionic Spark",
         "Tốc Kích"
       ],
@@ -234,8 +233,7 @@
       "cost": 2,
       "traits": [
         "Encore",
-        "Heartsteel",
-        "K/DA"
+        "Heartsteel"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ezreal19.png",
       "role": null,
@@ -371,6 +369,7 @@
       "name": "Renekton",
       "cost": 2,
       "traits": [
+        "Collab",
         "Hát Chính",
         "Beach Pop"
       ],
@@ -456,7 +455,6 @@
       "name": "Briar",
       "cost": 3,
       "traits": [
-        "Collab",
         "Ionic Spark",
         "Đồ Tể"
       ],
@@ -767,7 +765,8 @@
       "name": "Ngộ Không",
       "cost": 4,
       "traits": [
-        "Cổ Phong"
+        "Cổ Phong",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Wukong19.png",
       "role": null,
@@ -981,6 +980,7 @@
       "name": "Mordekaiser",
       "cost": 5,
       "traits": [
+        "K/DA",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mordekaiser19.png",
