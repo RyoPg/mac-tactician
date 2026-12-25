@@ -57,6 +57,7 @@
       "cost": 1,
       "traits": [
         "Vệ Sĩ",
+        "K/DA",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kennen19.png",
@@ -181,7 +182,6 @@
       "cost": 1,
       "traits": [
         "Pháp Sư",
-        "Collab",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
@@ -281,7 +281,6 @@
       "cost": 2,
       "traits": [
         "Pháp Sư",
-        "Collab",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
@@ -395,7 +394,6 @@
       "name": "Seraphine",
       "cost": 2,
       "traits": [
-        "Collab",
         "K/DA",
         "Indie"
       ],
@@ -457,6 +455,7 @@
       "name": "Briar",
       "cost": 3,
       "traits": [
+        "Collab",
         "Ionic Spark",
         "Đồ Tể"
       ],
@@ -496,6 +495,7 @@
       "name": "Evelynn",
       "cost": 3,
       "traits": [
+        "Collab",
         "K/DA",
         "Ngoại Đạo"
       ],
