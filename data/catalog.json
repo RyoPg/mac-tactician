@@ -57,7 +57,6 @@
       "cost": 1,
       "traits": [
         "Vệ Sĩ",
-        "K/DA",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kennen19.png",
@@ -145,8 +144,7 @@
       "traits": [
         "Collab",
         "Rock",
-        "Encore",
-        "K/DA"
+        "Encore"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Varus19.png",
       "role": null,
@@ -372,6 +370,7 @@
       "traits": [
         "Collab",
         "Hát Chính",
+        "K/DA",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Renekton19.png",
