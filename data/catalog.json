@@ -32,6 +32,7 @@
       "name": "Katarina",
       "cost": 1,
       "traits": [
+        "Collab",
         "Đồ Tể",
         "Cổ Điển"
       ],
@@ -82,6 +83,7 @@
       "cost": 1,
       "traits": [
         "Vệ Sĩ",
+        "Collab",
         "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lillia19.png",
@@ -143,7 +145,6 @@
       "name": "Varus",
       "cost": 1,
       "traits": [
-        "Collab",
         "Rock",
         "Encore"
       ],
@@ -283,6 +284,7 @@
       "cost": 2,
       "traits": [
         "Pháp Sư",
+        "Collab",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
@@ -369,7 +371,6 @@
       "name": "Renekton",
       "cost": 2,
       "traits": [
-        "Collab",
         "Hát Chính",
         "Beach Pop"
       ],
@@ -420,7 +421,6 @@
       "cost": 3,
       "traits": [
         "Emo",
-        "Collab",
         "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Amumu19.png",
@@ -545,7 +545,6 @@
       "name": "Malzahar",
       "cost": 3,
       "traits": [
-        "Collab",
         "Nhạc Sĩ",
         "Phi Thường"
       ],
@@ -982,7 +981,6 @@
       "name": "Mordekaiser",
       "cost": 5,
       "traits": [
-        "K/DA",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mordekaiser19.png",
@@ -1149,9 +1147,9 @@
       "name": "Sona",
       "cost": 7,
       "traits": [
+        "Heartsteel",
         "K/DA",
-        "Nhà Sản Xuất",
-        "True Damage"
+        "Nhà Sản Xuất"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
       "role": null,
