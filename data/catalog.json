@@ -156,6 +156,7 @@
       "name": "Yunara",
       "cost": 1,
       "traits": [
+        "Collab",
         "Ionic Spark",
         "Tốc Kích"
       ],
@@ -182,6 +183,7 @@
       "cost": 1,
       "traits": [
         "Pháp Sư",
+        "Collab",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
@@ -369,7 +371,6 @@
       "traits": [
         "Collab",
         "Hát Chính",
-        "K/DA",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Renekton19.png",
@@ -899,6 +900,7 @@
       "cost": 5,
       "traits": [
         "Freestyle",
+        "K/DA",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Akali_TrueDamage19.png",
@@ -980,6 +982,7 @@
       "name": "Mordekaiser",
       "cost": 5,
       "traits": [
+        "K/DA",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mordekaiser19.png",
@@ -1146,9 +1149,9 @@
       "name": "Sona",
       "cost": 7,
       "traits": [
-        "Heartsteel",
         "K/DA",
-        "Nhà Sản Xuất"
+        "Nhà Sản Xuất",
+        "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
       "role": null,
