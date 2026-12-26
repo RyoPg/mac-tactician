@@ -31,7 +31,6 @@
       "name": "Katarina",
       "cost": 1,
       "traits": [
-        "Collab",
         "Đồ Tể",
         "Cổ Điển"
       ],
@@ -81,7 +80,6 @@
       "cost": 1,
       "traits": [
         "Vệ Sĩ",
-        "Collab",
         "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lillia19.png",
@@ -106,7 +104,6 @@
       "name": "Olaf",
       "cost": 1,
       "traits": [
-        "Collab",
         "Rock",
         "Dũng Sĩ",
         "Pentakill"
@@ -144,6 +141,7 @@
       "name": "Varus",
       "cost": 1,
       "traits": [
+        "Collab",
         "Rock",
         "Encore"
       ],
@@ -183,7 +181,6 @@
       "cost": 1,
       "traits": [
         "Pháp Sư",
-        "Collab",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
@@ -232,7 +229,6 @@
       "name": "Ezreal",
       "cost": 2,
       "traits": [
-        "Collab",
         "Encore",
         "Heartsteel"
       ],
@@ -283,6 +279,7 @@
       "cost": 2,
       "traits": [
         "Pháp Sư",
+        "Collab",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
@@ -319,7 +316,6 @@
       "name": "Lux",
       "cost": 2,
       "traits": [
-        "Collab",
         "Ionic Spark",
         "Phi Thường"
       ],
@@ -369,7 +365,6 @@
       "name": "Renekton",
       "cost": 2,
       "traits": [
-        "Collab",
         "Hát Chính",
         "Beach Pop"
       ],
@@ -445,7 +440,8 @@
       "cost": 3,
       "traits": [
         "Illbeats",
-        "Dũng Sĩ"
+        "Dũng Sĩ",
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Braum19.png",
       "role": null,
@@ -693,6 +689,7 @@
       "name": "Jhin",
       "cost": 4,
       "traits": [
+        "Collab",
         "Encore",
         "Cổ Điển"
       ],
@@ -968,7 +965,6 @@
       "name": "Miss Fortune",
       "cost": 5,
       "traits": [
-        "Collab",
         "Hitmaker",
         "8-Bit"
       ],
@@ -981,7 +977,6 @@
       "name": "Mordekaiser",
       "cost": 5,
       "traits": [
-        "K/DA",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mordekaiser19.png",
@@ -1150,9 +1145,7 @@
       "traits": [
         "Heartsteel",
         "K/DA",
-        "Pentakill",
-        "Nhà Sản Xuất",
-        "True Damage"
+        "Nhà Sản Xuất"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
       "role": null,
