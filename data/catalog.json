@@ -106,6 +106,7 @@
       "name": "Olaf",
       "cost": 1,
       "traits": [
+        "Collab",
         "Rock",
         "Dũng Sĩ",
         "Pentakill"
@@ -231,6 +232,7 @@
       "name": "Ezreal",
       "cost": 2,
       "traits": [
+        "Collab",
         "Encore",
         "Heartsteel"
       ],
@@ -281,7 +283,6 @@
       "cost": 2,
       "traits": [
         "Pháp Sư",
-        "Collab",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
@@ -318,6 +319,7 @@
       "name": "Lux",
       "cost": 2,
       "traits": [
+        "Collab",
         "Ionic Spark",
         "Phi Thường"
       ],
@@ -418,6 +420,7 @@
       "cost": 3,
       "traits": [
         "Emo",
+        "Collab",
         "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Amumu19.png",
@@ -895,7 +898,6 @@
       "cost": 5,
       "traits": [
         "Freestyle",
-        "K/DA",
         "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Akali_TrueDamage19.png",
@@ -979,6 +981,7 @@
       "name": "Mordekaiser",
       "cost": 5,
       "traits": [
+        "K/DA",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mordekaiser19.png",
@@ -1147,7 +1150,9 @@
       "traits": [
         "Heartsteel",
         "K/DA",
-        "Nhà Sản Xuất"
+        "Pentakill",
+        "Nhà Sản Xuất",
+        "True Damage"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
       "role": null,
