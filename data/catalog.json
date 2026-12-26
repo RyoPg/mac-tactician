@@ -129,6 +129,7 @@
       "name": "Taric",
       "cost": 1,
       "traits": [
+        "Collab",
         "Dũng Sĩ",
         "Beach Pop"
       ],
@@ -217,6 +218,7 @@
       "name": "Camille",
       "cost": 2,
       "traits": [
+        "Collab",
         "Rock",
         "Đồ Tể"
       ],
@@ -279,7 +281,6 @@
       "cost": 2,
       "traits": [
         "Pháp Sư",
-        "Collab",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
@@ -942,8 +943,7 @@
       "cost": 5,
       "traits": [
         "Cổ Phong",
-        "Ân Phong",
-        "K/DA"
+        "Ân Phong"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Janna19.png",
       "role": null,
@@ -965,6 +965,7 @@
       "name": "Miss Fortune",
       "cost": 5,
       "traits": [
+        "Collab",
         "Hitmaker",
         "8-Bit"
       ],
