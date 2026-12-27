@@ -130,6 +130,7 @@
       "name": "Taric",
       "cost": 1,
       "traits": [
+        "Collab",
         "Dũng Sĩ",
         "Beach Pop"
       ],
@@ -168,6 +169,7 @@
       "cost": 1,
       "traits": [
         "Pháp Sư",
+        "Collab",
         "Hyperpop",
         "Tốc Kích"
       ],
@@ -181,6 +183,7 @@
       "cost": 1,
       "traits": [
         "Pháp Sư",
+        "Collab",
         "Beach Pop"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
@@ -428,7 +431,6 @@
       "name": "Bard",
       "cost": 3,
       "traits": [
-        "Collab",
         "Jazz",
         "Tốc Kích"
       ],
@@ -800,6 +802,7 @@
       "name": "Vayne",
       "cost": 4,
       "traits": [
+        "Collab",
         "Rock",
         "Xạ Thuật Sư"
       ],
