@@ -130,7 +130,6 @@
       "name": "Taric",
       "cost": 1,
       "traits": [
-        "Collab",
         "Dũng Sĩ",
         "Beach Pop"
       ],
@@ -169,7 +168,6 @@
       "cost": 1,
       "traits": [
         "Pháp Sư",
-        "Collab",
         "Hyperpop",
         "Tốc Kích"
       ],
@@ -802,7 +800,6 @@
       "name": "Vayne",
       "cost": 4,
       "traits": [
-        "Collab",
         "Rock",
         "Xạ Thuật Sư"
       ],
