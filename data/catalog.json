@@ -7,11 +7,11 @@
       "name": "Elise",
       "cost": 1,
       "traits": [
-        "Hát Chính",
-        "Ionic Spark"
+        "Ionic Spark",
+        "Hát Chính"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Elise19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -23,7 +23,7 @@
         "Xạ Thuật Sư"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Gnar19.png",
-      "role": null,
+      "role": "HSpecialist",
       "teamPlannerCode": null
     },
     {
@@ -31,11 +31,11 @@
       "name": "Katarina",
       "cost": 1,
       "traits": [
-        "Đồ Tể",
-        "Cổ Điển"
+        "Cổ Điển",
+        "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Katarina19.png",
-      "role": null,
+      "role": "APFighter",
       "teamPlannerCode": null
     },
     {
@@ -47,7 +47,7 @@
         "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kayn19.png",
-      "role": null,
+      "role": "ADFighter",
       "teamPlannerCode": null
     },
     {
@@ -55,11 +55,11 @@
       "name": "Kennen",
       "cost": 1,
       "traits": [
-        "Vệ Sĩ",
-        "True Damage"
+        "True Damage",
+        "Vệ Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kennen19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -67,11 +67,11 @@
       "name": "Kobuko",
       "cost": 1,
       "traits": [
-        "Hát Chính",
-        "Hyperpop"
+        "Hyperpop",
+        "Hát Chính"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kobuko19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -79,11 +79,11 @@
       "name": "Lillia",
       "cost": 1,
       "traits": [
-        "Vệ Sĩ",
-        "K/DA"
+        "K/DA",
+        "Vệ Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lillia19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -91,12 +91,12 @@
       "name": "Neeko",
       "cost": 1,
       "traits": [
-        "Encore",
         "K/DA",
+        "Encore",
         "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Neeko19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -104,12 +104,12 @@
       "name": "Olaf",
       "cost": 1,
       "traits": [
+        "Pentakill",
         "Rock",
-        "Dũng Sĩ",
-        "Pentakill"
+        "Dũng Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Olaf19.png",
-      "role": null,
+      "role": "ADTank",
       "teamPlannerCode": null
     },
     {
@@ -117,12 +117,11 @@
       "name": "Sett",
       "cost": 1,
       "traits": [
-        "Collab",
-        "Hát Chính",
-        "Heartsteel"
+        "Heartsteel",
+        "Hát Chính"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sett19.png",
-      "role": null,
+      "role": "ADTank",
       "teamPlannerCode": null
     },
     {
@@ -130,11 +129,11 @@
       "name": "Taric",
       "cost": 1,
       "traits": [
-        "Dũng Sĩ",
-        "Beach Pop"
+        "Beach Pop",
+        "Dũng Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Taric19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -146,7 +145,7 @@
         "Encore"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Varus19.png",
-      "role": null,
+      "role": "ADCaster",
       "teamPlannerCode": null
     },
     {
@@ -154,12 +153,11 @@
       "name": "Yunara",
       "cost": 1,
       "traits": [
-        "Collab",
         "Ionic Spark",
         "Tốc Kích"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yunara19.png",
-      "role": null,
+      "role": "ADCarry",
       "teamPlannerCode": null
     },
     {
@@ -167,12 +165,12 @@
       "name": "Ziggs",
       "cost": 1,
       "traits": [
-        "Pháp Sư",
         "Hyperpop",
+        "Pháp Sư",
         "Tốc Kích"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ziggs19.png",
-      "role": null,
+      "role": "APCarry",
       "teamPlannerCode": null
     },
     {
@@ -180,12 +178,11 @@
       "name": "Zoe",
       "cost": 1,
       "traits": [
-        "Pháp Sư",
-        "Collab",
-        "Beach Pop"
+        "Beach Pop",
+        "Pháp Sư"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -193,12 +190,12 @@
       "name": "Annie",
       "cost": 2,
       "traits": [
-        "Pháp Sư",
         "Ionic Spark",
+        "Pháp Sư",
         "Dũng Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Annie19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -206,12 +203,11 @@
       "name": "Ashe",
       "cost": 2,
       "traits": [
-        "Collab",
         "Beach Pop",
         "Tốc Kích"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ashe19.png",
-      "role": null,
+      "role": "ADCarry",
       "teamPlannerCode": null
     },
     {
@@ -219,12 +215,11 @@
       "name": "Camille",
       "cost": 2,
       "traits": [
-        "Collab",
         "Rock",
         "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Camille19.png",
-      "role": null,
+      "role": "ADFighter",
       "teamPlannerCode": null
     },
     {
@@ -232,11 +227,11 @@
       "name": "Ezreal",
       "cost": 2,
       "traits": [
-        "Encore",
-        "Heartsteel"
+        "Heartsteel",
+        "Encore"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ezreal19.png",
-      "role": null,
+      "role": "ADCaster",
       "teamPlannerCode": null
     },
     {
@@ -244,11 +239,11 @@
       "name": "Gragas",
       "cost": 2,
       "traits": [
-        "Dũng Sĩ",
-        "K/DA"
+        "K/DA",
+        "Dũng Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Gragas19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -256,11 +251,11 @@
       "name": "Illaoi",
       "cost": 2,
       "traits": [
-        "Hát Chính",
-        "Illbeats"
+        "Illbeats",
+        "Hát Chính"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Illaoi19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -268,12 +263,12 @@
       "name": "Jax",
       "cost": 2,
       "traits": [
-        "Vệ Sĩ",
         "EDM",
+        "Vệ Sĩ",
         "Tốc Kích"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Jax19.png",
-      "role": null,
+      "role": "APFighter",
       "teamPlannerCode": null
     },
     {
@@ -281,11 +276,11 @@
       "name": "Karthus",
       "cost": 2,
       "traits": [
-        "Pháp Sư",
-        "Pentakill"
+        "Pentakill",
+        "Pháp Sư"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -293,12 +288,12 @@
       "name": "Lucian",
       "cost": 2,
       "traits": [
-        "Encore",
+        "Jazz",
         "Hitmaker",
-        "Jazz"
+        "Encore"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lucian19.png",
-      "role": null,
+      "role": "ADCaster",
       "teamPlannerCode": null
     },
     {
@@ -306,11 +301,11 @@
       "name": "Lulu",
       "cost": 2,
       "traits": [
-        "Biên Đạo",
-        "Hyperpop"
+        "Hyperpop",
+        "Biên Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lulu19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -322,7 +317,7 @@
         "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lux19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -330,11 +325,11 @@
       "name": "Nasus",
       "cost": 2,
       "traits": [
-        "Vệ Sĩ",
-        "Cổ Điển"
+        "Cổ Điển",
+        "Vệ Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Nasus19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -342,12 +337,11 @@
       "name": "Qiyana",
       "cost": 2,
       "traits": [
-        "K/DA",
-        "Ngoại Đạo",
-        "True Damage"
+        "True Damage",
+        "Ngoại Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Qiyana19.png",
-      "role": null,
+      "role": "ADFighter",
       "teamPlannerCode": null
     },
     {
@@ -355,11 +349,11 @@
       "name": "Renata Glasc",
       "cost": 2,
       "traits": [
-        "Biên Đạo",
-        "Cổ Điển"
+        "Cổ Điển",
+        "Biên Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_RenataGlasc19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -367,11 +361,11 @@
       "name": "Renekton",
       "cost": 2,
       "traits": [
-        "Hát Chính",
-        "Beach Pop"
+        "Beach Pop",
+        "Hát Chính"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Renekton19.png",
-      "role": null,
+      "role": "ADTank",
       "teamPlannerCode": null
     },
     {
@@ -379,12 +373,12 @@
       "name": "Samira",
       "cost": 2,
       "traits": [
+        "Cổ Điển",
         "Ngoại Đạo",
-        "Xạ Thuật Sư",
-        "Cổ Điển"
+        "Xạ Thuật Sư"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Samira19.png",
-      "role": null,
+      "role": "ADCaster",
       "teamPlannerCode": null
     },
     {
@@ -392,11 +386,10 @@
       "name": "Seraphine",
       "cost": 2,
       "traits": [
-        "K/DA",
         "Indie"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Seraphine19_Indie.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -408,7 +401,7 @@
         "Hitmaker"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Tristana19.png",
-      "role": null,
+      "role": "ADCaster",
       "teamPlannerCode": null
     },
     {
@@ -416,12 +409,10 @@
       "name": "Amumu",
       "cost": 3,
       "traits": [
-        "Emo",
-        "Collab",
-        "Phi Thường"
+        "Emo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Amumu19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -433,7 +424,7 @@
         "Tốc Kích"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Bard19.png",
-      "role": null,
+      "role": "APCarry",
       "teamPlannerCode": null
     },
     {
@@ -445,7 +436,7 @@
         "Dũng Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Braum19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -457,7 +448,7 @@
         "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Briar19.png",
-      "role": null,
+      "role": "ADReaper",
       "teamPlannerCode": null
     },
     {
@@ -466,11 +457,10 @@
       "cost": 3,
       "traits": [
         "Illbeats",
-        "K/DA",
         "Xạ Thuật Sư"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Draven19.png",
-      "role": null,
+      "role": "ADCaster",
       "teamPlannerCode": null
     },
     {
@@ -478,13 +468,12 @@
       "name": "Ekko",
       "cost": 3,
       "traits": [
+        "True Damage",
         "Dũng Sĩ",
-        "K/DA",
-        "Phi Thường",
-        "True Damage"
+        "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ekko19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -492,12 +481,11 @@
       "name": "Evelynn",
       "cost": 3,
       "traits": [
-        "Collab",
         "K/DA",
         "Ngoại Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Evelynn19.png",
-      "role": null,
+      "role": "APFighter",
       "teamPlannerCode": null
     },
     {
@@ -505,11 +493,11 @@
       "name": "Galio",
       "cost": 3,
       "traits": [
-        "Hát Chính",
-        "Jazz"
+        "Jazz",
+        "Hát Chính"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Galio19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -517,11 +505,11 @@
       "name": "K'Sante",
       "cost": 3,
       "traits": [
-        "Vệ Sĩ",
-        "Heartsteel"
+        "Heartsteel",
+        "Vệ Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_KSante19.png",
-      "role": null,
+      "role": "ADTank",
       "teamPlannerCode": null
     },
     {
@@ -533,7 +521,7 @@
         "Xạ Thuật Sư"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kaisa19.png",
-      "role": null,
+      "role": "ADCarry",
       "teamPlannerCode": null
     },
     {
@@ -545,7 +533,7 @@
         "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Malzahar19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -553,11 +541,11 @@
       "name": "Senna",
       "cost": 3,
       "traits": [
-        "Hitmaker",
-        "True Damage"
+        "True Damage",
+        "Hitmaker"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Senna19.png",
-      "role": null,
+      "role": "ADCaster",
       "teamPlannerCode": null
     },
     {
@@ -565,12 +553,12 @@
       "name": "Swain",
       "cost": 3,
       "traits": [
-        "Pháp Sư",
         "Rock",
+        "Pháp Sư",
         "Hát Chính"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Swain19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -578,11 +566,11 @@
       "name": "Syndra",
       "cost": 3,
       "traits": [
-        "Biên Đạo",
-        "Beach Pop"
+        "Beach Pop",
+        "Biên Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Syndra19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -590,11 +578,11 @@
       "name": "Tibbers",
       "cost": 3,
       "traits": [
-        "Vệ Sĩ",
-        "Ionic Spark"
+        "Ionic Spark",
+        "Vệ Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Tibbers19.png",
-      "role": null,
+      "role": "ADTank",
       "teamPlannerCode": null
     },
     {
@@ -602,12 +590,12 @@
       "name": "Viego",
       "cost": 3,
       "traits": [
+        "Pentakill",
         "Biên Đạo",
-        "Đồ Tể",
-        "Pentakill"
+        "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Viego19.png",
-      "role": null,
+      "role": "ADFighter",
       "teamPlannerCode": null
     },
     {
@@ -615,11 +603,11 @@
       "name": "Ahri",
       "cost": 4,
       "traits": [
-        "Biên Đạo",
-        "K/DA"
+        "K/DA",
+        "Biên Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_19_Ahri.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -630,7 +618,7 @@
         "Đồng Quê"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Alistar19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -643,7 +631,7 @@
         "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Alune19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -652,11 +640,10 @@
       "cost": 4,
       "traits": [
         "Ionic Spark",
-        "K/DA",
         "Ngoại Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Aurora19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -664,12 +651,11 @@
       "name": "Garen",
       "cost": 4,
       "traits": [
-        "Biên Đạo",
         "Synthwave",
-        "K/DA"
+        "Biên Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Garen19.png",
-      "role": null,
+      "role": "ADTank",
       "teamPlannerCode": null
     },
     {
@@ -677,12 +663,11 @@
       "name": "Graves",
       "cost": 4,
       "traits": [
-        "K/DA",
         "Beach Pop",
         "Ngoại Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Graves19.png",
-      "role": null,
+      "role": "ADFighter",
       "teamPlannerCode": null
     },
     {
@@ -690,11 +675,11 @@
       "name": "Jhin",
       "cost": 4,
       "traits": [
-        "Encore",
-        "Cổ Điển"
+        "Cổ Điển",
+        "Encore"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Jhin19.png",
-      "role": null,
+      "role": "ADSpecialist",
       "teamPlannerCode": null
     },
     {
@@ -702,11 +687,11 @@
       "name": "Jinx",
       "cost": 4,
       "traits": [
-        "Hitmaker",
-        "Ionic Spark"
+        "Ionic Spark",
+        "Hitmaker"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Jinx19.png",
-      "role": null,
+      "role": "ADCarry",
       "teamPlannerCode": null
     },
     {
@@ -718,7 +703,7 @@
         "Tốc Kích"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kayle19.png",
-      "role": null,
+      "role": "APCarry",
       "teamPlannerCode": null
     },
     {
@@ -726,12 +711,12 @@
       "name": "Leona",
       "cost": 4,
       "traits": [
-        "Vệ Sĩ",
         "K/DA",
+        "Vệ Sĩ",
         "Quản Lý"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Leona19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -739,12 +724,11 @@
       "name": "Locke",
       "cost": 4,
       "traits": [
-        "Collab",
         "Rock",
         "Tốc Kích"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Locke19.png",
-      "role": null,
+      "role": "APReaper",
       "teamPlannerCode": null
     },
     {
@@ -752,11 +736,11 @@
       "name": "Mel",
       "cost": 4,
       "traits": [
-        "Pháp Sư",
-        "R&B"
+        "R&B",
+        "Pháp Sư"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mel19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -767,7 +751,7 @@
         "Cổ Phong"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Wukong19.png",
-      "role": null,
+      "role": "ADTank",
       "teamPlannerCode": null
     },
     {
@@ -775,11 +759,11 @@
       "name": "Shyvana",
       "cost": 4,
       "traits": [
-        "Hát Chính",
-        "Ionic Spark"
+        "Ionic Spark",
+        "Hát Chính"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Shyvana19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -787,12 +771,11 @@
       "name": "Thresh",
       "cost": 4,
       "traits": [
-        "Hát Chính",
-        "Phi Thường",
-        "Cổ Điển"
+        "Cổ Điển",
+        "Hát Chính"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Thresh19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -804,7 +787,7 @@
         "Xạ Thuật Sư"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Vayne19.png",
-      "role": null,
+      "role": "ADCarry",
       "teamPlannerCode": null
     },
     {
@@ -816,7 +799,7 @@
         "Hitmaker"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Xayah19.png",
-      "role": null,
+      "role": "ADCaster",
       "teamPlannerCode": null
     },
     {
@@ -824,11 +807,11 @@
       "name": "Yasuo",
       "cost": 4,
       "traits": [
-        "Đồ Tể",
-        "True Damage"
+        "True Damage",
+        "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yasuo19.png",
-      "role": null,
+      "role": "ADFighter",
       "teamPlannerCode": null
     },
     {
@@ -840,7 +823,7 @@
         "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yone19.png",
-      "role": null,
+      "role": "ADFighter",
       "teamPlannerCode": null
     },
     {
@@ -848,11 +831,11 @@
       "name": "Yorick",
       "cost": 4,
       "traits": [
-        "Dũng Sĩ",
-        "Pentakill"
+        "Pentakill",
+        "Dũng Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yorick19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -860,11 +843,11 @@
       "name": "Yuumi",
       "cost": 4,
       "traits": [
-        "Encore",
-        "Illbeats"
+        "Illbeats",
+        "Encore"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yuumi19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -872,11 +855,11 @@
       "name": "Zac",
       "cost": 4,
       "traits": [
-        "Dũng Sĩ",
-        "Beach Pop"
+        "Beach Pop",
+        "Dũng Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zac19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -884,11 +867,10 @@
       "name": "Akali (K/DA)",
       "cost": 5,
       "traits": [
-        "K/DA",
-        "Ngoại Đạo"
+        "K/DA"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_AkaliKDA19.png",
-      "role": null,
+      "role": "ADReaper",
       "teamPlannerCode": null
     },
     {
@@ -896,12 +878,11 @@
       "name": "Akali (True Damage)",
       "cost": 5,
       "traits": [
-        "Freestyle",
-        "K/DA",
-        "True Damage"
+        "True Damage",
+        "Freestyle"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Akali_TrueDamage19.png",
-      "role": null,
+      "role": "APFighter",
       "teamPlannerCode": null
     },
     {
@@ -912,7 +893,7 @@
         "Heartsteel"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Aphelios19.png",
-      "role": null,
+      "role": "ADCarry",
       "teamPlannerCode": null
     },
     {
@@ -924,7 +905,7 @@
         "Quản Lý"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_DrMundo19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -932,11 +913,11 @@
       "name": "Gwen",
       "cost": 5,
       "traits": [
-        "Du Dương",
-        "Ionic Spark"
+        "Ionic Spark",
+        "Du Dương"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Gwen19.png",
-      "role": null,
+      "role": "APFighter",
       "teamPlannerCode": null
     },
     {
@@ -944,12 +925,12 @@
       "name": "Janna",
       "cost": 5,
       "traits": [
-        "Cổ Phong",
         "Ân Phong",
+        "Cổ Phong",
         "Phi Thường"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Janna19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -960,7 +941,7 @@
         "Cổ Phong"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_LeeSin19.png",
-      "role": null,
+      "role": "ADFighter",
       "teamPlannerCode": null
     },
     {
@@ -968,11 +949,11 @@
       "name": "Miss Fortune",
       "cost": 5,
       "traits": [
-        "Hitmaker",
-        "8-Bit"
+        "8-Bit",
+        "Hitmaker"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_MissFortune19.png",
-      "role": null,
+      "role": "ADCaster",
       "teamPlannerCode": null
     },
     {
@@ -980,11 +961,10 @@
       "name": "Mordekaiser",
       "cost": 5,
       "traits": [
-        "Collab",
         "Pentakill"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mordekaiser19.png",
-      "role": null,
+      "role": "APFighter",
       "teamPlannerCode": null
     },
     {
@@ -992,11 +972,11 @@
       "name": "Nidalee",
       "cost": 5,
       "traits": [
-        "Biên Đạo",
-        "Mariachi"
+        "Mariachi",
+        "Biên Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Nidalee19.png",
-      "role": null,
+      "role": "APFighter",
       "teamPlannerCode": null
     },
     {
@@ -1004,11 +984,11 @@
       "name": "Nunu & Willump",
       "cost": 5,
       "traits": [
-        "Hát Chính",
-        "Disco"
+        "Disco",
+        "Hát Chính"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Nunu19.png",
-      "role": null,
+      "role": "APSpecialist",
       "teamPlannerCode": null
     },
     {
@@ -1020,7 +1000,7 @@
         "Ngoại Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Pyke19.png",
-      "role": null,
+      "role": "ADFighter",
       "teamPlannerCode": null
     },
     {
@@ -1028,11 +1008,11 @@
       "name": "Rell",
       "cost": 5,
       "traits": [
-        "Phối Nhịp",
-        "R&B"
+        "R&B",
+        "Phối Nhịp"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Rell19.png",
-      "role": null,
+      "role": "APTank",
       "teamPlannerCode": null
     },
     {
@@ -1040,11 +1020,11 @@
       "name": "Taliyah",
       "cost": 5,
       "traits": [
-        "Encore",
-        "Beach Pop"
+        "Beach Pop",
+        "Encore"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Taliyah19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -1056,7 +1036,7 @@
         "Khuấy Động"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Teemo19.png",
-      "role": null,
+      "role": "APCaster",
       "teamPlannerCode": null
     },
     {
@@ -1064,11 +1044,11 @@
       "name": "Twisted Fate",
       "cost": 5,
       "traits": [
-        "Xạ Thuật Sư",
-        "Tango"
+        "Tango",
+        "Xạ Thuật Sư"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_TwistedFate19.png",
-      "role": null,
+      "role": "APCarry",
       "teamPlannerCode": null
     },
     {
@@ -1080,7 +1060,7 @@
         "Dũng Sĩ"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Vi19.png",
-      "role": null,
+      "role": "ADFighter",
       "teamPlannerCode": null
     },
     {
@@ -1088,11 +1068,11 @@
       "name": "Vladimir",
       "cost": 5,
       "traits": [
-        "Pháp Sư",
-        "Cổ Điển"
+        "Cổ Điển",
+        "Pháp Sư"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Vladimir19.png",
-      "role": null,
+      "role": "APFighter",
       "teamPlannerCode": null
     },
     {
@@ -1100,11 +1080,11 @@
       "name": "Zeri",
       "cost": 5,
       "traits": [
-        "Tốc Kích",
-        "Goth"
+        "Goth",
+        "Tốc Kích"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zeri19.png",
-      "role": null,
+      "role": "ADCaster",
       "teamPlannerCode": null
     },
     {
@@ -1115,7 +1095,7 @@
         "Quái Vật Solo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_BaronNashor19.png",
-      "role": null,
+      "role": "ADFighter",
       "teamPlannerCode": null
     },
     {
@@ -1123,11 +1103,11 @@
       "name": "Rakan",
       "cost": 7,
       "traits": [
-        "Biên Đạo",
-        "Boy Band"
+        "Boy Band",
+        "Biên Đạo"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Rakan19.png",
-      "role": null,
+      "role": "APReaper",
       "teamPlannerCode": null
     },
     {
@@ -1139,7 +1119,7 @@
         "Đồ Tể"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Smeech19.png",
-      "role": null,
+      "role": "ADSpecialist",
       "teamPlannerCode": null
     },
     {
@@ -1147,12 +1127,11 @@
       "name": "Sona",
       "cost": 7,
       "traits": [
-        "Heartsteel",
-        "K/DA",
-        "Nhà Sản Xuất"
+        "Nhà Sản Xuất",
+        "Collab"
       ],
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
-      "role": null,
+      "role": "APSpecialist",
       "teamPlannerCode": null
     }
   ],
@@ -2908,59 +2887,9 @@
   ],
   "components": [
     {
-      "apiName": "DA_Component_NegatronCloak",
-      "name": "Áo Choàng Bạc",
-      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Component_NegatronCloak.png",
-      "composition": [],
-      "isCraftable": false,
-      "isEmblem": false,
-      "isRadiant": false,
-      "isArtifact": false
-    },
-    {
-      "apiName": "DA_Component_TearOfTheGoddess",
-      "name": "Nước Mắt Nữ Thần",
-      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Component_TearOfTheGoddess.png",
-      "composition": [],
-      "isCraftable": false,
-      "isEmblem": false,
-      "isRadiant": false,
-      "isArtifact": false
-    },
-    {
       "apiName": "DA_Component_BFSword",
       "name": "Kiếm B.F.",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Component_BFSword.png",
-      "composition": [],
-      "isCraftable": false,
-      "isEmblem": false,
-      "isRadiant": false,
-      "isArtifact": false
-    },
-    {
-      "apiName": "DA_Component_RecurveBow",
-      "name": "Cung Gỗ",
-      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Component_RecurveBow.png",
-      "composition": [],
-      "isCraftable": false,
-      "isEmblem": false,
-      "isRadiant": false,
-      "isArtifact": false
-    },
-    {
-      "apiName": "DA_Component_GiantsBelt",
-      "name": "Đai Khổng Lồ",
-      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Component_GiantsBelt.png",
-      "composition": [],
-      "isCraftable": false,
-      "isEmblem": false,
-      "isRadiant": false,
-      "isArtifact": false
-    },
-    {
-      "apiName": "DA_Component_SparringGloves",
-      "name": "Găng Đấu Tập",
-      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Component_SparringGloves.png",
       "composition": [],
       "isCraftable": false,
       "isEmblem": false,
@@ -2978,9 +2907,49 @@
       "isArtifact": false
     },
     {
-      "apiName": "DA_Component_Spatula",
-      "name": "Xẻng Vàng",
-      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Component_Spatula.png",
+      "apiName": "DA_Component_NegatronCloak",
+      "name": "Áo Choàng Bạc",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Component_NegatronCloak.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_GiantsBelt",
+      "name": "Đai Khổng Lồ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Component_GiantsBelt.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_TearOfTheGoddess",
+      "name": "Nước Mắt Nữ Thần",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Component_TearOfTheGoddess.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_RecurveBow",
+      "name": "Cung Gỗ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Component_RecurveBow.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_SparringGloves",
+      "name": "Găng Đấu Tập",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Component_SparringGloves.png",
       "composition": [],
       "isCraftable": false,
       "isEmblem": false,
@@ -2991,6 +2960,16 @@
       "apiName": "DA_Component_ChainVest",
       "name": "Giáp Lưới",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Component_ChainVest.png",
+      "composition": [],
+      "isCraftable": false,
+      "isEmblem": false,
+      "isRadiant": false,
+      "isArtifact": false
+    },
+    {
+      "apiName": "DA_Component_Spatula",
+      "name": "Xẻng Vàng",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Component_Spatula.png",
       "composition": [],
       "isCraftable": false,
       "isEmblem": false,
