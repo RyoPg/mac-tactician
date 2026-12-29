@@ -1568,13 +1568,8 @@
         },
         {
           "minUnits": 7,
-          "maxUnits": 9,
-          "style": 4
-        },
-        {
-          "minUnits": 10,
           "maxUnits": 99,
-          "style": 5
+          "style": 4
         }
       ]
     },
