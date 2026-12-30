@@ -1267,8 +1267,13 @@
       "effects": [
         {
           "minUnits": 3,
-          "maxUnits": 99,
+          "maxUnits": 4,
           "style": 1
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 99,
+          "style": 4
         }
       ]
     },
@@ -1497,11 +1502,11 @@
       "effects": [
         {
           "minUnits": 2,
-          "maxUnits": 3,
+          "maxUnits": 2,
           "style": 1
         },
         {
-          "minUnits": 4,
+          "minUnits": 3,
           "maxUnits": 4,
           "style": 2
         },
@@ -1551,8 +1556,13 @@
         },
         {
           "minUnits": 7,
-          "maxUnits": 99,
+          "maxUnits": 9,
           "style": 4
+        },
+        {
+          "minUnits": 10,
+          "maxUnits": 99,
+          "style": 5
         }
       ]
     },
