@@ -1267,13 +1267,8 @@
       "effects": [
         {
           "minUnits": 3,
-          "maxUnits": 4,
-          "style": 1
-        },
-        {
-          "minUnits": 5,
           "maxUnits": 99,
-          "style": 4
+          "style": 1
         }
       ]
     },
@@ -1446,13 +1441,8 @@
         },
         {
           "minUnits": 4,
-          "maxUnits": 5,
-          "style": 2
-        },
-        {
-          "minUnits": 6,
           "maxUnits": 99,
-          "style": 4
+          "style": 2
         }
       ]
     },
@@ -1502,13 +1492,8 @@
       "effects": [
         {
           "minUnits": 2,
-          "maxUnits": 2,
-          "style": 1
-        },
-        {
-          "minUnits": 3,
           "maxUnits": 4,
-          "style": 2
+          "style": 1
         },
         {
           "minUnits": 5,
@@ -1536,18 +1521,6 @@
           "minUnits": 4,
           "maxUnits": 99,
           "style": 4
-        }
-      ]
-    },
-    {
-      "apiName": "DA_Seraphine19_IndieTrait",
-      "name": "Indie",
-      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_IndieTrait.png",
-      "effects": [
-        {
-          "minUnits": 1,
-          "maxUnits": 99,
-          "style": 3
         }
       ]
     },
@@ -1762,18 +1735,6 @@
       "apiName": "DA_Rell19_UniqueTrait",
       "name": "Phối Nhịp",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Rell19_UniqueTrait.png",
-      "effects": [
-        {
-          "minUnits": 1,
-          "maxUnits": 99,
-          "style": 3
-        }
-      ]
-    },
-    {
-      "apiName": "DA_BaronNashor19_UniqueTrait",
-      "name": "Quái Vật Solo",
-      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_BaronNashor19_UniqueTrait.png",
       "effects": [
         {
           "minUnits": 1,
