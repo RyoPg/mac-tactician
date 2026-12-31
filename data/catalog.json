@@ -1540,6 +1540,18 @@
       ]
     },
     {
+      "apiName": "DA_Seraphine19_IndieTrait",
+      "name": "Indie",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_IndieTrait.png",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 99,
+          "style": 3
+        }
+      ]
+    },
+    {
       "apiName": "DA_IonicSpark19",
       "name": "Ionic Spark",
       "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_IonicSpark19.png",
